@@ -3,47 +3,79 @@
 void C_Engine::drawGUI() {
     window.setView(guiView);
     cursorSprite.setColor(sf::Color::White);
-    
-    for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++) {
-		InteractibleDoodad* id{*it};
-        if (   std::abs(relativeMousePosition.x - id->position) < 130
-            && relativeMousePosition.y > 300
-            && relativeMousePosition.y < 575)
-        {
-            if (altModeActive)
-                drawInteractibleDoodadInfoWindow(id);
-            cursorSprite.setColor(sf::Color::Blue);
-        }
-    }
 
-    for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		Goblin* goblin{*it};
-        if (   std::abs(relativeMousePosition.x - goblin->position) < 80
-            && relativeMousePosition.y > 400
+    if (!gamePaused) {
+        for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++) {
+		    InteractibleDoodad* id{*it};
+            if (   std::abs(relativeMousePosition.x - id->position) < 130
+                && relativeMousePosition.y > 300
+                && relativeMousePosition.y < 575)
+            {
+                if (altModeActive)
+                    drawInteractibleDoodadInfoWindow(id);
+                cursorSprite.setColor(sf::Color::Blue);
+            }
+        }
+
+        for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
+		    Goblin* goblin{*it};
+            if (   std::abs(relativeMousePosition.x - goblin->position) < 80
+                && relativeMousePosition.y > 400
+                && relativeMousePosition.y < 600)
+            {
+                if (altModeActive)
+                    drawGoblinInfoWindow(goblin);
+                cursorSprite.setColor(sf::Color::Red);
+            }
+        }
+
+        if (   std::abs(relativeMousePosition.x - knight->position) < 100
+            && relativeMousePosition.y > 300
             && relativeMousePosition.y < 600)
         {
             if (altModeActive)
-                drawGoblinInfoWindow(goblin);
-            cursorSprite.setColor(sf::Color::Red);
+                drawKnightInfoWindow(knight);
+            cursorSprite.setColor(sf::Color::Green);
         }
-    }
 
-    if (   std::abs(relativeMousePosition.x - knight->position) < 100
-        && relativeMousePosition.y > 300
-        && relativeMousePosition.y < 600)
-    {
-        if (altModeActive)
-            drawKnightInfoWindow(knight);
-        cursorSprite.setColor(sf::Color::Green);
-    }
+        if (   std::abs(relativeMousePosition.x - worker->position) < 100
+            && relativeMousePosition.y > 300
+            && relativeMousePosition.y < 600)
+        {
+            if (altModeActive)
+                drawWorkerInfoWindow(worker);
+            cursorSprite.setColor(sf::Color::Green);
+        }
 
-    if (   std::abs(relativeMousePosition.x - worker->position) < 100
-        && relativeMousePosition.y > 300
-        && relativeMousePosition.y < 600)
-    {
-        if (altModeActive)
-            drawWorkerInfoWindow(worker);
-        cursorSprite.setColor(sf::Color::Green);
+        if (altModeActive) {
+            rectangle.setFillColor(sf::Color::Black);
+            rectangle.setPosition({0.0f, 35.0f});
+            rectangle.setSize({200.0f, 180.0f});
+            window.draw(rectangle);
+            float yOffset{40.0f};
+            helpText.setPosition({0.0f, yOffset});
+            helpText.setString("Inventory");
+            helpText.setFillColor(sf::Color::Yellow);
+            window.draw(helpText);
+            if (playerWood > 0) {
+                yOffset += 35.0f;
+                helpText.setPosition({0.0f, yOffset});
+                helpText.setString("Wood : " +  std::to_string(playerWood));
+                helpText.setFillColor(sf::Color::Yellow);
+                window.draw(helpText);
+            }
+            if (playerHerbs > 0) {
+                yOffset += 35.0f;
+                helpText.setPosition({0.0f, yOffset});
+                helpText.setString("Herbs : " +  std::to_string(playerHerbs));
+                helpText.setFillColor(sf::Color::Yellow);
+                window.draw(helpText);
+            }
+        }
+    } else {
+        rectangle.setFillColor({0, 0, 0, 150});
+        rectangle.setSize(guiView.getSize());
+        window.draw(rectangle);
     }
 
     if (altModeActive) {
@@ -55,33 +87,24 @@ void C_Engine::drawGUI() {
         helpText.setString("Alt");
         helpText.setFillColor(sf::Color::Blue);
         window.draw(helpText);
-        rectangle.setFillColor(sf::Color::Black);
-        rectangle.setPosition({0.0f, 35.0f});
-        rectangle.setSize({200.0f, 180.0f});
-        window.draw(rectangle);
-        float yOffset{40.0f};
-        helpText.setPosition({0.0f, yOffset});
-        helpText.setString("Inventory");
-        helpText.setFillColor(sf::Color::Yellow);
-        window.draw(helpText);
-        if (playerWood > 0) {
-            yOffset += 35.0f;
-            helpText.setPosition({0.0f, yOffset});
-            helpText.setString("Wood : " +  std::to_string(playerWood));
-            helpText.setFillColor(sf::Color::Yellow);
-            window.draw(helpText);
-        }
-        if (playerHerbs > 0) {
-            yOffset += 35.0f;
-            helpText.setPosition({0.0f, yOffset});
-            helpText.setString("Herbs : " +  std::to_string(playerHerbs));
-            helpText.setFillColor(sf::Color::Yellow);
-            window.draw(helpText);
-        }
-
     }
-    cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
-    window.draw(cursorSprite);
+
+    if (   gamePaused
+        && !travelMenuOpen) {
+        sf::RectangleShape rectangle{{400.0f, 200.0f}};
+        rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 100.f);
+        rectangle.setFillColor(sf::Color::Black);
+        window.draw(rectangle);
+        helpText.setFillColor(sf::Color::Blue);
+        helpText.setString("Paused");
+        helpText.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 17.0f);
+        window.draw(helpText);
+    }
+
+    if (travelMenuOpen) {
+        travelMenu.draw(&window);
+    }
+
     if (debugModeEnabled) {
         debugText.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
         debugText.setString("(" + std::to_string(mousePosRelativeToTopLeftCornerOfWindow.x) + " | " + std::to_string(mousePosRelativeToTopLeftCornerOfWindow.y) + ")");
@@ -96,6 +119,9 @@ void C_Engine::drawGUI() {
         debugText.setString("gameWorldView.center: (" + std::to_string((int)gameWorldView.getCenter().x) + " | " + std::to_string((int)gameWorldView.getCenter().y) + ")");
         window.draw(debugText);
     }
+
+    cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
+    window.draw(cursorSprite);
 };
 
 void C_Engine::drawInteractibleDoodadInfoWindow(InteractibleDoodad* _id) {

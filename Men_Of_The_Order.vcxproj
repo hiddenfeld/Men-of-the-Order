@@ -134,6 +134,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Button.cpp" />
     <ClCompile Include="CountDownByUtility.cpp" />
     <ClCompile Include="C_Engine.cpp" />
     <ClCompile Include="draw.cpp" />
@@ -147,17 +148,21 @@
     <ClCompile Include="I_Unit.cpp" />
     <ClCompile Include="Knight.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Pythagoras.cpp" />
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
     <ClCompile Include="save.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SpellOrb.cpp" />
     <ClCompile Include="update.cpp" />
+    <ClCompile Include="updatePausedGame.cpp" />
+    <ClCompile Include="updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />
     <ClCompile Include="Worker.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="Button.hpp" />
     <ClInclude Include="CollisionType.hpp" />
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
@@ -165,6 +170,7 @@
     <ClInclude Include="InteractibleDoodadType.hpp" />
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="Knight.hpp" />
+    <ClInclude Include="Menu.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="SoundManager.hpp" />

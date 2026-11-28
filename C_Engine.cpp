@@ -54,6 +54,21 @@ C_Engine::C_Engine() {
     squireSprite.setTextureRect({0, 0, 260, 295});
     workerSpritesheet.loadFromFile("spritesheets/worker.png");
     workerSprite.setTexture(workerSpritesheet);
+
+    travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
+    travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
+    travelMenu.rectangle.setFillColor(sf::Color::Black);
+    travelMenu.headline.setFillColor(sf::Color::Blue);
+    travelMenu.headline.setString("Travel");
+    travelMenu.headline.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 277.0f);
+    travelMenu.headline.setFont(arialFont);
+    travelMenu.headline.setCharacterSize(30);
+    travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
+                                             "Camp site",
+                                             arialFont));
+    travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
+                                             "Woods",
+                                             arialFont));
 };
 
 void C_Engine::start() {

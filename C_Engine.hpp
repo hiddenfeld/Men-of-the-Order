@@ -16,11 +16,13 @@
 #include <memory>
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
+#include "Button.hpp"
 #include "CountDownByUtility.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
 #include "InteractibleDoodad.hpp"
 #include "Knight.hpp"
+#include "Menu.hpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "SpellOrb.hpp"
@@ -78,8 +80,12 @@ class C_Engine : public I_Engine {
     sf::Text helpText;
     sf::RectangleShape rectangle;
 
+    Menu travelMenu;
+
     bool aButtonPressed{false};
     bool dButtonPressed{false};
+    bool tButtonDown{false};
+    bool pauseButtonDown{false};
     bool leftShiftButtonDown{false};
     bool leftMouseButtonDown{false};
     bool rightMouseButtonDown{false};
@@ -88,6 +94,8 @@ class C_Engine : public I_Engine {
     bool debugModeEnabled;
     bool f2Enabled;
     bool altModeActive;
+    bool travelMenuOpen{false};
+    bool gamePaused{false};
 
     sf::Vector2i relativeMousePosition;
     void input();
@@ -95,8 +103,12 @@ class C_Engine : public I_Engine {
 	Vector2i ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector2i&) const;
     void resetViewsAndRenderBounds();
     void inputTriggersSpellOrbShot();
+    void togglePaused();
+    void toggleTravelMenu();
 
     void update(const float&);
+    void updatePausedGame(const float&);
+    void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
