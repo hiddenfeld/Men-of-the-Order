@@ -24,7 +24,7 @@ struct I_Unit {
 	I_Unit(const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
 	virtual void update(I_Engine*, const float&, const int&, const bool&) = 0;
-	virtual void move(const float&, const int&, const bool&) = 0;
+	virtual void move(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void checkAggro(I_Engine*) = 0;
 	virtual void checkCharge(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void checkSwing(I_Engine*, const float&) = 0;

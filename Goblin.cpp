@@ -100,7 +100,7 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 			case OrderType::Patrol:
 				checkAggro(_engine);
 				if (attackTarget == NULL)
-					move(_seconds, _designatedPosition, _playerFacingRight);
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::Charge:
 				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
@@ -166,7 +166,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		}
 	}
 	if (distanceBetweenThisAndTarget > attackRange + attackTarget->attackRange)
-		move(_seconds, _designatedPosition, _playerFacingRight);
+		move(_engine, _seconds, _designatedPosition, _playerFacingRight);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
@@ -194,7 +194,7 @@ void Goblin::checkSwing(I_Engine* _engine, const float& _seconds) {
 	}
 };
 
-void Goblin::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;

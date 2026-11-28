@@ -39,10 +39,9 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 		switch (activeOrder) {
 			case OrderType::Follow:
 				checkAggro(_engine);
-				if (   !checkCollision(_engine)
-					&& activeOrder == OrderType::Follow
+				if (   activeOrder == OrderType::Follow
 					&& position != _designatedPosition)
-					move(_seconds, _designatedPosition, _playerFacingRight);
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::Swing:
 				checkSwing(_engine, _seconds);
@@ -58,7 +57,7 @@ void Worker::countDownCountdowns(const float& _seconds) {
 	countDownBy(swingRecoveryCountdown, _seconds);
 };
 
-void Worker::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Worker::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -72,23 +71,30 @@ void Worker::move(const float& _seconds, const int& _designatedPosition, const b
 	}
 	else if (_designatedPosition < position) {
 		facingRight = false;
-		position -= distanceTraveled;
+		CollisionType collision{checkCollision(_engine)};
+		if (collision != CollisionType::ToTheLeft)
+			position -= distanceTraveled;
 	} else {
 		facingRight = true;
-		position += distanceTraveled;
+		CollisionType collision{checkCollision(_engine)};
+		if (collision != CollisionType::ToTheRight)
+			position += distanceTraveled;
 	}
 };
 
-bool Worker::checkCollision(I_Engine* _engine) {
+CollisionType Worker::checkCollision(I_Engine* _engine) {
 	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
 			int distanceBetweenThisAndTarget{std::abs(position - goblin->position)};
 			if (distanceBetweenThisAndTarget <= attackRange + goblin->attackRange - 50)
-				return true;
+				if (goblin->position < position)
+					return CollisionType::ToTheLeft;
+				else
+					return CollisionType::ToTheRight;
 		}
 	}
-	return false;
+	return CollisionType::None;
 };
 
 void Worker::checkAggro(I_Engine* _engine) {

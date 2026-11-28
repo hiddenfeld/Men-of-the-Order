@@ -2,6 +2,7 @@
 #include <iostream>
 #include "I_Engine.hpp"
 #include "I_Unit.hpp"
+#include "CollisionType.hpp"
 #include "SoundManager.hpp"
 #include "Goblin.hpp"
 
@@ -12,8 +13,8 @@ struct Worker : public I_Unit {
 
 	void update(I_Engine*, const float&, const int&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(const float&, const int&, const bool&);
-	bool checkCollision(I_Engine*);
+	void move(I_Engine*, const float&, const int&, const bool&);
+	CollisionType checkCollision(I_Engine*);
 	void checkAggro(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
 	void checkSwing(I_Engine*, const float&);

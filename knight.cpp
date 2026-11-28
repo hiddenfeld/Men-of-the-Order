@@ -44,9 +44,8 @@ void Knight::update(I_Engine* _engine, const float& _seconds, const int& _design
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::ProtectFront:
-				if (   !checkCollision(_engine)
-					&& position != _designatedPosition)
-					move(_seconds, _designatedPosition, _playerFacingRight);
+				if (position != _designatedPosition)
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				checkAggro(_engine);
 				break;
 			case OrderType::Swing:
@@ -108,7 +107,7 @@ void Knight::checkSwing(I_Engine*, const float& _seconds) {
 	}
 };
 
-void Knight::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Knight::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -122,23 +121,30 @@ void Knight::move(const float& _seconds, const int& _designatedPosition, const b
 	}
 	else if (_designatedPosition < position) {
 		facingRight = false;
-		position -= distanceTraveled;
+		CollisionType collision{checkCollision(_engine)};
+		if (collision != CollisionType::ToTheLeft)
+			position -= distanceTraveled;
 	} else {
 		facingRight = true;
-		position += distanceTraveled;
+		CollisionType collision{checkCollision(_engine)};
+		if (collision != CollisionType::ToTheRight)
+			position += distanceTraveled;
 	}
 };
 
-bool Knight::checkCollision(I_Engine* _engine) {
+CollisionType Knight::checkCollision(I_Engine* _engine) {
 	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
 			int distanceBetweenThisAndTarget{std::abs(position - goblin->position)};
 			if (distanceBetweenThisAndTarget <= attackRange + goblin->attackRange - 50)
-				return true;
+				if (goblin->position < position)
+					return CollisionType::ToTheLeft;
+				else
+					return CollisionType::ToTheRight;
 		}
 	}
-	return false;
+	return CollisionType::None;
 };
 
 void Knight::getHurt(const int& _amount) {
