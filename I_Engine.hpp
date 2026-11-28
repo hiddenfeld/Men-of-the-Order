@@ -3,9 +3,12 @@
 
 struct I_Unit;
 struct Goblin;
+struct InteractibleDoodad;
 
 struct I_Engine {
 	virtual std::vector<Goblin*>* getGoblins() = 0;
 	virtual I_Unit* getKnight() = 0;
 	virtual I_Unit* getWorker() = 0;
+	virtual std::vector<InteractibleDoodad*>* getInteractibleDoodads() = 0;
+	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;
 };

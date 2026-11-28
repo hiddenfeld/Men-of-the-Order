@@ -5,5 +5,6 @@ enum class SoundOrigin {
 	Goblin,
 	Knight,
 	Squire,
-	SpellOrb
+	SpellOrb,
+	Worker
 };

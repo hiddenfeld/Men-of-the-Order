@@ -55,6 +55,30 @@ void C_Engine::drawGUI() {
         helpText.setString("Alt");
         helpText.setFillColor(sf::Color::Blue);
         window.draw(helpText);
+        rectangle.setFillColor(sf::Color::Black);
+        rectangle.setPosition({0.0f, 35.0f});
+        rectangle.setSize({200.0f, 180.0f});
+        window.draw(rectangle);
+        float yOffset{40.0f};
+        helpText.setPosition({0.0f, yOffset});
+        helpText.setString("Inventory");
+        helpText.setFillColor(sf::Color::Yellow);
+        window.draw(helpText);
+        if (playerWood > 0) {
+            yOffset += 35.0f;
+            helpText.setPosition({0.0f, yOffset});
+            helpText.setString("Wood : " +  std::to_string(playerWood));
+            helpText.setFillColor(sf::Color::Yellow);
+            window.draw(helpText);
+        }
+        if (playerHerbs > 0) {
+            yOffset += 35.0f;
+            helpText.setPosition({0.0f, yOffset});
+            helpText.setString("Herbs : " +  std::to_string(playerHerbs));
+            helpText.setFillColor(sf::Color::Yellow);
+            window.draw(helpText);
+        }
+
     }
     cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
     window.draw(cursorSprite);
@@ -151,5 +175,8 @@ void C_Engine::drawWorkerInfoWindow(Worker* _worker) {
     window.draw(helpText);
     helpText.setString("Chance to hit: " + std::to_string(_worker->chanceToHit) + "%");
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 120)});
+    window.draw(helpText);
+    helpText.setString("Harvest skill: " + std::to_string(_worker->harvestSkill));
+    helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 155)});
     window.draw(helpText);
 };
