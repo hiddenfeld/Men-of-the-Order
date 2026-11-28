@@ -30,7 +30,7 @@ C_Engine::C_Engine() {
     playerFacingRight = false;
     playerPosition = 0;
     knight = new Knight(0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, true, 2.0f, 40);
-    worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0);
+    worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.5f, 10);
     goblins.push_back(new Goblin(-2000, 800));
     goblins.push_back(new Goblin(-3400, 750));
     goblins.push_back(new Goblin( 2000, 800));
@@ -82,4 +82,25 @@ I_Unit* C_Engine::getKnight() {
 
 I_Unit* C_Engine::getWorker() {
     return worker;
+};
+
+std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
+    return &interactibleDoodads;
+};
+
+void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
+    switch (_interactibleDoodad->resourceType) {
+        case ResourceType::Wood:
+            playerWood += _amount;
+            SoundManager::playSound({SoundOrigin::Worker, SoundReason::HarvestWood}, 0.0f);
+            break;
+        case ResourceType::Herbs:
+            playerHerbs += _amount;
+            SoundManager::playSound({SoundOrigin::Worker, SoundReason::HarvestHerbs}, 0.0f);
+            break;
+        default:
+            std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
+            break;
+    };
+    _interactibleDoodad->remainingHarvestAmount -= 100;
 };

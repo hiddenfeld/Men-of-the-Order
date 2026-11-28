@@ -5,6 +5,8 @@ enum class SoundReason {
 	Attack,
 	Block,
 	Grunt,
+	HarvestWood,
+	HarvestHerbs,
 	Heal,
 	Hurt,
 	Spawn

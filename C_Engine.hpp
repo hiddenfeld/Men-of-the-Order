@@ -64,6 +64,8 @@ class C_Engine : public I_Engine {
     float playerSpellOrbLaunchSpeed{1.0f};
     int designatedKnightPosition;
     int designatedWorkerPosition;
+    int playerWood{0};
+    int playerHerbs{0};
 
     std::vector<Goblin*> goblins;
     Knight* knight;
@@ -131,4 +133,6 @@ public:
     std::vector<Goblin*>* getGoblins();
     I_Unit* getKnight();
     I_Unit* getWorker();
+    std::vector<InteractibleDoodad*>* getInteractibleDoodads();
+    void acknowledgeHarvest(InteractibleDoodad*, const int&);
 };

@@ -14,7 +14,9 @@ Worker::Worker(
 	const float& _swingSpeed,
 	const float& _swingRecoverySpeed,
 	const int& _attackDamage,
-	const int& _chanceToHit)
+	const int& _chanceToHit,
+	const float& _harvestSpeed,
+	const int& _harvestSkill)
 	:	I_Unit(
 			_position,
 			_movementSpeed,
@@ -28,9 +30,11 @@ Worker::Worker(
 			_swingSpeed,
 			_swingRecoverySpeed,
 			_attackDamage,
-			_chanceToHit)
+			_chanceToHit),
+		harvestSpeed(_harvestSpeed),
+		harvestSkill(_harvestSkill)
 {
-
+	harvestCountdown = 0.0f;
 };
 
 void Worker::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
@@ -39,9 +43,13 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 		switch (activeOrder) {
 			case OrderType::Follow:
 				checkAggro(_engine);
+				checkInitiateHarvest(_engine, _designatedPosition);
 				if (   activeOrder == OrderType::Follow
 					&& position != _designatedPosition)
 					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+				break;
+			case OrderType::Harvest:
+				checkOngoingHarvest(_engine);
 				break;
 			case OrderType::Swing:
 				checkSwing(_engine, _seconds);
@@ -55,6 +63,7 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 void Worker::countDownCountdowns(const float& _seconds) {
 	countDownBy(swingCountdown, _seconds);
 	countDownBy(swingRecoveryCountdown, _seconds);
+	countDownBy(harvestCountdown, _seconds);
 };
 
 void Worker::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
@@ -136,6 +145,41 @@ void Worker::checkSwing(I_Engine* _engine, const float& _seconds) {
 		swingRecoveryCountdown = swingRecoverySpeed;
 		attackTarget = NULL;
 	}
+};
+
+void Worker::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
+	for (unsigned int i{0}; i < _engine->getInteractibleDoodads()->size(); i++) {
+		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
+		if (   std::abs(doodad->position - position) < 100
+			&& doodad->remainingHarvestAmount > 0
+			&& position == _designatedPosition) {
+			if (doodad->position < position)
+				facingRight = false;
+			else
+				facingRight = true;
+			harvestTarget = doodad;
+			activeOrder = OrderType::Harvest;
+			harvestCountdown = harvestSpeed;
+		}
+	}
+};
+
+void Worker::checkOngoingHarvest(I_Engine* _engine) {
+	if (   hp > 0
+		&& harvestCountdown <= 0.0f) {
+		// harvest complete
+		_engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
+		harvestTarget = NULL;
+		activeOrder = OrderType::Follow;
+	}
+};
+
+int Worker::determineHarvestAmount() {
+	int harvestAmount{harvestSkill};
+	if (harvestSkill < 100)
+		if (Atlas::rollChanceToImprove(harvestSkill))
+			harvestSkill++;
+	return harvestAmount;
 };
 
 void Worker::getHurt(const int& _amount) {
