@@ -98,14 +98,15 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				move(_seconds, _designatedPosition, _playerFacingRight);
 				checkAggro(_engine);
+				if (attackTarget == NULL)
+					move(_seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::Charge:
 				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::Swing:
-				checkSwing(_seconds);
+				checkSwing(_engine, _seconds);
 				break;
 			default:
 				std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -120,20 +121,27 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 };
 
 void Goblin::checkAggro(I_Engine* _engine) {
-	if (checkAggroForUnit(_engine->getKnight()))
-		return;
-	if (checkAggroForUnit(_engine->getWorker()))
-		return;
+	int distanceToKnight{std::abs(position - _engine->getKnight()->position)};
+	int distanceToWorker{std::abs(position - _engine->getWorker()->position)};
+	I_Unit* closestUnit{NULL};
+	if (   (   distanceToKnight < distanceToWorker
+		    && _engine->getKnight()->hp > 0)
+		|| _engine->getWorker()->hp == 0)
+		closestUnit = _engine->getKnight();
+	if (   (   distanceToWorker < distanceToKnight
+		    && _engine->getWorker()->hp > 0)
+		|| _engine->getKnight()->hp == 0)
+		closestUnit = _engine->getWorker();
+	if (closestUnit != NULL)
+		checkAggroForUnit(closestUnit);
 };
 
-bool Goblin::checkAggroForUnit(I_Unit* _unit) {
+void Goblin::checkAggroForUnit(I_Unit* _unit) {
 	if (   std::abs(position - _unit->position) < aggroRange
 		&& _unit->hp > 0) {
 		activeOrder = OrderType::Charge;
 		attackTarget = _unit;
-		return true;
 	}
-	return false;
 };
 
 void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
@@ -142,6 +150,21 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		return;
 	}
 	int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
+	if (   _engine->getKnight()->hp > 0
+		&& _engine->getKnight() != attackTarget) {
+		int distanceBetweenThisAndAlternativeTaget{ std::abs(position - _engine->getKnight()->position)};
+		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
+			attackTarget = _engine->getKnight();
+			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
+		}
+	} else if (   _engine->getWorker()->hp > 0
+		       && _engine->getWorker() != attackTarget) {
+		int distanceBetweenThisAndAlternativeTaget{std::abs(position - _engine->getWorker()->position)};
+		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
+			attackTarget = _engine->getWorker();
+			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
+		}
+	}
 	if (distanceBetweenThisAndTarget > attackRange + attackTarget->attackRange)
 		move(_seconds, _designatedPosition, _playerFacingRight);
 	else {
@@ -153,7 +176,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 	}
 };
 
-void Goblin::checkSwing(const float& _seconds) {
+void Goblin::checkSwing(I_Engine* _engine, const float& _seconds) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -162,12 +185,12 @@ void Goblin::checkSwing(const float& _seconds) {
 		if (Atlas::rollChanceToSucceed(chanceToHit))
 			attackTarget->getHurt(attackDamage);
 		swingRecoveryCountdown = swingRecoverySpeed;
-		if (attackTarget->hp == 0) {
+		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-		} else {
+			checkAggro(_engine);
+		} else
 			activeOrder = OrderType::Charge;
-		}
 	}
 };
 

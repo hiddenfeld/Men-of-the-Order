@@ -16,7 +16,7 @@ struct Worker : public I_Unit {
 	bool checkCollision(I_Engine*);
 	void checkAggro(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
-	void checkSwing(const float&);
+	void checkSwing(I_Engine*, const float&);
 	void getHurt(const int&);
 	void getHealed(const int&);
 };
