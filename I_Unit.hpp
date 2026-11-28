@@ -27,7 +27,7 @@ struct I_Unit {
 	virtual void move(const float&, const int&, const bool&) = 0;
 	virtual void checkAggro(I_Engine*) = 0;
 	virtual void checkCharge(I_Engine*, const float&, const int&, const bool&) = 0;
-	virtual void checkSwing(const float&) = 0;
+	virtual void checkSwing(I_Engine*, const float&) = 0;
 
 	virtual void getHurt(const int&) = 0;
 	virtual void getHealed(const int&) = 0;

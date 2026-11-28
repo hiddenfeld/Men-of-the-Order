@@ -10,6 +10,10 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
+        if (Keyboard::isKeyPressed(Keyboard::LShift))
+            leftShiftButtonDown = true;
+        else
+            leftShiftButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::D)) {
             if (!dButtonPressed) {
                 if (doubleTapDButtonTimeWindow > 0.0f)
@@ -28,7 +32,10 @@ void C_Engine::input() {
 		        }
 	        }
 	        if (!collisionToTheRightDetected)
-                playerPosition += 12;
+                if (leftShiftButtonDown)
+                    playerPosition += 12;
+                else
+                    playerPosition += 6;
         } else {
             dButtonPressed = false;
         }
@@ -50,7 +57,10 @@ void C_Engine::input() {
 		        }
 	        }
 	        if (!collisionToTheLeftDetected)
-                playerPosition -= 12;
+                if (leftShiftButtonDown)
+                    playerPosition -= 12;
+                else
+                    playerPosition -= 6;
         } else {
             aButtonPressed = false;
         }
@@ -98,7 +108,8 @@ void C_Engine::resetViewsAndRenderBounds() {
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
-    if (playerSpellOrbLaunchCooldown <= 0.0f) {
+    if (   !leftShiftButtonDown
+        && playerSpellOrbLaunchCooldown <= 0.0f) {
         sf::Vector2f spellOrbMovement{(float)(relativeMousePosition.x) - (float)playerPosition,
                                       (float)(relativeMousePosition.y) - 400.0f};
         spellOrbs.push_back(new SpellOrb({(float)playerPosition, gameWorldView.getCenter().y},

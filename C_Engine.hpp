@@ -78,6 +78,7 @@ class C_Engine : public I_Engine {
 
     bool aButtonPressed{false};
     bool dButtonPressed{false};
+    bool leftShiftButtonDown{false};
     bool leftMouseButtonDown{false};
     bool rightMouseButtonDown{false};
     float doubleTapAButtonTimeWindow{0.0f};

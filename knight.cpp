@@ -50,7 +50,7 @@ void Knight::update(I_Engine* _engine, const float& _seconds, const int& _design
 				checkAggro(_engine);
 				break;
 			case OrderType::Swing:
-				checkSwing(_seconds);
+				checkSwing(_engine, _seconds);
 				break;
 			case OrderType::Patrol:
 			case OrderType::Charge:
@@ -88,7 +88,7 @@ void Knight::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 
 };
 
-void Knight::checkSwing(const float& _seconds) {
+void Knight::checkSwing(I_Engine*, const float& _seconds) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else

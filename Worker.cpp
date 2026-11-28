@@ -45,7 +45,7 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 					move(_seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::Swing:
-				checkSwing(_seconds);
+				checkSwing(_engine, _seconds);
 				break;
 			default:
 				std::cout << "ERROR in Worker::update on line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -112,7 +112,7 @@ void Worker::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 
 };
 
-void Worker::checkSwing(const float& _seconds) {
+void Worker::checkSwing(I_Engine* _engine, const float& _seconds) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
