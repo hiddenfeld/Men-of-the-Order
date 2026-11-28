@@ -3,6 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
+	Travel menu and pause game feature added
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.

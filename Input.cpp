@@ -10,59 +10,73 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
+        if (Keyboard::isKeyPressed(Keyboard::Pause)) {
+            if (!pauseButtonDown)
+                togglePaused();
+            pauseButtonDown = true;
+        } else
+            pauseButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::T)) {
+            if (!tButtonDown)
+                toggleTravelMenu();
+            tButtonDown = true;
+        } else
+            tButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::LShift))
             leftShiftButtonDown = true;
         else
             leftShiftButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::D)) {
-            if (!dButtonPressed) {
-                if (doubleTapDButtonTimeWindow > 0.0f)
-            playerFacingRight = true;
-                doubleTapDButtonTimeWindow = 0.35f;
+        if (!gamePaused) {
+            if (Keyboard::isKeyPressed(Keyboard::D)) {
+                if (!dButtonPressed) {
+                    if (doubleTapDButtonTimeWindow > 0.0f)
+                playerFacingRight = true;
+                    doubleTapDButtonTimeWindow = 0.35f;
+                }
+                dButtonPressed = true;
+                bool collisionToTheRightDetected{false};
+                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
+		            I_Unit* goblin{*it};
+		            if (goblin->hp > 0) {
+			            int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
+			            if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
+                            && goblin->position > playerPosition)
+				            collisionToTheRightDetected = true;
+		            }
+	            }
+	            if (!collisionToTheRightDetected)
+                    if (leftShiftButtonDown)
+                        playerPosition += 12;
+                    else
+                        playerPosition += 6;
+            } else {
+                dButtonPressed = false;
             }
-            dButtonPressed = true;
-            bool collisionToTheRightDetected{false};
-            for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		        I_Unit* goblin{*it};
-		        if (goblin->hp > 0) {
-			        int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
-			        if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
-                        && goblin->position > playerPosition)
-				        collisionToTheRightDetected = true;
-		        }
-	        }
-	        if (!collisionToTheRightDetected)
-                if (leftShiftButtonDown)
-                    playerPosition += 12;
-                else
-                    playerPosition += 6;
-        } else {
-            dButtonPressed = false;
-        }
-        if (Keyboard::isKeyPressed(Keyboard::A)) {
-            if (!aButtonPressed) {
-                if (doubleTapAButtonTimeWindow > 0.0f)
-            playerFacingRight = false;
-                doubleTapAButtonTimeWindow = 0.35f;
+            if (Keyboard::isKeyPressed(Keyboard::A)) {
+                if (!aButtonPressed) {
+                    if (doubleTapAButtonTimeWindow > 0.0f)
+                playerFacingRight = false;
+                    doubleTapAButtonTimeWindow = 0.35f;
+                }
+                aButtonPressed = true;
+                bool collisionToTheLeftDetected{false};
+                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
+		            I_Unit* goblin{*it};
+		            if (goblin->hp > 0) {
+			            int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
+			            if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
+                            && goblin->position < playerPosition)
+				            collisionToTheLeftDetected = true;
+		            }
+	            }
+	            if (!collisionToTheLeftDetected)
+                    if (leftShiftButtonDown)
+                        playerPosition -= 12;
+                    else
+                        playerPosition -= 6;
+            } else {
+                aButtonPressed = false;
             }
-            aButtonPressed = true;
-            bool collisionToTheLeftDetected{false};
-            for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		        I_Unit* goblin{*it};
-		        if (goblin->hp > 0) {
-			        int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
-			        if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
-                        && goblin->position < playerPosition)
-				        collisionToTheLeftDetected = true;
-		        }
-	        }
-	        if (!collisionToTheLeftDetected)
-                if (leftShiftButtonDown)
-                    playerPosition -= 12;
-                else
-                    playerPosition -= 6;
-        } else {
-            aButtonPressed = false;
         }
         if (Keyboard::isKeyPressed(Keyboard::LAlt)) {
             altModeActive = true;
@@ -88,9 +102,10 @@ void C_Engine::input() {
             rightMouseButtonDown = true;
         else
             rightMouseButtonDown = false;
-        if (   leftMouseButtonDown
-            && rightMouseButtonDown)
-            inputTriggersSpellOrbShot();
+        if (!gamePaused)
+            if (   leftMouseButtonDown
+                && rightMouseButtonDown)
+                inputTriggersSpellOrbShot();
     }
 	mousePosRelativeToTopLeftCornerOfWindow = ascertainMousePosRelativeToTopLeftCornerOfWindow(Mouse::getPosition());
 };
@@ -105,6 +120,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     foregroundView.reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
+    travelMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
@@ -117,5 +133,23 @@ void C_Engine::inputTriggersSpellOrbShot() {
                                          5.0f));
         playerSpellOrbLaunchCooldown = playerSpellOrbLaunchSpeed;
         SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
+    }
+};
+
+void C_Engine::togglePaused() {
+    if (gamePaused) {
+        if (!travelMenuOpen)
+            gamePaused = false;
+    } else
+        gamePaused = true;
+};
+
+void C_Engine::toggleTravelMenu() {
+    if (travelMenuOpen) {
+        travelMenuOpen = false;
+        gamePaused = false;
+    } else {
+        travelMenuOpen = true;
+        gamePaused = true;
     }
 };
