@@ -63,11 +63,9 @@ C_Engine::C_Engine() {
     travelMenu.headline.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 277.0f);
     travelMenu.headline.setFont(arialFont);
     travelMenu.headline.setCharacterSize(30);
-
     travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
                                              "Camp site",
                                              arialFont));
-
     travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
                                              "Woods",
                                              arialFont));
