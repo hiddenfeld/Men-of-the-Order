@@ -2,6 +2,15 @@
 
 void C_Engine::clearLevel() {
 	backgroundTreePositions.clear();
+	for (unsigned int i{0}; i < interactibleDoodads.size(); i++) {
+		delete(interactibleDoodads.at(i));
+};
+	interactibleDoodads.clear();
+	for (unsigned int i{0}; i < goblins.size(); i++) {
+		delete(goblins.at(i));
+	};
+	goblins.clear();
+	foregroundTreePositions.clear();
 };
 
 void C_Engine::generateForestLevel() {
