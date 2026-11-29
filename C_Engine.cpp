@@ -129,6 +129,8 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(sword);
     Hatchet* hatchet{new Hatchet(10)};
     inventory.push_back(hatchet);
+    Sickle* sickle{new Sickle(10)};
+    inventory.push_back(sickle);
     protector = new Brother("Hugo", BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 40, 2.0f, 40, 2.5f, 10);
     marry(protector, sword);
     marry(protector, shield1);

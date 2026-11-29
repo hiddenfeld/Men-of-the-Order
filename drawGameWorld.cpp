@@ -158,6 +158,18 @@ void C_Engine::drawBrother(Brother* _brother) {
                     selectedSprite->setRotation(130.0f);
                 window.draw(*selectedSprite);
                 selectedSprite->setRotation(0.0f);
+            } else if (spriteName == SpriteName::Harvester
+                && _brother->mainHandWeaponOrTool != NULL
+                && _brother->mainHandWeaponOrTool->type == EquipmentType::Tool
+                && (   _brother->activeOrder == OrderType::Swing
+                    || _brother->activeOrder == OrderType::Harvest
+                    || _brother->activeOrder == OrderType::Charge)) {
+                if (_brother->facingRight)
+                    selectedSprite->setRotation(-50.0f);
+                else
+                    selectedSprite->setRotation(50.0f);
+                window.draw(*selectedSprite);
+                selectedSprite->setRotation(0.0f);
             } else
                 window.draw(*selectedSprite);
         }
