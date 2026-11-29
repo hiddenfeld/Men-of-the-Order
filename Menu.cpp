@@ -1,10 +1,14 @@
 #pragma once
 #include "Menu.hpp"
 
-void Menu::draw(sf::RenderWindow* _window) {
+void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse) {
 	_window->draw(rectangle);
-	for (unsigned int i{0}; i < buttons.size(); i++)
-		buttons.at(i)->draw(_window);
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i) == _buttonUnderMouse)
+			buttons.at(i)->drawHighlighted(_window);
+		else
+			buttons.at(i)->draw(_window);
+	}
 	_window->draw(headline);
 };
 

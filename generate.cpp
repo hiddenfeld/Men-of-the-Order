@@ -2,6 +2,15 @@
 
 void C_Engine::clearLevel() {
 	backgroundTreePositions.clear();
+	for (unsigned int i{0}; i < interactibleDoodads.size(); i++) {
+		delete(interactibleDoodads.at(i));
+	};
+	interactibleDoodads.clear();
+	for (unsigned int i{0}; i < goblins.size(); i++) {
+		delete(goblins.at(i));
+	};
+	goblins.clear();
+	foregroundTreePositions.clear();
 };
 
 void C_Engine::generateForestLevel() {
@@ -10,11 +19,28 @@ void C_Engine::generateForestLevel() {
 	}
 	for (int i{-5}; i <= 5; i++) {
 		if (std::abs(i) > 1) {
-			InteractibleDoodad* doodad{new InteractibleDoodad(i * 4050, (InteractibleDoodadType)randomIntFromZeroTo(1), 500)};
+			InteractibleDoodad* doodad{new InteractibleDoodad(i * 3550, (InteractibleDoodadType)randomIntFromZeroTo(1), i * 100)};
 			interactibleDoodads.push_back(doodad);
 		}
 	}
 	for (int i{0}; i <= 40; i++) {
 		foregroundTreePositions.push_back((i - 20) * 2050);
 	}
+	goblins.push_back(new Goblin(-4200, 900));
+    goblins.push_back(new Goblin( 4200, 900));
+
+	goblins.push_back(new Goblin(-8200, 900));
+    goblins.push_back(new Goblin( 8200, 900));
+
+    goblins.push_back(new Goblin(-12200, 820));
+    goblins.push_back(new Goblin( 12250, 820));
+	goblins.push_back(new Goblin(-12600, 850));
+    goblins.push_back(new Goblin( 12700, 850));
+
+    goblins.push_back(new Goblin(-16000, 500));
+    goblins.push_back(new Goblin( 16500, 500));
+    goblins.push_back(new Goblin(-16100, 550));
+    goblins.push_back(new Goblin( 16200, 600));
+    goblins.push_back(new Goblin(-15900, 530));
+    goblins.push_back(new Goblin( 15900, 530));
 };

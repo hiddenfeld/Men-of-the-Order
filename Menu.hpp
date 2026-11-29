@@ -8,6 +8,6 @@ struct Menu {
 	sf::Text headline;
 	std::vector<Button*> buttons;
 
-	void draw(sf::RenderWindow*);
+	void draw(sf::RenderWindow*, Button*);
 	void realignAccordingToGuiViewCenter(const sf::Vector2f&);
 };

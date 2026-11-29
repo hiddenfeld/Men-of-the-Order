@@ -10,6 +10,10 @@
 using sf::IntRect;
 
 struct Atlas {
+	static sf::Color buttonRectangleColor;
+	static sf::Color highlightedButtonRectangleColor;
+	static sf::Color buttonTextColor;
+	static sf::Color highlightedButtonTextColor;
 	static bool loaded;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;

@@ -31,10 +31,6 @@ C_Engine::C_Engine() {
     playerPosition = 0;
     knight = new Knight(0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, true, 2.0f, 40);
     worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.5f, 10);
-    goblins.push_back(new Goblin(-2000, 800));
-    goblins.push_back(new Goblin(-3400, 750));
-    goblins.push_back(new Goblin( 2000, 800));
-    goblins.push_back(new Goblin( 2500, 600));
     dirtRoadInTheWoodsSpritesheet.loadFromFile("spritesheets/dirtRoadInTheWoods.jpg");
     dirtRoadInTheWoodsSprite.setTexture(dirtRoadInTheWoodsSpritesheet);
     goblinSpritesheet.loadFromFile("spritesheets/goblin.png");
