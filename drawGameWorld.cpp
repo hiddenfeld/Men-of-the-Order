@@ -51,8 +51,8 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
 
 void C_Engine::drawUnits() {
     drawGoblins();
-    drawKnight();
-    drawWorker();
+    drawProtector();
+    drawHarvester();
     drawSquire();
 };
 
@@ -103,45 +103,45 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
     }
 };
 
-void C_Engine::drawKnight() {
+void C_Engine::drawProtector() {
     int yOffset{0};
-    if (knight->activeOrder == OrderType::Swing)
+    if (protector->activeOrder == OrderType::Swing)
         yOffset = 295;
-    if (knight->facingRight)
-        knightSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Knight).width, yOffset, Atlas::spriteBounds.at(SpriteName::Knight).width, Atlas::spriteBounds.at(SpriteName::Knight).height});
+    if (protector->facingRight)
+        protectorSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Protector).width, yOffset, Atlas::spriteBounds.at(SpriteName::Protector).width, Atlas::spriteBounds.at(SpriteName::Protector).height});
     else
-        knightSprite.setTextureRect({                                               0, yOffset, Atlas::spriteBounds.at(SpriteName::Knight).width, Atlas::spriteBounds.at(SpriteName::Knight).height});
-    knightSprite.setPosition((float)(knight->position - 130), 300.0f);
-    knightSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(knight->hp, knight->maxHp) * 1.25f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(knight->hp, knight->maxHp) * 2.50f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(knight->hp, knight->maxHp) * 2.50f)),
+        protectorSprite.setTextureRect({                                                  0, yOffset, Atlas::spriteBounds.at(SpriteName::Protector).width, Atlas::spriteBounds.at(SpriteName::Protector).height});
+    protectorSprite.setPosition((float)(protector->position - 130), 300.0f);
+    protectorSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 1.25f)),
+                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 2.50f)),
+                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 2.50f)),
                                        255});
-    window.draw(knightSprite);
+    window.draw(protectorSprite);
     if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(knight->position) + ")");
-        debugText.setPosition((float)(knight->position - 50), 600.0f);
+        debugText.setString("(" + std::to_string(protector->position) + ")");
+        debugText.setPosition((float)(protector->position - 50), 600.0f);
         window.draw(debugText);
     }
 }
 
-void C_Engine::drawWorker() {
+void C_Engine::drawHarvester() {
     int yOffset{0};
-    if (   worker->activeOrder == OrderType::Swing
-        || worker->activeOrder == OrderType::Harvest)
+    if (   harvester->activeOrder == OrderType::Swing
+        || harvester->activeOrder == OrderType::Harvest)
         yOffset = 295;
-    if (worker->facingRight)
-        workerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Worker).width, yOffset, Atlas::spriteBounds.at(SpriteName::Worker).width, Atlas::spriteBounds.at(SpriteName::Worker).height});
+    if (harvester->facingRight)
+        harvesterSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Harvester).width, yOffset, Atlas::spriteBounds.at(SpriteName::Harvester).width, Atlas::spriteBounds.at(SpriteName::Harvester).height});
     else
-        workerSprite.setTextureRect({                                               0, yOffset, Atlas::spriteBounds.at(SpriteName::Worker).width, Atlas::spriteBounds.at(SpriteName::Worker).height});
-    workerSprite.setPosition((float)(worker->position - 130), 300.0f);
-    workerSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(worker->hp, worker->maxHp) * 1.25f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(worker->hp, worker->maxHp) * 2.50f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(worker->hp, worker->maxHp) * 2.50f)),
-                                       255});
-    window.draw(workerSprite);
+        harvesterSprite.setTextureRect({                                                  0, yOffset, Atlas::spriteBounds.at(SpriteName::Harvester).width, Atlas::spriteBounds.at(SpriteName::Harvester).height});
+    harvesterSprite.setPosition((float)(harvester->position - 130), 300.0f);
+    harvesterSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 1.25f)),
+                              (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 2.50f)),
+                              (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 2.50f)),
+                                          255});
+    window.draw(harvesterSprite);
     if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(worker->position) + ")");
-        debugText.setPosition((float)(worker->position - 50), 600.0f);
+        debugText.setString("(" + std::to_string(harvester->position) + ")");
+        debugText.setPosition((float)(harvester->position - 50), 600.0f);
         window.draw(debugText);
     }
 }

@@ -3,8 +3,8 @@
 enum class SoundOrigin {
 	None,
 	Goblin,
-	Knight,
+	Protector,
 	Squire,
 	SpellOrb,
-	Worker
+	Harvester
 };

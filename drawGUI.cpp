@@ -29,21 +29,21 @@ void C_Engine::drawGUI() {
             }
         }
 
-        if (   std::abs(relativeMousePosition.x - knight->position) < 100
+        if (   std::abs(relativeMousePosition.x - protector->position) < 100
             && relativeMousePosition.y > 300
             && relativeMousePosition.y < 600)
         {
             if (altModeActive)
-                drawKnightInfoWindow(knight);
+                drawProtectorInfoWindow(protector);
             cursorSprite.setColor(sf::Color::Green);
         }
 
-        if (   std::abs(relativeMousePosition.x - worker->position) < 100
+        if (   std::abs(relativeMousePosition.x - harvester->position) < 100
             && relativeMousePosition.y > 300
             && relativeMousePosition.y < 600)
         {
             if (altModeActive)
-                drawWorkerInfoWindow(worker);
+                drawHarvesterInfoWindow(harvester);
             cursorSprite.setColor(sf::Color::Green);
         }
 
@@ -161,48 +161,48 @@ void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
     window.draw(helpText);
 };
 
-void C_Engine::drawKnightInfoWindow(Knight* _knight) {
+void C_Engine::drawProtectorInfoWindow(Brother* _protector) {
     rectangle.setFillColor(sf::Color::Black);
     rectangle.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 15), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 15)});
     rectangle.setSize({320.0f, 300.0f});
     window.draw(rectangle);
-    helpText.setString("Knight");
+    helpText.setString("Protector");
     helpText.setFillColor(sf::Color::Green);
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  15)});
     window.draw(helpText);
-    helpText.setString("HP: " + std::to_string(_knight->hp) + " / " + std::to_string(_knight->maxHp));
+    helpText.setString("HP: " + std::to_string(_protector->hp) + " / " + std::to_string(_protector->maxHp));
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  50)});
     window.draw(helpText);
-    helpText.setString("Dmg: " + std::to_string(_knight->attackDamage));
+    helpText.setString("Dmg: " + std::to_string(_protector->attackDamage));
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  85)});
     window.draw(helpText);
-    helpText.setString("Chance to hit: " + std::to_string(_knight->chanceToHit) + "%");
+    helpText.setString("Chance to hit: " + std::to_string(_protector->chanceToHit) + "%");
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 120)});
     window.draw(helpText);
-    helpText.setString("Chance to block: " + std::to_string(_knight->chanceToBlock) + "%");
+    helpText.setString("Chance to block: " + std::to_string(_protector->chanceToBlock) + "%");
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 155)});
     window.draw(helpText);
 };
 
-void C_Engine::drawWorkerInfoWindow(Worker* _worker) {
+void C_Engine::drawHarvesterInfoWindow(Brother* _harvester) {
     rectangle.setFillColor(sf::Color::Black);
     rectangle.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 15), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 15)});
     rectangle.setSize({320.0f, 300.0f});
     window.draw(rectangle);
-    helpText.setString("Worker");
+    helpText.setString("Harvester");
     helpText.setFillColor(sf::Color::Green);
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  15)});
     window.draw(helpText);
-    helpText.setString("HP: " + std::to_string(_worker->hp) + " / " + std::to_string(_worker->maxHp));
+    helpText.setString("HP: " + std::to_string(_harvester->hp) + " / " + std::to_string(_harvester->maxHp));
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  50)});
     window.draw(helpText);
-    helpText.setString("Dmg: " + std::to_string(_worker->attackDamage));
+    helpText.setString("Dmg: " + std::to_string(_harvester->attackDamage));
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y +  85)});
     window.draw(helpText);
-    helpText.setString("Chance to hit: " + std::to_string(_worker->chanceToHit) + "%");
+    helpText.setString("Chance to hit: " + std::to_string(_harvester->chanceToHit) + "%");
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 120)});
     window.draw(helpText);
-    helpText.setString("Harvest skill: " + std::to_string(_worker->harvestSkill));
+    helpText.setString("Harvest skill: " + std::to_string(_harvester->harvestSkill));
     helpText.setPosition({(float)(mousePosRelativeToTopLeftCornerOfWindow.x + 25), (float)(mousePosRelativeToTopLeftCornerOfWindow.y + 155)});
     window.draw(helpText);
 };

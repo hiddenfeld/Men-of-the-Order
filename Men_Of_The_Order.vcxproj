@@ -134,6 +134,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Brother.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CountDownByUtility.cpp" />
     <ClCompile Include="C_Engine.cpp" />
@@ -146,7 +147,6 @@
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
     <ClCompile Include="I_Unit.cpp" />
-    <ClCompile Include="Knight.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Pythagoras.cpp" />
@@ -158,10 +158,11 @@
     <ClCompile Include="updatePausedGame.cpp" />
     <ClCompile Include="updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />
-    <ClCompile Include="Worker.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="Brother.hpp" />
+    <ClInclude Include="BrotherRole.hpp" />
     <ClInclude Include="Button.hpp" />
     <ClInclude Include="ButtonFunction.hpp" />
     <ClInclude Include="CollisionType.hpp" />
@@ -170,7 +171,6 @@
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
     <ClInclude Include="I_Engine.hpp" />
-    <ClInclude Include="Knight.hpp" />
     <ClInclude Include="Menu.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
@@ -181,7 +181,6 @@
     <ClInclude Include="SpellOrb.hpp" />
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
-    <ClInclude Include="Worker.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="openal32.dll" />
