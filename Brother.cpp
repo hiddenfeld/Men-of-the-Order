@@ -276,6 +276,14 @@ void Brother::getHurt(const int& _amount) {
 		if (   !attackBlocked
 			&& damage > 0)
 			SoundManager::playSound({SoundOrigin::Protector, SoundReason::Hurt}, 50.0f);
+		if (   hp     > 0
+			&& damage > 0) {
+			if (Atlas::rollChanceToImprove(toughnessSkill)) {
+				toughnessSkill++;
+				if (toughnessSkill % 10 == 0)
+					maxHp++;
+			}
+		}
 	}
 };
 
