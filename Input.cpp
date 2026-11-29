@@ -10,6 +10,12 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
+        if (Keyboard::isKeyPressed(Keyboard::Escape)) {
+            if (!escapeKeyDown)
+                escape();
+            escapeKeyDown = true;
+        } else
+            escapeKeyDown = false;
         if (Keyboard::isKeyPressed(Keyboard::Pause)) {
             if (!pauseButtonDown)
                 togglePaused();
@@ -165,4 +171,14 @@ void C_Engine::determineButtonUnderMouse() {
         }
     }
     buttonUnderMouse = NULL;
+};
+
+void C_Engine::escape() {
+    if (   gamePaused
+        && !travelMenuOpen)
+        gamePaused = false;
+    else if (travelMenuOpen) {
+        travelMenuOpen = false;
+        gamePaused = false;
+    }
 };
