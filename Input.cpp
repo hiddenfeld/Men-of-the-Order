@@ -50,6 +50,10 @@ void C_Engine::input() {
 				            collisionToTheRightDetected = true;
 		            }
 	            }
+                if (   !collisionToTheRightDetected
+                    && currentLocation == TravelLocation::Campsite
+                    && playerPosition > 4500)
+                    collisionToTheRightDetected = true;
 	            if (!collisionToTheRightDetected)
                     if (leftShiftButtonDown)
                         playerPosition += 12;
@@ -75,6 +79,10 @@ void C_Engine::input() {
 				            collisionToTheLeftDetected = true;
 		            }
 	            }
+                if (   !collisionToTheLeftDetected
+                    && currentLocation == TravelLocation::Campsite
+                    && playerPosition < -4500)
+                    collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
                         playerPosition -= 12;
@@ -207,11 +215,20 @@ void C_Engine::travelToWoods() {
     spawnPlayerIntoLevel();
     travelMenuOpen = false;
     gamePaused = false;
+    currentLocation = TravelLocation::Woods;
 };
 
 void C_Engine::travelToCampsite() {
     clearLevel();
+    generateCampsiteLevel();
     spawnPlayerIntoLevel();
+    knight->position = -250;
+    knight->activeOrder = OrderType::None;
+    knight->facingRight = true;
+    worker->position = 150;
+    worker->activeOrder = OrderType::None;
+    worker->facingRight = false;
     travelMenuOpen = false;
     gamePaused = false;
+    currentLocation = TravelLocation::Campsite;
 };

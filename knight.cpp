@@ -43,6 +43,8 @@ void Knight::update(I_Engine* _engine, const float& _seconds, const int& _design
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
+			case OrderType::None:
+				break;
 			case OrderType::ProtectFront:
 				if (position != _designatedPosition)
 					move(_engine, _seconds, _designatedPosition, _playerFacingRight);

@@ -41,6 +41,8 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 	countDownCountdowns(_seconds);
 	if (hp > 0)
 		switch (activeOrder) {
+			case OrderType::None:
+				break;
 			case OrderType::Follow:
 				checkAggro(_engine);
 				checkInitiateHarvest(_engine, _designatedPosition);

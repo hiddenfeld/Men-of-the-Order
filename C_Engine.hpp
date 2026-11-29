@@ -26,6 +26,7 @@
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "SpellOrb.hpp"
+#include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
 #include "Worker.hpp"
 
@@ -54,6 +55,8 @@ class C_Engine : public I_Engine {
     Sprite squireSprite;
     Texture workerSpritesheet;
     Sprite workerSprite;
+    Texture campsiteBackgroundSpritesheet;
+    Sprite campsiteBackgroundSprite;
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
@@ -80,6 +83,7 @@ class C_Engine : public I_Engine {
     sf::Text helpText;
     sf::RectangleShape rectangle;
 
+    TravelLocation currentLocation;
     Menu travelMenu;
 
     bool aButtonPressed{false};
@@ -141,6 +145,7 @@ class C_Engine : public I_Engine {
 
     void clearLevel();
     void generateForestLevel();
+    void generateCampsiteLevel();
     void spawnNewPlayer();
     void spawnPlayerIntoLevel();
     void travelToWoods();
