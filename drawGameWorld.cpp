@@ -148,7 +148,6 @@ void C_Engine::drawBrother(Brother* _brother) {
                 selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y);
             }
             if (   spriteName == SpriteName::Protector
-                && _brother->mainHandWeaponOrTool != NULL
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
                 && (   _brother->activeOrder == OrderType::Swing
                     || _brother->activeOrder == OrderType::Charge)) {
@@ -159,7 +158,6 @@ void C_Engine::drawBrother(Brother* _brother) {
                 window.draw(*selectedSprite);
                 selectedSprite->setRotation(0.0f);
             } else if (spriteName == SpriteName::Harvester
-                && _brother->mainHandWeaponOrTool != NULL
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Tool
                 && (   _brother->activeOrder == OrderType::Swing
                     || _brother->activeOrder == OrderType::Harvest
