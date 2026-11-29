@@ -100,9 +100,12 @@ void C_Engine::input() {
         } else {
             f2Enabled = true;
         }
-        if (Mouse::isButtonPressed(Mouse::Left))
+        determineButtonUnderMouse();
+        if (Mouse::isButtonPressed(Mouse::Left)) {
+            if (!leftMouseButtonDown)
+                leftClick();
             leftMouseButtonDown = true;
-        else
+        } else
             leftMouseButtonDown = false;
         if (Mouse::isButtonPressed(Mouse::Right))
             rightMouseButtonDown = true;
@@ -112,7 +115,6 @@ void C_Engine::input() {
             if (   leftMouseButtonDown
                 && rightMouseButtonDown)
                 inputTriggersSpellOrbShot();
-        determineButtonUnderMouse();
     }
 	mousePosRelativeToTopLeftCornerOfWindow = ascertainMousePosRelativeToTopLeftCornerOfWindow(Mouse::getPosition());
 };
@@ -171,6 +173,25 @@ void C_Engine::determineButtonUnderMouse() {
         }
     }
     buttonUnderMouse = NULL;
+};
+
+void C_Engine::leftClick() {
+    if (buttonUnderMouse != NULL) {
+        switch (buttonUnderMouse->function) {
+            case ButtonFunction::ChooseCampsiteForTravel:
+                break;
+            case ButtonFunction::ChooseWoodsForTravel:
+                clearLevel();
+                generateForestLevel();
+                spawnPlayerIntoLevel();
+                travelMenuOpen = false;
+                gamePaused = false;
+                break;
+            default:
+                std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
+                break;
+        }
+    }
 };
 
 void C_Engine::escape() {

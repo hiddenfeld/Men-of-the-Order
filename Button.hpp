@@ -1,9 +1,11 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include "Atlas.hpp"
+#include "ButtonFunction.hpp"
 #include "string.h"
 
 struct Button {
+	ButtonFunction function;
 	sf::RectangleShape rectangle;
 	sf::Color* rectangleColor;
 	sf::Color* highlightedRectangleColor;
@@ -11,8 +13,8 @@ struct Button {
 	sf::Color* textColor;
 	sf::Color* highlightedTextColor;
 
-	Button(const sf::Vector2f&, std::string, const sf::Font&);
-	Button(const sf::Vector2f&, std::string, const sf::Font&, sf::Color*, sf::Color*, sf::Color*, sf::Color*);
+	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&);
+	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&, sf::Color*, sf::Color*, sf::Color*, sf::Color*);
 
 	void draw(sf::RenderWindow*);
 	void drawHighlighted(sf::RenderWindow*);

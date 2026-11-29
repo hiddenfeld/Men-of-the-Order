@@ -26,11 +26,8 @@ C_Engine::C_Engine() {
     
     clearLevel();
     generateForestLevel();
+    spawnNewPlayer();
 
-    playerFacingRight = false;
-    playerPosition = 0;
-    knight = new Knight(0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, true, 2.0f, 40);
-    worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.5f, 10);
     dirtRoadInTheWoodsSpritesheet.loadFromFile("spritesheets/dirtRoadInTheWoods.jpg");
     dirtRoadInTheWoodsSprite.setTexture(dirtRoadInTheWoodsSpritesheet);
     goblinSpritesheet.loadFromFile("spritesheets/goblin.png");
@@ -59,12 +56,14 @@ C_Engine::C_Engine() {
     travelMenu.headline.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 277.0f);
     travelMenu.headline.setFont(arialFont);
     travelMenu.headline.setCharacterSize(30);
-    travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
-                                             "Camp site",
-                                             arialFont));
-    travelMenu.buttons.push_back(new Button({0.0f, 0.0f},
-                                             "Woods",
-                                             arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseCampsiteForTravel,
+                                            {0.0f, 0.0f},
+                                            "Camp site",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Woods",
+                                            arialFont));
 };
 
 void C_Engine::start() {
@@ -114,4 +113,20 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
             break;
     };
     _interactibleDoodad->remainingHarvestAmount -= 100;
+};
+
+void C_Engine::spawnNewPlayer() {
+    playerFacingRight = false;
+    playerPosition = 0;
+    knight = new Knight(0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, true, 2.0f, 40);
+    worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.5f, 10);
+};
+
+void C_Engine::spawnPlayerIntoLevel() {
+    playerFacingRight = false;
+    playerPosition = 0;
+    knight->activeOrder = OrderType::ProtectFront;
+    knight->position = 0;
+    worker->activeOrder = OrderType::Follow;
+    worker->position = 0;
 };
