@@ -23,6 +23,7 @@ struct Brother : public I_Unit {
 	float harvestCountdown;
 	float harvestSpeed;
 	InteractibleDoodad* harvestTarget{NULL};
+	int toughnessSkill{0};
 	int harvestSkill;
 	BrotherRole currentRole;
 	I_Equipment* mainHandWeaponOrTool{NULL};

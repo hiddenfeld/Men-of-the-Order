@@ -235,4 +235,19 @@ void C_Engine::travelToCampsite() {
     travelMenuOpen = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
+    reviveTheFallen();
+};
+
+void C_Engine::reviveTheFallen() {
+    if (protector->hp == 0)
+        reviveFallenBrother(protector);
+    if (harvester->hp == 0)
+        reviveFallenBrother(harvester);
+};
+
+void C_Engine::reviveFallenBrother(Brother* _brother) {
+    if (playerHerbs >= 10) {
+        _brother->hp++;
+        playerHerbs -= 10;
+    }
 };

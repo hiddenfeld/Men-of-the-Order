@@ -116,6 +116,8 @@ class C_Engine : public I_Engine {
     void determineButtonUnderMouse();
     void leftClick();
     void escape();
+    void reviveTheFallen();
+    void reviveFallenBrother(Brother*);
 
     void update(const float&);
     void updatePausedGame(const float&);

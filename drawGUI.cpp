@@ -151,6 +151,7 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- Chance to block: " + std::to_string(_brother->chanceToBlock) + "%");
     if (_brother->currentRole == BrotherRole::Harvester)
         lines.push_back("- Harvest skill: " + std::to_string(_brother->harvestSkill));
+    lines.push_back("- Toughness: " + std::to_string(_brother->toughnessSkill));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
             lines.push_back("Sword:");
