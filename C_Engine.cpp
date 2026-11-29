@@ -126,7 +126,10 @@ void C_Engine::spawnPlayerIntoLevel() {
     playerFacingRight = false;
     playerPosition = 0;
     knight->activeOrder = OrderType::ProtectFront;
+    knight->attackTarget = NULL;
     knight->position = 0;
     worker->activeOrder = OrderType::Follow;
+    worker->attackTarget = NULL;
+    worker->harvestTarget = NULL;
     worker->position = 0;
 };
