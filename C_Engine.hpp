@@ -143,6 +143,8 @@ class C_Engine : public I_Engine {
     void generateForestLevel();
     void spawnNewPlayer();
     void spawnPlayerIntoLevel();
+    void travelToWoods();
+    void travelToCampsite();
 
 public:
     C_Engine();

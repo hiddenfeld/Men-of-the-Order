@@ -179,13 +179,10 @@ void C_Engine::leftClick() {
     if (buttonUnderMouse != NULL) {
         switch (buttonUnderMouse->function) {
             case ButtonFunction::ChooseCampsiteForTravel:
+                travelToCampsite();
                 break;
             case ButtonFunction::ChooseWoodsForTravel:
-                clearLevel();
-                generateForestLevel();
-                spawnPlayerIntoLevel();
-                travelMenuOpen = false;
-                gamePaused = false;
+                travelToWoods();
                 break;
             default:
                 std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
@@ -202,4 +199,19 @@ void C_Engine::escape() {
         travelMenuOpen = false;
         gamePaused = false;
     }
+};
+
+void C_Engine::travelToWoods() {
+    clearLevel();
+    generateForestLevel();
+    spawnPlayerIntoLevel();
+    travelMenuOpen = false;
+    gamePaused = false;
+};
+
+void C_Engine::travelToCampsite() {
+    clearLevel();
+    spawnPlayerIntoLevel();
+    travelMenuOpen = false;
+    gamePaused = false;
 };
