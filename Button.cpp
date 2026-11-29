@@ -1,23 +1,71 @@
 #pragma once
 #include "Button.hpp"
 
-Button::Button(const sf::Vector2f& _position, std::string _text, const sf::Font& _font) {
+Button::Button(
+	const sf::Vector2f& _position,
+	std::string _text,
+	const sf::Font& _font)
+{
 	rectangle.setPosition(_position);
 	rectangle.setSize({300.0f, 80.0f});
-	rectangle.setFillColor({ 50, 50, 50, 255});
 	text.setString(_text);
 	text.setPosition(_position.x + 15.0f, _position.y + 15.0f);
-	text.setFillColor({ 200, 200, 255, 255});
+	text.setFont(_font);
+	text.setCharacterSize(28);
+	rectangleColor = &Atlas::buttonRectangleColor;
+	highlightedRectangleColor = &Atlas::highlightedButtonRectangleColor;
+	textColor = &Atlas::buttonTextColor;
+	highlightedTextColor = &Atlas::highlightedButtonTextColor;
+};
+
+Button::Button(
+	const sf::Vector2f& _position,
+	std::string _text,
+	const sf::Font& _font,
+	sf::Color* _buttonColor,
+	sf::Color* _highlightedButtonColor,
+	sf::Color* _textColor,
+	sf::Color* _highlightedTextColor)
+	:	rectangleColor(_buttonColor),
+		highlightedRectangleColor(_highlightedButtonColor),
+		textColor(_textColor),
+		highlightedTextColor(_highlightedTextColor)
+{
+	rectangle.setPosition(_position);
+	rectangle.setSize({300.0f, 80.0f});
+	text.setString(_text);
+	text.setPosition(_position.x + 15.0f, _position.y + 15.0f);
 	text.setFont(_font);
 	text.setCharacterSize(28);
 };
 
 void Button::draw(sf::RenderWindow* _window) {
+	rectangle.setFillColor(*rectangleColor);
 	_window->draw(rectangle);
+	text.setFillColor(*textColor);
+	_window->draw(text);
+};
+
+void Button::drawHighlighted(sf::RenderWindow* _window) {
+	rectangle.setFillColor(*highlightedRectangleColor);
+	_window->draw(rectangle);
+	text.setFillColor(*highlightedTextColor);
 	_window->draw(text);
 };
 
 void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor) {
 	rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 120.0f * (float)_rowFactor});
     text     .setPosition({_rectangle->getPosition().x + 75.0f, _rectangle->getPosition().y + 115.0f + 120.0f * (float)_rowFactor});
+};
+
+bool Button::containsMouseAt(const sf::Vector2i& _mousePosition) {
+	if (rectangle.getPosition().x > _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().x + rectangle.getSize().x < _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().y > _mousePosition.y)
+		return false;
+	if (rectangle.getPosition().y + rectangle.getSize().y < _mousePosition.y)
+		return false;
+	return true;
 };

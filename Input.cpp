@@ -106,6 +106,7 @@ void C_Engine::input() {
             if (   leftMouseButtonDown
                 && rightMouseButtonDown)
                 inputTriggersSpellOrbShot();
+        determineButtonUnderMouse();
     }
 	mousePosRelativeToTopLeftCornerOfWindow = ascertainMousePosRelativeToTopLeftCornerOfWindow(Mouse::getPosition());
 };
@@ -152,4 +153,16 @@ void C_Engine::toggleTravelMenu() {
         travelMenuOpen = true;
         gamePaused = true;
     }
+};
+
+void C_Engine::determineButtonUnderMouse() {
+    if (travelMenuOpen) {
+        for (unsigned int i{0}; i < travelMenu.buttons.size(); i++) {
+            if (travelMenu.buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                buttonUnderMouse = travelMenu.buttons.at(i);
+                return;
+            }
+        }
+    }
+    buttonUnderMouse = NULL;
 };

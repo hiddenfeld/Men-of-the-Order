@@ -96,6 +96,7 @@ class C_Engine : public I_Engine {
     bool altModeActive;
     bool travelMenuOpen{false};
     bool gamePaused{false};
+    Button* buttonUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
     void input();
@@ -105,6 +106,7 @@ class C_Engine : public I_Engine {
     void inputTriggersSpellOrbShot();
     void togglePaused();
     void toggleTravelMenu();
+    void determineButtonUnderMouse();
 
     void update(const float&);
     void updatePausedGame(const float&);

@@ -102,7 +102,7 @@ void C_Engine::drawGUI() {
     }
 
     if (travelMenuOpen) {
-        travelMenu.draw(&window);
+        travelMenu.draw(&window, buttonUnderMouse);
     }
 
     if (debugModeEnabled) {
