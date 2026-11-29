@@ -6,6 +6,8 @@ sf::Color Atlas::highlightedButtonRectangleColor{ 100, 100, 100, 255};
 sf::Color Atlas::highlightedButtonTextColor     { 200, 200, 255, 255};
 
 bool Atlas::loaded{false};
+std::map<SpriteName, sf::Texture> Atlas::textures;
+std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 
@@ -14,15 +16,33 @@ void Atlas::load() {
 		return;
 	}
 	loaded = true;
+
+	textures.insert({SpriteName::Bush				, newTexture("spritesheets/bush.png"				)});
+	textures.insert({SpriteName::CampsiteBackground	, newTexture("spritesheets/campsite.jpg"			)});
+	textures.insert({SpriteName::Cursor				, newTexture("spritesheets/cursor.png"				)});
+	textures.insert({SpriteName::DirtRoadInTheWoods	, newTexture("spritesheets/dirtRoadInTheWoods.jpg"	)});
+	textures.insert({SpriteName::Goblin				, newTexture("spritesheets/goblin.png"				)});
+	textures.insert({SpriteName::Harvester			, newTexture("spritesheets/harvester.png"			)});
+	textures.insert({SpriteName::Log				, newTexture("spritesheets/log.png"					)});
+	textures.insert({SpriteName::Protector			, newTexture("spritesheets/protector.png"			)});
+	textures.insert({SpriteName::Squire				, newTexture("spritesheets/squire.png"				)});
+	textures.insert({SpriteName::Tree				, newTexture("spritesheets/tree.png"				)});
+	textures.insert({SpriteName::WoodenShield		, newTexture("spritesheets/wooden shield.png"		)});
+
 	spriteBounds.insert({SpriteName::Bush			   , {0, 0,  270,  290}});
+	spriteBounds.insert({SpriteName::CampsiteBackground, {0, 0, 3010, 1694}});
+	spriteBounds.insert({SpriteName::Cursor			   , {0, 0,   26,   26}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods, {0, 0, 1175, 1689}});
 	spriteBounds.insert({SpriteName::Goblin			   , {0, 0,  160,  220}});
-	spriteBounds.insert({SpriteName::Protector         , {0, 0,  260,  295}});
+	spriteBounds.insert({SpriteName::Harvester         , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Log			   , {0, 0,  360,  180}});
+	spriteBounds.insert({SpriteName::Protector         , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Squire            , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree              , {0, 0,  476,  449}});
-	spriteBounds.insert({SpriteName::Harvester         , {0, 0,  260,  295}});
-	spriteBounds.insert({SpriteName::CampsiteBackground, {0, 0, 3010, 1694}});
+	spriteBounds.insert({SpriteName::WoodenShield      , {0, 0,   93,  121}});
+
+	shieldAttachmentCoordinates.insert({SpriteName::Protector, {-80, 140}});
+	shieldAttachmentCoordinates.insert({SpriteName::Harvester, {-80, 140}});
 
 	std::vector<sf::SoundBuffer> localSounds;
 	sf::SoundBuffer buffer;
@@ -101,4 +121,10 @@ bool Atlas::rollChanceToImprove(const int& _chanceToSucceed) {
 */
 int Atlas::calculateChanceToImprove(const int& _chanceToSucceed) {
 	return (int)std::pow(100 - _chanceToSucceed, 2);
+};
+
+sf::Texture Atlas::newTexture(const std::string& _path) {
+	sf::Texture texture;
+	texture.loadFromFile(_path);
+	return texture;
 };

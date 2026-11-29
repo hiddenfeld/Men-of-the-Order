@@ -19,6 +19,7 @@
 #include "Brother.hpp"
 #include "Button.hpp"
 #include "CountDownByUtility.cpp"
+#include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
 #include "InteractibleDoodad.hpp"
@@ -36,26 +37,17 @@ class C_Engine : public I_Engine {
     View gameWorldView;
     View foregroundView;
     View guiView;
-    Texture dirtRoadInTheWoodsSpritesheet;
-    Sprite dirtRoadInTheWoodsSprite;
-    Texture goblinSpritesheet;
-    Sprite goblinSprite;
-    Texture protectorSpritesheet;
-    Sprite protectorSprite;
-    Texture cursorSpritesheet;
-    Sprite cursorSprite;
-    Texture bushSpritesheet;
+
+    Sprite brotherSprite;
     Sprite bushSprite;
-    Texture logSpritesheet;
-    Sprite logSprite;
-    Texture treeSpritesheet;
-    Sprite treeSprite;
-    Texture squireSpritesheet;
-    Sprite squireSprite;
-    Texture harvesterSpritesheet;
-    Sprite harvesterSprite;
-    Texture campsiteBackgroundSpritesheet;
     Sprite campsiteBackgroundSprite;
+    Sprite cursorSprite;
+    Sprite dirtRoadInTheWoodsSprite;
+    Sprite goblinSprite;
+    Sprite logSprite;
+    Sprite squireSprite;
+    Sprite treeSprite;
+    Sprite woodenShieldSprite;
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
@@ -68,6 +60,7 @@ class C_Engine : public I_Engine {
     float playerSpellOrbLaunchSpeed{1.0f};
     int designatedProtectorPosition;
     int designatedHarvesterPosition;
+    std::vector<I_Equipment*> inventory;
     int playerWood{0};
     int playerHerbs{0};
 
@@ -103,6 +96,9 @@ class C_Engine : public I_Engine {
     Button* buttonUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
+
+    void marry(Brother*, I_Equipment*);
+
     void input();
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;
 	Vector2i ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector2i&) const;
@@ -120,6 +116,8 @@ class C_Engine : public I_Engine {
     void countDownCooldownsAndTimewindows(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
+    void updateInventory();
+    void deleteBrokenEquipment();
 
     void draw();
     void drawGameWorld();
@@ -129,17 +127,16 @@ class C_Engine : public I_Engine {
     void drawUnits();
     void drawGoblins();
     void drawGoblin(Goblin*);
-    void drawProtector();
+    void drawBrother(Brother*);
     void drawSquire();
-    void drawHarvester();
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
     void drawLevelForeground();
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
-    void drawProtectorInfoWindow(Brother*);
-    void drawHarvesterInfoWindow(Brother*);
+    void drawBrotherInfoWindow(Brother*);
+    void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&);
     int calculateMissingHealthPercentile(const int&, const int&);
 
     void clearLevel();

@@ -3,7 +3,11 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	Dissolve knight and worker classes, merge into dynamic recruit class
+	Wooden shield added,
+	inventory for equipment added,
+	infoWindows refactored and improved,
+	brother drawing refactored and improved,
+	texture handling moved from engine to Atlas
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.

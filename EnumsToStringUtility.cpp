@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <string>
+#include "BrotherRole.hpp"
+#include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
 #include "ResourceType.hpp"
 
@@ -26,6 +28,32 @@ inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 			return "Wood";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertResourceTypeToString on line #" << __LINE__ << ". Unknown ResourceType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
+	switch (_br) {
+		case BrotherRole::Protector:
+			return "Protector";
+		case BrotherRole::Harvester:
+			return "Harvester";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBrotherRoleToString on line #" << __LINE__ << ". Unknown BrotherRole." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
+	switch (_et) {
+		case EquipmentType::WeaponOrTool:
+			return "WeaponOrTool";
+		case EquipmentType::Shield:
+			return "Shield";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertEquipmentTypeToString on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
 			break;
 	}
 	return "<NULL>";

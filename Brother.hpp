@@ -8,11 +8,13 @@
 #include "Goblin.hpp"
 #include "InteractibleDoodad.hpp"
 #include "OrderType.hpp"
+#include "Shield.hpp"
 #include "SoundManager.hpp"
 
 struct Goblin;
 
 struct Brother : public I_Unit {
+	std::string name;
 	float blockCooldown;
 	float blockSpeed;
 	int chanceToBlock;
@@ -21,8 +23,9 @@ struct Brother : public I_Unit {
 	InteractibleDoodad* harvestTarget{NULL};
 	int harvestSkill;
 	BrotherRole currentRole;
+	Shield* shield;
 
-	Brother(const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
+	Brother(const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
 
 	void update(I_Engine*, const float&, const int&, const bool&);
 	void countDownCountdowns(const float&);

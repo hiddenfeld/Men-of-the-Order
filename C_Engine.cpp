@@ -29,29 +29,20 @@ C_Engine::C_Engine() {
     generateForestLevel();
     spawnNewPlayer();
 
-    dirtRoadInTheWoodsSpritesheet.loadFromFile("spritesheets/dirtRoadInTheWoods.jpg");
-    dirtRoadInTheWoodsSprite.setTexture(dirtRoadInTheWoodsSpritesheet);
-    goblinSpritesheet.loadFromFile("spritesheets/goblin.png");
-    goblinSprite.setTexture(goblinSpritesheet);
-    protectorSpritesheet.loadFromFile("spritesheets/protector.png");
-    protectorSprite.setTexture(protectorSpritesheet);
-    cursorSpritesheet.loadFromFile("spritesheets/cursor.png");
-    cursorSprite.setTexture(cursorSpritesheet);
-    bushSpritesheet.loadFromFile("spritesheets/bush.png");
-    bushSprite.setTexture(bushSpritesheet);
-    logSpritesheet.loadFromFile("spritesheets/log.png");
-    logSprite.setTexture(logSpritesheet);
-    treeSpritesheet.loadFromFile("spritesheets/tree.png");
-    treeSprite.setTexture(treeSpritesheet);
-    squireSpritesheet.loadFromFile("spritesheets/squire.png");
-    squireSprite.setTexture(squireSpritesheet);
-    squireSprite.setTextureRect({0, 0, 260, 295});
-    harvesterSpritesheet.loadFromFile("spritesheets/harvester.png");
-    harvesterSprite.setTexture(harvesterSpritesheet);
-    campsiteBackgroundSpritesheet.loadFromFile("spritesheets/campsite.jpg");
-    campsiteBackgroundSprite.setTexture(campsiteBackgroundSpritesheet);
+    bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
+    campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
+    cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
+    dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
+    goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
+    logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
+    squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
+    squireSprite.setTextureRect({0, 0, 260, 295});
+    treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
+    woodenShieldSprite.setOrigin((float)(Atlas::spriteBounds.at(SpriteName::WoodenShield).width  / 2),
+                                 (float)(Atlas::spriteBounds.at(SpriteName::WoodenShield).height / 2));
 
     travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
@@ -123,8 +114,16 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
 void C_Engine::spawnNewPlayer() {
     playerFacingRight = false;
     playerPosition = 0;
-    protector = new Brother(BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, 2.0f, 40, 2.5f, 10);
-    harvester = new Brother(BrotherRole::Harvester, 0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
+    Shield* shield{new Shield(12, 1)};
+    inventory.push_back(shield);
+    Shield* shield2{new Shield(8, 1)};
+    inventory.push_back(shield2);
+    Shield* shield3{new Shield(5, 1)};
+    inventory.push_back(shield3);
+    protector = new Brother("Hugo", BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, 2.0f, 40, 2.5f, 10);
+    marry(protector, shield);
+    harvester = new Brother("Dante", BrotherRole::Harvester, 0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
+    marry(harvester, shield2);
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
@@ -137,4 +136,16 @@ void C_Engine::spawnPlayerIntoLevel() {
     harvester->attackTarget = NULL;
     harvester->harvestTarget = NULL;
     harvester->position = 0;
+};
+
+void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
+    switch (_equipment->type) {
+        case EquipmentType::Shield:
+            _brother->shield = static_cast<Shield*>(_equipment);
+            break;
+        default:
+            std::cout << "ERROR in C_Engine::marry on line #" << __LINE__ << ". Unknown equipmentType." << std::endl;
+            break;
+    };
+    _equipment->brother = _brother;
 };

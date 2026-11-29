@@ -3,11 +3,13 @@
 enum class SpriteName{
 	Bush,
 	CampsiteBackground,
+	Cursor,
 	DirtRoadInTheWoods,
 	Goblin,
-	Protector,
+	Harvester,
 	Log,
+	Protector,
 	Tree,
 	Squire,
-	Harvester
+	WoodenShield
 };
