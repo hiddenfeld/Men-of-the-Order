@@ -226,12 +226,12 @@ void C_Engine::travelToCampsite() {
     clearLevel();
     generateCampsiteLevel();
     spawnPlayerIntoLevel();
-    knight->position = -250;
-    knight->activeOrder = OrderType::None;
-    knight->facingRight = true;
-    worker->position = 150;
-    worker->activeOrder = OrderType::None;
-    worker->facingRight = false;
+    protector->position = -250;
+    protector->activeOrder = OrderType::None;
+    protector->facingRight = true;
+    harvester->position = 150;
+    harvester->activeOrder = OrderType::None;
+    harvester->facingRight = false;
     travelMenuOpen = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;

@@ -121,17 +121,17 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 };
 
 void Goblin::checkAggro(I_Engine* _engine) {
-	int distanceToKnight{std::abs(position - _engine->getKnight()->position)};
-	int distanceToWorker{std::abs(position - _engine->getWorker()->position)};
+	int distanceToProtector{std::abs(position - _engine->getProtector()->position)};
+	int distanceToHarvester{std::abs(position - _engine->getHarvester()->position)};
 	I_Unit* closestUnit{NULL};
-	if (   (   distanceToKnight < distanceToWorker
-		    && _engine->getKnight()->hp > 0)
-		|| _engine->getWorker()->hp == 0)
-		closestUnit = _engine->getKnight();
-	if (   (   distanceToWorker < distanceToKnight
-		    && _engine->getWorker()->hp > 0)
-		|| _engine->getKnight()->hp == 0)
-		closestUnit = _engine->getWorker();
+	if (   (   distanceToProtector < distanceToHarvester
+		    && _engine->getProtector()->hp > 0)
+		|| _engine->getHarvester()->hp == 0)
+		closestUnit = _engine->getProtector();
+	if (   (   distanceToHarvester < distanceToProtector
+		    && _engine->getHarvester()->hp > 0)
+		|| _engine->getProtector()->hp == 0)
+		closestUnit = _engine->getHarvester();
 	if (closestUnit != NULL)
 		checkAggroForUnit(closestUnit);
 };
@@ -150,18 +150,18 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		return;
 	}
 	int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
-	if (   _engine->getKnight()->hp > 0
-		&& _engine->getKnight() != attackTarget) {
-		int distanceBetweenThisAndAlternativeTaget{ std::abs(position - _engine->getKnight()->position)};
+	if (   _engine->getProtector()->hp > 0
+		&& _engine->getProtector() != attackTarget) {
+		int distanceBetweenThisAndAlternativeTaget{ std::abs(position - _engine->getProtector()->position)};
 		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
-			attackTarget = _engine->getKnight();
+			attackTarget = _engine->getProtector();
 			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
 		}
-	} else if (   _engine->getWorker()->hp > 0
-		       && _engine->getWorker() != attackTarget) {
-		int distanceBetweenThisAndAlternativeTaget{std::abs(position - _engine->getWorker()->position)};
+	} else if (   _engine->getHarvester()->hp > 0
+		       && _engine->getHarvester() != attackTarget) {
+		int distanceBetweenThisAndAlternativeTaget{std::abs(position - _engine->getHarvester()->position)};
 		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
-			attackTarget = _engine->getWorker();
+			attackTarget = _engine->getHarvester();
 			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
 		}
 	}

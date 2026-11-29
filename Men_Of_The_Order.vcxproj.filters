@@ -93,9 +93,6 @@
     <ClCompile Include="Atlas.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Knight.cpp">
-      <Filter>Source Files\Units</Filter>
-    </ClCompile>
     <ClCompile Include="SoundManager.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
@@ -123,9 +120,6 @@
     <ClCompile Include="VectorMathUtility.cpp">
       <Filter>Source Files\Utilities</Filter>
     </ClCompile>
-    <ClCompile Include="Worker.cpp">
-      <Filter>Source Files\Units</Filter>
-    </ClCompile>
     <ClCompile Include="Button.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -138,6 +132,9 @@
     <ClCompile Include="updateRunningGame.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Brother.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -148,9 +145,6 @@
     </ClInclude>
     <ClInclude Include="Atlas.hpp">
       <Filter>Header Files\Engine level</Filter>
-    </ClInclude>
-    <ClInclude Include="Knight.hpp">
-      <Filter>Header Files\Units</Filter>
     </ClInclude>
     <ClInclude Include="SoundManager.hpp">
       <Filter>Header Files\Engine level</Filter>
@@ -185,9 +179,6 @@
     <ClInclude Include="SpellOrb.hpp">
       <Filter>Header Files\Projectiles</Filter>
     </ClInclude>
-    <ClInclude Include="Worker.hpp">
-      <Filter>Header Files\Units</Filter>
-    </ClInclude>
     <ClInclude Include="Button.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -198,6 +189,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ButtonFunction.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="TravelLocation.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Brother.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="BrotherRole.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>

@@ -3,20 +3,26 @@
 #include "I_Engine.hpp"
 #include "I_Unit.hpp"
 #include "Atlas.hpp"
+#include "BrotherRole.hpp"
 #include "CollisionType.hpp"
+#include "Goblin.hpp"
+#include "InteractibleDoodad.hpp"
 #include "OrderType.hpp"
 #include "SoundManager.hpp"
-#include "Goblin.hpp"
 
 struct Goblin;
 
-struct Knight : public I_Unit {
-	bool learnedBlock;
-	float currentBlockCooldown;
+struct Brother : public I_Unit {
+	float blockCooldown;
 	float blockSpeed;
 	int chanceToBlock;
+	float harvestCountdown;
+	float harvestSpeed;
+	InteractibleDoodad* harvestTarget{NULL};
+	int harvestSkill;
+	BrotherRole currentRole;
 
-	Knight(const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const bool&, const float&, const int&);
+	Brother(const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
 
 	void update(I_Engine*, const float&, const int&, const bool&);
 	void countDownCountdowns(const float&);
@@ -25,6 +31,9 @@ struct Knight : public I_Unit {
 	void checkAggro(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
 	void checkSwing(I_Engine*, const float&);
+	void checkInitiateHarvest(I_Engine*, const int&);
+	void checkOngoingHarvest(I_Engine*);
+	int determineHarvestAmount();
 	void getHurt(const int&);
 	void getHealed(const int&);
 };

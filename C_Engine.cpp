@@ -33,8 +33,8 @@ C_Engine::C_Engine() {
     dirtRoadInTheWoodsSprite.setTexture(dirtRoadInTheWoodsSpritesheet);
     goblinSpritesheet.loadFromFile("spritesheets/goblin.png");
     goblinSprite.setTexture(goblinSpritesheet);
-    knightSpritesheet.loadFromFile("spritesheets/knight.png");
-    knightSprite.setTexture(knightSpritesheet);
+    protectorSpritesheet.loadFromFile("spritesheets/protector.png");
+    protectorSprite.setTexture(protectorSpritesheet);
     cursorSpritesheet.loadFromFile("spritesheets/cursor.png");
     cursorSprite.setTexture(cursorSpritesheet);
     bushSpritesheet.loadFromFile("spritesheets/bush.png");
@@ -46,8 +46,8 @@ C_Engine::C_Engine() {
     squireSpritesheet.loadFromFile("spritesheets/squire.png");
     squireSprite.setTexture(squireSpritesheet);
     squireSprite.setTextureRect({0, 0, 260, 295});
-    workerSpritesheet.loadFromFile("spritesheets/worker.png");
-    workerSprite.setTexture(workerSpritesheet);
+    harvesterSpritesheet.loadFromFile("spritesheets/harvester.png");
+    harvesterSprite.setTexture(harvesterSpritesheet);
     campsiteBackgroundSpritesheet.loadFromFile("spritesheets/campsite.jpg");
     campsiteBackgroundSprite.setTexture(campsiteBackgroundSpritesheet);
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
@@ -91,12 +91,12 @@ std::vector<Goblin*>* C_Engine::getGoblins() {
     return &goblins;
 };
 
-I_Unit* C_Engine::getKnight() {
-    return knight;
+I_Unit* C_Engine::getProtector() {
+    return protector;
 };
 
-I_Unit* C_Engine::getWorker() {
-    return worker;
+I_Unit* C_Engine::getHarvester() {
+    return harvester;
 };
 
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
@@ -107,11 +107,11 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
             playerWood += _amount;
-            SoundManager::playSound({SoundOrigin::Worker, SoundReason::HarvestWood}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Harvester, SoundReason::HarvestWood}, 0.0f);
             break;
         case ResourceType::Herbs:
             playerHerbs += _amount;
-            SoundManager::playSound({SoundOrigin::Worker, SoundReason::HarvestHerbs}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Harvester, SoundReason::HarvestHerbs}, 0.0f);
             break;
         default:
             std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
@@ -123,18 +123,18 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
 void C_Engine::spawnNewPlayer() {
     playerFacingRight = false;
     playerPosition = 0;
-    knight = new Knight(0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, true, 2.0f, 40);
-    worker = new Worker(0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.5f, 10);
+    protector = new Brother(BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, 2.0f, 40, 2.5f, 10);
+    harvester = new Brother(BrotherRole::Harvester, 0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
     playerFacingRight = false;
     playerPosition = 0;
-    knight->activeOrder = OrderType::ProtectFront;
-    knight->attackTarget = NULL;
-    knight->position = 0;
-    worker->activeOrder = OrderType::Follow;
-    worker->attackTarget = NULL;
-    worker->harvestTarget = NULL;
-    worker->position = 0;
+    protector->activeOrder = OrderType::ProtectFront;
+    protector->attackTarget = NULL;
+    protector->position = 0;
+    harvester->activeOrder = OrderType::Follow;
+    harvester->attackTarget = NULL;
+    harvester->harvestTarget = NULL;
+    harvester->position = 0;
 };

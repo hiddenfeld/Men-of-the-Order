@@ -1,7 +1,8 @@
 #pragma once
-#include "Worker.hpp"
+#include "Brother.hpp"
 
-Worker::Worker(
+Brother::Brother(
+	const BrotherRole& _role,
 	const int& _position,
 	const int& _movementSpeed,
 	const bool& _facingRight,
@@ -15,6 +16,8 @@ Worker::Worker(
 	const float& _swingRecoverySpeed,
 	const int& _attackDamage,
 	const int& _chanceToHit,
+	const float& _blockSpeed,
+	const int& _chanceToBlock,
 	const float& _harvestSpeed,
 	const int& _harvestSkill)
 	:	I_Unit(
@@ -31,17 +34,30 @@ Worker::Worker(
 			_swingRecoverySpeed,
 			_attackDamage,
 			_chanceToHit),
+		currentRole(_role),
+		blockSpeed(_blockSpeed),
+		chanceToBlock(_chanceToBlock),
 		harvestSpeed(_harvestSpeed),
 		harvestSkill(_harvestSkill)
 {
+	blockCooldown = 0.0f;
 	harvestCountdown = 0.0f;
 };
 
-void Worker::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+
+void Brother::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	countDownCountdowns(_seconds);
-	if (hp > 0)
+	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::None:
+				break;
+			case OrderType::ProtectFront:
+				if (position != _designatedPosition)
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+				checkAggro(_engine);
+				break;
+			case OrderType::Swing:
+				checkSwing(_engine, _seconds);
 				break;
 			case OrderType::Follow:
 				checkAggro(_engine);
@@ -53,22 +69,23 @@ void Worker::update(I_Engine* _engine, const float& _seconds, const int& _design
 			case OrderType::Harvest:
 				checkOngoingHarvest(_engine);
 				break;
-			case OrderType::Swing:
-				checkSwing(_engine, _seconds);
-				break;
+			case OrderType::Patrol:
+			case OrderType::Charge:
 			default:
-				std::cout << "ERROR in Worker::update on line #" << __LINE__ << ". Unknown orderType!" << std::endl;
+				std::cout << "ERROR in Brother::update on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
 				break;
-		}
+		}	
+	}
 };
 
-void Worker::countDownCountdowns(const float& _seconds) {
+void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(swingCountdown, _seconds);
 	countDownBy(swingRecoveryCountdown, _seconds);
+	countDownBy(blockCooldown, _seconds);
 	countDownBy(harvestCountdown, _seconds);
 };
 
-void Worker::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -93,7 +110,7 @@ void Worker::move(I_Engine* _engine, const float& _seconds, const int& _designat
 	}
 };
 
-CollisionType Worker::checkCollision(I_Engine* _engine) {
+CollisionType Brother::checkCollision(I_Engine* _engine) {
 	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
@@ -108,7 +125,7 @@ CollisionType Worker::checkCollision(I_Engine* _engine) {
 	return CollisionType::None;
 };
 
-void Worker::checkAggro(I_Engine* _engine) {
+void Brother::checkAggro(I_Engine* _engine) {
 	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
@@ -125,17 +142,27 @@ void Worker::checkAggro(I_Engine* _engine) {
 	}
 };
 
-void Worker::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 
 };
 
-void Worker::checkSwing(I_Engine* _engine, const float& _seconds) {
+void Brother::checkSwing(I_Engine*, const float& _seconds) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
-		activeOrder = OrderType::Follow;
+		switch (currentRole) {
+			case BrotherRole::Protector:
+				activeOrder = OrderType::ProtectFront;
+				break;
+			case BrotherRole::Harvester:
+				activeOrder = OrderType::Follow;
+				break;
+			default:
+				std::cout << "ERROR in Brother::checkSwing on line #" << __LINE__ << ". Unknown brotherRole." << std::endl;
+				break;
+		}
 		if (chanceToHit >= 100)
 			attackTarget->getHurt(attackDamage);
 		else {
@@ -149,7 +176,7 @@ void Worker::checkSwing(I_Engine* _engine, const float& _seconds) {
 	}
 };
 
-void Worker::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
+void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
 	for (unsigned int i{0}; i < _engine->getInteractibleDoodads()->size(); i++) {
 		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
 		if (   std::abs(doodad->position - position) < 100
@@ -166,7 +193,7 @@ void Worker::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosit
 	}
 };
 
-void Worker::checkOngoingHarvest(I_Engine* _engine) {
+void Brother::checkOngoingHarvest(I_Engine* _engine) {
 	if (   hp > 0
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
@@ -176,7 +203,7 @@ void Worker::checkOngoingHarvest(I_Engine* _engine) {
 	}
 };
 
-int Worker::determineHarvestAmount() {
+int Brother::determineHarvestAmount() {
 	int harvestAmount{harvestSkill};
 	if (harvestSkill < 100)
 		if (Atlas::rollChanceToImprove(harvestSkill))
@@ -184,16 +211,34 @@ int Worker::determineHarvestAmount() {
 	return harvestAmount;
 };
 
-void Worker::getHurt(const int& _amount) {
+void Brother::getHurt(const int& _amount) {
 	if (hp > 0) {
-		hp -= _amount;
-		if (hp < 0)
-			hp = 0;
-		SoundManager::playSound({SoundOrigin::Knight, SoundReason::Hurt}, 50.0f);
+		bool attackBlocked{false};
+		if (currentRole == BrotherRole::Protector
+			&& blockCooldown <= 0.0f) {
+			if (chanceToBlock >= 100)
+				attackBlocked = true;
+			else {
+				if (Atlas::rollChanceToSucceed(chanceToBlock))
+					attackBlocked = true;
+				if (Atlas::rollChanceToImprove(chanceToBlock))
+					chanceToBlock++;
+			}
+			if (attackBlocked) {
+				SoundManager::playSound({SoundOrigin::Protector, SoundReason::Block}, 50.0f);
+				blockCooldown = blockSpeed;
+			}
+		}
+		if (!attackBlocked) {
+			hp -= _amount;
+			if (hp < 0)
+				hp = 0;
+			SoundManager::playSound({SoundOrigin::Protector, SoundReason::Hurt}, 50.0f);
+		}
 	}
 };
 
-void Worker::getHealed(const int& _amount) {
+void Brother::getHealed(const int& _amount) {
 	if (   hp > 0
 		&& hp < maxHp) {
 		hp += _amount;

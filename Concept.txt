@@ -3,7 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	Travel menu and pause game feature added
+	Dissolve knight and worker classes, merge into dynamic recruit class
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.
@@ -72,18 +72,18 @@
 	-> If they succeed the magic thing is blocked
 	-> If they don't the magic thing hits the witch or continues to fly towards the other recruits
 
-	There could be a fire mage that shoots homing fireballs in an arch over the knight's heads to hurt enemy rangers that backpaddle away from the knights and kite them
-	-> knights should not chase those enemies, since they can't reach them anyway, forcing the player to heal a lot
+	There could be a fire mage that shoots homing fireballs in an arch over the protector's heads to hurt enemy rangers that backpaddle away from the protectors and kite them
+	-> protectors should not chase those enemies, since they can't reach them anyway, forcing the player to heal a lot
 	-> There could be fast ranger enemies and slow ranger enemies, after the fast ranger is introduced, the fire mage is introduced as a counter (rock, paper, sissors principle)
 
-	Recruits that fight in melee (knights)
+	Recruits that fight in melee (protectors)
 	-> wear armor made from harvested wood and metal
 	-> drink potions, eat food and are healed by the player
 	-> fight enemies in melee combat
 	-> weild swords, clubs and shields made from wood and metals
 	-> a wooden buckler has a higher block cooldown and can only block some damage
 	-> a metal buckler has a smaller block cooldown and can block more damage
-	-> maybe there is a spear item, kinda turning the knight into a spartan hoplite, increasing his attack range
+	-> maybe there is a spear item, kinda turning the protector into a spartan hoplite, increasing his attack range
 
 	There should be a camp site / home base
 	-> that has workbenches
@@ -99,7 +99,7 @@
 	-> Enemies:
 	--> Goblins
 	-> Resources:
-	--> Herbs for healing food or potions for the knight/fighter
+	--> Herbs for healing food or potions for the party brothers
 	--> Logs which can be chopped to wood for simple buildings and equipment
 	---> wood crafting workbench
 	----> wooden buckler
@@ -110,4 +110,18 @@
 	-----> reduce received damage by 1
 	---> wooden barricade
 
+	If a recruit get's killed during a mission, he can be teleported to a hospital tent at the camp site
+	-> this should cost something or come with a penalty like -50% to all skills for 10 minutes or something
+	-> alternative: cost x amount of herbs but that comes with the problem of what happens when the player has 0 herbs left
+
+	There could be an archer recruit in the party that shoots and goblins or burrowing worms that burrow through the earth upwards behind the party when a recruit starts harvesting something,
+	The worm could spit acid at the harvesting recruit before he gets shot by the archer.
+
+	The enemy could also have (protector kiting) archers.
+
+	The players recruits should become harvesters or protectors as a temporary role, that can be configured and changed at the campsite, but not during a mission
+
+	Party setup : P-L-M-A-S-H-D
+	-> Protector, Lancer, Mage, Archer, Squire, Harvester, Donkey
+	and maybe a fairy or witch flying in the air or walking where the mage is and the mage goes between the squire and the harvester
 */

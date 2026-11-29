@@ -16,19 +16,18 @@
 #include <memory>
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
+#include "Brother.hpp"
 #include "Button.hpp"
 #include "CountDownByUtility.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
 #include "InteractibleDoodad.hpp"
-#include "Knight.hpp"
 #include "Menu.hpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "SpellOrb.hpp"
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
-#include "Worker.hpp"
 
 using namespace sf;
 
@@ -41,8 +40,8 @@ class C_Engine : public I_Engine {
     Sprite dirtRoadInTheWoodsSprite;
     Texture goblinSpritesheet;
     Sprite goblinSprite;
-    Texture knightSpritesheet;
-    Sprite knightSprite;
+    Texture protectorSpritesheet;
+    Sprite protectorSprite;
     Texture cursorSpritesheet;
     Sprite cursorSprite;
     Texture bushSpritesheet;
@@ -53,8 +52,8 @@ class C_Engine : public I_Engine {
     Sprite treeSprite;
     Texture squireSpritesheet;
     Sprite squireSprite;
-    Texture workerSpritesheet;
-    Sprite workerSprite;
+    Texture harvesterSpritesheet;
+    Sprite harvesterSprite;
     Texture campsiteBackgroundSpritesheet;
     Sprite campsiteBackgroundSprite;
 
@@ -67,14 +66,14 @@ class C_Engine : public I_Engine {
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
     float playerSpellOrbLaunchSpeed{1.0f};
-    int designatedKnightPosition;
-    int designatedWorkerPosition;
+    int designatedProtectorPosition;
+    int designatedHarvesterPosition;
     int playerWood{0};
     int playerHerbs{0};
 
     std::vector<Goblin*> goblins;
-    Knight* knight;
-    Worker* worker;
+    Brother* protector;
+    Brother* harvester;
 
     std::vector<SpellOrb*> spellOrbs;
 
@@ -130,17 +129,17 @@ class C_Engine : public I_Engine {
     void drawUnits();
     void drawGoblins();
     void drawGoblin(Goblin*);
-    void drawKnight();
+    void drawProtector();
     void drawSquire();
-    void drawWorker();
+    void drawHarvester();
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
     void drawLevelForeground();
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
-    void drawKnightInfoWindow(Knight*);
-    void drawWorkerInfoWindow(Worker*);
+    void drawProtectorInfoWindow(Brother*);
+    void drawHarvesterInfoWindow(Brother*);
     int calculateMissingHealthPercentile(const int&, const int&);
 
     void clearLevel();
@@ -157,8 +156,8 @@ public:
     void start();
     void save();
     std::vector<Goblin*>* getGoblins();
-    I_Unit* getKnight();
-    I_Unit* getWorker();
+    I_Unit* getProtector();
+    I_Unit* getHarvester();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
 };

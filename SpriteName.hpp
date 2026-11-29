@@ -5,9 +5,9 @@ enum class SpriteName{
 	CampsiteBackground,
 	DirtRoadInTheWoods,
 	Goblin,
-	Knight,
+	Protector,
 	Log,
 	Tree,
 	Squire,
-	Worker
+	Harvester
 };
