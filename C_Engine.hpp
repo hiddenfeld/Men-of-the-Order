@@ -86,6 +86,7 @@ class C_Engine : public I_Engine {
     bool dButtonPressed{false};
     bool tButtonDown{false};
     bool pauseButtonDown{false};
+    bool escapeKeyDown{false};
     bool leftShiftButtonDown{false};
     bool leftMouseButtonDown{false};
     bool rightMouseButtonDown{false};
@@ -107,6 +108,7 @@ class C_Engine : public I_Engine {
     void togglePaused();
     void toggleTravelMenu();
     void determineButtonUnderMouse();
+    void escape();
 
     void update(const float&);
     void updatePausedGame(const float&);
