@@ -10,6 +10,10 @@ void C_Engine::clearLevel() {
 		delete(goblins.at(i));
 	};
 	goblins.clear();
+	for (unsigned int i{0}; i < spellOrbs.size(); i++) {
+		delete(spellOrbs.at(i));
+	};
+	spellOrbs.clear();
 	foregroundTreePositions.clear();
 };
 
