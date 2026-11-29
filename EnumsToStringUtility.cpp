@@ -6,6 +6,7 @@
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
 #include "ResourceType.hpp"
+#include "ToolType.hpp"
 
 inline std::string convertInteractibleDoodadTypeToString(const InteractibleDoodadType& _idt) {
 	switch (_idt) {
@@ -48,12 +49,27 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 
 inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	switch (_et) {
-		case EquipmentType::WeaponOrTool:
-			return "WeaponOrTool";
+		case EquipmentType::Weapon:
+			return "Weapon";
+		case EquipmentType::Tool:
+			return "Tool";
 		case EquipmentType::Shield:
 			return "Shield";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertEquipmentTypeToString on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertToolTypeToString(const ToolType& _tt) {
+	switch (_tt) {
+		case ToolType::Hatchet:
+			return "Hatchet";
+		case ToolType::Sickle:
+			return "Sickle";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertToolTypeToString on line #" << __LINE__ << ". Unknown ToolType." << std::endl;
 			break;
 	}
 	return "<NULL>";

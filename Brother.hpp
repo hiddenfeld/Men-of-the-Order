@@ -1,6 +1,7 @@
 #pragma once
 #include <cmath>
 #include "I_Engine.hpp"
+#include "I_Tool.hpp"
 #include "I_Unit.hpp"
 #include "Atlas.hpp"
 #include "BrotherRole.hpp"
@@ -10,6 +11,7 @@
 #include "OrderType.hpp"
 #include "Shield.hpp"
 #include "SoundManager.hpp"
+#include "Sword.hpp"
 
 struct Goblin;
 
@@ -23,7 +25,8 @@ struct Brother : public I_Unit {
 	InteractibleDoodad* harvestTarget{NULL};
 	int harvestSkill;
 	BrotherRole currentRole;
-	Shield* shield;
+	I_Equipment* mainHandWeaponOrTool{NULL};
+	Shield* shield{NULL};
 
 	Brother(const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
 
@@ -39,4 +42,5 @@ struct Brother : public I_Unit {
 	int determineHarvestAmount();
 	void getHurt(const int&);
 	void getHealed(const int&);
+	int getTotalAttackDamage();
 };

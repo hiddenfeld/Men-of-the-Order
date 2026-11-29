@@ -166,13 +166,24 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 				std::cout << "ERROR in Brother::checkSwing on line #" << __LINE__ << ". Unknown brotherRole." << std::endl;
 				break;
 		}
+		bool swingSuccess{false};
 		if (chanceToHit >= 100)
-			attackTarget->getHurt(attackDamage);
+			swingSuccess = true;
 		else {
 			if (Atlas::rollChanceToSucceed(chanceToHit))
-				attackTarget->getHurt(attackDamage);
+				swingSuccess = true;
 			if (Atlas::rollChanceToImprove(chanceToHit))
 				chanceToHit++;
+		}
+		if (swingSuccess) {
+			attackTarget->getHurt(getTotalAttackDamage());
+			if (mainHandWeaponOrTool != NULL) {
+				mainHandWeaponOrTool->decreaseDurability();
+				if (mainHandWeaponOrTool->durability == 0) {
+					mainHandWeaponOrTool->brother = NULL;
+					mainHandWeaponOrTool = NULL;
+				}
+			}
 		}
 		swingRecoveryCountdown = swingRecoverySpeed;
 		attackTarget = NULL;
@@ -201,6 +212,15 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
 		_engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
+		if (   mainHandWeaponOrTool != NULL
+			&& mainHandWeaponOrTool->type == EquipmentType::Tool
+			&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, harvestTarget->resourceType)) {
+			mainHandWeaponOrTool->decreaseDurability();
+			if (mainHandWeaponOrTool->durability == 0) {
+				mainHandWeaponOrTool->brother = NULL;
+				mainHandWeaponOrTool = NULL;
+			}
+		}
 		harvestTarget = NULL;
 		activeOrder = OrderType::Follow;
 	}
@@ -208,6 +228,15 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 
 int Brother::determineHarvestAmount() {
 	int harvestAmount{harvestSkill};
+	bool unfittingTool{true};
+	if (mainHandWeaponOrTool != NULL)
+		if (mainHandWeaponOrTool->type == EquipmentType::Tool) {
+			I_Tool* tool{static_cast<I_Tool*>(mainHandWeaponOrTool)};
+			if (Atlas::toolTypeMatchesResourceType(tool->toolType, harvestTarget->resourceType))
+				unfittingTool = false;
+		}
+	if (unfittingTool)
+		harvestAmount = harvestAmount / 2;
 	if (harvestSkill < 100)
 		if (Atlas::rollChanceToImprove(harvestSkill))
 			harvestSkill++;
@@ -258,4 +287,12 @@ void Brother::getHealed(const int& _amount) {
 			hp = maxHp;
 		SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Heal}, 50.0f);
 	}
+};
+
+int Brother::getTotalAttackDamage() {
+	int additionalDamage{0};
+	if (   mainHandWeaponOrTool != NULL
+		&& mainHandWeaponOrTool->type == EquipmentType::Weapon)
+		additionalDamage = static_cast<Sword*>(mainHandWeaponOrTool)->damage;
+	return attackDamage + additionalDamage;
 };

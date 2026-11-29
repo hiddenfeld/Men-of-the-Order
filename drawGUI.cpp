@@ -61,7 +61,12 @@ void C_Engine::drawGUI() {
                         suffix = ", " + std::to_string(static_cast<Shield*>(inventory.at(i))->blockValue);
                     if (inventory.at(i)->brother != NULL)
                         suffix = suffix + ", " + inventory.at(i)->brother->name;
-                    lines.push_back(convertEquipmentTypeToString(inventory.at(i)->type) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
+                    if (inventory.at(i)->type == EquipmentType::Shield)
+                        lines.push_back(convertEquipmentTypeToString(inventory.at(i)->type) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
+                    else if (inventory.at(i)->type == EquipmentType::Tool)
+                        lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(inventory.at(i))->toolType) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
+                    else if (inventory.at(i)->type == EquipmentType::Weapon)
+                        lines.push_back("Sword (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                 }
             }
             drawInfoWindow({-16, 20}, lines, sf::Color::Yellow);
@@ -138,17 +143,26 @@ void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
 void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     std::vector<std::string> lines;
     lines.push_back("Brother " + _brother->name);
-    lines.push_back(convertBrotherRoleToString(_brother->currentRole));
-    lines.push_back("HP: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
-    lines.push_back("Dmg: " + std::to_string(_brother->attackDamage));
-    lines.push_back("Chance to hit: " + std::to_string(_brother->chanceToHit) + "%");
+    lines.push_back("- Role: " + convertBrotherRoleToString(_brother->currentRole));
+    lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
+    lines.push_back("- Damage: " + std::to_string(_brother->getTotalAttackDamage()));
+    lines.push_back("- Chance to hit: " + std::to_string(_brother->chanceToHit) + "%");
+    if (_brother->shield != NULL)
+        lines.push_back("- Chance to block: " + std::to_string(_brother->chanceToBlock) + "%");
     if (_brother->currentRole == BrotherRole::Harvester)
-        lines.push_back("Harvest skill: " + std::to_string(_brother->harvestSkill));
+        lines.push_back("- Harvest skill: " + std::to_string(_brother->harvestSkill));
+    if (_brother->mainHandWeaponOrTool != NULL) {
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
+            lines.push_back("Sword:");
+            lines.push_back("- Damage: " + std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->damage));
+        } else
+            lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)->toolType) + ":");
+        lines.push_back("- Durability: " + std::to_string(_brother->mainHandWeaponOrTool->durability));
+    }
     if (_brother->shield != NULL) {
-        lines.push_back("Chance to block: " + std::to_string(_brother->chanceToBlock) + "%");
         lines.push_back("Shield:");
-        lines.push_back("Durability: " + std::to_string(_brother->shield->durability));
-        lines.push_back("BlockValue: " + std::to_string(_brother->shield->blockValue));
+        lines.push_back("- BlockValue: " + std::to_string(_brother->shield->blockValue));
+        lines.push_back("- Durability: " + std::to_string(_brother->shield->durability));
     }
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Green);
 };

@@ -40,9 +40,14 @@ C_Engine::C_Engine() {
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
+    woodenHatchetSprite.setOrigin(34.0f, 104.f);
     woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
-    woodenShieldSprite.setOrigin((float)(Atlas::spriteBounds.at(SpriteName::WoodenShield).width  / 2),
-                                 (float)(Atlas::spriteBounds.at(SpriteName::WoodenShield).height / 2));
+    woodenShieldSprite.setOrigin(46.0f, 60.0f);
+    woodenSickleSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSickle));
+    woodenSickleSprite.setOrigin(40.0f, 68.0f);
+    woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
+    woodenSwordSprite.setOrigin(43.0f, 100.0f);
 
     travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
@@ -114,15 +119,21 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
 void C_Engine::spawnNewPlayer() {
     playerFacingRight = false;
     playerPosition = 0;
-    Shield* shield{new Shield(12, 1)};
-    inventory.push_back(shield);
-    Shield* shield2{new Shield(8, 1)};
+    Shield* shield1{new Shield(32, 1)};
+    inventory.push_back(shield1);
+    Shield* shield2{new Shield(28, 1)};
     inventory.push_back(shield2);
-    Shield* shield3{new Shield(5, 1)};
+    Shield* shield3{new Shield(25, 1)};
     inventory.push_back(shield3);
-    protector = new Brother("Hugo", BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 2, 40, 2.0f, 40, 2.5f, 10);
-    marry(protector, shield);
+    Sword* sword{new Sword(20, 1)};
+    inventory.push_back(sword);
+    Hatchet* hatchet{new Hatchet(10)};
+    inventory.push_back(hatchet);
+    protector = new Brother("Hugo", BrotherRole::Protector, 0, 250, false, 8, 10, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 40, 2.0f, 40, 2.5f, 10);
+    marry(protector, sword);
+    marry(protector, shield1);
     harvester = new Brother("Dante", BrotherRole::Harvester, 0, 300, false, 3,  4, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
+    marry(harvester, hatchet);
     marry(harvester, shield2);
 };
 
@@ -140,12 +151,33 @@ void C_Engine::spawnPlayerIntoLevel() {
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
-        case EquipmentType::Shield:
+        case EquipmentType::Weapon:
+        case EquipmentType::Tool: {
+            if (_brother->mainHandWeaponOrTool != NULL)
+                divorce(_brother, _brother->mainHandWeaponOrTool);
+            _brother->mainHandWeaponOrTool = _equipment;
+            break;
+        }
+        case EquipmentType::Shield: {
+            if (_brother->shield != NULL)
+                divorce(_brother, _brother->shield);
             _brother->shield = static_cast<Shield*>(_equipment);
             break;
+        }
         default:
             std::cout << "ERROR in C_Engine::marry on line #" << __LINE__ << ". Unknown equipmentType." << std::endl;
             break;
     };
+    if (_equipment->brother != NULL)
+        divorce(_equipment->brother, _equipment);
     _equipment->brother = _brother;
+};
+
+void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
+    if (_brother->mainHandWeaponOrTool == _equipment)
+        _brother->mainHandWeaponOrTool = NULL;
+    else if (_brother->shield == _equipment)
+        _brother->shield = NULL;
+    if (_equipment->brother == _brother)
+        _equipment->brother = NULL;
 };

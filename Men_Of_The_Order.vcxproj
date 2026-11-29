@@ -134,6 +134,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Hatchet.cpp" />
     <ClCompile Include="Brother.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CountDownByUtility.cpp" />
@@ -148,6 +149,7 @@
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
     <ClCompile Include="I_Equipment.cpp" />
+    <ClCompile Include="I_Tool.cpp" />
     <ClCompile Include="I_Unit.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
@@ -155,8 +157,10 @@
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
     <ClCompile Include="save.cpp" />
     <ClCompile Include="Shield.cpp" />
+    <ClCompile Include="Sickle.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SpellOrb.cpp" />
+    <ClCompile Include="Sword.cpp" />
     <ClCompile Include="update.cpp" />
     <ClCompile Include="updatePausedGame.cpp" />
     <ClCompile Include="updateRunningGame.cpp" />
@@ -164,6 +168,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
     <ClInclude Include="BrotherRole.hpp" />
     <ClInclude Include="Button.hpp" />
@@ -180,11 +185,15 @@
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="Shield.hpp" />
+    <ClInclude Include="Sickle.hpp" />
     <ClInclude Include="SoundManager.hpp" />
     <ClInclude Include="SoundOrigin.hpp" />
     <ClInclude Include="SoundReason.hpp" />
     <ClInclude Include="I_Unit.hpp" />
     <ClInclude Include="SpellOrb.hpp" />
+    <ClInclude Include="Sword.hpp" />
+    <ClInclude Include="I_Tool.hpp" />
+    <ClInclude Include="ToolType.hpp" />
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
   </ItemGroup>

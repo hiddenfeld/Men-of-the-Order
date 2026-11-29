@@ -2,10 +2,13 @@
 #include <map>
 #include "SFML/Audio.hpp"
 #include "SFML/Graphics.hpp"
+#include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
+#include "ResourceType.hpp"
 #include "SoundOrigin.hpp"
 #include "SoundReason.hpp"
 #include "SpriteName.hpp"
+#include "ToolType.hpp"
 
 using sf::IntRect;
 
@@ -16,6 +19,7 @@ struct Atlas {
 	static sf::Color highlightedButtonTextColor;
 	static bool loaded;
 	static std::map<SpriteName, sf::Texture> textures;
+	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
@@ -25,4 +29,5 @@ struct Atlas {
 	static bool rollChanceToImprove(const int&);
 	static int calculateChanceToImprove(const int&);
 	static sf::Texture newTexture(const std::string&);
+	static bool toolTypeMatchesResourceType(const ToolType&, const ResourceType&);
 };

@@ -7,6 +7,7 @@ sf::Color Atlas::highlightedButtonTextColor     { 200, 200, 255, 255};
 
 bool Atlas::loaded{false};
 std::map<SpriteName, sf::Texture> Atlas::textures;
+std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachmentCoordinates;
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
@@ -27,7 +28,10 @@ void Atlas::load() {
 	textures.insert({SpriteName::Protector			, newTexture("spritesheets/protector.png"			)});
 	textures.insert({SpriteName::Squire				, newTexture("spritesheets/squire.png"				)});
 	textures.insert({SpriteName::Tree				, newTexture("spritesheets/tree.png"				)});
+	textures.insert({SpriteName::WoodenHatchet		, newTexture("spritesheets/wooden hatchet.png"		)});
 	textures.insert({SpriteName::WoodenShield		, newTexture("spritesheets/wooden shield.png"		)});
+	textures.insert({SpriteName::WoodenSickle		, newTexture("spritesheets/wooden sickle.png"		)});
+	textures.insert({SpriteName::WoodenSword		, newTexture("spritesheets/wooden sword.png"		)});
 
 	spriteBounds.insert({SpriteName::Bush			   , {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground, {0, 0, 3010, 1694}});
@@ -39,7 +43,22 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::Protector         , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Squire            , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree              , {0, 0,  476,  449}});
+	spriteBounds.insert({SpriteName::WoodenHatchet	   , {0, 0,   39,  114}});
 	spriteBounds.insert({SpriteName::WoodenShield      , {0, 0,   93,  121}});
+	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
+	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
+
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None			}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ProtectFront	}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol			}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Swing			}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge			}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None			}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow			}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol			}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Swing			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest		}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge			}, {98, 145}});
 
 	shieldAttachmentCoordinates.insert({SpriteName::Protector, {-80, 140}});
 	shieldAttachmentCoordinates.insert({SpriteName::Harvester, {-80, 140}});
@@ -127,4 +146,17 @@ sf::Texture Atlas::newTexture(const std::string& _path) {
 	sf::Texture texture;
 	texture.loadFromFile(_path);
 	return texture;
+};
+
+bool Atlas::toolTypeMatchesResourceType(
+	const ToolType&     _toolType,
+	const ResourceType& _resourceType)
+{
+	if (   _toolType     == ToolType::Hatchet
+		&& _resourceType == ResourceType::Wood)
+		return true;
+	if (   _toolType     == ToolType::Sickle
+		&& _resourceType == ResourceType::Herbs)
+		return true;
+	return false;
 };

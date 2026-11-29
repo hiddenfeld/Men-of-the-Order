@@ -31,4 +31,5 @@ struct I_Unit {
 
 	virtual void getHurt(const int&) = 0;
 	virtual void getHealed(const int&) = 0;
+	virtual int getTotalAttackDamage();
 };
