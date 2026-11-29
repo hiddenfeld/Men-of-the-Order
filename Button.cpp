@@ -2,9 +2,11 @@
 #include "Button.hpp"
 
 Button::Button(
+	const ButtonFunction& _function,
 	const sf::Vector2f& _position,
 	std::string _text,
 	const sf::Font& _font)
+	:	function(_function)
 {
 	rectangle.setPosition(_position);
 	rectangle.setSize({300.0f, 80.0f});
@@ -19,6 +21,7 @@ Button::Button(
 };
 
 Button::Button(
+	const ButtonFunction& _function,
 	const sf::Vector2f& _position,
 	std::string _text,
 	const sf::Font& _font,
@@ -26,7 +29,8 @@ Button::Button(
 	sf::Color* _highlightedButtonColor,
 	sf::Color* _textColor,
 	sf::Color* _highlightedTextColor)
-	:	rectangleColor(_buttonColor),
+	:	function(_function),
+		rectangleColor(_buttonColor),
 		highlightedRectangleColor(_highlightedButtonColor),
 		textColor(_textColor),
 		highlightedTextColor(_highlightedTextColor)

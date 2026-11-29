@@ -108,6 +108,7 @@ class C_Engine : public I_Engine {
     void togglePaused();
     void toggleTravelMenu();
     void determineButtonUnderMouse();
+    void leftClick();
     void escape();
 
     void update(const float&);
@@ -140,6 +141,10 @@ class C_Engine : public I_Engine {
 
     void clearLevel();
     void generateForestLevel();
+    void spawnNewPlayer();
+    void spawnPlayerIntoLevel();
+    void travelToWoods();
+    void travelToCampsite();
 
 public:
     C_Engine();

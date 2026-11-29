@@ -19,7 +19,7 @@ void C_Engine::generateForestLevel() {
 	}
 	for (int i{-5}; i <= 5; i++) {
 		if (std::abs(i) > 1) {
-			InteractibleDoodad* doodad{new InteractibleDoodad(i * 3550, (InteractibleDoodadType)randomIntFromZeroTo(1), i * 100)};
+			InteractibleDoodad* doodad{new InteractibleDoodad(i * 3550, (InteractibleDoodadType)randomIntFromZeroTo(1), std::abs(i) * 100)};
 			interactibleDoodads.push_back(doodad);
 		}
 	}

@@ -163,6 +163,7 @@
   <ItemGroup>
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="Button.hpp" />
+    <ClInclude Include="ButtonFunction.hpp" />
     <ClInclude Include="CollisionType.hpp" />
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
