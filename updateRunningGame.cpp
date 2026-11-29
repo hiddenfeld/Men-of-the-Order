@@ -15,6 +15,13 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	updateGoblins(_elapsedSeconds);
 	protector->update(this, _elapsedSeconds, designatedProtectorPosition, playerFacingRight);
 	harvester->update(this, _elapsedSeconds, designatedHarvesterPosition, playerFacingRight);
+	updateInventory();
+};
+
+void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
+	countDownBy(playerSpellOrbLaunchCooldown, _seconds);
+	countDownBy(doubleTapAButtonTimeWindow, _seconds);
+	countDownBy(doubleTapDButtonTimeWindow, _seconds);
 };
 
 void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
@@ -57,8 +64,18 @@ void C_Engine::updateGoblins(const float& _elapsedSeconds) {
     }
 };
 
-void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
-	countDownBy(playerSpellOrbLaunchCooldown, _seconds);
-	countDownBy(doubleTapAButtonTimeWindow, _seconds);
-	countDownBy(doubleTapDButtonTimeWindow, _seconds);
+void C_Engine::updateInventory() {
+	deleteBrokenEquipment();
+};
+
+void C_Engine::deleteBrokenEquipment() {
+	for (unsigned int i{0}; i < inventory.size(); i++) {
+		if (inventory.at(i)->durability == 0) {
+			delete(inventory.at(i));
+			inventory.at(i) = NULL;
+		}
+	}
+	auto it{remove_if(inventory.begin(), inventory.end(), [&](I_Equipment* _eq){return _eq == NULL;})};
+    if (it != inventory.end())
+        inventory.erase(it);
 };

@@ -138,6 +138,7 @@
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CountDownByUtility.cpp" />
     <ClCompile Include="C_Engine.cpp" />
+    <ClCompile Include="DetermineSpriteNameByBrotherRole.cpp" />
     <ClCompile Include="draw.cpp" />
     <ClCompile Include="drawGameWorld.cpp" />
     <ClCompile Include="drawGUI.cpp" />
@@ -146,12 +147,14 @@
     <ClCompile Include="Goblin.cpp" />
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
+    <ClCompile Include="I_Equipment.cpp" />
     <ClCompile Include="I_Unit.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Pythagoras.cpp" />
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
     <ClCompile Include="save.cpp" />
+    <ClCompile Include="Shield.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SpellOrb.cpp" />
     <ClCompile Include="update.cpp" />
@@ -170,10 +173,13 @@
     <ClInclude Include="Goblin.hpp" />
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
+    <ClInclude Include="EquipmentType.hpp" />
     <ClInclude Include="I_Engine.hpp" />
+    <ClInclude Include="I_Equipment.hpp" />
     <ClInclude Include="Menu.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
+    <ClInclude Include="Shield.hpp" />
     <ClInclude Include="SoundManager.hpp" />
     <ClInclude Include="SoundOrigin.hpp" />
     <ClInclude Include="SoundReason.hpp" />

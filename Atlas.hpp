@@ -15,6 +15,8 @@ struct Atlas {
 	static sf::Color buttonTextColor;
 	static sf::Color highlightedButtonTextColor;
 	static bool loaded;
+	static std::map<SpriteName, sf::Texture> textures;
+	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 
@@ -22,4 +24,5 @@ struct Atlas {
 	static bool rollChanceToSucceed(const int&);
 	static bool rollChanceToImprove(const int&);
 	static int calculateChanceToImprove(const int&);
+	static sf::Texture newTexture(const std::string&);
 };

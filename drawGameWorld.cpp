@@ -51,8 +51,8 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
 
 void C_Engine::drawUnits() {
     drawGoblins();
-    drawProtector();
-    drawHarvester();
+    drawBrother(harvester);
+    drawBrother(protector);
     drawSquire();
 };
 
@@ -103,45 +103,39 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
     }
 };
 
-void C_Engine::drawProtector() {
+void C_Engine::drawBrother(Brother* _brother) {
+    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->currentRole)};
+    brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int yOffset{0};
-    if (protector->activeOrder == OrderType::Swing)
+    if (   _brother->activeOrder == OrderType::Swing
+        || _brother->activeOrder == OrderType::Harvest)
         yOffset = 295;
-    if (protector->facingRight)
-        protectorSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Protector).width, yOffset, Atlas::spriteBounds.at(SpriteName::Protector).width, Atlas::spriteBounds.at(SpriteName::Protector).height});
+    if (_brother->facingRight)
+        brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     else
-        protectorSprite.setTextureRect({                                                  0, yOffset, Atlas::spriteBounds.at(SpriteName::Protector).width, Atlas::spriteBounds.at(SpriteName::Protector).height});
-    protectorSprite.setPosition((float)(protector->position - 130), 300.0f);
-    protectorSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 1.25f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 2.50f)),
-                           (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(protector->hp, protector->maxHp) * 2.50f)),
-                                       255});
-    window.draw(protectorSprite);
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(protector->position) + ")");
-        debugText.setPosition((float)(protector->position - 50), 600.0f);
-        window.draw(debugText);
+        brotherSprite.setTextureRect({                                       0, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
+    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f);
+    brotherSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 1.25f)),
+                            (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
+                            (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
+                                        255});
+    window.draw(brotherSprite);
+    if (_brother->shield != NULL) {
+        sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
+        if (_brother->facingRight) {
+            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y);
+            woodenShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenShield).width, 0,
+                                               Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
+        } else {
+            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y);
+            woodenShieldSprite.setTextureRect({0, 0,
+                                               Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
+        }
+        window.draw(woodenShieldSprite);
     }
-}
-
-void C_Engine::drawHarvester() {
-    int yOffset{0};
-    if (   harvester->activeOrder == OrderType::Swing
-        || harvester->activeOrder == OrderType::Harvest)
-        yOffset = 295;
-    if (harvester->facingRight)
-        harvesterSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Harvester).width, yOffset, Atlas::spriteBounds.at(SpriteName::Harvester).width, Atlas::spriteBounds.at(SpriteName::Harvester).height});
-    else
-        harvesterSprite.setTextureRect({                                                  0, yOffset, Atlas::spriteBounds.at(SpriteName::Harvester).width, Atlas::spriteBounds.at(SpriteName::Harvester).height});
-    harvesterSprite.setPosition((float)(harvester->position - 130), 300.0f);
-    harvesterSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 1.25f)),
-                              (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 2.50f)),
-                              (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(harvester->hp, harvester->maxHp) * 2.50f)),
-                                          255});
-    window.draw(harvesterSprite);
     if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(harvester->position) + ")");
-        debugText.setPosition((float)(harvester->position - 50), 600.0f);
+        debugText.setString("(" + std::to_string(_brother->position) + ")");
+        debugText.setPosition((float)(_brother->position - 50), 600.0f);
         window.draw(debugText);
     }
 }

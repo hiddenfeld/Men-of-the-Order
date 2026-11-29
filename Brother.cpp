@@ -2,6 +2,7 @@
 #include "Brother.hpp"
 
 Brother::Brother(
+	const std::string& _name,
 	const BrotherRole& _role,
 	const int& _position,
 	const int& _movementSpeed,
@@ -34,6 +35,7 @@ Brother::Brother(
 			_swingRecoverySpeed,
 			_attackDamage,
 			_chanceToHit),
+		name(_name),
 		currentRole(_role),
 		blockSpeed(_blockSpeed),
 		chanceToBlock(_chanceToBlock),
@@ -41,6 +43,7 @@ Brother::Brother(
 		harvestSkill(_harvestSkill)
 {
 	blockCooldown = 0.0f;
+	shield = NULL;
 	harvestCountdown = 0.0f;
 };
 
@@ -214,7 +217,8 @@ int Brother::determineHarvestAmount() {
 void Brother::getHurt(const int& _amount) {
 	if (hp > 0) {
 		bool attackBlocked{false};
-		if (currentRole == BrotherRole::Protector
+		int damage(_amount);
+		if (   shield != NULL
 			&& blockCooldown <= 0.0f) {
 			if (chanceToBlock >= 100)
 				attackBlocked = true;
@@ -227,14 +231,22 @@ void Brother::getHurt(const int& _amount) {
 			if (attackBlocked) {
 				SoundManager::playSound({SoundOrigin::Protector, SoundReason::Block}, 50.0f);
 				blockCooldown = blockSpeed;
+				damage -= shield->blockValue;
+				if (damage < 0)
+					damage = 0;
+				shield->decreaseDurability();
+				if (shield->durability == 0) {
+					shield->brother = NULL;
+					shield = NULL;
+				}
 			}
 		}
-		if (!attackBlocked) {
-			hp -= _amount;
-			if (hp < 0)
-				hp = 0;
+		hp -= damage;
+		if (hp < 0)
+			hp = 0;
+		if (   !attackBlocked
+			&& damage > 0)
 			SoundManager::playSound({SoundOrigin::Protector, SoundReason::Hurt}, 50.0f);
-		}
 	}
 };
 
