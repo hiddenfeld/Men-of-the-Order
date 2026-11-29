@@ -9,7 +9,6 @@ struct I_Equipment {
 	Brother* brother{nullptr};
 
 	I_Equipment(const EquipmentType&, const int&);
-	I_Equipment(const EquipmentType&, const int&, Brother*);
 
 	void decreaseDurability();
 	void decreaseDurability(const int&);

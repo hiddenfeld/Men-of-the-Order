@@ -120,6 +120,60 @@ void C_Engine::drawBrother(Brother* _brother) {
                             (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
                                         255});
     window.draw(brotherSprite);
+    if (_brother->mainHandWeaponOrTool != NULL) {
+        bool spriteFound{false};
+        sf::Vector2i coords{Atlas::mainHandAttachmentCoordinates.at({spriteName, _brother->activeOrder})};
+        SpriteName selectedSpriteName{SpriteName::WoodenSword};
+        sf::Sprite* selectedSprite{&woodenSwordSprite};
+        if(_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
+            spriteFound = true;
+        } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Tool) {
+            I_Tool* tool{static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)};
+            if (tool->toolType == ToolType::Hatchet) {
+                selectedSpriteName = SpriteName::WoodenHatchet;
+                selectedSprite = &woodenHatchetSprite;
+                spriteFound = true;
+            } else if (tool->toolType == ToolType::Sickle) {
+                selectedSpriteName = SpriteName::WoodenSickle;
+                selectedSprite = &woodenSickleSprite;
+                spriteFound = true;
+            }
+        }
+        if (spriteFound) {
+            if (_brother->facingRight) {
+                selectedSprite->setScale(-1.2f, 1.2f);
+                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y);
+            } else {
+                selectedSprite->setScale(1.2f, 1.2f);
+                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y);
+            }
+            if (   spriteName == SpriteName::Protector
+                && _brother->mainHandWeaponOrTool != NULL
+                && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
+                && (   _brother->activeOrder == OrderType::Swing
+                    || _brother->activeOrder == OrderType::Charge)) {
+                if (_brother->facingRight)
+                    selectedSprite->setRotation(-130.0f);
+                else
+                    selectedSprite->setRotation(130.0f);
+                window.draw(*selectedSprite);
+                selectedSprite->setRotation(0.0f);
+            } else if (spriteName == SpriteName::Harvester
+                && _brother->mainHandWeaponOrTool != NULL
+                && _brother->mainHandWeaponOrTool->type == EquipmentType::Tool
+                && (   _brother->activeOrder == OrderType::Swing
+                    || _brother->activeOrder == OrderType::Harvest
+                    || _brother->activeOrder == OrderType::Charge)) {
+                if (_brother->facingRight)
+                    selectedSprite->setRotation(-50.0f);
+                else
+                    selectedSprite->setRotation(50.0f);
+                window.draw(*selectedSprite);
+                selectedSprite->setRotation(0.0f);
+            } else
+                window.draw(*selectedSprite);
+        }
+    }
     if (_brother->shield != NULL) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
         if (_brother->facingRight) {

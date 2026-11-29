@@ -22,11 +22,14 @@
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
+#include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
 #include "Menu.hpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
+#include "Sickle.hpp"
 #include "SpellOrb.hpp"
+#include "Sword.hpp"
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
 
@@ -47,7 +50,10 @@ class C_Engine : public I_Engine {
     Sprite logSprite;
     Sprite squireSprite;
     Sprite treeSprite;
+    Sprite woodenHatchetSprite;
     Sprite woodenShieldSprite;
+    Sprite woodenSickleSprite;
+    Sprite woodenSwordSprite;
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
@@ -98,6 +104,7 @@ class C_Engine : public I_Engine {
     sf::Vector2i relativeMousePosition;
 
     void marry(Brother*, I_Equipment*);
+    void divorce(Brother*, I_Equipment*);
 
     void input();
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;
