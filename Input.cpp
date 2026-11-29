@@ -50,10 +50,12 @@ void C_Engine::input() {
 				            collisionToTheRightDetected = true;
 		            }
 	            }
-                if (   !collisionToTheRightDetected
-                    && currentLocation == TravelLocation::Campsite
-                    && playerPosition > 4500)
-                    collisionToTheRightDetected = true;
+                if (!collisionToTheRightDetected)
+                    if (   (   currentLocation == TravelLocation::Campsite
+                            && playerPosition > 4500)
+                        || (   currentLocation == TravelLocation::Woods
+                            && playerPosition > 20000))
+                        collisionToTheRightDetected = true;
 	            if (!collisionToTheRightDetected)
                     if (leftShiftButtonDown)
                         playerPosition += 12;
@@ -79,10 +81,12 @@ void C_Engine::input() {
 				            collisionToTheLeftDetected = true;
 		            }
 	            }
-                if (   !collisionToTheLeftDetected
-                    && currentLocation == TravelLocation::Campsite
-                    && playerPosition < -4500)
-                    collisionToTheLeftDetected = true;
+                if (!collisionToTheLeftDetected)
+                    if (   (   currentLocation == TravelLocation::Campsite
+                            && playerPosition < -4500)
+                        || (   currentLocation == TravelLocation::Woods
+                            && playerPosition < -20000))
+                        collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
                         playerPosition -= 12;
