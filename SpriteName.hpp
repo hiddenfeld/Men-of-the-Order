@@ -2,6 +2,7 @@
 
 enum class SpriteName{
 	Bush,
+	CampsiteBackground,
 	DirtRoadInTheWoods,
 	Goblin,
 	Knight,

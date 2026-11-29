@@ -25,6 +25,7 @@ C_Engine::C_Engine() {
     f2Enabled = true;
     
     clearLevel();
+    currentLocation = TravelLocation::Woods;
     generateForestLevel();
     spawnNewPlayer();
 
@@ -47,6 +48,10 @@ C_Engine::C_Engine() {
     squireSprite.setTextureRect({0, 0, 260, 295});
     workerSpritesheet.loadFromFile("spritesheets/worker.png");
     workerSprite.setTexture(workerSpritesheet);
+    campsiteBackgroundSpritesheet.loadFromFile("spritesheets/campsite.jpg");
+    campsiteBackgroundSprite.setTexture(campsiteBackgroundSpritesheet);
+    campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
+                                         -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
 
     travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);

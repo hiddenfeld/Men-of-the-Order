@@ -179,6 +179,7 @@
     <ClInclude Include="SoundReason.hpp" />
     <ClInclude Include="I_Unit.hpp" />
     <ClInclude Include="SpellOrb.hpp" />
+    <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
     <ClInclude Include="Worker.hpp" />
   </ItemGroup>

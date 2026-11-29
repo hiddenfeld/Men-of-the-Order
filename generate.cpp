@@ -48,3 +48,15 @@ void C_Engine::generateForestLevel() {
     goblins.push_back(new Goblin(-15900, 530));
     goblins.push_back(new Goblin( 15900, 530));
 };
+
+void C_Engine::generateCampsiteLevel() {
+	backgroundTreePositions.push_back(-5800);
+	backgroundTreePositions.push_back(-5400);
+	for (int i{0}; i <= 10; i++)
+		if (std::abs(i - 5) > 2)
+			backgroundTreePositions.push_back((i - 5) * 1000);
+	backgroundTreePositions.push_back(5400);
+	backgroundTreePositions.push_back(5800);
+	for (int i{0}; i <= 10; i++)
+		foregroundTreePositions.push_back((i - 5) * 2050);
+};

@@ -19,6 +19,8 @@ void C_Engine::drawLevelBackground() {
         dirtRoadInTheWoodsSprite.setPosition((float)x, -310.0f);
         window.draw(dirtRoadInTheWoodsSprite);
     }
+    if (currentLocation == TravelLocation::Campsite)
+        window.draw(campsiteBackgroundSprite);
     for (std::vector<int>::iterator it{backgroundTreePositions.begin()}; it != backgroundTreePositions.end(); it++) {
         treeSprite.setPosition((float)(*it - Atlas::spriteBounds.at(SpriteName::Tree).width / 2), 0.0f);
         if (std::abs(gameWorldView.getCenter().x - *it) < xRenderBoundary)
@@ -184,6 +186,9 @@ void C_Engine::drawLevelForeground() {
     treeSprite.setScale(1.7f, 1.7f);
     treeSprite.setColor({255, 255, 255, 150});
     for (std::vector<int>::iterator it{foregroundTreePositions.begin()}; it != foregroundTreePositions.end(); it++) {
+        if (   *it == 0
+            && currentLocation == TravelLocation::Campsite)
+            continue;
         treeSprite.setPosition((float)(*it - Atlas::spriteBounds.at(SpriteName::Tree).width / 2), 500.0f);
         if (std::abs(foregroundView.getCenter().x - *it) < xRenderBoundary)
             window.draw(treeSprite);
