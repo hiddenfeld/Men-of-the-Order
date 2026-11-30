@@ -3,18 +3,17 @@
 
 void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	countDownCooldownsAndTimewindows(_elapsedSeconds);
-	if (playerFacingRight)
-		designatedProtectorPosition = playerPosition + 550;
-	else
-		designatedProtectorPosition = playerPosition - 550;
-	if (playerFacingRight)
-		designatedHarvesterPosition = playerPosition - 350;
-	else
-		designatedHarvesterPosition = playerPosition + 350;
+	frontBrotherPosition1 = playerPosition + (playerFacingRight ? 660 : -660);
+	frontBrotherPosition2 = playerPosition + (playerFacingRight ? 495 : -495);
+	frontBrotherPosition3 = playerPosition + (playerFacingRight ? 330 : -330);
+	frontBrotherPosition4 = playerPosition + (playerFacingRight ? 165 : -165);
+	backBrotherPosition1  = playerPosition + (playerFacingRight ? -165 : 165);
+	backBrotherPosition2  = playerPosition + (playerFacingRight ? -330 : 330);
+	backBrotherPosition3  = playerPosition + (playerFacingRight ? -4950 : 495);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
-	protector->update(this, _elapsedSeconds, designatedProtectorPosition, playerFacingRight);
-	harvester->update(this, _elapsedSeconds, designatedHarvesterPosition, playerFacingRight);
+	protector->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
+	harvester->update(this, _elapsedSeconds, backBrotherPosition3, playerFacingRight);
 	updateInventory();
 };
 
@@ -60,7 +59,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 void C_Engine::updateGoblins(const float& _elapsedSeconds) {
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
-        goblin->update(this, _elapsedSeconds, designatedProtectorPosition, playerFacingRight);
+        goblin->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
     }
 };
 

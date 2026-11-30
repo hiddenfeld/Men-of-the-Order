@@ -66,8 +66,13 @@ class C_Engine : public I_Engine {
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
     float playerSpellOrbLaunchSpeed{1.0f};
-    int designatedProtectorPosition;
-    int designatedHarvesterPosition;
+    int frontBrotherPosition1;
+    int frontBrotherPosition2;
+    int frontBrotherPosition3;
+    int frontBrotherPosition4;
+    int backBrotherPosition1;
+    int backBrotherPosition2;
+    int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
     int playerWood{0};
     int playerHerbs{0};
