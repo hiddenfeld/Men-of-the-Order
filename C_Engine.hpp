@@ -26,6 +26,7 @@
 #include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
 #include "Notification.hpp"
+#include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "Sickle.hpp"
@@ -111,6 +112,7 @@ class C_Engine : public I_Engine {
     void prepareSprites();
     void prepareTravelMenu();
     void prepareBrotherMenu();
+    Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
 

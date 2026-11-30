@@ -311,5 +311,5 @@ int Brother::getTotalAttackDamage() {
 };
 
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
-	return calculateDistance({(float)position, 450.0f}, _mousePosition) < 150.0f;
+	return calculateDistance({(float)position, 450.0f}, _mousePosition) < 145.0f;
 };

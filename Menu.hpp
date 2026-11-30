@@ -9,6 +9,7 @@ struct Menu {
 	sf::Text headline;
 	std::vector<Button*> buttons;
 	std::vector<std::string> lines;
+	std::vector<std::pair<std::string, std::string>> table;
 	sf::Text linesTempText;
 	std::vector<Menu> subMenus;
 

@@ -338,5 +338,19 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Role");
     brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Statistics");
     brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Skills");
+
+    brotherMenu.subMenus.at(2).lines.clear();
+    brotherMenu.subMenus.at(2).table.clear();
+    brotherMenu.subMenus.at(2).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
+    brotherMenu.subMenus.at(2).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
+    brotherMenu.subMenus.at(2).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
+    brotherMenu.subMenus.at(2).table.push_back({"Swing speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingSpeed) + "s"});
+    brotherMenu.subMenus.at(2).table.push_back({"Swing recovery speed"  , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingRecoverySpeed) + "s"});
+    brotherMenu.subMenus.at(2).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
+    brotherMenu.subMenus.at(2).table.push_back({"Chance to hit"         , std::to_string(_brother->chanceToHit)});
+    brotherMenu.subMenus.at(2).table.push_back({"Chance to block"       , std::to_string(_brother->chanceToBlock)});
+    brotherMenu.subMenus.at(2).table.push_back({"Movement speed"        , std::to_string(_brother->movementSpeed)});
+    brotherMenu.subMenus.at(2).table.push_back({"Block speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->blockSpeed) + "s"});
+    brotherMenu.subMenus.at(2).table.push_back({"Harvest speed"         , formatToStringWithoutTralingZeroesOrDecimals(_brother->harvestSpeed) + "s"});
     brotherMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
 };

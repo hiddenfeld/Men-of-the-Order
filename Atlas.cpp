@@ -7,6 +7,8 @@ sf::Color Atlas::highlightedButtonTextColor			{ 200, 200, 255, 255};
 sf::Color Atlas::pleasentNotificationTextFillColor  { 100, 255, 100, 255};
 sf::Color Atlas::warningNotificationTextFillColor   { 255, 255, 100, 255};
 sf::Color Atlas::unpleasentNotificationTextFillColor{ 255, 125, 125, 255};
+sf::Color Atlas::closeButtonTextColor				{ 255, 105, 105, 255};
+sf::Color Atlas::highlightedCloseButtonTextColor	{ 255, 175, 175, 255};
 
 bool Atlas::loaded{false};
 std::map<SpriteName, sf::Texture> Atlas::textures;

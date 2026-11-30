@@ -3,8 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	New brother menu at campsite for reading properties and configuring brother
-	Notifications for revivals and broken equipment
+	Fill brother menu at campsite for with properties and configurations for brother
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.
