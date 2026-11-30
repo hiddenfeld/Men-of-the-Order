@@ -192,6 +192,7 @@
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="Shield.hpp" />
     <ClInclude Include="Sickle.hpp" />
+    <ClInclude Include="SkillName.hpp" />
     <ClInclude Include="SoundManager.hpp" />
     <ClInclude Include="SoundOrigin.hpp" />
     <ClInclude Include="SoundReason.hpp" />

@@ -17,11 +17,8 @@ Brother::Brother(
 	const float& _swingSpeed,
 	const float& _swingRecoverySpeed,
 	const int& _attackDamage,
-	const int& _chanceToHit,
 	const float& _blockSpeed,
-	const int& _chanceToBlock,
-	const float& _harvestSpeed,
-	const int& _harvestSkill)
+	const float& _harvestSpeed)
 	:	I_Unit(
 			_engine,
 			_position,
@@ -36,13 +33,11 @@ Brother::Brother(
 			_swingSpeed,
 			_swingRecoverySpeed,
 			_attackDamage,
-			_chanceToHit),
+			0),
 		name(_name),
 		currentRole(_role),
 		blockSpeed(_blockSpeed),
-		chanceToBlock(_chanceToBlock),
-		harvestSpeed(_harvestSpeed),
-		harvestSkill(_harvestSkill)
+		harvestSpeed(_harvestSpeed)
 {
 	blockCooldown = 0.0f;
 	shield = NULL;
@@ -169,13 +164,13 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 				break;
 		}
 		bool swingSuccess{false};
-		if (chanceToHit >= 100)
+		if (getSkillLevel(SkillName::Hitting) >= 100)
 			swingSuccess = true;
 		else {
-			if (Atlas::rollChanceToSucceed(chanceToHit))
+			if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
 				swingSuccess = true;
-			if (Atlas::rollChanceToImprove(chanceToHit))
-				chanceToHit++;
+			if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Hitting)))
+				improveSkill(SkillName::Hitting, 1);
 		}
 		if (swingSuccess) {
 			attackTarget->getHurt(getTotalAttackDamage());
@@ -231,7 +226,12 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 };
 
 int Brother::determineHarvestAmount() {
-	int harvestAmount{harvestSkill};
+	int harvestSkillLevel;
+	if (harvestTarget->resourceType == ResourceType::Wood)
+		harvestSkillLevel = skills.at(SkillName::HarvestWood);
+	else
+		harvestSkillLevel = skills.at(SkillName::HarvestHerbs);
+	int harvestAmount{harvestSkillLevel};
 	bool unfittingTool{true};
 	if (mainHandWeaponOrTool != NULL)
 		if (mainHandWeaponOrTool->type == EquipmentType::Tool) {
@@ -241,9 +241,13 @@ int Brother::determineHarvestAmount() {
 		}
 	if (unfittingTool)
 		harvestAmount = harvestAmount / 2;
-	if (harvestSkill < 100)
-		if (Atlas::rollChanceToImprove(harvestSkill))
-			harvestSkill++;
+	if (harvestSkillLevel < 100)
+		if (Atlas::rollChanceToImprove(harvestSkillLevel)) {
+			if (harvestTarget->resourceType == ResourceType::Wood)
+				improveSkill(SkillName::HarvestWood, 1);
+			else
+				improveSkill(SkillName::HarvestHerbs, 1);
+		}
 	return harvestAmount;
 };
 
@@ -253,13 +257,13 @@ void Brother::getHurt(const int& _amount) {
 		int damage(_amount);
 		if (   shield != NULL
 			&& blockCooldown <= 0.0f) {
-			if (chanceToBlock >= 100)
+			if (skills.at(SkillName::Blocking) >= 100)
 				attackBlocked = true;
 			else {
-				if (Atlas::rollChanceToSucceed(chanceToBlock))
+				if (Atlas::rollChanceToSucceed(skills.at(SkillName::Blocking)))
 					attackBlocked = true;
-				if (Atlas::rollChanceToImprove(chanceToBlock))
-					chanceToBlock++;
+				if (Atlas::rollChanceToImprove(skills.at(SkillName::Blocking)))
+					improveSkill(SkillName::Blocking, 1);
 			}
 			if (attackBlocked) {
 				SoundManager::playSound({SoundOrigin::Protector, SoundReason::Block}, 50.0f);
@@ -283,9 +287,9 @@ void Brother::getHurt(const int& _amount) {
 			SoundManager::playSound({SoundOrigin::Protector, SoundReason::Hurt}, 50.0f);
 		if (   hp     > 0
 			&& damage > 0) {
-			if (Atlas::rollChanceToImprove(toughnessSkill)) {
-				toughnessSkill++;
-				if (toughnessSkill % 10 == 0)
+			if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Toughness))) {
+				improveSkill(SkillName::Toughness, 1);
+				if (skills.at(SkillName::Toughness) % 10 == 0)
 					maxHp++;
 			}
 		}
@@ -312,4 +316,24 @@ int Brother::getTotalAttackDamage() {
 
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
 	return calculateDistance({(float)position, 450.0f}, _mousePosition) < 145.0f;
+};
+
+void Brother::improveSkill(const SkillName& _skillName, const int& _level) {
+	auto it = skills.find(_skillName);
+	if (it != skills.end()) {
+		if (it->second < 100) {
+			it->second += _level;
+			if (it->second > 100)
+				it->second = 100;
+		}
+	} else
+		skills.insert({_skillName, _level});
+};
+
+int Brother::getSkillLevel(const SkillName& _skillName) {
+	auto it = skills.find(_skillName);
+	if (it != skills.end()) {
+		return it->second;
+	}
+	return 0;
 };

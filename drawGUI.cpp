@@ -61,7 +61,22 @@ void C_Engine::drawGUI() {
             }
             drawInfoWindow({-16, 20}, lines, sf::Color::Yellow);
         }
-    } else {
+    }
+
+    if (brotherMenu.open) {
+        bool openSubMenuFound{false};
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+            if (brotherMenu.subMenus.at(i).open) {
+                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse);
+                openSubMenuFound = true;
+            }
+        }
+        if (!openSubMenuFound)
+            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+    }
+
+    if (gamePaused) {
+        rectangle.setPosition({0.0f, 0.0f});
         rectangle.setFillColor({0, 0, 0, 150});
         rectangle.setSize(guiView.getSize());
         window.draw(rectangle);
@@ -92,18 +107,6 @@ void C_Engine::drawGUI() {
 
     if (travelMenu.open) {
         travelMenu.draw(&window, buttonUnderMouse);
-    }
-
-    if (brotherMenu.open) {
-        bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
-            if (brotherMenu.subMenus.at(i).open) {
-                brotherMenu.subMenus.at(i).draw(&window, buttonUnderMouse);
-                openSubMenuFound = true;
-            }
-        }
-        if (!openSubMenuFound)
-            brotherMenu.draw(&window, buttonUnderMouse);
     }
 
     if (debugModeEnabled) {
@@ -150,12 +153,17 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     lines.push_back("- Role: " + convertBrotherRoleToString(_brother->currentRole));
     lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
     lines.push_back("- Damage: " + std::to_string(_brother->getTotalAttackDamage()));
-    lines.push_back("- Chance to hit: " + std::to_string(_brother->chanceToHit) + "%");
+    lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
     if (_brother->shield != NULL)
-        lines.push_back("- Chance to block: " + std::to_string(_brother->chanceToBlock) + "%");
-    if (_brother->currentRole == BrotherRole::Harvester)
-        lines.push_back("- Harvest skill: " + std::to_string(_brother->harvestSkill));
-    lines.push_back("- Toughness: " + std::to_string(_brother->toughnessSkill));
+        lines.push_back("- Chance to block: " + std::to_string(_brother->getSkillLevel(SkillName::Blocking)) + "%");
+    if (   _brother->currentRole == BrotherRole::Harvester 
+        && _brother->getSkillLevel(SkillName::HarvestWood) > 0)
+        lines.push_back("- Harvest wood: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestWood)));
+    if (   _brother->currentRole == BrotherRole::Harvester
+        && _brother->getSkillLevel(SkillName::HarvestHerbs) > 0)
+        lines.push_back("- Harvest herbs: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestHerbs)));
+    if (_brother->getSkillLevel(SkillName::Toughness) > 0)
+        lines.push_back("- Toughness: " + std::to_string(_brother->getSkillLevel(SkillName::Toughness)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
             lines.push_back("Sword:");
