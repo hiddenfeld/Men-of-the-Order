@@ -4,8 +4,11 @@
 struct I_Unit;
 struct Goblin;
 struct InteractibleDoodad;
+struct I_Equipment;
 
 struct I_Engine {
+	virtual void notifyAboutBrokenEquipment(I_Equipment*) = 0;
+
 	virtual std::vector<Goblin*>* getGoblins() = 0;
 	virtual I_Unit* getProtector() = 0;
 	virtual I_Unit* getHarvester() = 0;

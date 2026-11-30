@@ -25,6 +25,7 @@
 #include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
 #include "Menu.hpp"
+#include "Notification.hpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "Sickle.hpp"
@@ -83,6 +84,8 @@ class C_Engine : public I_Engine {
 
     TravelLocation currentLocation;
     Menu travelMenu;
+    std::vector<Notification*> notifications;
+    int revivalCost{10};
 
     bool aButtonPressed{false};
     bool dButtonPressed{false};
@@ -127,6 +130,7 @@ class C_Engine : public I_Engine {
     void updateGoblins(const float&);
     void updateInventory();
     void deleteBrokenEquipment();
+    void notifyAboutBrokenEquipment(I_Equipment*);
 
     void draw();
     void drawGameWorld();
@@ -147,6 +151,7 @@ class C_Engine : public I_Engine {
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&);
     int calculateMissingHealthPercentile(const int&, const int&);
+    void drawNotifications();
 
     void clearLevel();
     void generateForestLevel();

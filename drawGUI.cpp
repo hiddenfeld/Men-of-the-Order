@@ -119,6 +119,8 @@ void C_Engine::drawGUI() {
         window.draw(debugText);
     }
 
+    drawNotifications();
+
     cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
     window.draw(cursorSprite);
 };
@@ -181,6 +183,25 @@ void C_Engine::drawInfoWindow(
     for (unsigned int i{0}; i < _lines.size(); i++) {
         helpText.setString(_lines.at(i));
         helpText.setPosition({(float)(_pos.x + 25), (float)(_pos.y + 15 + i * 35)});
+        window.draw(helpText);
+    }
+};
+
+void C_Engine::drawNotifications() {
+    for (unsigned int i{0}; i < notifications.size(); i++) {
+        Notification* notification{notifications.at(i)};
+        helpText.setString(notification->text);
+        if (   notification->position.x != 0
+            || notification->position.y != 0)
+            helpText.setPosition(notification->position);
+        else {
+            helpText.setPosition({15.0f, window.getSize().y - 50.0f - 45.0f * i});
+            rectangle.setPosition({5.0f, window.getSize().y - 50.0f - 45.0f * i});
+            rectangle.setSize({12.0f + helpText.getString().getSize() * 15.0f, 40.0f});
+            rectangle.setFillColor(sf::Color::Black);
+            window.draw(rectangle);
+        }
+        helpText.setFillColor(*notification->textFillColor);
         window.draw(helpText);
     }
 };
