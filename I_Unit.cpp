@@ -2,6 +2,7 @@
 #include "I_Unit.hpp"
 
 I_Unit::I_Unit(
+	I_Engine* _engine,
 	const int& _position,
 	const int& _movementSpeed,
 	const bool& _facingRight,
@@ -15,7 +16,8 @@ I_Unit::I_Unit(
 	const float& _swingRecoverySpeed,
 	const int& _attackDamage,
 	const int& _chanceToHit)
-	:	position(_position),
+	:	engine(_engine),
+		position(_position),
 		movementSpeed(_movementSpeed),
 		facingRight(_facingRight),
 		hp(_hp),

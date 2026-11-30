@@ -3,11 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	Wooden shield added,
-	inventory for equipment added,
-	infoWindows refactored and improved,
-	brother drawing refactored and improved,
-	texture handling moved from engine to Atlas
+	Notifications for revivals and broken equipment
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.

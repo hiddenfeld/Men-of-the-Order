@@ -13,6 +13,9 @@
 using sf::IntRect;
 
 struct Atlas {
+	static sf::Color pleasentNotificationTextFillColor;
+	static sf::Color warningNotificationTextFillColor;
+	static sf::Color unpleasentNotificationTextFillColor;
 	static sf::Color buttonRectangleColor;
 	static sf::Color highlightedButtonRectangleColor;
 	static sf::Color buttonTextColor;

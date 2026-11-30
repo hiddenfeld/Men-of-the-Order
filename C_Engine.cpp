@@ -131,10 +131,10 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(hatchet);
     Sickle* sickle{new Sickle(10)};
     inventory.push_back(sickle);
-    protector = new Brother("Hugo", BrotherRole::Protector, 0, 250, false, 8, 8, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 40, 2.0f, 40, 2.5f, 10);
+    protector = new Brother(this, "Hugo", BrotherRole::Protector, 0, 250, false, 8, 8, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 40, 2.0f, 40, 2.5f, 10);
     marry(protector, sword);
     marry(protector, shield1);
-    harvester = new Brother("Dante", BrotherRole::Harvester, 0, 300, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
+    harvester = new Brother(this, "Dante", BrotherRole::Harvester, 0, 300, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
     marry(harvester, hatchet);
     marry(harvester, shield2);
 };
@@ -182,4 +182,12 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
         _brother->shield = NULL;
     if (_equipment->brother == _brother)
         _equipment->brother = NULL;
+};
+
+void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
+	std::string notificationText{};
+	if (_eq->brother != NULL)
+		notificationText = "Brother " + _eq->brother->name + "'s ";
+	notificationText = notificationText + convertEquipmentTypeToString(_eq->type) + " has broken";
+	notifications.push_back(new Notification({0.0f, 0.0f}, notificationText, &Atlas::warningNotificationTextFillColor));	
 };

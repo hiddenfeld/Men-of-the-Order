@@ -246,8 +246,9 @@ void C_Engine::reviveTheFallen() {
 };
 
 void C_Engine::reviveFallenBrother(Brother* _brother) {
-    if (playerHerbs >= 10) {
+    if (playerHerbs >= revivalCost) {
         _brother->hp++;
-        playerHerbs -= 10;
+        playerHerbs -= revivalCost;
+        notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
 };

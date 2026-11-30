@@ -2,6 +2,7 @@
 #include "Brother.hpp"
 
 Brother::Brother(
+	I_Engine* _engine,
 	const std::string& _name,
 	const BrotherRole& _role,
 	const int& _position,
@@ -22,6 +23,7 @@ Brother::Brother(
 	const float& _harvestSpeed,
 	const int& _harvestSkill)
 	:	I_Unit(
+			_engine,
 			_position,
 			_movementSpeed,
 			_facingRight,
@@ -180,6 +182,7 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 			if (mainHandWeaponOrTool != NULL) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
+					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
 					mainHandWeaponOrTool->brother = NULL;
 					mainHandWeaponOrTool = NULL;
 				}
@@ -217,6 +220,7 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 			&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, harvestTarget->resourceType)) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {
+				engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
 				mainHandWeaponOrTool->brother = NULL;
 				mainHandWeaponOrTool = NULL;
 			}
@@ -265,6 +269,7 @@ void Brother::getHurt(const int& _amount) {
 					damage = 0;
 				shield->decreaseDurability();
 				if (shield->durability == 0) {
+					engine->notifyAboutBrokenEquipment(shield);
 					shield->brother = NULL;
 					shield = NULL;
 				}

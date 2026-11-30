@@ -30,23 +30,23 @@ void C_Engine::generateForestLevel() {
 	for (int i{0}; i <= 40; i++) {
 		foregroundTreePositions.push_back((i - 20) * 2050);
 	}
-	goblins.push_back(new Goblin(-4200, 900));
-    goblins.push_back(new Goblin( 4200, 900));
+	goblins.push_back(new Goblin(this, -4200, 900));
+    goblins.push_back(new Goblin(this,  4200, 900));
 
-	goblins.push_back(new Goblin(-8200, 900));
-    goblins.push_back(new Goblin( 8200, 900));
+	goblins.push_back(new Goblin(this, -8200, 900));
+    goblins.push_back(new Goblin(this,  8200, 900));
 
-    goblins.push_back(new Goblin(-12200, 820));
-    goblins.push_back(new Goblin( 12250, 820));
-	goblins.push_back(new Goblin(-12600, 850));
-    goblins.push_back(new Goblin( 12700, 850));
+    goblins.push_back(new Goblin(this, -12200, 820));
+    goblins.push_back(new Goblin(this,  12250, 820));
+	goblins.push_back(new Goblin(this, -12600, 850));
+    goblins.push_back(new Goblin(this,  12700, 850));
 
-    goblins.push_back(new Goblin(-16000, 500));
-    goblins.push_back(new Goblin( 16500, 500));
-    goblins.push_back(new Goblin(-16100, 550));
-    goblins.push_back(new Goblin( 16200, 600));
-    goblins.push_back(new Goblin(-15900, 530));
-    goblins.push_back(new Goblin( 15900, 530));
+    goblins.push_back(new Goblin(this, -16000, 500));
+    goblins.push_back(new Goblin(this,  16500, 500));
+    goblins.push_back(new Goblin(this, -16100, 550));
+    goblins.push_back(new Goblin(this,  16200, 600));
+    goblins.push_back(new Goblin(this, -15900, 530));
+    goblins.push_back(new Goblin(this,  15900, 530));
 };
 
 void C_Engine::generateCampsiteLevel() {

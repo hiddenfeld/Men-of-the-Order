@@ -153,6 +153,7 @@
     <ClCompile Include="I_Unit.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Notification.cpp" />
     <ClCompile Include="Pythagoras.cpp" />
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
     <ClCompile Include="save.cpp" />
@@ -182,6 +183,7 @@
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="I_Equipment.hpp" />
     <ClInclude Include="Menu.hpp" />
+    <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="Shield.hpp" />
