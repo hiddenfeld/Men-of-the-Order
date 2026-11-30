@@ -310,12 +310,16 @@ void C_Engine::travelToCampsite() {
     clearLevel();
     generateCampsiteLevel();
     spawnPlayerIntoLevel();
-    protector->position = -250;
-    protector->activeOrder = OrderType::None;
-    protector->facingRight = true;
-    harvester->position = 150;
-    harvester->activeOrder = OrderType::None;
-    harvester->facingRight = false;
+    for (unsigned int i{0}; i < party.size(); i++) {
+        if (party.at(i) != NULL) {
+            party.at(i)->activeOrder = OrderType::None;
+            party.at(i)->position = -800 + ((int)i * 225);
+            if (party.at(i)->position < 0)
+                party.at(i)->facingRight = true;
+            else
+                party.at(i)->facingRight = false;
+        }
+    }
     travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
@@ -323,10 +327,11 @@ void C_Engine::travelToCampsite() {
 };
 
 void C_Engine::reviveTheFallen() {
-    if (protector->hp == 0)
-        reviveFallenBrother(protector);
-    if (harvester->hp == 0)
-        reviveFallenBrother(harvester);
+    for (unsigned int i{0}; i < party.size(); i++) {
+        if (   party.at(i) != NULL
+            && party.at(i)->hp == 0)
+            reviveFallenBrother(party.at(i));
+    }
 };
 
 void C_Engine::reviveFallenBrother(Brother* _brother) {

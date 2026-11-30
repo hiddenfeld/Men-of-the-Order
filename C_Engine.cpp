@@ -24,6 +24,8 @@ C_Engine::C_Engine() {
     debugModeEnabled = false;
     f2Enabled = true;
     
+    for (unsigned int i{0}; i <= 6; i++)
+        party.insert({i, NULL});
     clearLevel();
     currentLocation = TravelLocation::Woods;
     generateForestLevel();
@@ -54,14 +56,6 @@ std::vector<Goblin*>* C_Engine::getGoblins() {
     return &goblins;
 };
 
-I_Unit* C_Engine::getProtector() {
-    return protector;
-};
-
-I_Unit* C_Engine::getHarvester() {
-    return harvester;
-};
-
 std::vector<Brother*>* C_Engine::getBrothers() {
     return &brothers;
 };
@@ -85,6 +79,32 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
             break;
     };
     _interactibleDoodad->remainingHarvestAmount -= 100;
+};
+
+I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) {
+    int shortestDistance{99999};
+    I_Unit* closestTarget{NULL};
+    if (currentLocation == TravelLocation::Campsite)
+        for (unsigned int i{0}; i < brothers.size(); i++)
+            if (   brothers.at(i) != NULL
+                && brothers.at(i)->hp > 0) {
+                int distanceToBrother{std::abs(_monster->position - brothers.at(i)->position)};
+                if (distanceToBrother < shortestDistance) {
+                    shortestDistance = distanceToBrother;
+                    closestTarget = brothers.at(i);
+                }
+            }
+    else
+        for (unsigned int i{0}; i < party.size(); i++)
+            if (   party.at(i) != NULL
+                && party.at(i)->hp > 0) {
+                int distanceToPartyMember{std::abs(_monster->position - party.at(i)->position)};
+                if (distanceToPartyMember < shortestDistance) {
+                    shortestDistance = distanceToPartyMember;
+                    closestTarget = party.at(i);
+                }
+            }
+    return closestTarget;
 };
 
 void C_Engine::prepareSprites() {

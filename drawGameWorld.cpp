@@ -107,12 +107,15 @@ void C_Engine::drawBrothers() {
         for (unsigned int i{0}; i < brothers.size(); i++)
             drawBrother(brothers.at(i));
     else {
-        drawBrother(harvester);
-        drawBrother(protector);
+        for (unsigned int i{0}; i < party.size(); i++) {
+            drawBrother(party.at(i));
+        }
     }
 };
 
 void C_Engine::drawBrother(Brother* _brother) {
+    if (_brother == NULL)
+        return;
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->currentRole)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int yOffset{0};

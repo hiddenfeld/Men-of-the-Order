@@ -79,8 +79,7 @@ class C_Engine : public I_Engine {
 
     std::vector<Goblin*> goblins;
     std::vector<Brother*> brothers;
-    Brother* protector;
-    Brother* harvester;
+    std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
 
@@ -143,6 +142,7 @@ class C_Engine : public I_Engine {
     void countDownCooldownsAndTimewindows(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
+    void updateParty(const float&);
     void updateInventory();
     void deleteBrokenEquipment();
     void notifyAboutBrokenEquipment(I_Equipment*);
@@ -183,9 +183,8 @@ public:
     void start();
     void save();
     std::vector<Goblin*>* getGoblins();
-    I_Unit* getProtector();
-    I_Unit* getHarvester();
     std::vector<Brother*>* getBrothers();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
+    I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
 };

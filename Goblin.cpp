@@ -127,23 +127,9 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 };
 
 void Goblin::checkAggro(I_Engine* _engine) {
-	// TODO: use _engine->getBrothers() to compare all brothers with a priorityQueue, considering their distance to the goblin
-	// and sorting by that distance, checking the closest one for aggro
-	// and consider all brothers that are active in the mission, not just the protector and the harvester
-	// TODO: Don't throw errors if there is no harvestor or protector
-	int distanceToProtector{std::abs(position - _engine->getProtector()->position)};
-	int distanceToHarvester{std::abs(position - _engine->getHarvester()->position)};
-	I_Unit* closestUnit{NULL};
-	if (   (   distanceToProtector < distanceToHarvester
-		    && _engine->getProtector()->hp > 0)
-		|| _engine->getHarvester()->hp == 0)
-		closestUnit = _engine->getProtector();
-	if (   (   distanceToHarvester < distanceToProtector
-		    && _engine->getHarvester()->hp > 0)
-		|| _engine->getProtector()->hp == 0)
-		closestUnit = _engine->getHarvester();
-	if (closestUnit != NULL)
-		checkAggroForUnit(closestUnit);
+	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+	if (closestValidAttackTarget != NULL)
+		checkAggroForUnit(closestValidAttackTarget);
 };
 
 void Goblin::checkAggroForUnit(I_Unit* _unit) {
@@ -159,23 +145,11 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		activeOrder = OrderType::Patrol;
 		return;
 	}
-	int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
-	if (   _engine->getProtector()->hp > 0
-		&& _engine->getProtector() != attackTarget) {
-		int distanceBetweenThisAndAlternativeTaget{ std::abs(position - _engine->getProtector()->position)};
-		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
-			attackTarget = _engine->getProtector();
-			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
-		}
-	} else if (   _engine->getHarvester()->hp > 0
-		       && _engine->getHarvester() != attackTarget) {
-		int distanceBetweenThisAndAlternativeTaget{std::abs(position - _engine->getHarvester()->position)};
-		if (distanceBetweenThisAndTarget > distanceBetweenThisAndAlternativeTaget) {
-			attackTarget = _engine->getHarvester();
-			distanceBetweenThisAndTarget = distanceBetweenThisAndAlternativeTaget;
-		}
-	}
-	if (distanceBetweenThisAndTarget > attackRange + attackTarget->attackRange)
+	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+	if (closestValidAttackTarget != attackTarget)
+		attackTarget = closestValidAttackTarget;
+	int distanceToTarget{std::abs(position - attackTarget->position)};
+	if (distanceToTarget > attackRange + attackTarget->attackRange)
 		move(_engine, _seconds, _designatedPosition, _playerFacingRight);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {

@@ -3,17 +3,16 @@
 
 void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	countDownCooldownsAndTimewindows(_elapsedSeconds);
-	frontBrotherPosition1 = playerPosition + (playerFacingRight ? 660 : -660);
-	frontBrotherPosition2 = playerPosition + (playerFacingRight ? 495 : -495);
-	frontBrotherPosition3 = playerPosition + (playerFacingRight ? 330 : -330);
-	frontBrotherPosition4 = playerPosition + (playerFacingRight ? 165 : -165);
-	backBrotherPosition1  = playerPosition + (playerFacingRight ? -165 : 165);
-	backBrotherPosition2  = playerPosition + (playerFacingRight ? -330 : 330);
-	backBrotherPosition3  = playerPosition + (playerFacingRight ? -4950 : 495);
+	frontBrotherPosition1 = playerPosition + (playerFacingRight ? 680 : -680);
+	frontBrotherPosition2 = playerPosition + (playerFacingRight ? 510 : -510);
+	frontBrotherPosition3 = playerPosition + (playerFacingRight ? 340 : -340);
+	frontBrotherPosition4 = playerPosition + (playerFacingRight ? 170 : -170);
+	backBrotherPosition1  = playerPosition + (playerFacingRight ? -170 : 170);
+	backBrotherPosition2  = playerPosition + (playerFacingRight ? -340 : 340);
+	backBrotherPosition3  = playerPosition + (playerFacingRight ? -510 : 510);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
-	protector->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
-	harvester->update(this, _elapsedSeconds, backBrotherPosition3, playerFacingRight);
+	updateParty(_elapsedSeconds);
 	updateInventory();
 };
 
@@ -27,22 +26,17 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 	for (unsigned int i{0}; i < spellOrbs.size(); i++) {
 		SpellOrb* spellOrb{spellOrbs.at(i)};
         spellOrb->update(_elapsedSeconds);
-		if (!spellOrb->spent)
-			if (   calculateDistance(spellOrb->position, sf::Vector2i{protector->position, 435}) < 140.0f
-				&& protector->hp > 0
-				&& protector->hp < protector->maxHp) {
-				protector->getHealed(1);
-				if (spellOrb->timeToLive > 0.15f)
-					spellOrb->timeToLive = 0.15f;
-				spellOrb->spent = true;
-			} else if (   calculateDistance(spellOrb->position, sf::Vector2i{harvester->position, 435}) < 140.0f
-					   && harvester->hp > 0
-					   && harvester->hp < harvester->maxHp) {
-				harvester->getHealed(1);
+		for (unsigned int i{0}; i < party.size() && !spellOrb->spent; i++) {
+			if (   party.at(i) != NULL
+				&& calculateDistance(spellOrb->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
+				&& party.at(i)->hp > 0
+				&& party.at(i)->hp < party.at(i)->maxHp) {
+				party.at(i)->getHealed(1);
 				if (spellOrb->timeToLive > 0.15f)
 					spellOrb->timeToLive = 0.15f;
 				spellOrb->spent = true;
 			}
+		}
 		if (   spellOrb->timeToLive <= 0.0f
 			|| spellOrb->position.y > 600.0f) {
 			if (spellOrb->position.y > 600.0f)
@@ -61,6 +55,23 @@ void C_Engine::updateGoblins(const float& _elapsedSeconds) {
 		Goblin* goblin{*it};
         goblin->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
     }
+};
+
+void C_Engine::updateParty(const float& _elapsedSeconds) {
+	if (party.at(0) != NULL)
+		party.at(0)->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
+	if (party.at(1) != NULL)
+		party.at(1)->update(this, _elapsedSeconds, frontBrotherPosition2, playerFacingRight);
+	if (party.at(2) != NULL)
+		party.at(2)->update(this, _elapsedSeconds, frontBrotherPosition3, playerFacingRight);
+	if (party.at(3) != NULL)
+		party.at(3)->update(this, _elapsedSeconds, frontBrotherPosition4, playerFacingRight);
+	if (party.at(4) != NULL)
+		party.at(4)->update(this, _elapsedSeconds,  backBrotherPosition1, playerFacingRight);
+	if (party.at(5) != NULL)
+		party.at(5)->update(this, _elapsedSeconds,  backBrotherPosition2, playerFacingRight);
+	if (party.at(6) != NULL)
+		party.at(6)->update(this, _elapsedSeconds,  backBrotherPosition3, playerFacingRight);
 };
 
 void C_Engine::updateInventory() {
