@@ -58,8 +58,13 @@ void Button::drawHighlighted(sf::RenderWindow* _window) {
 };
 
 void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor) {
-	rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 120.0f * (float)_rowFactor});
-    text     .setPosition({_rectangle->getPosition().x + 75.0f, _rectangle->getPosition().y + 115.0f + 120.0f * (float)_rowFactor});
+	if (alignmentType == ButtonAlignmentType::List) {
+		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 120.0f * (float)_rowFactor});
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  25.0f});
+	} else if (alignmentType == ButtonAlignmentType::LowerLeftCorner) {
+		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  25.0f});
+	}
 };
 
 bool Button::containsMouseAt(const sf::Vector2i& _mousePosition) {

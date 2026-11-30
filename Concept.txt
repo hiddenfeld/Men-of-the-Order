@@ -3,6 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
+	New brother menu at campsite for reading properties and configuring brother
 	Notifications for revivals and broken equipment
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
@@ -28,7 +29,7 @@
 	-> first they do miserably, then they improve.
 	-> first they improve quickly, then they improve slowly.
 	-> Chance of success = 0%
-	-> Chance of improving chance of success = (100% - Chance of success)²
+	-> Chance of improving chance of success = (100% - Chance of success)Â²
 	--> Example:  0% chance of success 100% chance of improving when attempting because (100% -  0%) * (100% -  0%) = 1   * 1   = 1    = 100%
 	--> Example: 10% chance of success  81% chance of improving when attempting because (100% - 10%) * (100% - 10%) = 0.9 * 0.9 = 0.81 =  81%
 	--> Example: 90% chance of success   1% chance of improving when attempting because (100% - 90%) * (100% - 90%) = 0.1 * 0.1 = 0.01 =   1%

@@ -89,7 +89,7 @@ void C_Engine::drawGUI() {
     }
 
     if (   gamePaused
-        && !travelMenuOpen) {
+        && !travelMenu.open) {
         sf::RectangleShape rectangle{{400.0f, 200.0f}};
         rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 100.f);
         rectangle.setFillColor(sf::Color::Black);
@@ -100,8 +100,20 @@ void C_Engine::drawGUI() {
         window.draw(helpText);
     }
 
-    if (travelMenuOpen) {
+    if (travelMenu.open) {
         travelMenu.draw(&window, buttonUnderMouse);
+    }
+
+    if (brotherMenu.open) {
+        bool openSubMenuFound{false};
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+            if (brotherMenu.subMenus.at(i).open) {
+                brotherMenu.subMenus.at(i).draw(&window, buttonUnderMouse);
+                openSubMenuFound = true;
+            }
+        }
+        if (!openSubMenuFound)
+            brotherMenu.draw(&window, buttonUnderMouse);
     }
 
     if (debugModeEnabled) {

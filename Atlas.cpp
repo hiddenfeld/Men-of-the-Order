@@ -2,7 +2,7 @@
 
 sf::Color Atlas::buttonRectangleColor				{  50,  50,  50, 255};
 sf::Color Atlas::buttonTextColor					{ 100, 100, 205, 255};
-sf::Color Atlas::highlightedButtonRectangleColor	{ 100, 100, 100, 255};
+sf::Color Atlas::highlightedButtonRectangleColor	{  70,  70,  70, 255};
 sf::Color Atlas::highlightedButtonTextColor			{ 200, 200, 255, 255};
 sf::Color Atlas::pleasentNotificationTextFillColor  { 100, 255, 100, 255};
 sf::Color Atlas::warningNotificationTextFillColor   { 255, 255, 100, 255};

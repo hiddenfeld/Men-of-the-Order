@@ -29,42 +29,9 @@ C_Engine::C_Engine() {
     generateForestLevel();
     spawnNewPlayer();
 
-    bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
-    campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
-    campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
-                                         -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
-    cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
-    dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
-    goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
-    logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
-    squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
-    squireSprite.setTextureRect({0, 0, 260, 295});
-    treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
-    woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
-    woodenHatchetSprite.setOrigin(34.0f, 104.f);
-    woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
-    woodenShieldSprite.setOrigin(46.0f, 60.0f);
-    woodenSickleSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSickle));
-    woodenSickleSprite.setOrigin(40.0f, 68.0f);
-    woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
-    woodenSwordSprite.setOrigin(43.0f, 100.0f);
-
-    travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
-    travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
-    travelMenu.rectangle.setFillColor(sf::Color::Black);
-    travelMenu.headline.setFillColor(sf::Color::Blue);
-    travelMenu.headline.setString("Travel");
-    travelMenu.headline.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 277.0f);
-    travelMenu.headline.setFont(arialFont);
-    travelMenu.headline.setCharacterSize(30);
-    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseCampsiteForTravel,
-                                            {0.0f, 0.0f},
-                                            "Camp site",
-                                            arialFont));
-    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWoodsForTravel,
-                                            {0.0f, 0.0f},
-                                            "Woods",
-                                            arialFont));
+    prepareSprites();
+    prepareTravelMenu();
+    prepareBrotherMenu();
 };
 
 void C_Engine::start() {
@@ -95,6 +62,10 @@ I_Unit* C_Engine::getHarvester() {
     return harvester;
 };
 
+std::vector<Brother*>* C_Engine::getBrothers() {
+    return &brothers;
+};
+
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
     return &interactibleDoodads;
 };
@@ -116,39 +87,124 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
     _interactibleDoodad->remainingHarvestAmount -= 100;
 };
 
-void C_Engine::spawnNewPlayer() {
-    playerFacingRight = false;
-    playerPosition = 0;
-    Shield* shield1{new Shield(32, 1)};
-    inventory.push_back(shield1);
-    Shield* shield2{new Shield(28, 1)};
-    inventory.push_back(shield2);
-    Shield* shield3{new Shield(25, 1)};
-    inventory.push_back(shield3);
-    Sword* sword{new Sword(20, 1)};
-    inventory.push_back(sword);
-    Hatchet* hatchet{new Hatchet(10)};
-    inventory.push_back(hatchet);
-    Sickle* sickle{new Sickle(10)};
-    inventory.push_back(sickle);
-    protector = new Brother(this, "Hugo", BrotherRole::Protector, 0, 250, false, 8, 8, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 40, 2.0f, 40, 2.5f, 10);
-    marry(protector, sword);
-    marry(protector, shield1);
-    harvester = new Brother(this, "Dante", BrotherRole::Harvester, 0, 300, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 0, 2.0f, 40, 2.5f, 10);
-    marry(harvester, hatchet);
-    marry(harvester, shield2);
+void C_Engine::prepareSprites() {
+    bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
+    campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
+    campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
+                                         -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
+    cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
+    dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
+    goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
+    logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
+    squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
+    squireSprite.setTextureRect({0, 0, 260, 295});
+    treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
+    woodenHatchetSprite.setOrigin(34.0f, 104.f);
+    woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
+    woodenShieldSprite.setOrigin(46.0f, 60.0f);
+    woodenSickleSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSickle));
+    woodenSickleSprite.setOrigin(40.0f, 68.0f);
+    woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
+    woodenSwordSprite.setOrigin(43.0f, 100.0f);
 };
 
-void C_Engine::spawnPlayerIntoLevel() {
-    playerFacingRight = false;
-    playerPosition = 0;
-    protector->activeOrder = OrderType::ProtectFront;
-    protector->attackTarget = NULL;
-    protector->position = 0;
-    harvester->activeOrder = OrderType::Follow;
-    harvester->attackTarget = NULL;
-    harvester->harvestTarget = NULL;
-    harvester->position = 0;
+void C_Engine::prepareTravelMenu() {
+    travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
+    travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
+    travelMenu.rectangle.setFillColor(sf::Color::Black);
+    travelMenu.headline.setFillColor(sf::Color::Blue);
+    travelMenu.headline.setString("Travel");
+    travelMenu.headline.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 277.0f);
+    travelMenu.headline.setFont(arialFont);
+    travelMenu.headline.setCharacterSize(30);
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseCampsiteForTravel,
+                                            {0.0f, 0.0f},
+                                            "Camp site",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Woods",
+                                            arialFont));
+};
+
+void C_Engine::prepareBrotherMenu() {
+    brotherMenu.headline.setFont(arialFont);
+    brotherMenu.headline.setCharacterSize(30);
+    brotherMenu.headline.setFillColor(sf::Color::Blue);
+    brotherMenu.rectangle.setSize({600.0f, 710.0f});
+    brotherMenu.rectangle.setFillColor(sf::Color::Black);
+    Button* equipmentButton{new Button(ButtonFunction::OpenSubMenu1, {0.0f, 0.0f}, "Equipment...", arialFont)};
+    equipmentButton->rectangle.setSize({500.0f, 80.0f});
+    brotherMenu.buttons.push_back(equipmentButton);
+    Button* roleButton{new Button(ButtonFunction::OpenSubMenu2, {0.0f, 0.0f}, "Role...", arialFont)};
+    roleButton->rectangle.setSize({500.0f, 80.0f});
+    brotherMenu.buttons.push_back(roleButton);
+    Button* statsButton{new Button(ButtonFunction::OpenSubMenu3, {0.0f, 0.0f}, "Statistics...", arialFont)};
+    statsButton->rectangle.setSize({500.0f, 80.0f});
+    brotherMenu.buttons.push_back(statsButton);
+    Button* skillsButton{new Button(ButtonFunction::OpenSubMenu4, {0.0f, 0.0f}, "Skills...", arialFont)};
+    skillsButton->rectangle.setSize({500.0f, 80.0f});
+    brotherMenu.buttons.push_back(skillsButton);
+    Button* escapeButton0{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    escapeButton0->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    brotherMenu.buttons.push_back(escapeButton0);
+
+    Menu equipMenu{};
+    equipMenu.rectangle.setSize({600.0f, 710.0f});
+    equipMenu.rectangle.setFillColor(sf::Color::Black);
+	equipMenu.headline.setFont(arialFont);
+    equipMenu.headline.setCharacterSize(30);
+    equipMenu.headline.setFillColor(sf::Color::Blue);
+    Button* escapeButton1{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    escapeButton1->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    equipMenu.buttons.push_back(escapeButton1);
+	equipMenu.linesTempText.setFont(arialFont);
+	equipMenu.linesTempText.setCharacterSize(26);
+	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
+    brotherMenu.subMenus.push_back(equipMenu);
+
+    Menu roleMenu{};
+    roleMenu.rectangle.setSize({600.0f, 710.0f});
+    roleMenu.rectangle.setFillColor(sf::Color::Black);
+	roleMenu.headline.setFont(arialFont);
+    roleMenu.headline.setCharacterSize(30);
+    roleMenu.headline.setFillColor(sf::Color::Blue);
+    Button* escapeButton2{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    escapeButton2->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    roleMenu.buttons.push_back(escapeButton2);
+	roleMenu.linesTempText.setFont(arialFont);
+	roleMenu.linesTempText.setCharacterSize(26);
+	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
+    brotherMenu.subMenus.push_back(roleMenu);
+
+    Menu statsMenu{};
+    statsMenu.rectangle.setSize({600.0f, 710.0f});
+    statsMenu.rectangle.setFillColor(sf::Color::Black);
+	statsMenu.headline.setFont(arialFont);
+    statsMenu.headline.setCharacterSize(30);
+    statsMenu.headline.setFillColor(sf::Color::Blue);
+    Button* escapeButton3{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    escapeButton3->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    statsMenu.buttons.push_back(escapeButton3);
+	statsMenu.linesTempText.setFont(arialFont);
+	statsMenu.linesTempText.setCharacterSize(26);
+	statsMenu.linesTempText.setFillColor(sf::Color::Blue);
+    brotherMenu.subMenus.push_back(statsMenu);
+
+    Menu skillsMenu{};
+    skillsMenu.rectangle.setSize({600.0f, 710.0f});
+    skillsMenu.rectangle.setFillColor(sf::Color::Black);
+	skillsMenu.headline.setFont(arialFont);
+    skillsMenu.headline.setCharacterSize(30);
+    skillsMenu.headline.setFillColor(sf::Color::Blue);
+    Button* escapeButton4{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    escapeButton4->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    skillsMenu.buttons.push_back(escapeButton4);
+	skillsMenu.linesTempText.setFont(arialFont);
+	skillsMenu.linesTempText.setCharacterSize(26);
+	skillsMenu.linesTempText.setFillColor(sf::Color::Blue);
+    brotherMenu.subMenus.push_back(skillsMenu);
 };
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {

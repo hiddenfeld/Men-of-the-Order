@@ -113,6 +113,7 @@ void C_Engine::input() {
             f2Enabled = true;
         }
         determineButtonUnderMouse();
+        determineBrotherUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
             if (!leftMouseButtonDown)
                 leftClick();
@@ -142,6 +143,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
     travelMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
+    brotherMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
@@ -159,24 +161,26 @@ void C_Engine::inputTriggersSpellOrbShot() {
 
 void C_Engine::togglePaused() {
     if (gamePaused) {
-        if (!travelMenuOpen)
+        if (!travelMenu.open)
             gamePaused = false;
     } else
         gamePaused = true;
 };
 
 void C_Engine::toggleTravelMenu() {
-    if (travelMenuOpen) {
-        travelMenuOpen = false;
+    if (travelMenu.open) {
+        travelMenu.open = false;
         gamePaused = false;
     } else {
-        travelMenuOpen = true;
-        gamePaused = true;
+        if (!brotherMenu.open) {
+            travelMenu.open = true;
+            gamePaused = true;
+        }
     }
 };
 
 void C_Engine::determineButtonUnderMouse() {
-    if (travelMenuOpen) {
+    if (travelMenu.open) {
         for (unsigned int i{0}; i < travelMenu.buttons.size(); i++) {
             if (travelMenu.buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
                 buttonUnderMouse = travelMenu.buttons.at(i);
@@ -184,7 +188,35 @@ void C_Engine::determineButtonUnderMouse() {
             }
         }
     }
+    if (brotherMenu.open) {
+        bool openSubMenuFound{false};
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++)
+            if (brotherMenu.subMenus.at(i).open)
+                for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).buttons.size(); j++)
+                    if (   brotherMenu.subMenus.at(i).buttons.at(j) != NULL
+                        && brotherMenu.subMenus.at(i).buttons.at(j)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                        buttonUnderMouse = brotherMenu.subMenus.at(i).buttons.at(j);
+                        return;
+                    }
+        if (!openSubMenuFound)
+            for (unsigned int i{0}; i < brotherMenu.buttons.size(); i++)
+                if (   brotherMenu.buttons.at(i) != NULL
+                    && brotherMenu.buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                    buttonUnderMouse = brotherMenu.buttons.at(i);
+                    return;
+                }
+    }
     buttonUnderMouse = NULL;
+};
+
+void C_Engine::determineBrotherUnderMouse() {
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        if (brothers.at(i)->containsMouseAt(relativeMousePosition)) {
+            brotherUnderMouse = brothers.at(i);
+            return;
+        }
+    }
+    brotherUnderMouse = NULL;
 };
 
 void C_Engine::leftClick() {
@@ -196,28 +228,69 @@ void C_Engine::leftClick() {
             case ButtonFunction::ChooseWoodsForTravel:
                 travelToWoods();
                 break;
+            case ButtonFunction::Escape:
+                escape();
+                break;
+            case ButtonFunction::OpenSubMenu1:
+                if (brotherMenu.open)
+                    brotherMenu.subMenus.at(0).open = true;
+                break;
+            case ButtonFunction::OpenSubMenu2:
+                if (brotherMenu.open)
+                    brotherMenu.subMenus.at(1).open = true;
+                break;
+            case ButtonFunction::OpenSubMenu3:
+                if (brotherMenu.open)
+                    brotherMenu.subMenus.at(2).open = true;
+                break;
+            case ButtonFunction::OpenSubMenu4:
+                if (brotherMenu.open)
+                    brotherMenu.subMenus.at(3).open = true;
+                break;
+            case ButtonFunction::OpenSubMenu5:
+                if (brotherMenu.open)
+                    brotherMenu.subMenus.at(4).open = true;
+                break;
             default:
                 std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
                 break;
         }
+        return;
+    }
+
+    if (   currentLocation == TravelLocation::Campsite
+        && !gamePaused
+        && !travelMenu.open
+        && brotherUnderMouse != NULL) {
+        openBrotherMenu(brotherUnderMouse);
     }
 };
 
 void C_Engine::escape() {
     if (   gamePaused
-        && !travelMenuOpen)
+        && !travelMenu.open) {
         gamePaused = false;
-    else if (travelMenuOpen) {
-        travelMenuOpen = false;
+        return;
+    } else if (travelMenu.open) {
+        travelMenu.open = false;
         gamePaused = false;
+        return;
     }
+    for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+        if (brotherMenu.subMenus.at(i).open) {
+            brotherMenu.subMenus.at(i).open = false;
+            return;
+        }
+    }
+    if (brotherMenu.open)
+        brotherMenu.open = false;
 };
 
 void C_Engine::travelToWoods() {
     clearLevel();
     generateForestLevel();
     spawnPlayerIntoLevel();
-    travelMenuOpen = false;
+    travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Woods;
 };
@@ -232,7 +305,7 @@ void C_Engine::travelToCampsite() {
     harvester->position = 150;
     harvester->activeOrder = OrderType::None;
     harvester->facingRight = false;
-    travelMenuOpen = false;
+    travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
     reviveTheFallen();
@@ -251,4 +324,19 @@ void C_Engine::reviveFallenBrother(Brother* _brother) {
         playerHerbs -= revivalCost;
         notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
+};
+
+void C_Engine::openBrotherMenu(Brother* _brother) {
+    loadBrotherMenu(_brother);
+    brotherMenu.open = true;
+};
+
+void C_Engine::loadBrotherMenu(Brother* _brother) {
+    brotherMenu.brother = _brother;
+    brotherMenu.headline.setString("Brother " + _brother->name);
+    brotherMenu.subMenus.at(0).headline.setString("Brother " + _brother->name + " - Equipment");
+    brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Role");
+    brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Statistics");
+    brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Skills");
+    brotherMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
 };

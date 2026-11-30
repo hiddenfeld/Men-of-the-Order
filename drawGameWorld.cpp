@@ -51,8 +51,7 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
 
 void C_Engine::drawUnits() {
     drawGoblins();
-    drawBrother(harvester);
-    drawBrother(protector);
+    drawBrothers();
     drawSquire();
 };
 
@@ -100,6 +99,16 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         debugText.setString("(" + std::to_string(_goblin->position) + ")");
         debugText.setPosition((float)(_goblin->position - 50), 600.0f);
         window.draw(debugText);
+    }
+};
+
+void C_Engine::drawBrothers() {
+    if (currentLocation == TravelLocation::Campsite)
+        for (unsigned int i{0}; i < brothers.size(); i++)
+            drawBrother(brothers.at(i));
+    else {
+        drawBrother(harvester);
+        drawBrother(protector);
     }
 };
 

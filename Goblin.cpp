@@ -127,6 +127,10 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 };
 
 void Goblin::checkAggro(I_Engine* _engine) {
+	// TODO: use _engine->getBrothers() to compare all brothers with a priorityQueue, considering their distance to the goblin
+	// and sorting by that distance, checking the closest one for aggro
+	// and consider all brothers that are active in the mission, not just the protector and the harvester
+	// TODO: Don't throw errors if there is no harvestor or protector
 	int distanceToProtector{std::abs(position - _engine->getProtector()->position)};
 	int distanceToHarvester{std::abs(position - _engine->getHarvester()->position)};
 	I_Unit* closestUnit{NULL};

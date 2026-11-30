@@ -1,11 +1,13 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include "Atlas.hpp"
+#include "ButtonAlignmentType.hpp"
 #include "ButtonFunction.hpp"
 #include "string.h"
 
 struct Button {
 	ButtonFunction function;
+	ButtonAlignmentType alignmentType{ButtonAlignmentType::List};
 	sf::RectangleShape rectangle;
 	sf::Color* rectangleColor;
 	sf::Color* highlightedRectangleColor;

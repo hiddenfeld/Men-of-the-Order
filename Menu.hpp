@@ -4,9 +4,13 @@
 #include <vector>
 
 struct Menu {
+	bool open{false};
 	sf::RectangleShape rectangle;
 	sf::Text headline;
 	std::vector<Button*> buttons;
+	std::vector<std::string> lines;
+	sf::Text linesTempText;
+	std::vector<Menu> subMenus;
 
 	void draw(sf::RenderWindow*, Button*);
 	void realignAccordingToGuiViewCenter(const sf::Vector2f&);

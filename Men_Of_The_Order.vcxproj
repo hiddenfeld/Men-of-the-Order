@@ -134,6 +134,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="C_Engine - spawn.cpp" />
     <ClCompile Include="Hatchet.cpp" />
     <ClCompile Include="Brother.cpp" />
     <ClCompile Include="Button.cpp" />
@@ -169,6 +170,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="BrotherMenu.hpp" />
+    <ClInclude Include="ButtonAlignmentType.hpp" />
     <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
     <ClInclude Include="BrotherRole.hpp" />
