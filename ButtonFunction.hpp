@@ -2,5 +2,11 @@
 
 enum class ButtonFunction {
 	ChooseCampsiteForTravel,
-	ChooseWoodsForTravel
+	ChooseWoodsForTravel,
+	Escape,
+	OpenSubMenu1,
+	OpenSubMenu2,
+	OpenSubMenu3,
+	OpenSubMenu4,
+	OpenSubMenu5
 };

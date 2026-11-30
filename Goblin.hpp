@@ -5,6 +5,8 @@
 #include "OrderType.hpp"
 #include "SoundManager.hpp"
 
+struct Brother;
+
 struct Goblin : public I_Unit {
 	int spawnPosition;
 	int patrolPosition1;

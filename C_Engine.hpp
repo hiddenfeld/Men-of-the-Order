@@ -17,6 +17,7 @@
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
 #include "Brother.hpp"
+#include "BrotherMenu.hpp"
 #include "Button.hpp"
 #include "CountDownByUtility.cpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
@@ -24,7 +25,6 @@
 #include "Goblin.hpp"
 #include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
-#include "Menu.hpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "Sickle.hpp"
@@ -71,6 +71,7 @@ class C_Engine : public I_Engine {
     int playerHerbs{0};
 
     std::vector<Goblin*> goblins;
+    std::vector<Brother*> brothers;
     Brother* protector;
     Brother* harvester;
 
@@ -83,6 +84,7 @@ class C_Engine : public I_Engine {
 
     TravelLocation currentLocation;
     Menu travelMenu;
+    BrotherMenu brotherMenu;
 
     bool aButtonPressed{false};
     bool dButtonPressed{false};
@@ -97,12 +99,15 @@ class C_Engine : public I_Engine {
     bool debugModeEnabled;
     bool f2Enabled;
     bool altModeActive;
-    bool travelMenuOpen{false};
     bool gamePaused{false};
     Button* buttonUnderMouse{NULL};
+    Brother* brotherUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
 
+    void prepareSprites();
+    void prepareTravelMenu();
+    void prepareBrotherMenu();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
 
@@ -114,6 +119,9 @@ class C_Engine : public I_Engine {
     void togglePaused();
     void toggleTravelMenu();
     void determineButtonUnderMouse();
+    void determineBrotherUnderMouse();
+    void openBrotherMenu(Brother*);
+    void loadBrotherMenu(Brother*);
     void leftClick();
     void escape();
     void reviveTheFallen();
@@ -136,6 +144,7 @@ class C_Engine : public I_Engine {
     void drawUnits();
     void drawGoblins();
     void drawGoblin(Goblin*);
+    void drawBrothers();
     void drawBrother(Brother*);
     void drawSquire();
     void drawSpellOrbs();
@@ -164,6 +173,7 @@ public:
     std::vector<Goblin*>* getGoblins();
     I_Unit* getProtector();
     I_Unit* getHarvester();
+    std::vector<Brother*>* getBrothers();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
 };

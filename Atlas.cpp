@@ -2,7 +2,7 @@
 
 sf::Color Atlas::buttonRectangleColor			{  50,  50,  50, 255};
 sf::Color Atlas::buttonTextColor                { 100, 100, 205, 255};
-sf::Color Atlas::highlightedButtonRectangleColor{ 100, 100, 100, 255};
+sf::Color Atlas::highlightedButtonRectangleColor{  80,  80,  80, 255};
 sf::Color Atlas::highlightedButtonTextColor     { 200, 200, 255, 255};
 
 bool Atlas::loaded{false};

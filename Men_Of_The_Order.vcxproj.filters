@@ -70,6 +70,9 @@
     <Filter Include="Source Files\GuiElements">
       <UniqueIdentifier>{a9d922ad-f5fb-49df-bf2e-c67780b4dab1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\C_Engine - Spawn">
+      <UniqueIdentifier>{a919568c-c46e-4a22-82e2-666adddb7795}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -156,6 +159,21 @@
     <ClCompile Include="DetermineSpriteNameByBrotherRole.cpp">
       <Filter>Source Files\Utilities</Filter>
     </ClCompile>
+    <ClCompile Include="C_Engine - spawn.cpp">
+      <Filter>Source Files\C_Engine - Spawn</Filter>
+    </ClCompile>
+    <ClCompile Include="Sickle.cpp">
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
+    <ClCompile Include="Sword.cpp">
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
+    <ClCompile Include="I_Tool.cpp">
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
+    <ClCompile Include="Hatchet.cpp">
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -229,6 +247,27 @@
     </ClInclude>
     <ClInclude Include="Shield.hpp">
       <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="ToolType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Sword.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="Sickle.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="I_Tool.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="Hatchet.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="BrotherMenu.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="ButtonAlignmentType.hpp">
+      <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

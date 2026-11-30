@@ -304,3 +304,7 @@ int Brother::getTotalAttackDamage() {
 		additionalDamage = static_cast<Sword*>(mainHandWeaponOrTool)->damage;
 	return attackDamage + additionalDamage;
 };
+
+bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
+	return calculateDistance({(float)position, 450.0f}, _mousePosition) < 150.0f;
+};

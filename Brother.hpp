@@ -44,4 +44,5 @@ struct Brother : public I_Unit {
 	void getHurt(const int&);
 	void getHealed(const int&);
 	int getTotalAttackDamage();
+	bool containsMouseAt(const sf::Vector2i&);
 };
