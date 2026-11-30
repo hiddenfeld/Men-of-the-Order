@@ -6,6 +6,7 @@
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
 #include "ResourceType.hpp"
+#include "SkillName.hpp"
 #include "ToolType.hpp"
 
 inline std::string convertInteractibleDoodadTypeToString(const InteractibleDoodadType& _idt) {
@@ -70,6 +71,25 @@ inline std::string convertToolTypeToString(const ToolType& _tt) {
 			return "Sickle";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertToolTypeToString on line #" << __LINE__ << ". Unknown ToolType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertSkillNameToString(const SkillName& _sn) {
+	switch (_sn) {
+		case SkillName::Blocking:
+			return "Blocking";
+		case SkillName::HarvestHerbs:
+			return "Harvesting herbs";
+		case SkillName::HarvestWood:
+			return "Harvesting wood";
+		case SkillName::Hitting:
+			return "Hitting";
+		case SkillName::Toughness:
+			return "Toughness";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertSkillNameToString on line #" << __LINE__ << ". Unknown SkillName." << std::endl;
 			break;
 	}
 	return "<NULL>";

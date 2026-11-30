@@ -10,6 +10,7 @@
 #include "InteractibleDoodad.hpp"
 #include "OrderType.hpp"
 #include "Shield.hpp"
+#include "SkillName.hpp"
 #include "SoundManager.hpp"
 #include "Sword.hpp"
 
@@ -19,17 +20,15 @@ struct Brother : public I_Unit {
 	std::string name;
 	float blockCooldown;
 	float blockSpeed;
-	int chanceToBlock;
 	float harvestCountdown;
 	float harvestSpeed;
 	InteractibleDoodad* harvestTarget{NULL};
-	int toughnessSkill{0};
-	int harvestSkill;
 	BrotherRole currentRole;
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
+	std::map<SkillName, int> skills;
 
-	Brother(I_Engine*, const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
+	Brother(I_Engine*, const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
 	void update(I_Engine*, const float&, const int&, const bool&);
 	void countDownCountdowns(const float&);
@@ -45,4 +44,6 @@ struct Brother : public I_Unit {
 	void getHealed(const int&);
 	int getTotalAttackDamage();
 	bool containsMouseAt(const sf::Vector2i&);
+	void improveSkill(const SkillName&, const int&);
+	int getSkillLevel(const SkillName&);
 };

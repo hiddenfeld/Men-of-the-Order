@@ -127,12 +127,12 @@ bool Atlas::rollChanceToSucceed(const int& _chanceToSucceed) {
 	return _chanceToSucceed >= 1 + randomIntFromZeroTo(99);
 };
 
-bool Atlas::rollChanceToImprove(const int& _chanceToSucceed) {
-	if (_chanceToSucceed >= 100)
+bool Atlas::rollChanceToImprove(const int& _skillLevel) {
+	if (_skillLevel >= 100)
 		return false;
-	if (_chanceToSucceed <=   0)
+	if (_skillLevel <=   0)
 		return true;
-	return calculateChanceToImprove(_chanceToSucceed) >= 1 + randomIntFromZeroTo(9999);
+	return calculateChanceToImprove(_skillLevel) >= 1 + randomIntFromZeroTo(9999);
 };
 
 /*
