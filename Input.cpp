@@ -191,13 +191,15 @@ void C_Engine::determineButtonUnderMouse() {
     if (brotherMenu.open) {
         bool openSubMenuFound{false};
         for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++)
-            if (brotherMenu.subMenus.at(i).open)
+            if (brotherMenu.subMenus.at(i).open) {
                 for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).buttons.size(); j++)
                     if (   brotherMenu.subMenus.at(i).buttons.at(j) != NULL
                         && brotherMenu.subMenus.at(i).buttons.at(j)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
                         buttonUnderMouse = brotherMenu.subMenus.at(i).buttons.at(j);
                         return;
                     }
+                openSubMenuFound = true;
+            }
         if (!openSubMenuFound)
             for (unsigned int i{0}; i < brotherMenu.buttons.size(); i++)
                 if (   brotherMenu.buttons.at(i) != NULL
