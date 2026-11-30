@@ -29,22 +29,12 @@ void C_Engine::drawGUI() {
             }
         }
 
-        if (   std::abs(relativeMousePosition.x - protector->position) < 100
-            && relativeMousePosition.y > 300
-            && relativeMousePosition.y < 600)
-        {
-            if (altModeActive)
-                drawBrotherInfoWindow(protector);
+        if (   brotherUnderMouse != NULL
+            && !brotherMenu.open) {
             cursorSprite.setColor(sf::Color::Green);
-        }
-
-        if (   std::abs(relativeMousePosition.x - harvester->position) < 100
-            && relativeMousePosition.y > 300
-            && relativeMousePosition.y < 600)
-        {
-            if (altModeActive)
-                drawBrotherInfoWindow(harvester);
-            cursorSprite.setColor(sf::Color::Green);
+            if (altModeActive) {
+                drawBrotherInfoWindow(brotherUnderMouse);
+            }
         }
 
         if (altModeActive) {

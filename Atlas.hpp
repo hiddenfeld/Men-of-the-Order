@@ -20,6 +20,8 @@ struct Atlas {
 	static sf::Color highlightedButtonRectangleColor;
 	static sf::Color buttonTextColor;
 	static sf::Color highlightedButtonTextColor;
+	static sf::Color closeButtonTextColor;
+	static sf::Color highlightedCloseButtonTextColor;
 	static bool loaded;
 	static std::map<SpriteName, sf::Texture> textures;
 	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;

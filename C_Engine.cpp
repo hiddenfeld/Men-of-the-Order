@@ -126,6 +126,7 @@ void C_Engine::prepareTravelMenu() {
                                             {0.0f, 0.0f},
                                             "Woods",
                                             arialFont));
+    travelMenu.buttons.push_back(createNewCloseButton());
 };
 
 void C_Engine::prepareBrotherMenu() {
@@ -146,9 +147,7 @@ void C_Engine::prepareBrotherMenu() {
     Button* skillsButton{new Button(ButtonFunction::OpenSubMenu4, {0.0f, 0.0f}, "Skills...", arialFont)};
     skillsButton->rectangle.setSize({500.0f, 80.0f});
     brotherMenu.buttons.push_back(skillsButton);
-    Button* escapeButton0{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
-    escapeButton0->alignmentType = ButtonAlignmentType::LowerLeftCorner;
-    brotherMenu.buttons.push_back(escapeButton0);
+    brotherMenu.buttons.push_back(createNewCloseButton());
 
     Menu equipMenu{};
     equipMenu.rectangle.setSize({600.0f, 710.0f});
@@ -156,9 +155,7 @@ void C_Engine::prepareBrotherMenu() {
 	equipMenu.headline.setFont(arialFont);
     equipMenu.headline.setCharacterSize(30);
     equipMenu.headline.setFillColor(sf::Color::Blue);
-    Button* escapeButton1{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
-    escapeButton1->alignmentType = ButtonAlignmentType::LowerLeftCorner;
-    equipMenu.buttons.push_back(escapeButton1);
+    equipMenu.buttons.push_back(createNewCloseButton());
 	equipMenu.linesTempText.setFont(arialFont);
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
@@ -170,9 +167,7 @@ void C_Engine::prepareBrotherMenu() {
 	roleMenu.headline.setFont(arialFont);
     roleMenu.headline.setCharacterSize(30);
     roleMenu.headline.setFillColor(sf::Color::Blue);
-    Button* escapeButton2{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
-    escapeButton2->alignmentType = ButtonAlignmentType::LowerLeftCorner;
-    roleMenu.buttons.push_back(escapeButton2);
+    roleMenu.buttons.push_back(createNewCloseButton());
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
 	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
@@ -184,9 +179,7 @@ void C_Engine::prepareBrotherMenu() {
 	statsMenu.headline.setFont(arialFont);
     statsMenu.headline.setCharacterSize(30);
     statsMenu.headline.setFillColor(sf::Color::Blue);
-    Button* escapeButton3{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
-    escapeButton3->alignmentType = ButtonAlignmentType::LowerLeftCorner;
-    statsMenu.buttons.push_back(escapeButton3);
+    statsMenu.buttons.push_back(createNewCloseButton());
 	statsMenu.linesTempText.setFont(arialFont);
 	statsMenu.linesTempText.setCharacterSize(26);
 	statsMenu.linesTempText.setFillColor(sf::Color::Blue);
@@ -198,13 +191,20 @@ void C_Engine::prepareBrotherMenu() {
 	skillsMenu.headline.setFont(arialFont);
     skillsMenu.headline.setCharacterSize(30);
     skillsMenu.headline.setFillColor(sf::Color::Blue);
-    Button* escapeButton4{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
-    escapeButton4->alignmentType = ButtonAlignmentType::LowerLeftCorner;
-    skillsMenu.buttons.push_back(escapeButton4);
+    skillsMenu.buttons.push_back(createNewCloseButton());
 	skillsMenu.linesTempText.setFont(arialFont);
 	skillsMenu.linesTempText.setCharacterSize(26);
 	skillsMenu.linesTempText.setFillColor(sf::Color::Blue);
     brotherMenu.subMenus.push_back(skillsMenu);
+};
+
+Button* C_Engine::createNewCloseButton() {
+    Button* closeButton{new Button(ButtonFunction::Escape, {0.0f, 0.0f}, "Close", arialFont)};
+    closeButton->alignmentType = ButtonAlignmentType::LowerLeftCorner;
+    closeButton->textColor = &Atlas::closeButtonTextColor;
+    closeButton->highlightedTextColor = &Atlas::highlightedCloseButtonTextColor;
+    closeButton->rectangle.setSize({140.0f, closeButton->rectangle.getSize().y});
+    return closeButton;
 };
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
