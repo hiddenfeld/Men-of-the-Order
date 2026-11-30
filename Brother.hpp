@@ -29,7 +29,7 @@ struct Brother : public I_Unit {
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
 
-	Brother(const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
+	Brother(I_Engine*, const std::string&, const BrotherRole&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&, const int&, const float&, const int&);
 
 	void update(I_Engine*, const float&, const int&, const bool&);
 	void countDownCountdowns(const float&);

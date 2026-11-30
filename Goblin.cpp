@@ -1,9 +1,11 @@
 #include "Goblin.hpp"
 
 Goblin::Goblin(
+	I_Engine* _engine,
 	const int& _spawnPosition,
 	const int& _patrolRange)
 	:	I_Unit(
+			_engine,
 			_spawnPosition,
 			300,
 			false,
@@ -27,10 +29,12 @@ Goblin::Goblin(
 };
 
 Goblin::Goblin(
+	I_Engine* _engine,
 	const int& _spawnPosition,
 	const int& _patrolPosition1,
 	const int& _patrolPosition2)
 	:	I_Unit(
+			_engine,
 			_spawnPosition,
 			300,
 			false,
@@ -54,6 +58,7 @@ Goblin::Goblin(
 };
 
 Goblin::Goblin(
+	I_Engine* _engine,
 	const int& _position,
 	const int& _spawnPosition,
 	const int& _patrolPosition1,
@@ -71,6 +76,7 @@ Goblin::Goblin(
 	const int& _attackDamage,
 	const int& _chanceToHit)
 	:	I_Unit(
+			_engine,
 			_position,
 			_movementSpeed,
 			_facingRight,

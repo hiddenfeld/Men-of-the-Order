@@ -1,9 +1,12 @@
 #include "Atlas.hpp"
 
-sf::Color Atlas::buttonRectangleColor			{  50,  50,  50, 255};
-sf::Color Atlas::buttonTextColor                { 100, 100, 205, 255};
-sf::Color Atlas::highlightedButtonRectangleColor{  80,  80,  80, 255};
-sf::Color Atlas::highlightedButtonTextColor     { 200, 200, 255, 255};
+sf::Color Atlas::buttonRectangleColor				{  50,  50,  50, 255};
+sf::Color Atlas::buttonTextColor					{ 100, 100, 205, 255};
+sf::Color Atlas::highlightedButtonRectangleColor	{ 100, 100, 100, 255};
+sf::Color Atlas::highlightedButtonTextColor			{ 200, 200, 255, 255};
+sf::Color Atlas::pleasentNotificationTextFillColor  { 100, 255, 100, 255};
+sf::Color Atlas::warningNotificationTextFillColor   { 255, 255, 100, 255};
+sf::Color Atlas::unpleasentNotificationTextFillColor{ 255, 125, 125, 255};
 
 bool Atlas::loaded{false};
 std::map<SpriteName, sf::Texture> Atlas::textures;

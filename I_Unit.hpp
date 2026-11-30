@@ -5,6 +5,7 @@
 
 struct I_Unit {
 	
+	I_Engine* engine;
 	int position;
 	int movementSpeed;
 	bool facingRight;
@@ -21,7 +22,7 @@ struct I_Unit {
 	int attackDamage;
 	int chanceToHit;
 
-	I_Unit(const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
+	I_Unit(I_Engine*, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
 	virtual void update(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void move(I_Engine*, const float&, const int&, const bool&) = 0;
