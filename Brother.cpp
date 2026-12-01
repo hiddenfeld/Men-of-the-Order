@@ -252,9 +252,9 @@ void Brother::getHurt(const int& _amount) {
 				if (Atlas::rollChanceToImprove(skills.at(SkillName::Blocking)))
 					improveSkill(SkillName::Blocking, 1);
 			}
+			blockCooldown = blockSpeed;
 			if (attackBlocked) {
 				SoundManager::playSound({SoundOrigin::Protector, SoundReason::Block}, 50.0f);
-				blockCooldown = blockSpeed;
 				damage -= shield->blockValue;
 				if (damage < 0)
 					damage = 0;
