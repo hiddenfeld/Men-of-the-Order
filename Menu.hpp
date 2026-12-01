@@ -1,10 +1,12 @@
 #pragma once
+#include <vector>
 #include "SFML/Graphics.hpp"
 #include "Button.hpp"
-#include <vector>
+#include "MenuAlignmentType.hpp"
 
 struct Menu {
 	bool open{false};
+	MenuAlignmentType alignmentType{MenuAlignmentType::Central};
 	sf::RectangleShape rectangle;
 	sf::Text headline;
 	std::vector<Button*> buttons;
@@ -14,5 +16,7 @@ struct Menu {
 	std::vector<Menu> subMenus;
 
 	void draw(sf::RenderWindow*, Button*);
-	void realignAccordingToGuiViewCenter(const sf::Vector2f&);
+	void realignAccordingToView(const sf::View&);
+	void realignAccordingToViewCenter(const sf::View&);
+	void realignAccordingToViewTop(const sf::View&);
 };

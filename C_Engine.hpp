@@ -131,10 +131,17 @@ class C_Engine : public I_Engine {
     void determineBrotherUnderMouse();
     void openBrotherMenu(Brother*);
     void loadBrotherMenu(Brother*);
+    int ascertainPartyPosition(Brother*);
+    String convertPartyPositionToString(const int&);
     void leftClick();
     void escape();
+    void travelToWoods();
+    void travelToCampsite();
+    void rePositionInactiveBrothersAtCampsite();
+    void rePositionPartyAtCampsite();
     void reviveTheFallen();
     void reviveFallenBrother(Brother*);
+    void choosePositionForBrotherInMenu(const int&);
 
     void update(const float&);
     void updatePausedGame(const float&);
@@ -156,7 +163,7 @@ class C_Engine : public I_Engine {
     void drawGoblins();
     void drawGoblin(Goblin*);
     void drawBrothers();
-    void drawBrother(Brother*);
+    void drawBrother(Brother*, const int&);
     void drawSquire();
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
@@ -174,8 +181,6 @@ class C_Engine : public I_Engine {
     void generateCampsiteLevel();
     void spawnNewPlayer();
     void spawnPlayerIntoLevel();
-    void travelToWoods();
-    void travelToCampsite();
 
 public:
     C_Engine();

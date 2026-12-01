@@ -7,7 +7,7 @@
 
 struct Button {
 	ButtonFunction function;
-	ButtonAlignmentType alignmentType{ButtonAlignmentType::List};
+	ButtonAlignmentType alignmentType{ButtonAlignmentType::VerticalList};
 	sf::RectangleShape rectangle;
 	sf::Color* rectangleColor;
 	sf::Color* highlightedRectangleColor;

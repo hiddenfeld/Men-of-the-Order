@@ -187,6 +187,7 @@
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="I_Equipment.hpp" />
     <ClInclude Include="Menu.hpp" />
+    <ClInclude Include="MenuAlignmentType.hpp" />
     <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />

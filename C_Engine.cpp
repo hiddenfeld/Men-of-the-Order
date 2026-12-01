@@ -84,7 +84,7 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
 I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) {
     int shortestDistance{99999};
     I_Unit* closestTarget{NULL};
-    if (currentLocation == TravelLocation::Campsite)
+    if (currentLocation == TravelLocation::Campsite) {
         for (unsigned int i{0}; i < brothers.size(); i++)
             if (   brothers.at(i) != NULL
                 && brothers.at(i)->hp > 0) {
@@ -94,7 +94,7 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
                     closestTarget = brothers.at(i);
                 }
             }
-    else
+    } else
         for (unsigned int i{0}; i < party.size(); i++)
             if (   party.at(i) != NULL
                 && party.at(i)->hp > 0) {
@@ -185,11 +185,46 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(equipMenu);
 
     Menu positionMenu{};
-    positionMenu.rectangle.setSize({600.0f, 730.0f});
+    positionMenu.alignmentType = MenuAlignmentType::Top;
+    positionMenu.rectangle.setSize({1650.0f, 430.0f});
     positionMenu.rectangle.setFillColor(sf::Color::Black);
 	positionMenu.headline.setFont(arialFont);
     positionMenu.headline.setCharacterSize(30);
     positionMenu.headline.setFillColor(sf::Color::Blue);
+    Button* front1Button{new Button(ButtonFunction::ChoosePositionFront1, {0.0f, 0.0f}, "Front 1", arialFont)};
+    front1Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front1Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front1Button);
+    Button* front2Button{new Button(ButtonFunction::ChoosePositionFront2, {0.0f, 0.0f}, "Front 2", arialFont)};
+    front2Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front2Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front2Button);
+    Button* front3Button{new Button(ButtonFunction::ChoosePositionFront3, {0.0f, 0.0f}, "Front 3", arialFont)};
+    front3Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front3Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front3Button);
+    Button* front4Button{new Button(ButtonFunction::ChoosePositionFront4, {0.0f, 0.0f}, "Front 4", arialFont)};
+    front4Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front4Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front4Button);
+    Button* noPosButton{new Button(ButtonFunction::ChooseNoPosition, {0.0f, 0.0f}, "- None -", arialFont)};
+    noPosButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    noPosButton->rectangle.setSize({140.0f, 70.0f});
+    noPosButton->textColor = &Atlas::closeButtonTextColor;
+    noPosButton->highlightedTextColor = &Atlas::highlightedCloseButtonTextColor;
+    positionMenu.buttons.push_back(noPosButton);
+    Button* back1Button{new Button(ButtonFunction::ChoosePositionBack1, {0.0f, 0.0f}, "Back 1", arialFont)};
+    back1Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back1Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back1Button);
+    Button* back2Button{new Button(ButtonFunction::ChoosePositionBack2, {0.0f, 0.0f}, "Back 2", arialFont)};
+    back2Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back2Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back2Button);
+    Button* back3Button{new Button(ButtonFunction::ChoosePositionBack3, {0.0f, 0.0f}, "Back 3", arialFont)};
+    back3Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back3Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back3Button);
     positionMenu.buttons.push_back(createNewCloseButton());
 	positionMenu.linesTempText.setFont(arialFont);
 	positionMenu.linesTempText.setCharacterSize(26);

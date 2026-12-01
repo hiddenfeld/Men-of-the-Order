@@ -58,8 +58,11 @@ void Button::drawHighlighted(sf::RenderWindow* _window) {
 };
 
 void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor) {
-	if (alignmentType == ButtonAlignmentType::List) {
+	if (alignmentType == ButtonAlignmentType::VerticalList) {
 		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 100.0f * (float)_rowFactor});
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
+	} else if (alignmentType == ButtonAlignmentType::HorizontalList) {
+		rectangle.setPosition({_rectangle->getPosition().x + 50.0f + (float)Atlas::distanceBetweenPositions * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
 		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
 	} else if (alignmentType == ButtonAlignmentType::LowerLeftCorner) {
 		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});

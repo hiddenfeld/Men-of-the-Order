@@ -3,13 +3,13 @@
 
 void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	countDownCooldownsAndTimewindows(_elapsedSeconds);
-	frontBrotherPosition1 = playerPosition + (playerFacingRight ? 680 : -680);
-	frontBrotherPosition2 = playerPosition + (playerFacingRight ? 510 : -510);
-	frontBrotherPosition3 = playerPosition + (playerFacingRight ? 340 : -340);
-	frontBrotherPosition4 = playerPosition + (playerFacingRight ? 170 : -170);
-	backBrotherPosition1  = playerPosition + (playerFacingRight ? -170 : 170);
-	backBrotherPosition2  = playerPosition + (playerFacingRight ? -340 : 340);
-	backBrotherPosition3  = playerPosition + (playerFacingRight ? -510 : 510);
+	frontBrotherPosition1 = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ?  4 : -4);
+	frontBrotherPosition2 = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ?  3 : -3);
+	frontBrotherPosition3 = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ?  2 : -2);
+	frontBrotherPosition4 = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ?  1 : -1);
+	backBrotherPosition1  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -1 :  1);
+	backBrotherPosition2  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -2 :  2);
+	backBrotherPosition3  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -3 :  3);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
 	updateParty(_elapsedSeconds);
