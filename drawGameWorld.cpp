@@ -105,14 +105,17 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
 void C_Engine::drawBrothers() {
     if (currentLocation == TravelLocation::Campsite)
         for (unsigned int i{0}; i < brothers.size(); i++)
-            drawBrother(brothers.at(i));
+            drawBrother(brothers.at(i), i);
     else {
-        drawBrother(harvester);
-        drawBrother(protector);
+        for (unsigned int i{0}; i < party.size(); i++) {
+            drawBrother(party.at(i), i);
+        }
     }
 };
 
-void C_Engine::drawBrother(Brother* _brother) {
+void C_Engine::drawBrother(Brother* _brother, const int& _index) {
+    if (_brother == NULL)
+        return;
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->currentRole)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int yOffset{0};
@@ -123,11 +126,18 @@ void C_Engine::drawBrother(Brother* _brother) {
         brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     else
         brotherSprite.setTextureRect({                                       0, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
-    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f);
-    brotherSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 1.25f)),
-                            (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
-                            (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
-                                        255});
+    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f + (_brother->inParty ? 0.0f : 400.0f));
+    
+    if (   (   brotherMenu.open
+            && _brother == brotherMenu.brother)
+        || (   altModeActive
+            && _brother == brotherUnderMouse))
+        brotherSprite.setColor({(sf::Uint8)195, (sf::Uint8)255, (sf::Uint8)195, (sf::Uint8)255});
+    else
+        brotherSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 1.25f)),
+                                (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
+                                (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
+                                            255});
     window.draw(brotherSprite);
     if (_brother->mainHandWeaponOrTool != NULL) {
         bool spriteFound{false};
@@ -151,10 +161,10 @@ void C_Engine::drawBrother(Brother* _brother) {
         if (spriteFound) {
             if (_brother->facingRight) {
                 selectedSprite->setScale(-1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y);
+                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             } else {
                 selectedSprite->setScale(1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y);
+                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             }
             if (   spriteName == SpriteName::Protector
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
@@ -184,11 +194,11 @@ void C_Engine::drawBrother(Brother* _brother) {
     if (_brother->shield != NULL) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
         if (_brother->facingRight) {
-            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y);
+            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             woodenShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenShield).width, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         } else {
-            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y);
+            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             woodenShieldSprite.setTextureRect({0, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         }

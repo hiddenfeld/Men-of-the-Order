@@ -142,8 +142,8 @@ void C_Engine::resetViewsAndRenderBounds() {
     foregroundView.reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
-    travelMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
-    brotherMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
+    travelMenu.realignAccordingToView(guiView);
+    brotherMenu.realignAccordingToView(guiView);
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
@@ -213,7 +213,9 @@ void C_Engine::determineButtonUnderMouse() {
 
 void C_Engine::determineBrotherUnderMouse() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
-        if (brothers.at(i)->containsMouseAt(relativeMousePosition)) {
+        if (   brothers.at(i)->containsMouseAt(relativeMousePosition)
+            && (   brothers.at(i)->inParty
+                || currentLocation == TravelLocation::Campsite)) {
             brotherUnderMouse = brothers.at(i);
             return;
         }
@@ -260,6 +262,30 @@ void C_Engine::leftClick() {
                 if (   brotherMenu.open
                     && !gamePaused)
                     brotherMenu.subMenus.at(4).open = true;
+                break;
+            case ButtonFunction::ChooseNoPosition:
+                choosePositionForBrotherInMenu(-99);
+                break;
+            case ButtonFunction::ChoosePositionFront1:
+                choosePositionForBrotherInMenu(0);
+                break;
+            case ButtonFunction::ChoosePositionFront2:
+                choosePositionForBrotherInMenu(1);
+                break;
+            case ButtonFunction::ChoosePositionFront3:
+                choosePositionForBrotherInMenu(2);
+                break;
+            case ButtonFunction::ChoosePositionFront4:
+                choosePositionForBrotherInMenu(3);
+                break;
+            case ButtonFunction::ChoosePositionBack1:
+                choosePositionForBrotherInMenu(4);
+                break;
+            case ButtonFunction::ChoosePositionBack2:
+                choosePositionForBrotherInMenu(5);
+                break;
+            case ButtonFunction::ChoosePositionBack3:
+                choosePositionForBrotherInMenu(6);
                 break;
             default:
                 std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
@@ -310,23 +336,57 @@ void C_Engine::travelToCampsite() {
     clearLevel();
     generateCampsiteLevel();
     spawnPlayerIntoLevel();
-    protector->position = -250;
-    protector->activeOrder = OrderType::None;
-    protector->facingRight = true;
-    harvester->position = 150;
-    harvester->activeOrder = OrderType::None;
-    harvester->facingRight = false;
+    rePositionInactiveBrothersAtCampsite();
+    rePositionPartyAtCampsite();
     travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
     reviveTheFallen();
 };
 
+void C_Engine::rePositionInactiveBrothersAtCampsite() {
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        if (   brothers.at(i) != NULL
+            && !brothers.at(i)->inParty) {
+            brothers.at(i)->activeOrder = OrderType::None;
+            brothers.at(i)->position = -800 + ((int)i * 225);
+            if (brothers.at(i)->position < 0)
+                brothers.at(i)->facingRight = true;
+            else
+                brothers.at(i)->facingRight = false;
+        }
+    }
+};
+
+void C_Engine::rePositionPartyAtCampsite() {
+    for (unsigned int i{0}; i <= 3; i++) {
+        if (party.at(i) != NULL) {
+            party.at(i)->activeOrder = OrderType::None;
+            party.at(i)->position = ((-4 + (int)i) * Atlas::distanceBetweenPositions);
+            if (party.at(i)->position < 0)
+                party.at(i)->facingRight = true;
+            else
+                party.at(i)->facingRight = false;
+        }
+    }
+    for (unsigned int i{4}; i < party.size(); i++) {
+        if (party.at(i) != NULL) {
+            party.at(i)->activeOrder = OrderType::None;
+            party.at(i)->position = ((-3 + (int)i) * Atlas::distanceBetweenPositions);
+            if (party.at(i)->position < 0)
+                party.at(i)->facingRight = true;
+            else
+                party.at(i)->facingRight = false;
+        }
+    }
+};
+
 void C_Engine::reviveTheFallen() {
-    if (protector->hp == 0)
-        reviveFallenBrother(protector);
-    if (harvester->hp == 0)
-        reviveFallenBrother(harvester);
+    for (unsigned int i{0}; i < party.size(); i++) {
+        if (   party.at(i) != NULL
+            && party.at(i)->hp == 0)
+            reviveFallenBrother(party.at(i));
+    }
 };
 
 void C_Engine::reviveFallenBrother(Brother* _brother) {
@@ -335,6 +395,23 @@ void C_Engine::reviveFallenBrother(Brother* _brother) {
         playerHerbs -= revivalCost;
         notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
+};
+
+void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
+    int partyPos{ascertainPartyPosition(brotherMenu.brother)};
+    if (partyPos != -99)
+        party.at(partyPos) = NULL;
+    if (_posNum == -99) {
+        brotherMenu.brother->inParty = false;
+    } else {
+        if (party.at(_posNum) != NULL)
+            party.at(_posNum)->inParty = false;
+        party.at(_posNum) = brotherMenu.brother;
+        brotherMenu.brother->inParty = true;
+    }
+    rePositionInactiveBrothersAtCampsite();
+    rePositionPartyAtCampsite();
+    openBrotherMenu(brotherMenu.brother);
 };
 
 void C_Engine::openBrotherMenu(Brother* _brother) {
@@ -346,27 +423,65 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.brother = _brother;
     brotherMenu.headline.setString("Brother " + _brother->name);
     brotherMenu.subMenus.at(0).headline.setString("Brother " + _brother->name + " - Equipment");
-    brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Role");
-    brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Statistics");
-    brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Skills");
+    brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Position");
+    brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Role");
+    brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Statistics");
+    brotherMenu.subMenus.at(4).headline.setString("Brother " + _brother->name + " - Skills");
 
-    brotherMenu.subMenus.at(2).table.clear();
-    brotherMenu.subMenus.at(2).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
-    brotherMenu.subMenus.at(2).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
-    brotherMenu.subMenus.at(2).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
-    brotherMenu.subMenus.at(2).table.push_back({"Swing speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingSpeed) + "s"});
-    brotherMenu.subMenus.at(2).table.push_back({"Swing recovery speed"  , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingRecoverySpeed) + "s"});
-    brotherMenu.subMenus.at(2).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
-    brotherMenu.subMenus.at(2).table.push_back({"Chance to hit"         , std::to_string(_brother->getSkillLevel(SkillName::Hitting))});
-    brotherMenu.subMenus.at(2).table.push_back({"Chance to block"       , std::to_string(_brother->getSkillLevel(SkillName::Blocking))});
-    brotherMenu.subMenus.at(2).table.push_back({"Movement speed"        , std::to_string(_brother->movementSpeed)});
-    brotherMenu.subMenus.at(2).table.push_back({"Block speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->blockSpeed) + "s"});
-    brotherMenu.subMenus.at(2).table.push_back({"Harvest speed"         , formatToStringWithoutTralingZeroesOrDecimals(_brother->harvestSpeed) + "s"});
+    int partyPosition{ascertainPartyPosition(_brother)};
+    brotherMenu.subMenus.at(1).table.clear();
+    brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
 
     brotherMenu.subMenus.at(3).table.clear();
+    brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
+    brotherMenu.subMenus.at(3).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
+    brotherMenu.subMenus.at(3).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
+    brotherMenu.subMenus.at(3).table.push_back({"Swing speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingSpeed) + "s"});
+    brotherMenu.subMenus.at(3).table.push_back({"Swing recovery speed"  , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingRecoverySpeed) + "s"});
+    brotherMenu.subMenus.at(3).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
+    brotherMenu.subMenus.at(3).table.push_back({"Chance to hit"         , std::to_string(_brother->getSkillLevel(SkillName::Hitting))});
+    brotherMenu.subMenus.at(3).table.push_back({"Chance to block"       , std::to_string(_brother->getSkillLevel(SkillName::Blocking))});
+    brotherMenu.subMenus.at(3).table.push_back({"Movement speed"        , std::to_string(_brother->movementSpeed)});
+    brotherMenu.subMenus.at(3).table.push_back({"Block speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->blockSpeed) + "s"});
+    brotherMenu.subMenus.at(3).table.push_back({"Harvest speed"         , formatToStringWithoutTralingZeroesOrDecimals(_brother->harvestSpeed) + "s"});
+
+    brotherMenu.subMenus.at(4).table.clear();
     for (std::map<SkillName, int>::iterator it{_brother->skills.begin()}; it != _brother->skills.end(); it++) {
         std::pair<SkillName, int> skill{*it};
-        brotherMenu.subMenus.at(3).table.push_back({convertSkillNameToString(skill.first), std::to_string(skill.second)});
+        brotherMenu.subMenus.at(4).table.push_back({convertSkillNameToString(skill.first), std::to_string(skill.second)});
     }
-    brotherMenu.realignAccordingToGuiViewCenter(guiView.getCenter());
+    brotherMenu.realignAccordingToView(guiView);
+};
+
+int C_Engine::ascertainPartyPosition(Brother* _brother) {
+    for (unsigned int i{0}; i < party.size(); i++) {
+        if (party.at(i) == _brother)
+            return i;
+    }
+    return -99;
+};
+
+String C_Engine::convertPartyPositionToString(const int& _position) {
+    switch (_position) {
+        case -99:
+            return "- none -";
+        case 0:
+            return "Front 1";
+        case 1:
+            return "Front 2";
+        case 2:
+            return "Front 3";
+        case 3:
+            return "Front 4";
+        case 4:
+            return "Back 1";
+        case 5:
+            return "Back 2";
+        case 6:
+            return "Back 3";
+        default:
+            std::cout << "ERROR in input.cpp -> C_Engine::convertPartyPositionToString on line #" << __LINE__ << ". Unknown partyPosition." << std::endl;
+            break;
+    }
+    return "<Unknown>";
 };

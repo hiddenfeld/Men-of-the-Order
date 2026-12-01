@@ -24,6 +24,8 @@ C_Engine::C_Engine() {
     debugModeEnabled = false;
     f2Enabled = true;
     
+    for (unsigned int i{0}; i <= 6; i++)
+        party.insert({i, NULL});
     clearLevel();
     currentLocation = TravelLocation::Woods;
     generateForestLevel();
@@ -54,14 +56,6 @@ std::vector<Goblin*>* C_Engine::getGoblins() {
     return &goblins;
 };
 
-I_Unit* C_Engine::getProtector() {
-    return protector;
-};
-
-I_Unit* C_Engine::getHarvester() {
-    return harvester;
-};
-
 std::vector<Brother*>* C_Engine::getBrothers() {
     return &brothers;
 };
@@ -85,6 +79,32 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
             break;
     };
     _interactibleDoodad->remainingHarvestAmount -= 100;
+};
+
+I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) {
+    int shortestDistance{99999};
+    I_Unit* closestTarget{NULL};
+    if (currentLocation == TravelLocation::Campsite) {
+        for (unsigned int i{0}; i < brothers.size(); i++)
+            if (   brothers.at(i) != NULL
+                && brothers.at(i)->hp > 0) {
+                int distanceToBrother{std::abs(_monster->position - brothers.at(i)->position)};
+                if (distanceToBrother < shortestDistance) {
+                    shortestDistance = distanceToBrother;
+                    closestTarget = brothers.at(i);
+                }
+            }
+    } else
+        for (unsigned int i{0}; i < party.size(); i++)
+            if (   party.at(i) != NULL
+                && party.at(i)->hp > 0) {
+                int distanceToPartyMember{std::abs(_monster->position - party.at(i)->position)};
+                if (distanceToPartyMember < shortestDistance) {
+                    shortestDistance = distanceToPartyMember;
+                    closestTarget = party.at(i);
+                }
+            }
+    return closestTarget;
 };
 
 void C_Engine::prepareSprites() {
@@ -133,24 +153,27 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.headline.setFont(arialFont);
     brotherMenu.headline.setCharacterSize(30);
     brotherMenu.headline.setFillColor(sf::Color::Blue);
-    brotherMenu.rectangle.setSize({600.0f, 710.0f});
+    brotherMenu.rectangle.setSize({600.0f, 730.0f});
     brotherMenu.rectangle.setFillColor(sf::Color::Black);
     Button* equipmentButton{new Button(ButtonFunction::OpenSubMenu1, {0.0f, 0.0f}, "Equipment...", arialFont)};
-    equipmentButton->rectangle.setSize({500.0f, 80.0f});
+    equipmentButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(equipmentButton);
-    Button* roleButton{new Button(ButtonFunction::OpenSubMenu2, {0.0f, 0.0f}, "Role...", arialFont)};
-    roleButton->rectangle.setSize({500.0f, 80.0f});
+    Button* positionButton{new Button(ButtonFunction::OpenSubMenu2, {0.0f, 0.0f}, "Position...", arialFont)};
+    positionButton->rectangle.setSize({500.0f, 70.0f});
+    brotherMenu.buttons.push_back(positionButton);
+    Button* roleButton{new Button(ButtonFunction::OpenSubMenu3, {0.0f, 0.0f}, "Role...", arialFont)};
+    roleButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(roleButton);
-    Button* statsButton{new Button(ButtonFunction::OpenSubMenu3, {0.0f, 0.0f}, "Statistics...", arialFont)};
-    statsButton->rectangle.setSize({500.0f, 80.0f});
+    Button* statsButton{new Button(ButtonFunction::OpenSubMenu4, {0.0f, 0.0f}, "Statistics...", arialFont)};
+    statsButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(statsButton);
-    Button* skillsButton{new Button(ButtonFunction::OpenSubMenu4, {0.0f, 0.0f}, "Skills...", arialFont)};
-    skillsButton->rectangle.setSize({500.0f, 80.0f});
+    Button* skillsButton{new Button(ButtonFunction::OpenSubMenu5, {0.0f, 0.0f}, "Skills...", arialFont)};
+    skillsButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(skillsButton);
     brotherMenu.buttons.push_back(createNewCloseButton());
 
     Menu equipMenu{};
-    equipMenu.rectangle.setSize({600.0f, 710.0f});
+    equipMenu.rectangle.setSize({600.0f, 730.0f});
     equipMenu.rectangle.setFillColor(sf::Color::Black);
 	equipMenu.headline.setFont(arialFont);
     equipMenu.headline.setCharacterSize(30);
@@ -161,8 +184,55 @@ void C_Engine::prepareBrotherMenu() {
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
     brotherMenu.subMenus.push_back(equipMenu);
 
+    Menu positionMenu{};
+    positionMenu.alignmentType = MenuAlignmentType::Top;
+    positionMenu.rectangle.setSize({1650.0f, 430.0f});
+    positionMenu.rectangle.setFillColor(sf::Color::Black);
+	positionMenu.headline.setFont(arialFont);
+    positionMenu.headline.setCharacterSize(30);
+    positionMenu.headline.setFillColor(sf::Color::Blue);
+    Button* front1Button{new Button(ButtonFunction::ChoosePositionFront1, {0.0f, 0.0f}, "Front 1", arialFont)};
+    front1Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front1Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front1Button);
+    Button* front2Button{new Button(ButtonFunction::ChoosePositionFront2, {0.0f, 0.0f}, "Front 2", arialFont)};
+    front2Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front2Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front2Button);
+    Button* front3Button{new Button(ButtonFunction::ChoosePositionFront3, {0.0f, 0.0f}, "Front 3", arialFont)};
+    front3Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front3Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front3Button);
+    Button* front4Button{new Button(ButtonFunction::ChoosePositionFront4, {0.0f, 0.0f}, "Front 4", arialFont)};
+    front4Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    front4Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(front4Button);
+    Button* noPosButton{new Button(ButtonFunction::ChooseNoPosition, {0.0f, 0.0f}, "- None -", arialFont)};
+    noPosButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    noPosButton->rectangle.setSize({140.0f, 70.0f});
+    noPosButton->textColor = &Atlas::closeButtonTextColor;
+    noPosButton->highlightedTextColor = &Atlas::highlightedCloseButtonTextColor;
+    positionMenu.buttons.push_back(noPosButton);
+    Button* back1Button{new Button(ButtonFunction::ChoosePositionBack1, {0.0f, 0.0f}, "Back 1", arialFont)};
+    back1Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back1Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back1Button);
+    Button* back2Button{new Button(ButtonFunction::ChoosePositionBack2, {0.0f, 0.0f}, "Back 2", arialFont)};
+    back2Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back2Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back2Button);
+    Button* back3Button{new Button(ButtonFunction::ChoosePositionBack3, {0.0f, 0.0f}, "Back 3", arialFont)};
+    back3Button->alignmentType = ButtonAlignmentType::HorizontalList;
+    back3Button->rectangle.setSize({140.0f, 70.0f});
+    positionMenu.buttons.push_back(back3Button);
+    positionMenu.buttons.push_back(createNewCloseButton());
+	positionMenu.linesTempText.setFont(arialFont);
+	positionMenu.linesTempText.setCharacterSize(26);
+	positionMenu.linesTempText.setFillColor(sf::Color::Blue);
+    brotherMenu.subMenus.push_back(positionMenu);
+
     Menu roleMenu{};
-    roleMenu.rectangle.setSize({600.0f, 710.0f});
+    roleMenu.rectangle.setSize({600.0f, 730.0f});
     roleMenu.rectangle.setFillColor(sf::Color::Black);
 	roleMenu.headline.setFont(arialFont);
     roleMenu.headline.setCharacterSize(30);
@@ -174,7 +244,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};
-    statsMenu.rectangle.setSize({600.0f, 710.0f});
+    statsMenu.rectangle.setSize({600.0f, 730.0f});
     statsMenu.rectangle.setFillColor(sf::Color::Black);
 	statsMenu.headline.setFont(arialFont);
     statsMenu.headline.setCharacterSize(30);
@@ -186,7 +256,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(statsMenu);
 
     Menu skillsMenu{};
-    skillsMenu.rectangle.setSize({600.0f, 710.0f});
+    skillsMenu.rectangle.setSize({600.0f, 730.0f});
     skillsMenu.rectangle.setFillColor(sf::Color::Black);
 	skillsMenu.headline.setFont(arialFont);
     skillsMenu.headline.setCharacterSize(30);

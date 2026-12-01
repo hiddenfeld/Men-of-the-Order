@@ -8,5 +8,13 @@ enum class ButtonFunction {
 	OpenSubMenu2,
 	OpenSubMenu3,
 	OpenSubMenu4,
-	OpenSubMenu5
+	OpenSubMenu5,
+	ChooseNoPosition,
+	ChoosePositionFront1,
+	ChoosePositionFront2,
+	ChoosePositionFront3,
+	ChoosePositionFront4,
+	ChoosePositionBack1,
+	ChoosePositionBack2,
+	ChoosePositionBack3
 };

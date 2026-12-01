@@ -66,16 +66,20 @@ class C_Engine : public I_Engine {
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
     float playerSpellOrbLaunchSpeed{1.0f};
-    int designatedProtectorPosition;
-    int designatedHarvesterPosition;
+    int frontBrotherPosition1;
+    int frontBrotherPosition2;
+    int frontBrotherPosition3;
+    int frontBrotherPosition4;
+    int backBrotherPosition1;
+    int backBrotherPosition2;
+    int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
     int playerWood{0};
     int playerHerbs{0};
 
     std::vector<Goblin*> goblins;
     std::vector<Brother*> brothers;
-    Brother* protector;
-    Brother* harvester;
+    std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
 
@@ -127,10 +131,17 @@ class C_Engine : public I_Engine {
     void determineBrotherUnderMouse();
     void openBrotherMenu(Brother*);
     void loadBrotherMenu(Brother*);
+    int ascertainPartyPosition(Brother*);
+    String convertPartyPositionToString(const int&);
     void leftClick();
     void escape();
+    void travelToWoods();
+    void travelToCampsite();
+    void rePositionInactiveBrothersAtCampsite();
+    void rePositionPartyAtCampsite();
     void reviveTheFallen();
     void reviveFallenBrother(Brother*);
+    void choosePositionForBrotherInMenu(const int&);
 
     void update(const float&);
     void updatePausedGame(const float&);
@@ -138,6 +149,7 @@ class C_Engine : public I_Engine {
     void countDownCooldownsAndTimewindows(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
+    void updateParty(const float&);
     void updateInventory();
     void deleteBrokenEquipment();
     void notifyAboutBrokenEquipment(I_Equipment*);
@@ -151,7 +163,7 @@ class C_Engine : public I_Engine {
     void drawGoblins();
     void drawGoblin(Goblin*);
     void drawBrothers();
-    void drawBrother(Brother*);
+    void drawBrother(Brother*, const int&);
     void drawSquire();
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
@@ -169,8 +181,6 @@ class C_Engine : public I_Engine {
     void generateCampsiteLevel();
     void spawnNewPlayer();
     void spawnPlayerIntoLevel();
-    void travelToWoods();
-    void travelToCampsite();
 
 public:
     C_Engine();
@@ -178,9 +188,8 @@ public:
     void start();
     void save();
     std::vector<Goblin*>* getGoblins();
-    I_Unit* getProtector();
-    I_Unit* getHarvester();
     std::vector<Brother*>* getBrothers();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
+    I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
 };

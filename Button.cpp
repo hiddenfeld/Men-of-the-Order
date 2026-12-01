@@ -9,9 +9,9 @@ Button::Button(
 	:	function(_function)
 {
 	rectangle.setPosition(_position);
-	rectangle.setSize({300.0f, 80.0f});
+	rectangle.setSize({300.0f, 70.0f});
 	text.setString(_text);
-	text.setPosition(_position.x + 15.0f, _position.y + 15.0f);
+	text.setPosition(_position.x + 15.0f, _position.y + 10.0f);
 	text.setFont(_font);
 	text.setCharacterSize(28);
 	rectangleColor = &Atlas::buttonRectangleColor;
@@ -58,12 +58,15 @@ void Button::drawHighlighted(sf::RenderWindow* _window) {
 };
 
 void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor) {
-	if (alignmentType == ButtonAlignmentType::List) {
-		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 120.0f * (float)_rowFactor});
-		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  25.0f});
+	if (alignmentType == ButtonAlignmentType::VerticalList) {
+		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 100.0f * (float)_rowFactor});
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
+	} else if (alignmentType == ButtonAlignmentType::HorizontalList) {
+		rectangle.setPosition({_rectangle->getPosition().x + 50.0f + (float)Atlas::distanceBetweenPositions * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
 	} else if (alignmentType == ButtonAlignmentType::LowerLeftCorner) {
 		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
-		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  25.0f});
+		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
 	}
 };
 

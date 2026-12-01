@@ -4,7 +4,6 @@
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
 	Fill brother menu at campsite for with properties and configurations for brother
-	Skills menu added, skills refactored to std::map
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.
