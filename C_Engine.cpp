@@ -161,7 +161,7 @@ void C_Engine::prepareBrotherMenu() {
     Button* positionButton{new Button(ButtonFunction::OpenSubMenu2, {0.0f, 0.0f}, "Position...", arialFont)};
     positionButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(positionButton);
-    Button* roleButton{new Button(ButtonFunction::OpenSubMenu3, {0.0f, 0.0f}, "Role...", arialFont)};
+    Button* roleButton{new Button(ButtonFunction::OpenSubMenu3, {0.0f, 0.0f}, "Roles...", arialFont)};
     roleButton->rectangle.setSize({500.0f, 70.0f});
     brotherMenu.buttons.push_back(roleButton);
     Button* statsButton{new Button(ButtonFunction::OpenSubMenu4, {0.0f, 0.0f}, "Statistics...", arialFont)};
