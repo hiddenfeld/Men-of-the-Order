@@ -1,18 +1,31 @@
 #pragma once
 #include "Menu.hpp"
 
-void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse) {
+void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
 	_window->draw(rectangle);
+	for (unsigned int i{0}; i < inventoryCards.size(); i++) {
+		inventoryCards.at(i)->draw(_window, &linesTempText, this);
+	}
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i) != NULL) {
+			if (!arrowHeads.at(i)->enabled)
+				arrowHeads.at(i)->drawDisabled(_window);	
+			else if (arrowHeads.at(i) == _arrowHeadUnderMouse)
+				arrowHeads.at(i)->drawHighlighted(_window);
+			else
+				arrowHeads.at(i)->draw(_window);
+		}
+	}
 	for (unsigned int i{0}; i < lines.size(); i++) {
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + 80.0f + lineSpacing * i);
+		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + 80.0f + lineHeight * i);
 		linesTempText.setString(lines.at(i));
 		_window->draw(linesTempText);
 	}
 	for (unsigned int i{0}; i < table.size(); i++) {
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + 80.0f + lineSpacing * i);
+		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + 80.0f + lineHeight * i);
 		linesTempText.setString(table.at(i).first);
 		_window->draw(linesTempText);
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + tableColumnSpacing, rectangle.getPosition().y + 80.0f + lineSpacing * i);
+		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + tableColumnSpacing, rectangle.getPosition().y + 80.0f + lineHeight * i);
 		linesTempText.setString(table.at(i).second);
 		_window->draw(linesTempText);
 	}
@@ -38,6 +51,10 @@ void Menu::realignAccordingToView(const sf::View& _view) {
 
 void Menu::realignAccordingToViewCenter(const sf::View& _view) {
     rectangle.setPosition(_view.getCenter().x - rectangle.getSize().x / 2.0f, _view.getCenter().y - rectangle.getSize().y / 2.0f);
+    for (unsigned int i{0}; i < inventoryCards.size(); i++)
+        inventoryCards.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
+    for (unsigned int i{0}; i < arrowHeads.size(); i++)
+        arrowHeads.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
     for (unsigned int i{0}; i < buttons.size(); i++)
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
@@ -47,11 +64,25 @@ void Menu::realignAccordingToViewCenter(const sf::View& _view) {
 
 void Menu::realignAccordingToViewTop(const sf::View& _view) {
     rectangle.setPosition(_view.getCenter().x - rectangle.getSize().x / 2.0f, 20.0f);
+    for (unsigned int i{0}; i < inventoryCards.size(); i++)
+        inventoryCards.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
+    for (unsigned int i{0}; i < arrowHeads.size(); i++)
+        arrowHeads.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
     for (unsigned int i{0}; i < buttons.size(); i++)
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
 	for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
+};
+
+void Menu::close() {
+	open = false;
+	for (unsigned int i{0}; i < subMenus.size(); i++)
+		subMenus.at(i).close();
+};
+
+float Menu::getLineHeight() {
+	return lineHeight;
 };
 
 float Menu::getLeftContentMargin() {
@@ -68,4 +99,86 @@ float Menu::getButtonRowHeight() {
 
 float Menu::getButtonColumnWidth() {
 	return buttonColumnWidth;
+};
+
+I_Menu* Menu::getOpenMenu() {
+    if (open) {
+        for (unsigned int i{0}; i < subMenus.size(); i++) {
+			I_Menu* openSubMenu{subMenus.at(i).getOpenMenu()};
+            if (openSubMenu != NULL)
+                return openSubMenu;
+		}
+        return this;
+    }
+	return NULL;
+};
+
+void Menu::scrollLeft() {
+	if (scrollFrom > 0) {
+		if (scrollUntil == scrollLimit) {
+			enableRightScrollers();
+		}
+		scrollFrom--;
+		scrollUntil--;
+		if (scrollFrom == 0) {
+			disableLeftScrollers();
+		}
+	}	
+};
+
+void Menu::scrollRight() {
+	if (scrollUntil < scrollLimit) {
+		if (scrollFrom == 0) {
+			enableLeftScrollers();
+		}
+		scrollFrom++;
+		scrollUntil++;
+		if (scrollUntil == scrollLimit) {
+			disableRightScrollers();
+		}
+	}
+};
+
+void Menu::disableLeftScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollLeft)
+			arrowHeads.at(i)->enabled = false;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollLeft)
+			buttons.at(i)->enabled = false;
+	}
+};
+
+void Menu::disableRightScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollRight)
+			arrowHeads.at(i)->enabled = false;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollRight)
+			buttons.at(i)->enabled = false;
+	}
+};
+
+void Menu::enableLeftScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollLeft)
+			arrowHeads.at(i)->enabled = true;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollLeft)
+			buttons.at(i)->enabled = true;
+	}
+};
+
+void Menu::enableRightScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollRight)
+			arrowHeads.at(i)->enabled = true;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollRight)
+			buttons.at(i)->enabled = true;
+	}
 };

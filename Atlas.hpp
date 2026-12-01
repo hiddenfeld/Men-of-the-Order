@@ -25,6 +25,11 @@ struct Atlas {
 	static sf::Color highlightedButtonTextColor;
 	static sf::Color closeButtonTextColor;
 	static sf::Color highlightedCloseButtonTextColor;
+	static sf::Color highlightedArrowHeadColor;
+	static sf::Color arrowHeadColor;
+	static sf::Color disabledArrowHeadColor;
+	static sf::Color inventoryCardRectangleFillColor;
+	static sf::Color inventoryCardRectangleOutlineColor;
 	static bool loaded;
 	static int distanceBetweenPositions;
 	static std::map<SpriteName, sf::Texture> textures;
@@ -32,6 +37,7 @@ struct Atlas {
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<ItemName, std::string> itemDescriptions;
+	static std::map<ItemName, SpriteName> itemNameSpriteNames;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 
 	static void load();

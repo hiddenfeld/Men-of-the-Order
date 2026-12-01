@@ -41,9 +41,9 @@ void C_Engine::drawGUI() {
             std::vector<std::string> lines;
             lines.push_back("Inventory");
             if (playerWood > 0)
-                lines.push_back("Wood : "  +  std::to_string(playerWood));
+                lines.push_back("Wood: "  +  std::to_string(playerWood));
             if (playerHerbs > 0)
-                lines.push_back("Herbs : " +  std::to_string(playerHerbs));
+                lines.push_back("Herbs: " +  std::to_string(playerHerbs));
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
@@ -67,13 +67,16 @@ void C_Engine::drawGUI() {
         bool openSubMenuFound{false};
         for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
             if (brotherMenu.subMenus.at(i).open) {
-                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse);
+                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
                 openSubMenuFound = true;
             }
         }
         if (!openSubMenuFound)
-            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
     }
+
+    if (inventoryMenu.open)
+        inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
 
     if (gamePaused) {
         rectangle.setPosition({0.0f, 0.0f});
@@ -106,7 +109,7 @@ void C_Engine::drawGUI() {
     }
 
     if (travelMenu.open) {
-        travelMenu.draw(&window, buttonUnderMouse);
+        travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
     }
 
     if (debugModeEnabled) {

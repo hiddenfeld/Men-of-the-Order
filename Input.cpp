@@ -28,6 +28,12 @@ void C_Engine::input() {
             tButtonDown = true;
         } else
             tButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::I)) {
+            if (!iButtonDown)
+                toggleInventoryMenu();
+            iButtonDown = true;
+        } else
+            iButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::LShift))
             leftShiftButtonDown = true;
         else
@@ -112,6 +118,7 @@ void C_Engine::input() {
         } else {
             f2Enabled = true;
         }
+        determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
         determineBrotherUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
@@ -144,6 +151,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
     travelMenu.realignAccordingToView(guiView);
     brotherMenu.realignAccordingToView(guiView);
+    inventoryMenu.realignAccordingToView(guiView);
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
@@ -179,34 +187,47 @@ void C_Engine::toggleTravelMenu() {
     }
 };
 
-void C_Engine::determineButtonUnderMouse() {
+void C_Engine::toggleInventoryMenu() {
     if (travelMenu.open) {
-        for (unsigned int i{0}; i < travelMenu.buttons.size(); i++) {
-            if (travelMenu.buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
-                buttonUnderMouse = travelMenu.buttons.at(i);
+        travelMenu.close();
+        gamePaused = false;
+        inventoryMenu.open = true;
+        refreshInventoryMenu();
+    } else if (!gamePaused) {
+        if (inventoryMenu.open)
+            inventoryMenu.close();
+        else {
+            if (brotherMenu.open) {
+                brotherMenu.close();
+            }
+            inventoryMenu.open = true;
+            refreshInventoryMenu();
+        }
+    }
+};
+
+void C_Engine::determineArrowHeadUnderMouse() {
+    if (inventoryMenu.open) {
+        for (unsigned int i{0}; i < inventoryMenu.arrowHeads.size(); i++) {
+            if (inventoryMenu.arrowHeads.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                arrowHeadUnderMouse = inventoryMenu.arrowHeads.at(i);
                 return;
             }
         }
     }
-    if (brotherMenu.open) {
-        bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++)
-            if (brotherMenu.subMenus.at(i).open) {
-                for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).buttons.size(); j++)
-                    if (   brotherMenu.subMenus.at(i).buttons.at(j) != NULL
-                        && brotherMenu.subMenus.at(i).buttons.at(j)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
-                        buttonUnderMouse = brotherMenu.subMenus.at(i).buttons.at(j);
-                        return;
-                    }
-                openSubMenuFound = true;
+    arrowHeadUnderMouse = NULL;
+};
+
+void C_Engine::determineButtonUnderMouse() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        Menu* menu{static_cast<Menu*>(openMenu)};
+        for (unsigned int i{0}; i < menu->buttons.size(); i++) {
+            if (menu->buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                buttonUnderMouse = menu->buttons.at(i);
+                return;
             }
-        if (!openSubMenuFound)
-            for (unsigned int i{0}; i < brotherMenu.buttons.size(); i++)
-                if (   brotherMenu.buttons.at(i) != NULL
-                    && brotherMenu.buttons.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
-                    buttonUnderMouse = brotherMenu.buttons.at(i);
-                    return;
-                }
+        }
     }
     buttonUnderMouse = NULL;
 };
@@ -225,94 +246,13 @@ void C_Engine::determineBrotherUnderMouse() {
 
 void C_Engine::leftClick() {
     if (   buttonUnderMouse != NULL
-        && buttonUnderMouse->enabled)
-    {
-        switch (buttonUnderMouse->function) {
-            case ButtonFunction::ChooseCampsiteForTravel:
-                travelToCampsite();
-                break;
-            case ButtonFunction::ChooseWoodsForTravel:
-                travelToWoods();
-                break;
-            case ButtonFunction::Escape:
-                if (   (   brotherMenu.open
-                       && !gamePaused)
-                    || !brotherMenu.open)
-                escape();
-                break;
-            case ButtonFunction::OpenSubMenu1:
-                if (   brotherMenu.open
-                    && !gamePaused)
-                    brotherMenu.subMenus.at(0).open = true;
-                break;
-            case ButtonFunction::OpenSubMenu2:
-                if (   brotherMenu.open
-                    && !gamePaused)
-                    brotherMenu.subMenus.at(1).open = true;
-                break;
-            case ButtonFunction::OpenSubMenu3:
-                if (   brotherMenu.open
-                    && !gamePaused)
-                    brotherMenu.subMenus.at(2).open = true;
-                break;
-            case ButtonFunction::OpenSubMenu4:
-                if (   brotherMenu.open
-                    && !gamePaused)
-                    brotherMenu.subMenus.at(3).open = true;
-                break;
-            case ButtonFunction::OpenSubMenu5:
-                if (   brotherMenu.open
-                    && !gamePaused)
-                    brotherMenu.subMenus.at(4).open = true;
-                break;
-            case ButtonFunction::ChooseNoPosition:
-                choosePositionForBrotherInMenu(-99);
-                break;
-            case ButtonFunction::ChoosePositionFront1:
-                choosePositionForBrotherInMenu(0);
-                break;
-            case ButtonFunction::ChoosePositionFront2:
-                choosePositionForBrotherInMenu(1);
-                break;
-            case ButtonFunction::ChoosePositionFront3:
-                choosePositionForBrotherInMenu(2);
-                break;
-            case ButtonFunction::ChoosePositionFront4:
-                choosePositionForBrotherInMenu(3);
-                break;
-            case ButtonFunction::ChoosePositionBack1:
-                choosePositionForBrotherInMenu(4);
-                break;
-            case ButtonFunction::ChoosePositionBack2:
-                choosePositionForBrotherInMenu(5);
-                break;
-            case ButtonFunction::ChoosePositionBack3:
-                choosePositionForBrotherInMenu(6);
-                break;
-            case ButtonFunction::ToggleRoleHerbHarvester:
-                brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
-                openBrotherMenu(brotherMenu.brother);
-                break;
-            case ButtonFunction::ToggleRoleWoodHarvester:
-                brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
-                openBrotherMenu(brotherMenu.brother);
-                break;
-            case ButtonFunction::UnequipShield:
-                if (brotherMenu.brother->shield != NULL) {
-                    divorce(brotherMenu.brother, brotherMenu.brother->shield);
-                    loadBrotherMenu(brotherMenu.brother);
-                }
-                break;
-            case ButtonFunction::UnequipWeaponOrTool:
-                if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
-                    divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
-                    loadBrotherMenu(brotherMenu.brother);
-                }
-                break;
-            default:
-                std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
-                break;
-        }
+        && buttonUnderMouse->enabled) {
+        executeButtonFunction(buttonUnderMouse->function);
+        return;
+    }
+    if (   arrowHeadUnderMouse != NULL
+        && arrowHeadUnderMouse->enabled) {
+        executeButtonFunction(arrowHeadUnderMouse->function);
         return;
     }
 
@@ -322,6 +262,105 @@ void C_Engine::leftClick() {
         && brotherUnderMouse != NULL
         && !rightMouseButtonDown) {
         openBrotherMenu(brotherUnderMouse);
+    }
+};
+
+void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
+    switch (_function) {
+        case ButtonFunction::ChooseCampsiteForTravel:
+            travelToCampsite();
+            break;
+        case ButtonFunction::ChooseWoodsForTravel:
+            travelToWoods();
+            break;
+        case ButtonFunction::Escape:
+            if (   (   brotherMenu.open
+                    && !gamePaused)
+                || !brotherMenu.open)
+            escape();
+            break;
+        case ButtonFunction::OpenSubMenu1:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(0).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu2:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(1).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu3:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(2).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu4:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(3).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu5:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(4).open = true;
+            break;
+        case ButtonFunction::ChooseNoPosition:
+            choosePositionForBrotherInMenu(-99);
+            break;
+        case ButtonFunction::ChoosePositionFront1:
+            choosePositionForBrotherInMenu(0);
+            break;
+        case ButtonFunction::ChoosePositionFront2:
+            choosePositionForBrotherInMenu(1);
+            break;
+        case ButtonFunction::ChoosePositionFront3:
+            choosePositionForBrotherInMenu(2);
+            break;
+        case ButtonFunction::ChoosePositionFront4:
+            choosePositionForBrotherInMenu(3);
+            break;
+        case ButtonFunction::ChoosePositionBack1:
+            choosePositionForBrotherInMenu(4);
+            break;
+        case ButtonFunction::ChoosePositionBack2:
+            choosePositionForBrotherInMenu(5);
+            break;
+        case ButtonFunction::ChoosePositionBack3:
+            choosePositionForBrotherInMenu(6);
+            break;
+        case ButtonFunction::EquipItem:
+            inventoryMenu.open = true;
+            refreshInventoryMenu();
+            break;
+        case ButtonFunction::ToggleRoleHerbHarvester:
+            brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleWoodHarvester:
+            brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ScrollLeft:
+            scrollLeft();
+            break;
+        case ButtonFunction::ScrollRight:
+            scrollRight();
+            break;
+        case ButtonFunction::UnequipShield:
+            if (brotherMenu.brother->shield != NULL) {
+                divorce(brotherMenu.brother, brotherMenu.brother->shield);
+                loadBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::UnequipWeaponOrTool:
+            if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
+                divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
+                loadBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        default:
+            std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
+            break;
     }
 };
 
@@ -335,14 +374,9 @@ void C_Engine::escape() {
         gamePaused = false;
         return;
     }
-    for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
-        if (brotherMenu.subMenus.at(i).open) {
-            brotherMenu.subMenus.at(i).open = false;
-            return;
-        }
-    }
-    if (brotherMenu.open)
-        brotherMenu.open = false;
+    I_Menu* menu{determineDominantMenu()};
+    if (menu != NULL)
+        menu->close();
 };
 
 void C_Engine::travelToWoods() {
@@ -505,6 +539,28 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.realignAccordingToView(guiView);
 };
 
+void C_Engine::refreshInventoryMenu() {
+    unsigned int j{0};
+    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4 && i < inventory.size(); i++, j++) {
+        refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
+    };
+};
+
+void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equipment* _equipment) {
+    _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
+    _card->lines.clear();
+    _card->lines.push_back(convertItemNameToString(_equipment->itemName));
+    _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
+    if (_equipment->type == EquipmentType::Shield)
+        _card->lines.push_back("- Block value: " + std::to_string((static_cast<Shield*>(_equipment))->blockValue));
+    if (_equipment->type == EquipmentType::Weapon)
+        _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
+    if (_equipment->brother != NULL) {
+        _card->lines.push_back("Equipped by");
+        _card->lines.push_back("> " + _equipment->brother->name);
+    }
+};
+
 int C_Engine::ascertainPartyPosition(Brother* _brother) {
     for (unsigned int i{0}; i < party.size(); i++) {
         if (party.at(i) == _brother)
@@ -536,4 +592,32 @@ String C_Engine::convertPartyPositionToString(const int& _position) {
             break;
     }
     return "<Unknown>";
+};
+
+void C_Engine::scrollLeft() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        openMenu->scrollLeft();
+        if (openMenu == &inventoryMenu)
+            refreshInventoryMenu();
+    }
+};
+
+void C_Engine::scrollRight() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        openMenu->scrollRight();
+        if (openMenu == &inventoryMenu)
+            refreshInventoryMenu();
+    }
+};
+
+I_Menu* C_Engine::determineDominantMenu() {
+    I_Menu* openMenu{travelMenu.getOpenMenu()};
+    if (openMenu != NULL)
+        return openMenu;
+    openMenu = inventoryMenu.getOpenMenu();
+    if (openMenu != NULL)
+        return openMenu;
+    return brotherMenu.getOpenMenu();
 };

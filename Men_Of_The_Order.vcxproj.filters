@@ -174,6 +174,18 @@
     <ClCompile Include="Hatchet.cpp">
       <Filter>Source Files\Items</Filter>
     </ClCompile>
+    <ClCompile Include="ArrowHead.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="FormatStringUtility.cpp">
+      <Filter>Source Files\Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="Notification.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="InventoryCard.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -268,6 +280,39 @@
     </ClInclude>
     <ClInclude Include="ButtonAlignmentType.hpp">
       <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryMenu.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="I_Menu.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="SkillName.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Notification.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuAlignmentType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemName.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="ArrowHead.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="ArrowHeadAlignmentType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="ArrowHeadVariant.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="ScrollMode.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="InventoryCard.hpp">
+      <Filter>Header Files\guiElements</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -3,5 +3,5 @@
 #include "Brother.hpp"
 
 struct BrotherMenu : public Menu {
-	Brother* brother;
+	Brother* brother{NULL};
 };

@@ -11,6 +11,11 @@ sf::Color Atlas::warningNotificationTextFillColor   { 255, 255, 100, 255};
 sf::Color Atlas::unpleasentNotificationTextFillColor{ 255, 125, 125, 255};
 sf::Color Atlas::closeButtonTextColor				{ 255, 105, 105, 255};
 sf::Color Atlas::highlightedCloseButtonTextColor	{ 255, 175, 175, 255};
+sf::Color Atlas::highlightedArrowHeadColor			{ 200, 200, 255, 255};
+sf::Color Atlas::arrowHeadColor						{ 100, 100, 205, 255};
+sf::Color Atlas::disabledArrowHeadColor				{  75,  75,  75, 255};
+sf::Color Atlas::inventoryCardRectangleFillColor	{   0,   0,   0, 255};
+sf::Color Atlas::inventoryCardRectangleOutlineColor	{ 125, 125, 125, 255};
 
 bool Atlas::loaded{false};
 int Atlas::distanceBetweenPositions{175};
@@ -19,6 +24,7 @@ std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachme
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
 std::map<ItemName, std::string> Atlas::itemDescriptions;
+std::map<ItemName, SpriteName> Atlas::itemNameSpriteNames;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 
 void Atlas::load() {
@@ -27,6 +33,7 @@ void Atlas::load() {
 	}
 	loaded = true;
 
+	textures.insert({SpriteName::ArrowHead			, newTexture("spritesheets/arrow head.png"			)});
 	textures.insert({SpriteName::Bush				, newTexture("spritesheets/bush.png"				)});
 	textures.insert({SpriteName::CampsiteBackground	, newTexture("spritesheets/campsite.jpg"			)});
 	textures.insert({SpriteName::Cursor				, newTexture("spritesheets/cursor.png"				)});
@@ -42,6 +49,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::WoodenSickle		, newTexture("spritesheets/wooden sickle.png"		)});
 	textures.insert({SpriteName::WoodenSword		, newTexture("spritesheets/wooden sword.png"		)});
 
+	spriteBounds.insert({SpriteName::ArrowHead		   , {0, 0,   86,  127}});
 	spriteBounds.insert({SpriteName::Bush			   , {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground, {0, 0, 3010, 1694}});
 	spriteBounds.insert({SpriteName::Cursor			   , {0, 0,   26,   26}});
@@ -61,6 +69,11 @@ void Atlas::load() {
 	itemDescriptions.insert({ItemName::WoodenShield      , "Enables blocking of enemy attacks"});
 	itemDescriptions.insert({ItemName::WoodenSickle      , "Enables efficient herb harvesting"});
 	itemDescriptions.insert({ItemName::WoodenSword       , "Boosts melee attack damage"       });
+
+	itemNameSpriteNames.insert({ItemName::WoodenHatchet	 , SpriteName::WoodenHatchet});
+	itemNameSpriteNames.insert({ItemName::WoodenShield   , SpriteName::WoodenShield});
+	itemNameSpriteNames.insert({ItemName::WoodenSickle   , SpriteName::WoodenSickle});
+	itemNameSpriteNames.insert({ItemName::WoodenSword    , SpriteName::WoodenSword});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None			}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol			}, {25, 155}});
