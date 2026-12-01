@@ -126,7 +126,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     else
         brotherSprite.setTextureRect({                                       0, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
-    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f + (_brother->active ? 0.0f : 400.0f));
+    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f + (_brother->inParty ? 0.0f : 400.0f));
     
     if (   (   brotherMenu.open
             && _brother == brotherMenu.brother)
@@ -161,10 +161,10 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         if (spriteFound) {
             if (_brother->facingRight) {
                 selectedSprite->setScale(-1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->active ? 0.0f : 400.0f));
+                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             } else {
                 selectedSprite->setScale(1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->active ? 0.0f : 400.0f));
+                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             }
             if (   spriteName == SpriteName::Protector
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
@@ -194,11 +194,11 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (_brother->shield != NULL) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
         if (_brother->facingRight) {
-            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->active ? 0.0f : 400.0f));
+            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             woodenShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenShield).width, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         } else {
-            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->active ? 0.0f : 400.0f));
+            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
             woodenShieldSprite.setTextureRect({0, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         }

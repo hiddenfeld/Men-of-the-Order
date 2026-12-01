@@ -214,7 +214,7 @@ void C_Engine::determineButtonUnderMouse() {
 void C_Engine::determineBrotherUnderMouse() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (   brothers.at(i)->containsMouseAt(relativeMousePosition)
-            && (   brothers.at(i)->active
+            && (   brothers.at(i)->inParty
                 || currentLocation == TravelLocation::Campsite)) {
             brotherUnderMouse = brothers.at(i);
             return;
@@ -347,7 +347,7 @@ void C_Engine::travelToCampsite() {
 void C_Engine::rePositionInactiveBrothersAtCampsite() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (   brothers.at(i) != NULL
-            && !brothers.at(i)->active) {
+            && !brothers.at(i)->inParty) {
             brothers.at(i)->activeOrder = OrderType::None;
             brothers.at(i)->position = -800 + ((int)i * 225);
             if (brothers.at(i)->position < 0)
@@ -402,12 +402,12 @@ void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
     if (partyPos != -99)
         party.at(partyPos) = NULL;
     if (_posNum == -99) {
-        brotherMenu.brother->active = false;
+        brotherMenu.brother->inParty = false;
     } else {
         if (party.at(_posNum) != NULL)
-            party.at(_posNum)->active = false;
+            party.at(_posNum)->inParty = false;
         party.at(_posNum) = brotherMenu.brother;
-        brotherMenu.brother->active = true;
+        brotherMenu.brother->inParty = true;
     }
     rePositionInactiveBrothersAtCampsite();
     rePositionPartyAtCampsite();

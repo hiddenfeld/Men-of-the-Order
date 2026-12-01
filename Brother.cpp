@@ -315,7 +315,7 @@ int Brother::getTotalAttackDamage() {
 };
 
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
-	return calculateDistance({(float)position, 450.0f + (active ? 0.0f : 400.0f)}, _mousePosition) < 145.0f;
+	return calculateDistance({(float)position, 450.0f + (inParty ? 0.0f : 400.0f)}, _mousePosition) < 145.0f;
 };
 
 void Brother::improveSkill(const SkillName& _skillName, const int& _level) {

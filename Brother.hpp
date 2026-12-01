@@ -17,7 +17,7 @@
 struct Goblin;
 
 struct Brother : public I_Unit {
-	bool active{true};
+	bool inParty{true};
 	std::string name;
 	float blockCooldown;
 	float blockSpeed;
