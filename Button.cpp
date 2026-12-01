@@ -14,8 +14,10 @@ Button::Button(
 	text.setPosition(_position.x + 15.0f, _position.y + 10.0f);
 	text.setFont(_font);
 	text.setCharacterSize(28);
+	disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
 	rectangleColor = &Atlas::buttonRectangleColor;
 	highlightedRectangleColor = &Atlas::highlightedButtonRectangleColor;
+	disabledTextColor = &Atlas::disabledButtonTextColor;
 	textColor = &Atlas::buttonTextColor;
 	highlightedTextColor = &Atlas::highlightedButtonTextColor;
 };
@@ -25,13 +27,17 @@ Button::Button(
 	const sf::Vector2f& _position,
 	std::string _text,
 	const sf::Font& _font,
+	sf::Color* _disabledButtonColor,
 	sf::Color* _buttonColor,
 	sf::Color* _highlightedButtonColor,
+	sf::Color* _disabledTextColor,
 	sf::Color* _textColor,
 	sf::Color* _highlightedTextColor)
 	:	function(_function),
+		disabledRectangleColor(_disabledButtonColor),
 		rectangleColor(_buttonColor),
 		highlightedRectangleColor(_highlightedButtonColor),
+		disabledTextColor(_disabledTextColor),
 		textColor(_textColor),
 		highlightedTextColor(_highlightedTextColor)
 {
@@ -41,6 +47,13 @@ Button::Button(
 	text.setPosition(_position.x + 15.0f, _position.y + 15.0f);
 	text.setFont(_font);
 	text.setCharacterSize(28);
+};
+
+void Button::drawDisabled(sf::RenderWindow* _window) {
+	rectangle.setFillColor(*disabledRectangleColor);
+	_window->draw(rectangle);
+	text.setFillColor(*disabledTextColor);
+	_window->draw(text);
 };
 
 void Button::draw(sf::RenderWindow* _window) {
@@ -63,7 +76,7 @@ void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, con
 	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
 		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::HorizontalList)
-		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + (float)Atlas::distanceBetweenPositions * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getButtonColumnWidth() * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
 	else if (alignmentType == ButtonAlignmentType::LowerLeftCorner)
 		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
 	text.setPosition({rectangle.getPosition().x +  leftTextMargin,

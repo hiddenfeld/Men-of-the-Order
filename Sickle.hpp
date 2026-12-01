@@ -2,5 +2,5 @@
 #include "I_Tool.hpp"
 
 struct Sickle : public I_Tool {
-	Sickle(const int&);
+	Sickle(const ItemName&, const int&);
 };

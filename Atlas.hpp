@@ -2,6 +2,7 @@
 #include <map>
 #include "SFML/Audio.hpp"
 #include "SFML/Graphics.hpp"
+#include "ItemName.hpp"
 #include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
 #include "ResourceType.hpp"
@@ -16,8 +17,10 @@ struct Atlas {
 	static sf::Color pleasentNotificationTextFillColor;
 	static sf::Color warningNotificationTextFillColor;
 	static sf::Color unpleasentNotificationTextFillColor;
+	static sf::Color disabledButtonRectangleColor;
 	static sf::Color buttonRectangleColor;
 	static sf::Color highlightedButtonRectangleColor;
+	static sf::Color disabledButtonTextColor;
 	static sf::Color buttonTextColor;
 	static sf::Color highlightedButtonTextColor;
 	static sf::Color closeButtonTextColor;
@@ -28,6 +31,7 @@ struct Atlas {
 	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
+	static std::map<ItemName, std::string> itemDescriptions;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 
 	static void load();

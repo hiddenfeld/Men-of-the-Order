@@ -173,15 +173,24 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.buttons.push_back(createNewCloseButton());
 
     Menu equipMenu{};
-    equipMenu.rectangle.setSize({600.0f, 730.0f});
+    equipMenu.rectangle.setSize({1000.0f, 830.0f});
     equipMenu.rectangle.setFillColor(sf::Color::Black);
 	equipMenu.headline.setFont(arialFont);
     equipMenu.headline.setCharacterSize(30);
     equipMenu.headline.setFillColor(sf::Color::Blue);
+    Button* unequipMainHandButton{new Button(ButtonFunction::UnequipWeaponOrTool, {0.0f, 0.0f}, "Unequip Main hand", arialFont)};
+    unequipMainHandButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    unequipMainHandButton->rectangle.setSize({300.0f, 70.0f});
+    equipMenu.buttons.push_back(unequipMainHandButton);
+    Button* unequipShieldButton{new Button(ButtonFunction::UnequipShield, {0.0f, 0.0f}, "Unequip Shield", arialFont)};
+    unequipShieldButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    unequipShieldButton->rectangle.setSize({300.0f, 70.0f});
+    equipMenu.buttons.push_back(unequipShieldButton);
     equipMenu.buttons.push_back(createNewCloseButton());
 	equipMenu.linesTempText.setFont(arialFont);
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
+    equipMenu.buttonColumnWidth = 400.0f;
     brotherMenu.subMenus.push_back(equipMenu);
 
     Menu positionMenu{};
@@ -230,6 +239,7 @@ void C_Engine::prepareBrotherMenu() {
 	positionMenu.linesTempText.setFont(arialFont);
 	positionMenu.linesTempText.setCharacterSize(26);
 	positionMenu.linesTempText.setFillColor(sf::Color::Blue);
+    positionMenu.buttonColumnWidth = Atlas::distanceBetweenPositions;
     brotherMenu.subMenus.push_back(positionMenu);
 
     Menu roleMenu{};

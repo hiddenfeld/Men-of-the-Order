@@ -224,7 +224,9 @@ void C_Engine::determineBrotherUnderMouse() {
 };
 
 void C_Engine::leftClick() {
-    if (buttonUnderMouse != NULL) {
+    if (   buttonUnderMouse != NULL
+        && buttonUnderMouse->enabled)
+    {
         switch (buttonUnderMouse->function) {
             case ButtonFunction::ChooseCampsiteForTravel:
                 travelToCampsite();
@@ -294,6 +296,18 @@ void C_Engine::leftClick() {
             case ButtonFunction::ToggleRoleWoodHarvester:
                 brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
                 openBrotherMenu(brotherMenu.brother);
+                break;
+            case ButtonFunction::UnequipShield:
+                if (brotherMenu.brother->shield != NULL) {
+                    divorce(brotherMenu.brother, brotherMenu.brother->shield);
+                    loadBrotherMenu(brotherMenu.brother);
+                }
+                break;
+            case ButtonFunction::UnequipWeaponOrTool:
+                if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
+                    divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
+                    loadBrotherMenu(brotherMenu.brother);
+                }
                 break;
             default:
                 std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
@@ -435,6 +449,32 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Role");
     brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Statistics");
     brotherMenu.subMenus.at(4).headline.setString("Brother " + _brother->name + " - Skills");
+
+    brotherMenu.subMenus.at(0).table.clear();
+    brotherMenu.subMenus.at(0).table.push_back({"Main hand - - - - - - - - - - - - -", ""});
+    if (_brother->mainHandWeaponOrTool != NULL) {
+        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->mainHandWeaponOrTool->type) + " - " + convertItemNameToString(_brother->mainHandWeaponOrTool->itemName), ""});
+        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->mainHandWeaponOrTool->itemName), ""});
+        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->mainHandWeaponOrTool->durability)});
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon)
+            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->damage)});
+        brotherMenu.subMenus.at(0).buttons.at(0)->enabled = true;
+    } else {
+        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
+        brotherMenu.subMenus.at(0).buttons.at(0)->enabled = false;
+    }
+    brotherMenu.subMenus.at(0).table.push_back({"", ""});
+    brotherMenu.subMenus.at(0).table.push_back({"Shield hand - - - - - - - - - - - - -", ""});
+    if (_brother->shield != NULL) {
+        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->shield->type) + " - " + convertItemNameToString(_brother->shield->itemName), ""});
+        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->shield->itemName), ""});
+        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->shield->durability)});
+        brotherMenu.subMenus.at(0).table.push_back({"- Block value", std::to_string(_brother->shield->blockValue)});
+        brotherMenu.subMenus.at(0).buttons.at(1)->enabled = true;
+    } else {
+        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
+        brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
+    }
 
     int partyPosition{ascertainPartyPosition(_brother)};
     brotherMenu.subMenus.at(1).table.clear();

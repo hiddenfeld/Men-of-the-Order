@@ -1,8 +1,9 @@
 #pragma once
 #include "I_Equipment.hpp"
 
-I_Equipment::I_Equipment(const EquipmentType& _type, const int& _durability)
-	:	type(_type),
+I_Equipment::I_Equipment(const ItemName& _itemName, const EquipmentType& _type, const int& _durability)
+	:	itemName(_itemName),
+		type(_type),
 		durability(_durability)
 {
 

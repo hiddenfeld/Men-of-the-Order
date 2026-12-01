@@ -2,6 +2,8 @@
 
 sf::Color Atlas::buttonRectangleColor				{  50,  50,  50, 255};
 sf::Color Atlas::buttonTextColor					{ 100, 100, 205, 255};
+sf::Color Atlas::disabledButtonRectangleColor		{  25,  25,  25, 255};
+sf::Color Atlas::disabledButtonTextColor			{  75,  75, 155, 255};
 sf::Color Atlas::highlightedButtonRectangleColor	{  70,  70,  70, 255};
 sf::Color Atlas::highlightedButtonTextColor			{ 200, 200, 255, 255};
 sf::Color Atlas::pleasentNotificationTextFillColor  { 100, 255, 100, 255};
@@ -16,6 +18,7 @@ std::map<SpriteName, sf::Texture> Atlas::textures;
 std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachmentCoordinates;
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
+std::map<ItemName, std::string> Atlas::itemDescriptions;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 
 void Atlas::load() {
@@ -53,6 +56,11 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenShield      , {0, 0,   93,  121}});
 	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
+
+	itemDescriptions.insert({ItemName::WoodenHatchet	 , "Enables efficient wood harvesting"});
+	itemDescriptions.insert({ItemName::WoodenShield      , "Enables blocking of enemy attacks"});
+	itemDescriptions.insert({ItemName::WoodenSickle      , "Enables efficient herb harvesting"});
+	itemDescriptions.insert({ItemName::WoodenSword       , "Boosts melee attack damage"       });
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None			}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol			}, {25, 155}});

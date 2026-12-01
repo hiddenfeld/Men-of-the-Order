@@ -184,6 +184,7 @@
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
     <ClInclude Include="EquipmentType.hpp" />
+    <ClInclude Include="ItemName.hpp" />
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="I_Equipment.hpp" />
     <ClInclude Include="I_Menu.hpp" />

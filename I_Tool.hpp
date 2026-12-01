@@ -5,5 +5,5 @@
 struct I_Tool : public I_Equipment {
 	ToolType toolType;
 
-	I_Tool(const ToolType&, const int&);
+	I_Tool(const ItemName&, const ToolType&, const int&);
 };
