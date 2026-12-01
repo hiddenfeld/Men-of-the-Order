@@ -18,5 +18,7 @@ enum class ButtonFunction {
 	ChoosePositionBack2,
 	ChoosePositionBack3,
 	ToggleRoleHerbHarvester,
-	ToggleRoleWoodHarvester
+	ToggleRoleWoodHarvester,
+	UnequipShield,
+	UnequipWeaponOrTool
 };

@@ -5,6 +5,7 @@
 #include "BrotherRole.hpp"
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
+#include "ItemName.hpp"
 #include "ResourceType.hpp"
 #include "SkillName.hpp"
 #include "ToolType.hpp"
@@ -92,6 +93,23 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 			return "Toughness";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertSkillNameToString on line #" << __LINE__ << ". Unknown SkillName." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertItemNameToString(const ItemName& _in) {
+	switch (_in) {
+		case ItemName::WoodenHatchet:
+			return "Wooden hatchet";
+		case ItemName::WoodenShield:
+			return "Wooden shield";
+		case ItemName::WoodenSickle:
+			return "Wooden sickle";
+		case ItemName::WoodenSword:
+			return "Wooden sword";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertItemNameToString on line #" << __LINE__ << ". Unknown ItemName." << std::endl;
 			break;
 	}
 	return "<NULL>";

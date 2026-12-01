@@ -1,14 +1,16 @@
 #pragma once
 #include "EquipmentType.hpp"
+#include "ItemName.hpp"
 
 struct Brother;
 
 struct I_Equipment {
+	ItemName itemName;
 	EquipmentType type;
 	int durability;
 	Brother* brother{nullptr};
 
-	I_Equipment(const EquipmentType&, const int&);
+	I_Equipment(const ItemName&, const EquipmentType&, const int&);
 
 	void decreaseDurability();
 	void decreaseDurability(const int&);

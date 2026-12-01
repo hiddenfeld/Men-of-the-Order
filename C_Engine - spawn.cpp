@@ -3,17 +3,17 @@
 void C_Engine::spawnNewPlayer() {
     playerFacingRight = false;
     playerPosition = 0;
-    Shield* shield1{new Shield(32, 1)};
+    Shield* shield1{new Shield(ItemName::WoodenShield, 32, 1)};
     inventory.push_back(shield1);
-    Shield* shield2{new Shield(28, 1)};
+    Shield* shield2{new Shield(ItemName::WoodenShield, 28, 1)};
     inventory.push_back(shield2);
-    Shield* shield3{new Shield(25, 1)};
+    Shield* shield3{new Shield(ItemName::WoodenShield, 25, 1)};
     inventory.push_back(shield3);
-    Sword* sword{new Sword(20, 1)};
+    Sword* sword{new Sword(ItemName::WoodenSword, 20, 1)};
     inventory.push_back(sword);
-    Hatchet* hatchet{new Hatchet(10)};
+    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
     inventory.push_back(hatchet);
-    Sickle* sickle{new Sickle(10)};
+    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
     inventory.push_back(sickle);
     Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 40);

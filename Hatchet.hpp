@@ -2,5 +2,5 @@
 #include "I_Tool.hpp"
 
 struct Hatchet : public I_Tool {
-	Hatchet(const int&);
+	Hatchet(const ItemName&, const int&);
 };

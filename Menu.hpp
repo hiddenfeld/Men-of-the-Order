@@ -20,6 +20,7 @@ struct Menu : public I_Menu {
 	float rightContentMargin{50.0f};
 	float tableColumnSpacing{300.0f};
 	float buttonRowHeight{100.0f};
+	float buttonColumnWidth{100.0f};
 
 	void draw(sf::RenderWindow*, Button*);
 	void realignAccordingToView(const sf::View&);
@@ -29,4 +30,5 @@ struct Menu : public I_Menu {
 	float getLeftContentMargin();
 	float getRightContentMargin();
 	float getButtonRowHeight();
+	float getButtonColumnWidth();
 };

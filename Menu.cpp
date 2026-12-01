@@ -18,7 +18,9 @@ void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse) {
 	}
 	for (unsigned int i{0}; i < buttons.size(); i++) {
 		if (buttons.at(i) != NULL) {
-			if (buttons.at(i) == _buttonUnderMouse)
+			if (!buttons.at(i)->enabled)
+				buttons.at(i)->drawDisabled(_window);	
+			else if (buttons.at(i) == _buttonUnderMouse)
 				buttons.at(i)->drawHighlighted(_window);
 			else
 				buttons.at(i)->draw(_window);
@@ -62,4 +64,8 @@ float Menu::getRightContentMargin() {
 
 float Menu::getButtonRowHeight() {
 	return buttonRowHeight;
+};
+
+float Menu::getButtonColumnWidth() {
+	return buttonColumnWidth;
 };

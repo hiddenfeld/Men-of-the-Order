@@ -4,5 +4,5 @@
 struct Sword : public I_Equipment {
 	int damage;
 
-	Sword(const int&, const int&);
+	Sword(const ItemName&, const int&, const int&);
 };
