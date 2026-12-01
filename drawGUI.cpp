@@ -150,17 +150,14 @@ void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
 void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     std::vector<std::string> lines;
     lines.push_back("Brother " + _brother->name);
-    lines.push_back("- Role: " + convertBrotherRoleToString(_brother->currentRole));
     lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
     lines.push_back("- Damage: " + std::to_string(_brother->getTotalAttackDamage()));
     lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
     if (_brother->shield != NULL)
         lines.push_back("- Chance to block: " + std::to_string(_brother->getSkillLevel(SkillName::Blocking)) + "%");
-    if (   _brother->currentRole == BrotherRole::Harvester 
-        && _brother->getSkillLevel(SkillName::HarvestWood) > 0)
+    if (_brother->roles.at(BrotherRole::WoodHarvester))
         lines.push_back("- Harvest wood: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestWood)));
-    if (   _brother->currentRole == BrotherRole::Harvester
-        && _brother->getSkillLevel(SkillName::HarvestHerbs) > 0)
+    if (_brother->roles.at(BrotherRole::HerbHarvester))
         lines.push_back("- Harvest herbs: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestHerbs)));
     if (_brother->getSkillLevel(SkillName::Toughness) > 0)
         lines.push_back("- Toughness: " + std::to_string(_brother->getSkillLevel(SkillName::Toughness)));

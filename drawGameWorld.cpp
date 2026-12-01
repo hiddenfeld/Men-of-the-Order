@@ -116,7 +116,7 @@ void C_Engine::drawBrothers() {
 void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (_brother == NULL)
         return;
-    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->currentRole)};
+    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int yOffset{0};
     if (   _brother->activeOrder == OrderType::Swing

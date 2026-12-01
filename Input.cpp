@@ -287,6 +287,14 @@ void C_Engine::leftClick() {
             case ButtonFunction::ChoosePositionBack3:
                 choosePositionForBrotherInMenu(6);
                 break;
+            case ButtonFunction::ToggleRoleHerbHarvester:
+                brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
+                openBrotherMenu(brotherMenu.brother);
+                break;
+            case ButtonFunction::ToggleRoleWoodHarvester:
+                brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
+                openBrotherMenu(brotherMenu.brother);
+                break;
             default:
                 std::cout << "ERROR in C_Engine::leftClick on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
                 break;
@@ -431,6 +439,10 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     int partyPosition{ascertainPartyPosition(_brother)};
     brotherMenu.subMenus.at(1).table.clear();
     brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
+
+    brotherMenu.subMenus.at(2).table.clear();
+    brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester) ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester) ? "Yes" : "No"});
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});

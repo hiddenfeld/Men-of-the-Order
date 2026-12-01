@@ -238,10 +238,24 @@ void C_Engine::prepareBrotherMenu() {
 	roleMenu.headline.setFont(arialFont);
     roleMenu.headline.setCharacterSize(30);
     roleMenu.headline.setFillColor(sf::Color::Blue);
+    const sf::Vector2f toggleButtonSize{140.0f, 40.0f};
+    Button* toggleHerbHarvButton{new Button(ButtonFunction::ToggleRoleHerbHarvester, {0.0f, 0.0f}, "Toggle", arialFont)};
+    toggleHerbHarvButton->alignmentType = ButtonAlignmentType::VerticalListUpperRightBound;
+    toggleHerbHarvButton->rectangle.setSize(toggleButtonSize);
+    toggleHerbHarvButton->upperTextMargin = 2.0f;
+    roleMenu.buttons.push_back(toggleHerbHarvButton);
+    Button* toggleWoodHarvButton{new Button(ButtonFunction::ToggleRoleWoodHarvester, {0.0f, 0.0f}, "Toggle", arialFont)};
+    toggleWoodHarvButton->alignmentType = ButtonAlignmentType::VerticalListUpperRightBound;
+    toggleWoodHarvButton->rectangle.setSize(toggleButtonSize);
+    toggleWoodHarvButton->upperTextMargin = 2.0f;
+    roleMenu.buttons.push_back(toggleWoodHarvButton);
     roleMenu.buttons.push_back(createNewCloseButton());
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
 	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
+    roleMenu.lineSpacing = 60.0f;
+    roleMenu.buttonRowHeight = 60.0f;
+    roleMenu.tableColumnSpacing = 270.0f;
     brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};

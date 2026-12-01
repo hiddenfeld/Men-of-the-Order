@@ -5,9 +5,11 @@
 
 inline SpriteName determineSpriteNameByBrotherRole(const BrotherRole& _role) {
 	switch (_role) {
-		case BrotherRole::Protector:
+		case BrotherRole::None:
 			return SpriteName::Protector;
-		case BrotherRole::Harvester:
+		case BrotherRole::WoodHarvester:
+			return SpriteName::Harvester;
+		case BrotherRole::HerbHarvester:
 			return SpriteName::Harvester;
 		default:
 			std::cout << "ERROR in determineSpriteNameByBrotherRole.cpp::determineSpriteNameByBrotherRole on line #"

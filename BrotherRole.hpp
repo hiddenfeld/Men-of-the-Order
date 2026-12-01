@@ -1,6 +1,7 @@
 #pragma once
 
 enum class BrotherRole {
-	Protector,
-	Harvester
+	None,
+	WoodHarvester,
+	HerbHarvester
 };

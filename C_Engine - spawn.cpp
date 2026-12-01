@@ -15,7 +15,7 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(hatchet);
     Sickle* sickle{new Sickle(10)};
     inventory.push_back(sickle);
-    Brother* hugo = new Brother(this, "Hugo", BrotherRole::Protector, 0, 250, false, 8, 8, OrderType::ProtectFront, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 40);
     hugo->improveSkill(SkillName::HarvestHerbs, 10);
     hugo->improveSkill(SkillName::HarvestWood, 10);
@@ -24,10 +24,12 @@ void C_Engine::spawnNewPlayer() {
     marry(hugo, shield1);
     party.at(1) = hugo;
     brothers.push_back(hugo);
-    Brother* dante = new Brother(this, "Dante", BrotherRole::Harvester, 0, 300, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* dante = new Brother(this, "Dante", 0, 375, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     dante->improveSkill(SkillName::Blocking, 5);
     dante->improveSkill(SkillName::HarvestHerbs, 18);
     dante->improveSkill(SkillName::HarvestWood, 18);
+    dante->roles.at(BrotherRole::HerbHarvester) = true;
+    dante->roles.at(BrotherRole::WoodHarvester) = true;
     marry(dante, hatchet);
     marry(dante, shield2);
     party.at(5) = dante;
@@ -37,15 +39,7 @@ void C_Engine::spawnNewPlayer() {
 void C_Engine::spawnPlayerIntoLevel() {
     playerFacingRight = false;
     playerPosition = 0;
-    for (unsigned int i{0}; i <= 3; i++) {
-        if (party.at(i) != NULL) {
-            party.at(i)->activeOrder = OrderType::ProtectFront;
-            party.at(i)->attackTarget = NULL;
-            party.at(i)->harvestTarget = NULL;
-            party.at(i)->position = 0;
-        }
-    }
-    for (unsigned int i{4}; i < party.size(); i++) {
+    for (unsigned int i{0}; i < party.size(); i++) {
         if (party.at(i) != NULL) {
             party.at(i)->activeOrder = OrderType::Follow;
             party.at(i)->attackTarget = NULL;

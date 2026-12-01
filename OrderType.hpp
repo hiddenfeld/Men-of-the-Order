@@ -6,6 +6,5 @@ enum class OrderType {
 	Follow,
 	Harvest,
 	Patrol,
-	ProtectFront,
 	Swing
 };

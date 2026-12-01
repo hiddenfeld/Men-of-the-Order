@@ -37,10 +37,12 @@ inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 
 inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 	switch (_br) {
-		case BrotherRole::Protector:
-			return "Protector";
-		case BrotherRole::Harvester:
-			return "Harvester";
+		case BrotherRole::None:
+			return "None";
+		case BrotherRole::HerbHarvester:
+			return "Herbs harvester";
+		case BrotherRole::WoodHarvester:
+			return "Wood harvester";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBrotherRoleToString on line #" << __LINE__ << ". Unknown BrotherRole." << std::endl;
 			break;

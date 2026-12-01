@@ -1,5 +1,6 @@
 #pragma once
 #include "SFML/Graphics.hpp"
+#include "I_Menu.hpp"
 #include "Atlas.hpp"
 #include "ButtonAlignmentType.hpp"
 #include "ButtonFunction.hpp"
@@ -7,19 +8,21 @@
 
 struct Button {
 	ButtonFunction function;
-	ButtonAlignmentType alignmentType{ButtonAlignmentType::VerticalList};
+	ButtonAlignmentType alignmentType{ButtonAlignmentType::VerticalListUpperLeftBound};
 	sf::RectangleShape rectangle;
 	sf::Color* rectangleColor;
 	sf::Color* highlightedRectangleColor;
 	sf::Text text;
 	sf::Color* textColor;
 	sf::Color* highlightedTextColor;
+	float leftTextMargin{25.0f};
+	float upperTextMargin{17.0f};
 
 	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&);
 	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&, sf::Color*, sf::Color*, sf::Color*, sf::Color*);
 
 	void draw(sf::RenderWindow*);
 	void drawHighlighted(sf::RenderWindow*);
-	void realignAccordingToMenuRectangle(sf::RectangleShape*, const unsigned int&);
+	void realignAccordingToMenuRectangle(sf::RectangleShape*, const unsigned int&, I_Menu* _menu);
 	bool containsMouseAt(const sf::Vector2i&);
 };
