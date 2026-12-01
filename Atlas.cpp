@@ -55,13 +55,11 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None			}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ProtectFront	}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol			}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow			}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Swing			}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge			}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None			}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ProtectFront	}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow			}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol			}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Swing			}, {98, 145}});

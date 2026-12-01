@@ -4,7 +4,6 @@
 Brother::Brother(
 	I_Engine* _engine,
 	const std::string& _name,
-	const BrotherRole& _role,
 	const int& _position,
 	const int& _movementSpeed,
 	const bool& _facingRight,
@@ -35,13 +34,14 @@ Brother::Brother(
 			_attackDamage,
 			0),
 		name(_name),
-		currentRole(_role),
 		blockSpeed(_blockSpeed),
 		harvestSpeed(_harvestSpeed)
 {
 	blockCooldown = 0.0f;
 	shield = NULL;
 	harvestCountdown = 0.0f;
+	roles.insert({BrotherRole::HerbHarvester, false});
+	roles.insert({BrotherRole::WoodHarvester, false});
 };
 
 
@@ -50,11 +50,6 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::None:
-				break;
-			case OrderType::ProtectFront:
-				if (position != _designatedPosition)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
-				checkAggro(_engine);
 				break;
 			case OrderType::Swing:
 				checkSwing(_engine, _seconds);
@@ -152,17 +147,7 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 	else
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
-		switch (currentRole) {
-			case BrotherRole::Protector:
-				activeOrder = OrderType::ProtectFront;
-				break;
-			case BrotherRole::Harvester:
-				activeOrder = OrderType::Follow;
-				break;
-			default:
-				std::cout << "ERROR in Brother::checkSwing on line #" << __LINE__ << ". Unknown brotherRole." << std::endl;
-				break;
-		}
+		activeOrder = OrderType::Follow;
 		bool swingSuccess{false};
 		if (getSkillLevel(SkillName::Hitting) >= 100)
 			swingSuccess = true;
@@ -193,7 +178,8 @@ void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosi
 		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
 		if (   std::abs(doodad->position - position) < 100
 			&& doodad->remainingHarvestAmount > 0
-			&& position == _designatedPosition) {
+			&& position == _designatedPosition
+			&& checkIfRoleForResourceIsActive(doodad)) {
 			if (doodad->position < position)
 				facingRight = false;
 			else
@@ -256,7 +242,8 @@ void Brother::getHurt(const int& _amount) {
 		bool attackBlocked{false};
 		int damage(_amount);
 		if (   shield != NULL
-			&& blockCooldown <= 0.0f) {
+			&& blockCooldown <= 0.0f
+			&& activeOrder != OrderType::Harvest) {
 			if (skills.at(SkillName::Blocking) >= 100)
 				attackBlocked = true;
 			else {
@@ -336,4 +323,21 @@ int Brother::getSkillLevel(const SkillName& _skillName) {
 		return it->second;
 	}
 	return 0;
+};
+
+bool Brother::checkIfRoleForResourceIsActive(InteractibleDoodad* _doodad) {
+	switch (_doodad->resourceType) {
+		case ResourceType::Herbs:
+			return roles.at(BrotherRole::HerbHarvester);
+		case ResourceType::Wood:
+			return roles.at(BrotherRole::WoodHarvester);
+		default:
+			std::cout << "ERROR in Brother.cpp -> Brother::checkIfRoleForResourceIsActive on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
+			break;
+	};
+	return false;
+};
+
+void Brother::toggleRole(const BrotherRole& _role) {
+	roles.at(_role) = !roles.at(_role);
 };

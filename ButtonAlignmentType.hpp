@@ -1,7 +1,8 @@
 #pragma once
 
 enum class ButtonAlignmentType {
-	VerticalList,
+	VerticalListUpperLeftBound,
+	VerticalListUpperRightBound,
 	HorizontalList,
 	LowerLeftCorner
 };

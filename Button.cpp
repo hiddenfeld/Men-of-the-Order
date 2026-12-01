@@ -57,17 +57,17 @@ void Button::drawHighlighted(sf::RenderWindow* _window) {
 	_window->draw(text);
 };
 
-void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor) {
-	if (alignmentType == ButtonAlignmentType::VerticalList) {
-		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y +  90.0f + 100.0f * (float)_rowFactor});
-		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
-	} else if (alignmentType == ButtonAlignmentType::HorizontalList) {
-		rectangle.setPosition({_rectangle->getPosition().x + 50.0f + (float)Atlas::distanceBetweenPositions * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
-		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
-	} else if (alignmentType == ButtonAlignmentType::LowerLeftCorner) {
-		rectangle.setPosition({_rectangle->getPosition().x + 50.0f, _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
-		text     .setPosition({ rectangle. getPosition().x + 25.0f,  rectangle. getPosition().y +  17.0f});
-	}
+void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
+	if (alignmentType == ButtonAlignmentType::VerticalListUpperLeftBound)
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y +  90.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
+	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
+		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
+	else if (alignmentType == ButtonAlignmentType::HorizontalList)
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + (float)Atlas::distanceBetweenPositions * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
+	else if (alignmentType == ButtonAlignmentType::LowerLeftCorner)
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
+	text.setPosition({rectangle.getPosition().x +  leftTextMargin,
+					  rectangle.getPosition().y + upperTextMargin});
 };
 
 bool Button::containsMouseAt(const sf::Vector2i& _mousePosition) {
