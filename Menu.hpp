@@ -2,8 +2,11 @@
 #include <vector>
 #include "SFML/Graphics.hpp"
 #include "I_Menu.hpp"
+#include "ArrowHead.hpp"
 #include "Button.hpp"
+#include "InventoryCard.hpp"
 #include "MenuAlignmentType.hpp"
+#include "ScrollMode.hpp"
 
 struct Menu : public I_Menu {
 	bool open{false};
@@ -15,20 +18,35 @@ struct Menu : public I_Menu {
 	std::vector<std::pair<std::string, std::string>> table;
 	sf::Text linesTempText;
 	std::vector<Menu> subMenus;
-	float lineSpacing{40.0f};
+	std::vector<ArrowHead*> arrowHeads;
+	std::vector<InventoryCard*> inventoryCards;
+	unsigned int scrollFrom{0};
+	unsigned int scrollUntil{9999};
+	unsigned int scrollLimit{9999};
+	ScrollMode scrollMode{ScrollMode::Items};
+	float lineHeight{40.0f};
 	float leftContentMargin{50.0f};
 	float rightContentMargin{50.0f};
 	float tableColumnSpacing{300.0f};
 	float buttonRowHeight{100.0f};
 	float buttonColumnWidth{100.0f};
 
-	void draw(sf::RenderWindow*, Button*);
+	void draw(sf::RenderWindow*, Button*, ArrowHead*);
 	void realignAccordingToView(const sf::View&);
 	void realignAccordingToViewCenter(const sf::View&);
 	void realignAccordingToViewTop(const sf::View&);
 
+	void close();
+	float getLineHeight();
 	float getLeftContentMargin();
 	float getRightContentMargin();
 	float getButtonRowHeight();
 	float getButtonColumnWidth();
+	I_Menu* getOpenMenu();
+	void scrollLeft();
+	void scrollRight();
+	void disableLeftScrollers();
+	void disableRightScrollers();
+	void enableLeftScrollers();
+	void enableRightScrollers();
 };

@@ -15,6 +15,7 @@
 #include <sys/stat.h>
 #include <memory>
 #include "I_Engine.hpp"
+#include "ArrowHead.hpp"
 #include "Atlas.hpp"
 #include "Brother.hpp"
 #include "BrotherMenu.hpp"
@@ -25,6 +26,8 @@
 #include "Goblin.hpp"
 #include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
+#include "InventoryCard.hpp"
+#include "InventoryMenu.hpp"
 #include "Notification.hpp"
 #include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
@@ -43,6 +46,7 @@ class C_Engine : public I_Engine {
     View foregroundView;
     View guiView;
 
+    Sprite arrowHeadSprite;
     Sprite brotherSprite;
     Sprite bushSprite;
     Sprite campsiteBackgroundSprite;
@@ -56,6 +60,7 @@ class C_Engine : public I_Engine {
     Sprite woodenShieldSprite;
     Sprite woodenSickleSprite;
     Sprite woodenSwordSprite;
+    Sprite inventoryCardSprite;
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
@@ -91,11 +96,13 @@ class C_Engine : public I_Engine {
     TravelLocation currentLocation;
     Menu travelMenu;
     BrotherMenu brotherMenu;
+    InventoryMenu inventoryMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
     bool aButtonPressed{false};
     bool dButtonPressed{false};
+    bool iButtonDown{false};
     bool tButtonDown{false};
     bool pauseButtonDown{false};
     bool escapeKeyDown{false};
@@ -108,6 +115,7 @@ class C_Engine : public I_Engine {
     bool f2Enabled;
     bool altModeActive;
     bool gamePaused{false};
+    ArrowHead* arrowHeadUnderMouse{NULL};
     Button* buttonUnderMouse{NULL};
     Brother* brotherUnderMouse{NULL};
 
@@ -116,6 +124,7 @@ class C_Engine : public I_Engine {
     void prepareSprites();
     void prepareTravelMenu();
     void prepareBrotherMenu();
+    void prepareInventoryMenu();
     Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
@@ -127,13 +136,18 @@ class C_Engine : public I_Engine {
     void inputTriggersSpellOrbShot();
     void togglePaused();
     void toggleTravelMenu();
+    void toggleInventoryMenu();
+    void determineArrowHeadUnderMouse();
     void determineButtonUnderMouse();
     void determineBrotherUnderMouse();
     void openBrotherMenu(Brother*);
     void loadBrotherMenu(Brother*);
+    void refreshInventoryMenu();
+    void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
     int ascertainPartyPosition(Brother*);
     String convertPartyPositionToString(const int&);
     void leftClick();
+    void executeButtonFunction(const ButtonFunction&);
     void escape();
     void travelToWoods();
     void travelToCampsite();
@@ -142,6 +156,9 @@ class C_Engine : public I_Engine {
     void reviveTheFallen();
     void reviveFallenBrother(Brother*);
     void choosePositionForBrotherInMenu(const int&);
+    void scrollLeft();
+    void scrollRight();
+    I_Menu* determineDominantMenu();
 
     void update(const float&);
     void updatePausedGame(const float&);

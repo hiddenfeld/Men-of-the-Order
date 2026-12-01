@@ -133,6 +133,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArrowHead.cpp" />
     <ClCompile Include="Atlas.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
     <ClCompile Include="Hatchet.cpp" />
@@ -149,6 +150,7 @@
     <ClCompile Include="Goblin.cpp" />
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
+    <ClCompile Include="InventoryCard.cpp" />
     <ClCompile Include="I_Equipment.cpp" />
     <ClCompile Include="I_Tool.cpp" />
     <ClCompile Include="I_Unit.cpp" />
@@ -170,6 +172,9 @@
     <ClCompile Include="VectorMathUtility.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ArrowHead.hpp" />
+    <ClInclude Include="ArrowHeadAlignmentType.hpp" />
+    <ClInclude Include="ArrowHeadVariant.hpp" />
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
@@ -184,6 +189,8 @@
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
     <ClInclude Include="EquipmentType.hpp" />
+    <ClInclude Include="InventoryCard.hpp" />
+    <ClInclude Include="InventoryMenu.hpp" />
     <ClInclude Include="ItemName.hpp" />
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="I_Equipment.hpp" />
@@ -193,6 +200,7 @@
     <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="ResourceType.hpp" />
+    <ClInclude Include="ScrollMode.hpp" />
     <ClInclude Include="Shield.hpp" />
     <ClInclude Include="Sickle.hpp" />
     <ClInclude Include="SkillName.hpp" />

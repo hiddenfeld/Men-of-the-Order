@@ -1,6 +1,8 @@
 #pragma once
 
 enum class SpriteName{
+	None,
+	ArrowHead,
 	Bush,
 	CampsiteBackground,
 	Cursor,

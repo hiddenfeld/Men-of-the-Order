@@ -34,6 +34,7 @@ C_Engine::C_Engine() {
     prepareSprites();
     prepareTravelMenu();
     prepareBrotherMenu();
+    prepareInventoryMenu();
 };
 
 void C_Engine::start() {
@@ -108,6 +109,7 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
 };
 
 void C_Engine::prepareSprites() {
+    arrowHeadSprite.setTexture(Atlas::textures.at(SpriteName::ArrowHead));
     bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
     campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
@@ -186,11 +188,15 @@ void C_Engine::prepareBrotherMenu() {
     unequipShieldButton->alignmentType = ButtonAlignmentType::HorizontalList;
     unequipShieldButton->rectangle.setSize({300.0f, 70.0f});
     equipMenu.buttons.push_back(unequipShieldButton);
+    Button* equipButton{new Button(ButtonFunction::EquipItem, {0.0f, 0.0f}, "Equip", arialFont)};
+    equipButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    equipButton->rectangle.setSize({140.0f, 70.0f});
+    equipMenu.buttons.push_back(equipButton);
     equipMenu.buttons.push_back(createNewCloseButton());
 	equipMenu.linesTempText.setFont(arialFont);
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
-    equipMenu.buttonColumnWidth = 400.0f;
+    equipMenu.buttonColumnWidth = 360.0f;
     brotherMenu.subMenus.push_back(equipMenu);
 
     Menu positionMenu{};
@@ -239,7 +245,7 @@ void C_Engine::prepareBrotherMenu() {
 	positionMenu.linesTempText.setFont(arialFont);
 	positionMenu.linesTempText.setCharacterSize(26);
 	positionMenu.linesTempText.setFillColor(sf::Color::Blue);
-    positionMenu.buttonColumnWidth = Atlas::distanceBetweenPositions;
+    positionMenu.buttonColumnWidth = (float)Atlas::distanceBetweenPositions;
     brotherMenu.subMenus.push_back(positionMenu);
 
     Menu roleMenu{};
@@ -263,7 +269,7 @@ void C_Engine::prepareBrotherMenu() {
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
 	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
-    roleMenu.lineSpacing = 60.0f;
+    roleMenu.lineHeight = 60.0f;
     roleMenu.buttonRowHeight = 60.0f;
     roleMenu.tableColumnSpacing = 270.0f;
     brotherMenu.subMenus.push_back(roleMenu);
@@ -291,6 +297,34 @@ void C_Engine::prepareBrotherMenu() {
 	skillsMenu.linesTempText.setCharacterSize(26);
 	skillsMenu.linesTempText.setFillColor(sf::Color::Blue);
     brotherMenu.subMenus.push_back(skillsMenu);
+};
+
+void C_Engine::prepareInventoryMenu() {
+    inventoryMenu.rectangle.setSize({1400.0f, 900.0f});
+    inventoryMenu.rectangle.setFillColor(sf::Color::Black);
+    ArrowHead* arrowHeadLeft{new ArrowHead(ArrowHeadAlignmentType::LeftBound, ArrowHeadVariant::PointToTheLeft, ButtonFunction::ScrollLeft, {0.0f, 0.0f}, &arrowHeadSprite)};
+    arrowHeadLeft->enabled = false;
+    inventoryMenu.arrowHeads.push_back(arrowHeadLeft);
+    ArrowHead* arrowHeadRight{new ArrowHead(ArrowHeadAlignmentType::RightBound, ArrowHeadVariant::PointToTheRight, ButtonFunction::ScrollRight, {0.0f, 0.0f}, &arrowHeadSprite)};
+    inventoryMenu.arrowHeads.push_back(arrowHeadRight);
+    inventoryMenu.headline.setFont(arialFont);
+    inventoryMenu.headline.setCharacterSize(30);
+    inventoryMenu.headline.setFillColor(sf::Color::Blue);
+    inventoryMenu.headline.setString("Inventory");
+    inventoryMenu.scrollUntil = 3;
+    inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
+    if (inventoryMenu.scrollUntil >= inventoryMenu.scrollLimit) {
+        inventoryMenu.scrollUntil = inventoryMenu.scrollLimit;
+        arrowHeadRight->enabled = false;
+    }
+    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    inventoryMenu.linesTempText.setFont(arialFont);
+	inventoryMenu.linesTempText.setCharacterSize(26);
+	inventoryMenu.linesTempText.setFillColor(sf::Color::Blue);
+    inventoryMenu.buttons.push_back(createNewCloseButton());
 };
 
 Button* C_Engine::createNewCloseButton() {
