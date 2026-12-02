@@ -51,4 +51,5 @@ struct Menu : public I_Menu {
 	void disableRightScrollers();
 	void enableLeftScrollers();
 	void enableRightScrollers();
+	bool containsMouseAt(const sf::Vector2i&);
 };

@@ -143,6 +143,18 @@ void Menu::scrollRight() {
 	}
 };
 
+bool Menu::containsMouseAt(const sf::Vector2i& _mousePosition) {
+	if (rectangle.getPosition().x > _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().x + rectangle.getSize().x < _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().y > _mousePosition.y)
+		return false;
+	if (rectangle.getPosition().y + rectangle.getSize().y < _mousePosition.y)
+		return false;
+	return true;
+};
+
 void Menu::disableLeftScrollers() {
 	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
 		if (arrowHeads.at(i)->function == ButtonFunction::ScrollLeft)

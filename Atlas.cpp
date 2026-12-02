@@ -99,7 +99,7 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/humanHurt3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Protector, SoundReason::Hurt			}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::Hurt			}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/metalHit1.ogg");
 	localSounds.push_back(buffer);
@@ -107,7 +107,21 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/metalHit3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Protector, SoundReason::Block			}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::MetalShield	, SoundReason::Block		}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/leatherHit1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/leatherHit2.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::WoodenShield	, SoundReason::Block		}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/equipPickUp1.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Gui			, SoundReason::EquipPickUp	}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/equipPutDown1.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Gui			, SoundReason::EquipPutDown	}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/heal1.ogg");
 	localSounds.push_back(buffer);
@@ -115,23 +129,23 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/heal3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::SpellOrb , SoundReason::Heal			}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::SpellOrb		, SoundReason::Heal			}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/spellCast1.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::SpellOrb , SoundReason::Spawn			}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::SpellOrb		, SoundReason::Spawn		}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/hitDirt1.ogg");
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/hitDirt2.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::SpellOrb , SoundReason::Hurt			}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::SpellOrb		, SoundReason::Hurt			}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/wood1.ogg");
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/wood2.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Harvester, SoundReason::HarvestWood	}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::HarvestWood	}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/herbs1.ogg");
 	localSounds.push_back(buffer);
@@ -139,7 +153,7 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/herbs3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Harvester, SoundReason::HarvestHerbs	}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::HarvestHerbs	}, localSounds});
 };
 
 bool Atlas::rollChanceToSucceed(const int& _chanceToSucceed) {

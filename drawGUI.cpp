@@ -30,7 +30,8 @@ void C_Engine::drawGUI() {
         }
 
         if (   brotherUnderMouse != NULL
-            && !brotherMenu.open) {
+            && menuUnderMouse    == NULL)
+        {
             cursorSprite.setColor(sf::Color::Green);
             if (altModeActive) {
                 drawBrotherInfoWindow(brotherUnderMouse);
@@ -129,6 +130,7 @@ void C_Engine::drawGUI() {
 
     drawNotifications();
 
+    drawEquipmentAttachedToCursor();
     cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
     window.draw(cursorSprite);
 };
@@ -194,6 +196,24 @@ void C_Engine::drawInfoWindow(
         helpText.setString(_lines.at(i));
         helpText.setPosition({(float)(_pos.x + 25), (float)(_pos.y + 15 + i * 35)});
         window.draw(helpText);
+    }
+};
+
+void C_Engine::drawEquipmentAttachedToCursor() {
+    if (   inventorySlotAttachedToCursor >= 0
+        && inventorySlotAttachedToCursor < inventory.size())
+    {
+        SpriteName spriteName{Atlas::itemNameSpriteNames.at(inventory.at(inventorySlotAttachedToCursor)->itemName)};
+        equipmentSprite.setTexture(Atlas::textures.at(spriteName));
+        equipmentSprite.setTextureRect(Atlas::spriteBounds.at(spriteName));
+        equipmentSprite.setOrigin((float)equipmentSprite.getTextureRect().width  / 2.0f,
+                                  (float)equipmentSprite.getTextureRect().height / 2.0f);
+        float factorNeededToMorphItsWidth {160.0f / (float)equipmentSprite.getTextureRect().width};
+        float factorNeededToMorphItsHeight{160.0f / (float)equipmentSprite.getTextureRect().height};
+        float smallest{factorNeededToMorphItsWidth < factorNeededToMorphItsHeight ? factorNeededToMorphItsWidth : factorNeededToMorphItsHeight};
+        equipmentSprite.setScale(smallest, smallest);
+        equipmentSprite.setPosition((float)mousePosRelativeToTopLeftCornerOfWindow.x, (float)mousePosRelativeToTopLeftCornerOfWindow.y);
+        window.draw(equipmentSprite);
     }
 };
 

@@ -69,11 +69,11 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
             playerWood += _amount;
-            SoundManager::playSound({SoundOrigin::Harvester, SoundReason::HarvestWood}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestWood}, 0.0f);
             break;
         case ResourceType::Herbs:
             playerHerbs += _amount;
-            SoundManager::playSound({SoundOrigin::Harvester, SoundReason::HarvestHerbs}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestHerbs}, 0.0f);
             break;
         default:
             std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
