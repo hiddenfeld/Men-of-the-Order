@@ -76,7 +76,7 @@ void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, con
 	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
 		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::HorizontalList)
-		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getButtonColumnWidth() * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getLeftButtonMargin() + _menu->getButtonColumnWidth() * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
 	else if (alignmentType == ButtonAlignmentType::LowerLeftCorner)
 		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _rectangle->getSize().y - 130.0f});
 	text.setPosition({rectangle.getPosition().x +  leftTextMargin,

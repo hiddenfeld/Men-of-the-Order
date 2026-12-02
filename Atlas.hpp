@@ -26,6 +26,7 @@ struct Atlas {
 	static sf::Color closeButtonTextColor;
 	static sf::Color highlightedCloseButtonTextColor;
 	static sf::Color highlightedArrowHeadColor;
+	static sf::Color invisibleColor;
 	static sf::Color arrowHeadColor;
 	static sf::Color disabledArrowHeadColor;
 	static sf::Color inventoryCardRectangleFillColor;

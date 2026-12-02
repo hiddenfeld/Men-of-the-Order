@@ -85,6 +85,10 @@ float Menu::getLineHeight() {
 	return lineHeight;
 };
 
+float Menu::getLeftButtonMargin() {
+	return leftButtonMargin;
+};
+
 float Menu::getLeftContentMargin() {
 	return leftContentMargin;
 };

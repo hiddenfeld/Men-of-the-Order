@@ -328,9 +328,21 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChoosePositionBack3:
             choosePositionForBrotherInMenu(6);
             break;
-        case ButtonFunction::EquipItem:
+        case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
             inventoryMenu.open = true;
             refreshInventoryMenu();
+            break;
+        case ButtonFunction::EquipItem1:
+            executeButtonFunctionEquipItem(0);
+            break;
+        case ButtonFunction::EquipItem2:
+            executeButtonFunctionEquipItem(1);
+            break;
+        case ButtonFunction::EquipItem3:
+            executeButtonFunctionEquipItem(2);
+            break;
+        case ButtonFunction::EquipItem4:
+            executeButtonFunctionEquipItem(3);
             break;
         case ButtonFunction::ToggleRoleHerbHarvester:
             brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
@@ -364,6 +376,21 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
     }
 };
 
+void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
+    if (   brotherMenu.open
+        && brotherMenu.subMenus.at(0).open
+        && inventoryMenu.open
+        && brotherMenu.brother != NULL)
+    {
+        I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
+        if (equipment->brother != NULL)
+            divorce(equipment->brother, equipment);
+        marry(brotherMenu.brother, equipment);
+        loadBrotherMenu(brotherMenu.brother);
+        inventoryMenu.close();
+    }
+};
+
 void C_Engine::escape() {
     if (   gamePaused
         && !travelMenu.open) {
@@ -391,13 +418,24 @@ void C_Engine::travelToWoods() {
 void C_Engine::travelToCampsite() {
     clearLevel();
     generateCampsiteLevel();
+    reviveTheFallen();
     spawnPlayerIntoLevel();
+    removeIncapacitatedBrothersFromParty();
     rePositionInactiveBrothersAtCampsite();
     rePositionPartyAtCampsite();
     travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
-    reviveTheFallen();
+};
+
+void C_Engine::removeIncapacitatedBrothersFromParty() {
+    for (unsigned int i{0}; i < party.size(); i++) {
+        if (   party.at(i) != NULL
+            && party.at(i)->hp == 0) {
+            party.at(i)->inParty = false;
+            party.at(i) = NULL;
+        }
+    }
 };
 
 void C_Engine::rePositionInactiveBrothersAtCampsite() {
@@ -540,24 +578,46 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
 };
 
 void C_Engine::refreshInventoryMenu() {
+    if (inventoryMenu.scrollLimit + 1 > inventory.size()) {
+        inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
+        if (inventoryMenu.scrollUntil > inventoryMenu.scrollLimit) {
+            inventoryMenu.scrollUntil--;
+            if (inventoryMenu.scrollFrom > 0)
+                inventoryMenu.scrollFrom--;
+        }
+        if (inventoryMenu.scrollUntil == inventoryMenu.scrollLimit)
+            inventoryMenu.arrowHeads.at(1)->enabled = false;
+        if (inventoryMenu.scrollFrom == 0)
+            inventoryMenu.arrowHeads.at(0)->enabled = false;
+    }
     unsigned int j{0};
-    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4 && i < inventory.size(); i++, j++) {
-        refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
+    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4; i++, j++) {
+        if (i < inventory.size()) {
+            inventoryMenu.buttons.at(j)->enabled = true;
+            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
+        } else {
+            inventoryMenu.buttons.at(j)->enabled = false;
+            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), NULL);
+        }
     };
 };
 
 void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equipment* _equipment) {
-    _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
     _card->lines.clear();
-    _card->lines.push_back(convertItemNameToString(_equipment->itemName));
-    _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
-    if (_equipment->type == EquipmentType::Shield)
-        _card->lines.push_back("- Block value: " + std::to_string((static_cast<Shield*>(_equipment))->blockValue));
-    if (_equipment->type == EquipmentType::Weapon)
-        _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
-    if (_equipment->brother != NULL) {
-        _card->lines.push_back("Equipped by");
-        _card->lines.push_back("> " + _equipment->brother->name);
+    if (_equipment == NULL) {
+        _card->spriteName = SpriteName::None;
+    } else {
+        _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
+        _card->lines.push_back(convertItemNameToString(_equipment->itemName));
+        _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
+        if (_equipment->type == EquipmentType::Shield)
+            _card->lines.push_back("- Block value: " + std::to_string((static_cast<Shield*>(_equipment))->blockValue));
+        if (_equipment->type == EquipmentType::Weapon)
+            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
+        if (_equipment->brother != NULL) {
+            _card->lines.push_back("Equipped by");
+            _card->lines.push_back("> " + _equipment->brother->name);
+        }
     }
 };
 
