@@ -160,11 +160,13 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 		if (swingSuccess) {
 			attackTarget->getHurt(getTotalAttackDamage());
 			if (mainHandWeaponOrTool != NULL) {
-				mainHandWeaponOrTool->decreaseDurability();
-				if (mainHandWeaponOrTool->durability == 0) {
-					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
-					mainHandWeaponOrTool->brother = NULL;
-					mainHandWeaponOrTool = NULL;
+				if (mainHandWeaponOrTool->type == EquipmentType::Weapon) {
+					mainHandWeaponOrTool->decreaseDurability();
+					if (mainHandWeaponOrTool->durability == 0) {
+						engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+						mainHandWeaponOrTool->brother = NULL;
+						mainHandWeaponOrTool = NULL;
+					}
 				}
 			}
 		}
