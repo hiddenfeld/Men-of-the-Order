@@ -72,7 +72,7 @@ void Button::drawHighlighted(sf::RenderWindow* _window) {
 
 void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
 	if (alignmentType == ButtonAlignmentType::VerticalListUpperLeftBound)
-		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y +  90.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _menu->getTopButtonMargin() + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
 		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::HorizontalList)

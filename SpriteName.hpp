@@ -13,6 +13,7 @@ enum class SpriteName{
 	Protector,
 	Tree,
 	Squire,
+	WoodenHammer,
 	WoodenHatchet,
 	WoodenShield,
 	WoodenSickle,

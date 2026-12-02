@@ -1,7 +1,7 @@
 #pragma once
 
 enum class EquipmentType {
-	Weapon,
+	Shield,
 	Tool,
-	Shield
+	Weapon
 };

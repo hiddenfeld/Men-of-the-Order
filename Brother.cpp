@@ -40,6 +40,7 @@ Brother::Brother(
 	blockCooldown = 0.0f;
 	shield = NULL;
 	harvestCountdown = 0.0f;
+	roles.insert({BrotherRole::Builder, false});
 	roles.insert({BrotherRole::HerbHarvester, false});
 	roles.insert({BrotherRole::WoodHarvester, false});
 };
@@ -51,7 +52,7 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 		switch (activeOrder) {
 			case OrderType::None:
 				break;
-			case OrderType::Swing:
+			case OrderType::SwingWeapon:
 				checkSwing(_engine, _seconds);
 				break;
 			case OrderType::Follow:
@@ -128,7 +129,7 @@ void Brother::checkAggro(I_Engine* _engine) {
 			if (distanceBetweenThisAndTarget <= attackRange + goblin->attackRange) {
 				if (swingRecoveryCountdown <= 0.0f) {
 					// initiate melee attack
-					activeOrder = OrderType::Swing;
+					activeOrder = OrderType::SwingWeapon;
 					attackTarget = goblin;
 					swingCountdown = swingSpeed;
 				}

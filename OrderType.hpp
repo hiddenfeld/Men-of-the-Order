@@ -3,8 +3,10 @@
 enum class OrderType {
 	None,
 	Charge,
+	ConstructBuilding,
 	Follow,
 	Harvest,
 	Patrol,
-	Swing
+	SwingBuildingHammer,
+	SwingWeapon
 };

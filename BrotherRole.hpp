@@ -2,6 +2,7 @@
 
 enum class BrotherRole {
 	None,
-	WoodHarvester,
-	HerbHarvester
+	Builder,
+	HerbHarvester,
+	WoodHarvester
 };
