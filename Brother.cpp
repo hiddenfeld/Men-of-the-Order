@@ -254,7 +254,7 @@ void Brother::getHurt(const int& _amount) {
 			}
 			blockCooldown = blockSpeed;
 			if (attackBlocked) {
-				SoundManager::playSound({SoundOrigin::Protector, SoundReason::Block}, 50.0f);
+				SoundManager::playSound({SoundOrigin::WoodenShield, SoundReason::Block}, 50.0f);
 				damage -= shield->blockValue;
 				if (damage < 0)
 					damage = 0;
@@ -271,7 +271,7 @@ void Brother::getHurt(const int& _amount) {
 			hp = 0;
 		if (   !attackBlocked
 			&& damage > 0)
-			SoundManager::playSound({SoundOrigin::Protector, SoundReason::Hurt}, 50.0f);
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, 50.0f);
 		if (   hp     > 0
 			&& damage > 0) {
 			if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Toughness))) {

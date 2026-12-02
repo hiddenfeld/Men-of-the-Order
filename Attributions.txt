@@ -1,2 +1,1 @@
-Sounds by ZapSplat
-- Human hurt moan
+“Additional sound effects from https://www.zapsplat.com“

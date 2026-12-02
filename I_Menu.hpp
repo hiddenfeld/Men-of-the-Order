@@ -1,4 +1,5 @@
 #pragma once
+#include "SFML/Graphics.hpp"
 
 struct I_Menu {
 	virtual void close() = 0;
@@ -11,4 +12,5 @@ struct I_Menu {
 	virtual I_Menu* getOpenMenu() = 0;
 	virtual void scrollLeft() = 0;
 	virtual void scrollRight() = 0;
+	virtual bool containsMouseAt(const sf::Vector2i&) = 0;
 };

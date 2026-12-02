@@ -121,15 +121,18 @@ void C_Engine::input() {
         determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
         determineBrotherUnderMouse();
+        determineMenuUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
             if (!leftMouseButtonDown)
                 leftClick();
             leftMouseButtonDown = true;
         } else
             leftMouseButtonDown = false;
-        if (Mouse::isButtonPressed(Mouse::Right))
+        if (Mouse::isButtonPressed(Mouse::Right)) {
+            if (!rightMouseButtonDown)
+                inventorySlotAttachedToCursor = -1;
             rightMouseButtonDown = true;
-        else
+        } else
             rightMouseButtonDown = false;
         if (!gamePaused)
             if (   leftMouseButtonDown
@@ -183,6 +186,7 @@ void C_Engine::toggleTravelMenu() {
         if (!brotherMenu.open) {
             travelMenu.open = true;
             gamePaused = true;
+            inventorySlotAttachedToCursor = -1;
         }
     }
 };
@@ -193,6 +197,7 @@ void C_Engine::toggleInventoryMenu() {
         gamePaused = false;
         inventoryMenu.open = true;
         refreshInventoryMenu();
+        inventorySlotAttachedToCursor = -1;
     } else if (!gamePaused) {
         if (inventoryMenu.open)
             inventoryMenu.close();
@@ -202,6 +207,7 @@ void C_Engine::toggleInventoryMenu() {
             }
             inventoryMenu.open = true;
             refreshInventoryMenu();
+            inventorySlotAttachedToCursor = -1;
         }
     }
 };
@@ -244,6 +250,14 @@ void C_Engine::determineBrotherUnderMouse() {
     brotherUnderMouse = NULL;
 };
 
+void C_Engine::determineMenuUnderMouse() {
+    menuUnderMouse = NULL;
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL)
+        if (openMenu->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
+            menuUnderMouse = static_cast<Menu*>(openMenu);
+};
+
 void C_Engine::leftClick() {
     if (   buttonUnderMouse != NULL
         && buttonUnderMouse->enabled) {
@@ -256,9 +270,24 @@ void C_Engine::leftClick() {
         return;
     }
 
+    if (   brotherUnderMouse != NULL
+        && inventorySlotAttachedToCursor >= 0
+        && inventorySlotAttachedToCursor < inventory.size()) {
+        I_Equipment* equipment{inventory.at(inventorySlotAttachedToCursor)};
+        if (equipment->brother != brotherUnderMouse) {
+            if (equipment->brother != NULL)
+                divorce(equipment->brother, equipment);
+            marry(brotherUnderMouse, equipment);
+            SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPutDown}, 0.0f);
+        }
+        inventorySlotAttachedToCursor = -1;
+        return;
+    }
+
     if (   currentLocation == TravelLocation::Campsite
         && !gamePaused
         && !travelMenu.open
+        && menuUnderMouse == NULL
         && brotherUnderMouse != NULL
         && !rightMouseButtonDown) {
         openBrotherMenu(brotherUnderMouse);
@@ -388,6 +417,12 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         marry(brotherMenu.brother, equipment);
         loadBrotherMenu(brotherMenu.brother);
         inventoryMenu.close();
+    }
+    if (   !brotherMenu.open
+        && inventoryMenu.open) {
+        inventoryMenu.close();
+        inventorySlotAttachedToCursor = inventoryMenu.scrollFrom + _indexOffset;
+        SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
     }
 };
 
@@ -593,10 +628,17 @@ void C_Engine::refreshInventoryMenu() {
     unsigned int j{0};
     for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4; i++, j++) {
         if (i < inventory.size()) {
-            inventoryMenu.buttons.at(j)->enabled = true;
+            if (currentLocation != TravelLocation::Campsite) {
+                inventoryMenu.buttons.at(j)->enabled = false;
+                inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
+                inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::disabledButtonTextColor;
+            } else
+                inventoryMenu.buttons.at(j)->enabled = true;
             refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
         } else {
             inventoryMenu.buttons.at(j)->enabled = false;
+            inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::invisibleColor;
+            inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::invisibleColor;
             refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), NULL);
         }
     };

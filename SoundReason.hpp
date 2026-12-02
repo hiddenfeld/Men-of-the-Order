@@ -9,5 +9,7 @@ enum class SoundReason {
 	HarvestHerbs,
 	Heal,
 	Hurt,
-	Spawn
+	Spawn,
+	EquipPickUp,
+	EquipPutDown
 };
