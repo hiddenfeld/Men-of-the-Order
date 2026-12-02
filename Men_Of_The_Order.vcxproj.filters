@@ -73,6 +73,12 @@
     <Filter Include="Source Files\C_Engine - Spawn">
       <UniqueIdentifier>{a919568c-c46e-4a22-82e2-666adddb7795}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Buildings">
+      <UniqueIdentifier>{10abe0b7-72aa-4da0-af96-609caa4248fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Building">
+      <UniqueIdentifier>{52d076b7-a0a1-49da-803a-01785b8b3d04}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -185,6 +191,12 @@
     </ClCompile>
     <ClCompile Include="InventoryCard.cpp">
       <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="Building.cpp">
+      <Filter>Source Files\Building</Filter>
+    </ClCompile>
+    <ClCompile Include="Hammer.cpp">
+      <Filter>Source Files\Items</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -313,6 +325,12 @@
     </ClInclude>
     <ClInclude Include="InventoryCard.hpp">
       <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="Building.hpp">
+      <Filter>Header Files\Buildings</Filter>
+    </ClInclude>
+    <ClInclude Include="Hammer.hpp">
+      <Filter>Header Files\Items</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

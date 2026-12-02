@@ -45,6 +45,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::Protector			, newTexture("spritesheets/protector.png"			)});
 	textures.insert({SpriteName::Squire				, newTexture("spritesheets/squire.png"				)});
 	textures.insert({SpriteName::Tree				, newTexture("spritesheets/tree.png"				)});
+	textures.insert({SpriteName::WoodenHammer		, newTexture("spritesheets/wooden hammer.png"		)});
 	textures.insert({SpriteName::WoodenHatchet		, newTexture("spritesheets/wooden hatchet.png"		)});
 	textures.insert({SpriteName::WoodenShield		, newTexture("spritesheets/wooden shield.png"		)});
 	textures.insert({SpriteName::WoodenSickle		, newTexture("spritesheets/wooden sickle.png"		)});
@@ -61,32 +62,39 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::Protector         , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Squire            , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree              , {0, 0,  476,  449}});
+	spriteBounds.insert({SpriteName::WoodenHammer	   , {0, 0,   63,   87}});
 	spriteBounds.insert({SpriteName::WoodenHatchet	   , {0, 0,   39,  114}});
 	spriteBounds.insert({SpriteName::WoodenShield      , {0, 0,   93,  121}});
 	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
 
-	itemDescriptions.insert({ItemName::WoodenHatchet	 , "Enables efficient wood harvesting"});
-	itemDescriptions.insert({ItemName::WoodenShield      , "Enables blocking of enemy attacks"});
-	itemDescriptions.insert({ItemName::WoodenSickle      , "Enables efficient herb harvesting"});
-	itemDescriptions.insert({ItemName::WoodenSword       , "Boosts melee attack damage"       });
+	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building"		 });
+	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"});
+	itemDescriptions.insert({ItemName::WoodenShield     , "Enables blocking of enemy attacks"});
+	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"});
+	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"       });
 
+	itemNameSpriteNames.insert({ItemName::WoodenHammer	 , SpriteName::WoodenHammer});
 	itemNameSpriteNames.insert({ItemName::WoodenHatchet	 , SpriteName::WoodenHatchet});
 	itemNameSpriteNames.insert({ItemName::WoodenShield   , SpriteName::WoodenShield});
 	itemNameSpriteNames.insert({ItemName::WoodenSickle   , SpriteName::WoodenSickle});
 	itemNameSpriteNames.insert({ItemName::WoodenSword    , SpriteName::WoodenSword});
 
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None			}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol			}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow			}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Swing			}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge			}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None			}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow			}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol			}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Swing			}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest		}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ConstructBuilding	}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingWeapon		}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingBuildingHammer}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge				}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ConstructBuilding	}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingWeapon		}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingBuildingHammer}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge				}, {98, 145}});
 
 	shieldAttachmentCoordinates.insert({SpriteName::Protector, {-80, 140}});
 	shieldAttachmentCoordinates.insert({SpriteName::Harvester, {-80, 140}});

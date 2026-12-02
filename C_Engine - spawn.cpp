@@ -15,6 +15,8 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(hatchet);
     Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
     inventory.push_back(sickle);
+    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 20)};
+    inventory.push_back(hammer);
     Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 40);
     hugo->improveSkill(SkillName::HarvestHerbs, 10);

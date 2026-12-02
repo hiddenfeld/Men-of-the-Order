@@ -111,7 +111,7 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 			case OrderType::Charge:
 				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				break;
-			case OrderType::Swing:
+			case OrderType::SwingWeapon:
 				checkSwing(_engine, _seconds);
 				break;
 			default:
@@ -154,7 +154,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
-			activeOrder = OrderType::Swing;
+			activeOrder = OrderType::SwingWeapon;
 			swingCountdown = swingSpeed;
 		}
 	}

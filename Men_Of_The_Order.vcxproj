@@ -135,7 +135,9 @@
   <ItemGroup>
     <ClCompile Include="ArrowHead.cpp" />
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Building.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
+    <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
     <ClCompile Include="Brother.cpp" />
     <ClCompile Include="Button.cpp" />
@@ -177,7 +179,9 @@
     <ClInclude Include="ArrowHeadVariant.hpp" />
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
+    <ClInclude Include="Building.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
+    <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
     <ClInclude Include="BrotherRole.hpp" />

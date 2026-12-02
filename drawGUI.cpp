@@ -41,10 +41,12 @@ void C_Engine::drawGUI() {
         if (altModeActive) {
             std::vector<std::string> lines;
             lines.push_back("Inventory");
-            if (playerWood > 0)
-                lines.push_back("Wood: "  +  std::to_string(playerWood));
-            if (playerHerbs > 0)
-                lines.push_back("Herbs: " +  std::to_string(playerHerbs));
+            lines.push_back("Stockpile wood: "  +  std::to_string(stockpileWood));
+            lines.push_back("Stockpile herbs: " +  std::to_string(stockpileHerbs));
+            if (partyWood > 0)
+                lines.push_back("Party wood: "  +  std::to_string(partyWood));
+            if (partyHerbs > 0)
+                lines.push_back("Party herbs: " +  std::to_string(partyHerbs));
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
@@ -78,6 +80,8 @@ void C_Engine::drawGUI() {
 
     if (inventoryMenu.open)
         inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+    if (workshopMenu.open)
+        workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
 
     if (gamePaused) {
         rectangle.setPosition({0.0f, 0.0f});
@@ -166,6 +170,9 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- Harvest herbs: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestHerbs)));
     if (_brother->getSkillLevel(SkillName::Toughness) > 0)
         lines.push_back("- Toughness: " + std::to_string(_brother->getSkillLevel(SkillName::Toughness)));
+    if (   _brother->getSkillLevel(SkillName::Building) > 0
+        && _brother->roles.at(BrotherRole::Builder))
+        lines.push_back("- Building: " + std::to_string(_brother->getSkillLevel(SkillName::Building)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
             lines.push_back("Sword:");

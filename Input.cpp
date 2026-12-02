@@ -34,6 +34,12 @@ void C_Engine::input() {
             iButtonDown = true;
         } else
             iButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::W)) {
+            if (!wButtonDown)
+                toggleWorkshopMenu();
+            wButtonDown = true;
+        } else
+            wButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::LShift))
             leftShiftButtonDown = true;
         else
@@ -155,6 +161,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     travelMenu.realignAccordingToView(guiView);
     brotherMenu.realignAccordingToView(guiView);
     inventoryMenu.realignAccordingToView(guiView);
+    workshopMenu.realignAccordingToView(guiView);
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
@@ -197,7 +204,6 @@ void C_Engine::toggleInventoryMenu() {
         gamePaused = false;
         inventoryMenu.open = true;
         refreshInventoryMenu();
-        inventorySlotAttachedToCursor = -1;
     } else if (!gamePaused) {
         if (inventoryMenu.open)
             inventoryMenu.close();
@@ -212,11 +218,35 @@ void C_Engine::toggleInventoryMenu() {
     }
 };
 
+void C_Engine::toggleWorkshopMenu() {
+    if (travelMenu.open) {
+        travelMenu.close();
+        gamePaused = false;
+        workshopMenu.open = true;
+        refreshWorkshopMenu();
+    } else if (!gamePaused) {
+        if (workshopMenu.open)
+            workshopMenu.close();
+        else {
+            if (brotherMenu.open) {
+                brotherMenu.close();
+            } else if (inventoryMenu.open) {
+                inventoryMenu.close();
+            }
+            workshopMenu.open = true;
+            refreshWorkshopMenu();
+            inventorySlotAttachedToCursor = -1;
+        }
+    }
+};
+
 void C_Engine::determineArrowHeadUnderMouse() {
-    if (inventoryMenu.open) {
-        for (unsigned int i{0}; i < inventoryMenu.arrowHeads.size(); i++) {
-            if (inventoryMenu.arrowHeads.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
-                arrowHeadUnderMouse = inventoryMenu.arrowHeads.at(i);
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        Menu* menu{static_cast<Menu*>(openMenu)};
+        for (unsigned int i{0}; i < menu->arrowHeads.size(); i++) {
+            if (menu->arrowHeads.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                arrowHeadUnderMouse = menu->arrowHeads.at(i);
                 return;
             }
         }
@@ -357,6 +387,13 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChoosePositionBack3:
             choosePositionForBrotherInMenu(6);
             break;
+        case ButtonFunction::CommitResourcesToConstruction:
+            if (stockpileWood >= 100) {
+                workshop.depositedResources.at(ResourceType::Wood) += 100;
+                stockpileWood -= 100;
+                refreshWorkshopMenu();
+            }
+            break;
         case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
             inventoryMenu.open = true;
             refreshInventoryMenu();
@@ -372,6 +409,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::EquipItem4:
             executeButtonFunctionEquipItem(3);
+            break;
+        case ButtonFunction::ToggleRoleBuilder:
+            brotherMenu.brother->toggleRole(BrotherRole::Builder);
+            openBrotherMenu(brotherMenu.brother);
             break;
         case ButtonFunction::ToggleRoleHerbHarvester:
             brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
@@ -453,6 +494,7 @@ void C_Engine::travelToWoods() {
 void C_Engine::travelToCampsite() {
     clearLevel();
     generateCampsiteLevel();
+    stockpilePartyResources();
     reviveTheFallen();
     spawnPlayerIntoLevel();
     removeIncapacitatedBrothersFromParty();
@@ -461,6 +503,13 @@ void C_Engine::travelToCampsite() {
     travelMenu.open = false;
     gamePaused = false;
     currentLocation = TravelLocation::Campsite;
+};
+
+void C_Engine::stockpilePartyResources() {
+    stockpileWood += partyWood;
+    partyWood = 0;
+    stockpileHerbs += partyHerbs;
+    partyHerbs = 0;
 };
 
 void C_Engine::removeIncapacitatedBrothersFromParty() {
@@ -519,9 +568,9 @@ void C_Engine::reviveTheFallen() {
 };
 
 void C_Engine::reviveFallenBrother(Brother* _brother) {
-    if (playerHerbs >= revivalCost) {
+    if (partyHerbs >= revivalCost) {
         _brother->hp++;
-        playerHerbs -= revivalCost;
+        partyHerbs -= revivalCost;
         notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
 };
@@ -590,6 +639,7 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(2).table.clear();
     brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester) ? "Yes" : "No"});
     brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester) ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder) ? "Yes" : "No"});
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
@@ -659,6 +709,8 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
         if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
             _card->lines.push_back("- Enables efficient");
+            if (tool->toolType == ToolType::Hammer)
+                _card->lines.push_back("  building");
             if (tool->toolType == ToolType::Hatchet)
                 _card->lines.push_back("  wood harvest");
             if (tool->toolType == ToolType::Sickle)
@@ -668,6 +720,18 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
             _card->lines.push_back("Equipped by");
             _card->lines.push_back("> " + _equipment->brother->name);
         }
+    }
+};
+
+void C_Engine::refreshWorkshopMenu() {
+    workshopMenu.table.clear();
+    workshopMenu.table.push_back({"Level", std::to_string(workshop.level)});
+    workshopMenu.table.push_back({"Construction points", std::to_string(workshop.constructionPoints)});
+    workshopMenu.table.push_back({"Upgrade progress", std::to_string(workshop.progress)});
+    workshopMenu.table.push_back({"Resources required for upgrade", std::to_string(100) + " wood"});
+    for (std::map<ResourceType, int>::iterator it{workshop.depositedResources.begin()}; it != workshop.depositedResources.end();it++) {
+        if (it->second > 0)
+            workshopMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }
 };
 
@@ -729,5 +793,8 @@ I_Menu* C_Engine::determineDominantMenu() {
     openMenu = inventoryMenu.getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    return brotherMenu.getOpenMenu();
+    openMenu = brotherMenu.getOpenMenu();
+    if (openMenu != NULL)
+        return openMenu;
+    return workshopMenu.getOpenMenu();
 };

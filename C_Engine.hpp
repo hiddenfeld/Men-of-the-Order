@@ -19,11 +19,13 @@
 #include "Atlas.hpp"
 #include "Brother.hpp"
 #include "BrotherMenu.hpp"
+#include "Building.hpp"
 #include "Button.hpp"
 #include "CountDownByUtility.cpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
+#include "Hammer.hpp"
 #include "Hatchet.hpp"
 #include "InteractibleDoodad.hpp"
 #include "InventoryCard.hpp"
@@ -56,6 +58,7 @@ class C_Engine : public I_Engine {
     Sprite logSprite;
     Sprite squireSprite;
     Sprite treeSprite;
+    Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;
     Sprite woodenShieldSprite;
     Sprite woodenSickleSprite;
@@ -80,8 +83,10 @@ class C_Engine : public I_Engine {
     int backBrotherPosition2;
     int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    int playerWood{0};
-    int playerHerbs{0};
+    int partyWood{0};
+    int partyHerbs{0};
+    int stockpileWood{0};
+    int stockpileHerbs{0};
     int inventorySlotAttachedToCursor{-1};
 
     std::vector<Goblin*> goblins;
@@ -89,6 +94,7 @@ class C_Engine : public I_Engine {
     std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
+    Building workshop;
 
     Font arialFont;
     sf::Text debugText;
@@ -99,6 +105,7 @@ class C_Engine : public I_Engine {
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
+    Menu workshopMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
@@ -106,6 +113,7 @@ class C_Engine : public I_Engine {
     bool dButtonPressed{false};
     bool iButtonDown{false};
     bool tButtonDown{false};
+    bool wButtonDown{false};
     bool pauseButtonDown{false};
     bool escapeKeyDown{false};
     bool leftShiftButtonDown{false};
@@ -128,6 +136,7 @@ class C_Engine : public I_Engine {
     void prepareTravelMenu();
     void prepareBrotherMenu();
     void prepareInventoryMenu();
+    void prepareWorkshopMenu();
     Button* createNewEquipButton(const ButtonFunction&);
     Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
@@ -141,6 +150,7 @@ class C_Engine : public I_Engine {
     void togglePaused();
     void toggleTravelMenu();
     void toggleInventoryMenu();
+    void toggleWorkshopMenu();
     void determineArrowHeadUnderMouse();
     void determineButtonUnderMouse();
     void determineBrotherUnderMouse();
@@ -149,6 +159,7 @@ class C_Engine : public I_Engine {
     void loadBrotherMenu(Brother*);
     void refreshInventoryMenu();
     void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
+    void refreshWorkshopMenu();
     int ascertainPartyPosition(Brother*);
     String convertPartyPositionToString(const int&);
     void leftClick();
@@ -157,6 +168,7 @@ class C_Engine : public I_Engine {
     void escape();
     void travelToWoods();
     void travelToCampsite();
+    void stockpilePartyResources();
     void removeIncapacitatedBrothersFromParty();
     void rePositionInactiveBrothersAtCampsite();
     void rePositionPartyAtCampsite();

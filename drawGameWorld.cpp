@@ -70,7 +70,7 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         case OrderType::Charge:
             xOffset = 160;
             break;
-        case OrderType::Swing:
+        case OrderType::SwingWeapon:
             xOffset = 320;
             break;
         case OrderType::None:
@@ -119,7 +119,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int yOffset{0};
-    if (   _brother->activeOrder == OrderType::Swing
+    if (   _brother->activeOrder == OrderType::SwingWeapon
         || _brother->activeOrder == OrderType::Harvest)
         yOffset = 295;
     if (_brother->facingRight)
@@ -148,7 +148,11 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
             spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)};
-            if (tool->toolType == ToolType::Hatchet) {
+            if (tool->toolType == ToolType::Hammer) {
+                selectedSpriteName = SpriteName::WoodenHammer;
+                selectedSprite = &woodenHammerSprite;
+                spriteFound = true;
+            } else if (tool->toolType == ToolType::Hatchet) {
                 selectedSpriteName = SpriteName::WoodenHatchet;
                 selectedSprite = &woodenHatchetSprite;
                 spriteFound = true;
@@ -168,7 +172,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
             }
             if (   spriteName == SpriteName::Protector
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
-                && (   _brother->activeOrder == OrderType::Swing
+                && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-130.0f);
@@ -178,7 +182,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 selectedSprite->setRotation(0.0f);
             } else if (spriteName == SpriteName::Harvester
                 && _brother->mainHandWeaponOrTool->type == EquipmentType::Tool
-                && (   _brother->activeOrder == OrderType::Swing
+                && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::Harvest
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)

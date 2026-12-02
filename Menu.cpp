@@ -25,7 +25,7 @@ void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead*
 		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + 80.0f + lineHeight * i);
 		linesTempText.setString(table.at(i).first);
 		_window->draw(linesTempText);
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + tableColumnSpacing, rectangle.getPosition().y + 80.0f + lineHeight * i);
+		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + tableColumnWidth, rectangle.getPosition().y + 80.0f + lineHeight * i);
 		linesTempText.setString(table.at(i).second);
 		_window->draw(linesTempText);
 	}
@@ -83,6 +83,10 @@ void Menu::close() {
 
 float Menu::getLineHeight() {
 	return lineHeight;
+};
+
+float Menu::getTopButtonMargin() {
+	return topButtonMargin;
 };
 
 float Menu::getLeftButtonMargin() {

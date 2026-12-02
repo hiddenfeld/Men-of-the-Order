@@ -3,7 +3,7 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	Fill brother menu at campsite for with properties and configurations for brother
+
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
 	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.
@@ -14,7 +14,7 @@
 
 	The player can hire recruits.
 	-> Recruits are hired for gold dropped by goblins.
-	-> If all recruits die and the player has run out of gold the game is over.
+	-> If all recruits die and the player has run out of gold the game is over. 
 	-> died recruits can be revived or retrieved in rescue missions
 	-> rescue missions replace a random resource with the fallen recruit
 	-> rescue missions are chosen in the mission selection menu
@@ -124,4 +124,42 @@
 	Party setup : P-L-M-A-S-H-D
 	-> Protector, Lancer, Mage, Archer, Squire, Harvester, Donkey
 	and maybe a fairy or witch flying in the air or walking where the mage is and the mage goes between the squire and the harvester
+
+	On defeat, the chance to fail for all of a brothers skills is doubled or reduced by 20 whichever is less;
+	Defeated brothers can be looted by goblins
+	-> if a goblin loots a brother, one of his equipment items is stolen,
+	-> the goblin then runs away and disappears, the item is lost
+
+	Building:
+	- Workshop
+	- Barricade
+	- Archer tower
+	- portal stone collection
+
+	Levels are devided into forest-ish parts and clearings in between the forests.
+	On clearings, the player can put up one of the Order's battle standards, buffing him and nearby troops
+	(health regen or cheaper healing spells, movement speed, attack speed, harvesting speed, block speed all increased)
+	If a player wants to progress in the game he has to put up battle standards all throughout the level.
+	If he has put up a battle standard on every clearing, a big powerful threatening group of enemies will appear
+	-> to raid the level and destroy his standards and reconquer the zone.
+	If the player defeats this group, they drop a portal stone which can be brought back to the camp site to
+	unlock the next level.
+	By  doing this however, the player makes the enemies from that zone raid his camp every once in a while.
+	Raids are threatening events with hordes of enemies the player has already encountered in conquered zones.
+	They must be resisted with barricades, archers, mages, warriors maybe even, but they would not be able to handle the huge hordes.
+	so the player has to hide behind barricades that have no cap to their durability and can be expanded in their durability endlessly.
+	At first the player can use wood to build wooden barricades.
+	Later fiery attacking enemies are introduced that do multiple times bonus damage against wooden structures, so
+	the player has to upgrade to barricades made from higher grade materials from later levels like stone or steel.
+
+	The player has a campsite with a barricade, workshop and stockpile structures and another barricade constituting a stronghold in the back
+	If defending a raid goes awry the player retreats into the stronghold, saving his party, sacrificing portal stones and thus losing access
+	->to higher grade levels. If the portal stone was stolen however, those enemies will not attack again.
+	-> (until the player reclaimed the stone the conventional way again)
+	when goblins raid the campsite, some of them could prefer pillaging, stopping to grab loot and run away with it the first chance they get
+	-> the others could prefer fighting, only looting if there is a barricade in between them and their next attackable enemy
+
+	They player could have a donkey that picks up items during a raid.
+	If the donkey is hit, he drops resources on the floor for the goblins to steal.
+
 */

@@ -35,6 +35,7 @@ C_Engine::C_Engine() {
     prepareTravelMenu();
     prepareBrotherMenu();
     prepareInventoryMenu();
+    prepareWorkshopMenu();
 };
 
 void C_Engine::start() {
@@ -68,11 +69,11 @@ std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
 void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
-            playerWood += _amount;
+            partyWood += _amount;
             SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestWood}, 0.0f);
             break;
         case ResourceType::Herbs:
-            playerHerbs += _amount;
+            partyHerbs += _amount;
             SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestHerbs}, 0.0f);
             break;
         default:
@@ -121,6 +122,8 @@ void C_Engine::prepareSprites() {
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    woodenHammerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHammer));
+    woodenHammerSprite.setOrigin(54.0f, 73.f);
     woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
     woodenHatchetSprite.setOrigin(34.0f, 104.f);
     woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
@@ -265,13 +268,18 @@ void C_Engine::prepareBrotherMenu() {
     toggleWoodHarvButton->rectangle.setSize(toggleButtonSize);
     toggleWoodHarvButton->upperTextMargin = 2.0f;
     roleMenu.buttons.push_back(toggleWoodHarvButton);
+    Button* toggleBuilderButton{new Button(ButtonFunction::ToggleRoleBuilder, {0.0f, 0.0f}, "Toggle", arialFont)};
+    toggleBuilderButton->alignmentType = ButtonAlignmentType::VerticalListUpperRightBound;
+    toggleBuilderButton->rectangle.setSize(toggleButtonSize);
+    toggleBuilderButton->upperTextMargin = 2.0f;
+    roleMenu.buttons.push_back(toggleBuilderButton);
     roleMenu.buttons.push_back(createNewCloseButton());
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
 	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
     roleMenu.lineHeight = 60.0f;
     roleMenu.buttonRowHeight = 60.0f;
-    roleMenu.tableColumnSpacing = 270.0f;
+    roleMenu.tableColumnWidth = 270.0f;
     brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};
@@ -332,6 +340,45 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem3));
     inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem4));
     inventoryMenu.buttons.push_back(createNewCloseButton());
+};
+
+void C_Engine::prepareWorkshopMenu() {
+    workshopMenu.rectangle.setSize({1400.0f, 1000.0f});
+    workshopMenu.rectangle.setFillColor(sf::Color::Black);
+    ArrowHead* arrowHeadLeft{new ArrowHead(ArrowHeadAlignmentType::LeftBound, ArrowHeadVariant::PointToTheLeft, ButtonFunction::ScrollLeft, {0.0f, 0.0f}, &arrowHeadSprite)};
+    arrowHeadLeft->enabled = false;
+    workshopMenu.arrowHeads.push_back(arrowHeadLeft);
+    ArrowHead* arrowHeadRight{new ArrowHead(ArrowHeadAlignmentType::RightBound, ArrowHeadVariant::PointToTheRight, ButtonFunction::ScrollRight, {0.0f, 0.0f}, &arrowHeadSprite)};
+    workshopMenu.arrowHeads.push_back(arrowHeadRight);
+    workshopMenu.headline.setFont(arialFont);
+    workshopMenu.headline.setCharacterSize(30);
+    workshopMenu.headline.setFillColor(sf::Color::Blue);
+    workshopMenu.headline.setString("Workshop");
+    
+    /* TODO: Display different recipes for equipment the player can begin crafting
+    workshopMenu.scrollFrom = 0;
+    workshopMenu.scrollUntil = 3;
+    workshopMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
+    if (workshopMenu.scrollUntil >= workshopMenu.scrollLimit) {
+        workshopMenu.scrollUntil = workshopMenu.scrollLimit;
+        arrowHeadRight->enabled = false;
+    }
+    workshopMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    workshopMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    workshopMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    workshopMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    */
+    workshopMenu.linesTempText.setFont(arialFont);
+	workshopMenu.linesTempText.setCharacterSize(26);
+	workshopMenu.linesTempText.setFillColor(sf::Color::Blue);
+    workshopMenu.buttonColumnWidth = 275.0f;
+    workshopMenu.leftButtonMargin = 140.0f;
+    workshopMenu.topButtonMargin = 300.0f;
+    workshopMenu.tableColumnWidth = 440.0f;
+    Button* commitButton{new Button(ButtonFunction::CommitResourcesToConstruction, {0.0f, 0.0f}, "Commit", arialFont)};
+    commitButton->rectangle.setSize({200.0f, commitButton->rectangle.getSize().y});
+    workshopMenu.buttons.push_back(commitButton);
+    workshopMenu.buttons.push_back(createNewCloseButton());
 };
 
 Button* C_Engine::createNewEquipButton(const ButtonFunction& _func) {
