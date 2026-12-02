@@ -656,6 +656,14 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
             _card->lines.push_back("- Block value: " + std::to_string((static_cast<Shield*>(_equipment))->blockValue));
         if (_equipment->type == EquipmentType::Weapon)
             _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
+        if (_equipment->type == EquipmentType::Tool) {
+            I_Tool* tool{static_cast<I_Tool*>(_equipment)};
+            _card->lines.push_back("- Enables efficient");
+            if (tool->toolType == ToolType::Hatchet)
+                _card->lines.push_back("  wood harvest");
+            if (tool->toolType == ToolType::Sickle)
+                _card->lines.push_back("  herb harvest");
+        }
         if (_equipment->brother != NULL) {
             _card->lines.push_back("Equipped by");
             _card->lines.push_back("> " + _equipment->brother->name);
