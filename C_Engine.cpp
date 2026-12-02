@@ -188,7 +188,7 @@ void C_Engine::prepareBrotherMenu() {
     unequipShieldButton->alignmentType = ButtonAlignmentType::HorizontalList;
     unequipShieldButton->rectangle.setSize({300.0f, 70.0f});
     equipMenu.buttons.push_back(unequipShieldButton);
-    Button* equipButton{new Button(ButtonFunction::EquipItem, {0.0f, 0.0f}, "Equip", arialFont)};
+    Button* equipButton{new Button(ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu, {0.0f, 0.0f}, "Equip", arialFont)};
     equipButton->alignmentType = ButtonAlignmentType::HorizontalList;
     equipButton->rectangle.setSize({140.0f, 70.0f});
     equipMenu.buttons.push_back(equipButton);
@@ -300,7 +300,7 @@ void C_Engine::prepareBrotherMenu() {
 };
 
 void C_Engine::prepareInventoryMenu() {
-    inventoryMenu.rectangle.setSize({1400.0f, 900.0f});
+    inventoryMenu.rectangle.setSize({1400.0f, 1000.0f});
     inventoryMenu.rectangle.setFillColor(sf::Color::Black);
     ArrowHead* arrowHeadLeft{new ArrowHead(ArrowHeadAlignmentType::LeftBound, ArrowHeadVariant::PointToTheLeft, ButtonFunction::ScrollLeft, {0.0f, 0.0f}, &arrowHeadSprite)};
     arrowHeadLeft->enabled = false;
@@ -311,6 +311,7 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.headline.setCharacterSize(30);
     inventoryMenu.headline.setFillColor(sf::Color::Blue);
     inventoryMenu.headline.setString("Inventory");
+    inventoryMenu.scrollFrom = 0;
     inventoryMenu.scrollUntil = 3;
     inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
     if (inventoryMenu.scrollUntil >= inventoryMenu.scrollLimit) {
@@ -324,7 +325,22 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.linesTempText.setFont(arialFont);
 	inventoryMenu.linesTempText.setCharacterSize(26);
 	inventoryMenu.linesTempText.setFillColor(sf::Color::Blue);
+    inventoryMenu.buttonColumnWidth = 275.0f;
+    inventoryMenu.leftButtonMargin = 140.0f;
+    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem1));
+    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem2));
+    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem3));
+    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem4));
     inventoryMenu.buttons.push_back(createNewCloseButton());
+};
+
+Button* C_Engine::createNewEquipButton(const ButtonFunction& _func) {
+    Button* equipButton{new Button(_func, {0.0f, 0.0f}, "Equip", arialFont)};
+    equipButton->alignmentType = ButtonAlignmentType::HorizontalList;
+    equipButton->rectangle.setSize({140.0f, 70.0f});
+    equipButton->disabledTextColor = &Atlas::invisibleColor;
+    equipButton->disabledRectangleColor = &Atlas::invisibleColor;
+    return equipButton;
 };
 
 Button* C_Engine::createNewCloseButton() {

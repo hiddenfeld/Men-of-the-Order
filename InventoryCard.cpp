@@ -10,8 +10,8 @@ InventoryCard::InventoryCard(sf::Sprite* _sprite)
 };
 
 void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu* _menu) {
-	_window->draw(rectangle);
 	if (spriteName != SpriteName::None) {
+		_window->draw(rectangle);
 		sprite->setTexture(Atlas::textures.at(spriteName));
 		sprite->setTextureRect(Atlas::spriteBounds.at(spriteName));
 		sprite->setOrigin(sprite->getTextureRect().width / 2.0f, sprite->getTextureRect().height / 2.0f);

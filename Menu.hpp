@@ -26,6 +26,7 @@ struct Menu : public I_Menu {
 	ScrollMode scrollMode{ScrollMode::Items};
 	float lineHeight{40.0f};
 	float leftContentMargin{50.0f};
+	float leftButtonMargin{0.0f};
 	float rightContentMargin{50.0f};
 	float tableColumnSpacing{300.0f};
 	float buttonRowHeight{100.0f};
@@ -38,6 +39,7 @@ struct Menu : public I_Menu {
 
 	void close();
 	float getLineHeight();
+	float getLeftButtonMargin();
 	float getLeftContentMargin();
 	float getRightContentMargin();
 	float getButtonRowHeight();

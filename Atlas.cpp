@@ -12,6 +12,7 @@ sf::Color Atlas::unpleasentNotificationTextFillColor{ 255, 125, 125, 255};
 sf::Color Atlas::closeButtonTextColor				{ 255, 105, 105, 255};
 sf::Color Atlas::highlightedCloseButtonTextColor	{ 255, 175, 175, 255};
 sf::Color Atlas::highlightedArrowHeadColor			{ 200, 200, 255, 255};
+sf::Color Atlas::invisibleColor						{ 255, 255, 255,   0};
 sf::Color Atlas::arrowHeadColor						{ 100, 100, 205, 255};
 sf::Color Atlas::disabledArrowHeadColor				{  75,  75,  75, 255};
 sf::Color Atlas::inventoryCardRectangleFillColor	{   0,   0,   0, 255};

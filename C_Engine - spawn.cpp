@@ -9,7 +9,7 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(shield2);
     Shield* shield3{new Shield(ItemName::WoodenShield, 25, 1)};
     inventory.push_back(shield3);
-    Sword* sword{new Sword(ItemName::WoodenSword, 20, 1)};
+    Sword* sword{new Sword(ItemName::WoodenSword, 40, 1)};
     inventory.push_back(sword);
     Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
     inventory.push_back(hatchet);

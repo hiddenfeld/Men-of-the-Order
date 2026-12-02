@@ -125,6 +125,7 @@ class C_Engine : public I_Engine {
     void prepareTravelMenu();
     void prepareBrotherMenu();
     void prepareInventoryMenu();
+    Button* createNewEquipButton(const ButtonFunction&);
     Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
@@ -148,9 +149,11 @@ class C_Engine : public I_Engine {
     String convertPartyPositionToString(const int&);
     void leftClick();
     void executeButtonFunction(const ButtonFunction&);
+    void executeButtonFunctionEquipItem(const int&);
     void escape();
     void travelToWoods();
     void travelToCampsite();
+    void removeIncapacitatedBrothersFromParty();
     void rePositionInactiveBrothersAtCampsite();
     void rePositionPartyAtCampsite();
     void reviveTheFallen();
