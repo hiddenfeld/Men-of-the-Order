@@ -203,6 +203,7 @@
     <ClInclude Include="MenuAlignmentType.hpp" />
     <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
+    <ClInclude Include="RecursiveMenuCloseMode.hpp" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="ScrollMode.hpp" />
     <ClInclude Include="Shield.hpp" />

@@ -17,6 +17,7 @@ struct Menu : public I_Menu {
 	std::vector<std::string> lines;
 	std::vector<std::pair<std::string, std::string>> table;
 	sf::Text linesTempText;
+	Menu* parentMenu{NULL};
 	std::vector<Menu> subMenus;
 	std::vector<ArrowHead*> arrowHeads;
 	std::vector<InventoryCard*> inventoryCards;
@@ -54,4 +55,5 @@ struct Menu : public I_Menu {
 	void enableLeftScrollers();
 	void enableRightScrollers();
 	bool containsMouseAt(const sf::Vector2i&);
+	void recursiveClose(const RecursiveMenuCloseMode&);
 };

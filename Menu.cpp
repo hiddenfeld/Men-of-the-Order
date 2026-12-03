@@ -159,6 +159,31 @@ bool Menu::containsMouseAt(const sf::Vector2i& _mousePosition) {
 	return true;
 };
 
+void Menu::recursiveClose(const RecursiveMenuCloseMode& _mode) {
+	open = false;
+	switch (_mode) {
+		case RecursiveMenuCloseMode::None:
+			break;
+		case RecursiveMenuCloseMode::ParentMenu:
+			if (parentMenu != NULL)
+				parentMenu->recursiveClose(RecursiveMenuCloseMode::ParentMenu);
+			break;
+		case RecursiveMenuCloseMode::SubMenues:
+			for (unsigned int i{0}; i < subMenus.size(); i++)
+				subMenus.at(i).recursiveClose(RecursiveMenuCloseMode::SubMenues);
+			break;
+		case RecursiveMenuCloseMode::BothSubAndParentMenues:
+			if (parentMenu != NULL)
+				parentMenu->recursiveClose(RecursiveMenuCloseMode::ParentMenu);
+			for (unsigned int i{0}; i < subMenus.size(); i++)
+				subMenus.at(i).recursiveClose(RecursiveMenuCloseMode::SubMenues);
+			break;
+		default:
+			std::cout << "ERROR in Menu.cpp->Menu::recursiveClose on line #" << __LINE__ << ". Unknown RecursiveMenuCloseMode." << std::endl;
+			break;
+	}
+};
+
 void Menu::disableLeftScrollers() {
 	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
 		if (arrowHeads.at(i)->function == ButtonFunction::ScrollLeft)

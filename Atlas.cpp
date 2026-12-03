@@ -20,6 +20,7 @@ sf::Color Atlas::inventoryCardRectangleOutlineColor	{ 125, 125, 125, 255};
 
 bool Atlas::loaded{false};
 int Atlas::distanceBetweenPositions{175};
+int Atlas::woodNeededPerConstruction{50};
 std::map<SpriteName, sf::Texture> Atlas::textures;
 std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachmentCoordinates;
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
@@ -81,6 +82,7 @@ void Atlas::load() {
 	itemNameSpriteNames.insert({ItemName::WoodenSword    , SpriteName::WoodenSword});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ConstructBuilding	}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol				}, {25, 155}});
@@ -88,6 +90,7 @@ void Atlas::load() {
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingBuildingHammer}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge				}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Rest				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ConstructBuilding	}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol				}, {30, 145}});

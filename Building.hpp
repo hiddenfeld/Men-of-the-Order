@@ -1,12 +1,22 @@
 #pragma once
+#include <iostream>
 #include <map>
+#include <math.h>
+#include "I_Engine.hpp"
+#include "Atlas.hpp"
 #include "ResourceType.hpp"
 
 struct Building {
+	I_Engine* engine;
+	int position{0};
 	int level{0};
 	int constructionPoints{0};
+	int constructionPointsAccu{0};
+	int requiredConstructionPointsForLevelUp{100};
 	std::map<ResourceType, int> depositedResources;
 	int progress{0};
 
-	Building();
+	Building(I_Engine* _engine);
+
+	bool registerProgress(const int&);
 };

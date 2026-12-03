@@ -23,19 +23,22 @@ void C_Engine::input() {
         } else
             pauseButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::T)) {
-            if (!tButtonDown)
+            if (!tButtonDown
+                && !gamePaused)
                 toggleTravelMenu();
             tButtonDown = true;
         } else
             tButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::I)) {
-            if (!iButtonDown)
+            if (!iButtonDown
+                && !gamePaused)
                 toggleInventoryMenu();
             iButtonDown = true;
         } else
             iButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::W)) {
-            if (!wButtonDown)
+            if (!wButtonDown
+                && !gamePaused)
                 toggleWorkshopMenu();
             wButtonDown = true;
         } else
@@ -178,65 +181,44 @@ void C_Engine::inputTriggersSpellOrbShot() {
 };
 
 void C_Engine::togglePaused() {
-    if (gamePaused) {
-        if (!travelMenu.open)
-            gamePaused = false;
-    } else
-        gamePaused = true;
+    gamePaused = !gamePaused;
 };
 
 void C_Engine::toggleTravelMenu() {
     if (travelMenu.open) {
-        travelMenu.open = false;
-        gamePaused = false;
+        travelMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
     } else {
-        if (!brotherMenu.open) {
-            travelMenu.open = true;
-            gamePaused = true;
-            inventorySlotAttachedToCursor = -1;
-        }
+        I_Menu* openIMenu{determineDominantMenu()};
+        if (openIMenu != NULL)
+            openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
+        travelMenu.open = true;
+        inventorySlotAttachedToCursor = -1;
     }
 };
 
 void C_Engine::toggleInventoryMenu() {
-    if (travelMenu.open) {
-        travelMenu.close();
-        gamePaused = false;
+    if (inventoryMenu.open)
+        inventoryMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    else {
+        I_Menu* openIMenu{determineDominantMenu()};
+        if (openIMenu != NULL)
+            openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
         inventoryMenu.open = true;
         refreshInventoryMenu();
-    } else if (!gamePaused) {
-        if (inventoryMenu.open)
-            inventoryMenu.close();
-        else {
-            if (brotherMenu.open) {
-                brotherMenu.close();
-            }
-            inventoryMenu.open = true;
-            refreshInventoryMenu();
-            inventorySlotAttachedToCursor = -1;
-        }
+        inventorySlotAttachedToCursor = -1;
     }
 };
 
 void C_Engine::toggleWorkshopMenu() {
-    if (travelMenu.open) {
-        travelMenu.close();
-        gamePaused = false;
+    if (workshopMenu.open)
+        inventoryMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    else {
+        I_Menu* openIMenu{determineDominantMenu()};
+        if (openIMenu != NULL)
+            openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
         workshopMenu.open = true;
         refreshWorkshopMenu();
-    } else if (!gamePaused) {
-        if (workshopMenu.open)
-            workshopMenu.close();
-        else {
-            if (brotherMenu.open) {
-                brotherMenu.close();
-            } else if (inventoryMenu.open) {
-                inventoryMenu.close();
-            }
-            workshopMenu.open = true;
-            refreshWorkshopMenu();
-            inventorySlotAttachedToCursor = -1;
-        }
+        inventorySlotAttachedToCursor = -1;
     }
 };
 
@@ -316,7 +298,8 @@ void C_Engine::leftClick() {
 
     if (   currentLocation == TravelLocation::Campsite
         && !gamePaused
-        && !travelMenu.open
+        && (   brotherMenu.open
+            || determineDominantMenu() == NULL)
         && menuUnderMouse == NULL
         && brotherUnderMouse != NULL
         && !rightMouseButtonDown) {
@@ -388,9 +371,9 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             choosePositionForBrotherInMenu(6);
             break;
         case ButtonFunction::CommitResourcesToConstruction:
-            if (stockpileWood >= 100) {
-                workshop.depositedResources.at(ResourceType::Wood) += 100;
-                stockpileWood -= 100;
+            if (stockpileWood >= Atlas::woodNeededPerConstruction) {
+                workshop->depositedResources.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                stockpileWood -= Atlas::woodNeededPerConstruction;
                 refreshWorkshopMenu();
             }
             break;
@@ -468,12 +451,7 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
 };
 
 void C_Engine::escape() {
-    if (   gamePaused
-        && !travelMenu.open) {
-        gamePaused = false;
-        return;
-    } else if (travelMenu.open) {
-        travelMenu.open = false;
+    if (gamePaused) {
         gamePaused = false;
         return;
     }
@@ -487,7 +465,6 @@ void C_Engine::travelToWoods() {
     generateForestLevel();
     spawnPlayerIntoLevel();
     travelMenu.open = false;
-    gamePaused = false;
     currentLocation = TravelLocation::Woods;
 };
 
@@ -501,7 +478,6 @@ void C_Engine::travelToCampsite() {
     rePositionInactiveBrothersAtCampsite();
     rePositionPartyAtCampsite();
     travelMenu.open = false;
-    gamePaused = false;
     currentLocation = TravelLocation::Campsite;
 };
 
@@ -525,9 +501,12 @@ void C_Engine::removeIncapacitatedBrothersFromParty() {
 void C_Engine::rePositionInactiveBrothersAtCampsite() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (   brothers.at(i) != NULL
-            && !brothers.at(i)->inParty) {
-            brothers.at(i)->activeOrder = OrderType::None;
-            brothers.at(i)->position = -800 + ((int)i * 225);
+            && !brothers.at(i)->inParty
+            && brothers.at(i)->activeOrder != OrderType::SwingBuildingHammer
+            && brothers.at(i)->activeOrder != OrderType::ConstructBuilding)
+        {
+            brothers.at(i)->activeOrder = OrderType::Rest;
+            brothers.at(i)->position = brothers.at(i)->restingPosition;
             if (brothers.at(i)->position < 0)
                 brothers.at(i)->facingRight = true;
             else
@@ -581,6 +560,7 @@ void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
         party.at(partyPos) = NULL;
     if (_posNum == -99) {
         brotherMenu.brother->inParty = false;
+        brotherMenu.brother->activeOrder = OrderType::Rest;
     } else {
         if (party.at(_posNum) != NULL)
             party.at(_posNum)->inParty = false;
@@ -725,11 +705,11 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
 
 void C_Engine::refreshWorkshopMenu() {
     workshopMenu.table.clear();
-    workshopMenu.table.push_back({"Level", std::to_string(workshop.level)});
-    workshopMenu.table.push_back({"Construction points", std::to_string(workshop.constructionPoints)});
-    workshopMenu.table.push_back({"Upgrade progress", std::to_string(workshop.progress)});
-    workshopMenu.table.push_back({"Resources required for upgrade", std::to_string(100) + " wood"});
-    for (std::map<ResourceType, int>::iterator it{workshop.depositedResources.begin()}; it != workshop.depositedResources.end();it++) {
+    workshopMenu.table.push_back({"Level", std::to_string(workshop->level)});
+    workshopMenu.table.push_back({"Construction points", std::to_string(workshop->constructionPoints) + " / " + std::to_string(workshop->requiredConstructionPointsForLevelUp)});
+    workshopMenu.table.push_back({"Upgrade progress", std::to_string(workshop->progress)});
+    workshopMenu.table.push_back({"Resources required for upgrade", std::to_string(Atlas::woodNeededPerConstruction) + " wood"});
+    for (std::map<ResourceType, int>::iterator it{workshop->depositedResources.begin()}; it != workshop->depositedResources.end();it++) {
         if (it->second > 0)
             workshopMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }

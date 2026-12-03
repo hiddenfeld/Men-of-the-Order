@@ -31,6 +31,10 @@ C_Engine::C_Engine() {
     generateForestLevel();
     spawnNewPlayer();
 
+    workshop = new Building(this);
+    workshop->position = -500;
+    stockpileWood = 10000;
+
     prepareSprites();
     prepareTravelMenu();
     prepareBrotherMenu();
@@ -52,6 +56,10 @@ void C_Engine::start() {
         update(elapsedSeconds);
         draw();
     }
+};
+
+Building* C_Engine::getWorkshop() {
+    return workshop;
 };
 
 std::vector<Goblin*>* C_Engine::getGoblins() {
@@ -107,6 +115,10 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
                 }
             }
     return closestTarget;
+};
+
+void C_Engine::notifyAboutConstructionProgress() {
+    refreshWorkshopMenu();
 };
 
 void C_Engine::prepareSprites() {
@@ -201,6 +213,7 @@ void C_Engine::prepareBrotherMenu() {
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
     equipMenu.buttonColumnWidth = 360.0f;
     brotherMenu.subMenus.push_back(equipMenu);
+    equipMenu.parentMenu = &brotherMenu;
 
     Menu positionMenu{};
     positionMenu.alignmentType = MenuAlignmentType::Top;
@@ -250,6 +263,7 @@ void C_Engine::prepareBrotherMenu() {
 	positionMenu.linesTempText.setFillColor(sf::Color::Blue);
     positionMenu.buttonColumnWidth = (float)Atlas::distanceBetweenPositions;
     brotherMenu.subMenus.push_back(positionMenu);
+    positionMenu.parentMenu = &brotherMenu;
 
     Menu roleMenu{};
     roleMenu.rectangle.setSize({600.0f, 730.0f});
@@ -281,6 +295,7 @@ void C_Engine::prepareBrotherMenu() {
     roleMenu.buttonRowHeight = 60.0f;
     roleMenu.tableColumnWidth = 270.0f;
     brotherMenu.subMenus.push_back(roleMenu);
+    roleMenu.parentMenu = &brotherMenu;
 
     Menu statsMenu{};
     statsMenu.rectangle.setSize({600.0f, 730.0f});
@@ -293,6 +308,7 @@ void C_Engine::prepareBrotherMenu() {
 	statsMenu.linesTempText.setCharacterSize(26);
 	statsMenu.linesTempText.setFillColor(sf::Color::Blue);
     brotherMenu.subMenus.push_back(statsMenu);
+    statsMenu.parentMenu = &brotherMenu;
 
     Menu skillsMenu{};
     skillsMenu.rectangle.setSize({600.0f, 730.0f});
@@ -305,6 +321,7 @@ void C_Engine::prepareBrotherMenu() {
 	skillsMenu.linesTempText.setCharacterSize(26);
 	skillsMenu.linesTempText.setFillColor(sf::Color::Blue);
     brotherMenu.subMenus.push_back(skillsMenu);
+    skillsMenu.parentMenu = &brotherMenu;
 };
 
 void C_Engine::prepareInventoryMenu() {

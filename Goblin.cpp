@@ -124,6 +124,7 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 void Goblin::countDownCountdowns(const float& _seconds) {
 	countDownBy(swingRecoveryCountdown, _seconds);
 	countDownBy(swingCountdown, _seconds);
+	countDownBy(hammerSwingCountdown, _seconds);
 };
 
 void Goblin::checkAggro(I_Engine* _engine) {

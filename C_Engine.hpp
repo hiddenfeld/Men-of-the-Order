@@ -94,7 +94,7 @@ class C_Engine : public I_Engine {
     std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
-    Building workshop;
+    Building* workshop;
 
     Font arialFont;
     sf::Text debugText;
@@ -186,6 +186,7 @@ class C_Engine : public I_Engine {
     void countDownCooldownsAndTimewindows(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
+    void updateBrothers(const float&);
     void updateParty(const float&);
     void updateInventory();
     void deleteBrokenEquipment();
@@ -225,9 +226,11 @@ public:
 
     void start();
     void save();
+    Building* getWorkshop();
     std::vector<Goblin*>* getGoblins();
     std::vector<Brother*>* getBrothers();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
+    void notifyAboutConstructionProgress();
 };

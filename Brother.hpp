@@ -5,6 +5,7 @@
 #include "I_Unit.hpp"
 #include "Atlas.hpp"
 #include "BrotherRole.hpp"
+#include "Building.hpp"
 #include "CollisionType.hpp"
 #include "Goblin.hpp"
 #include "InteractibleDoodad.hpp"
@@ -28,6 +29,7 @@ struct Brother : public I_Unit {
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
 	std::map<SkillName, int> skills;
+	int restingPosition{0};
 
 	Brother(I_Engine*, const std::string&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
@@ -36,9 +38,12 @@ struct Brother : public I_Unit {
 	void move(I_Engine*, const float&, const int&, const bool&);
 	CollisionType checkCollision(I_Engine*);
 	void checkAggro(I_Engine*);
+	bool checkSwitchToBuild(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
 	void checkSwing(I_Engine*, const float&);
+	void checkHammerSwing(I_Engine*, const float&);
 	void checkInitiateHarvest(I_Engine*, const int&);
+	void checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingHarvest(I_Engine*);
 	int determineHarvestAmount();
 	void getHurt(const int&);
