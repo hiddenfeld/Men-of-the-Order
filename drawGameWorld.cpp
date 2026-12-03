@@ -118,19 +118,32 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         return;
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
-    int yOffset{0};
+    int textureRectYOffset{0};
     if (   _brother->activeOrder == OrderType::SwingWeapon
+        || _brother->activeOrder == OrderType::SwingBuildingHammer
         || _brother->activeOrder == OrderType::Harvest)
-        yOffset = 295;
+        textureRectYOffset = 295;
     if (_brother->facingRight)
-        brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
+        brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     else
-        brotherSprite.setTextureRect({                                       0, yOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
-    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f + (_brother->inParty ? 0.0f : 400.0f));
+        brotherSprite.setTextureRect({                                       0, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
+    float yOffset{0.0f};
+    if (!_brother->inParty) {
+        if (_brother->activeOrder == OrderType::Rest)
+            yOffset = 400.0f;
+        else if (_brother->activeOrder == OrderType::SwingBuildingHammer)
+            yOffset = -150.0f;
+        else if (_brother->activeOrder == OrderType::ConstructBuilding) {
+            float brothersDistanceToBuilding{(float)std::abs(workshop->position - _brother->position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        }
+    }
+    brotherSprite.setPosition((float)(_brother->position - 130), 300.0f + yOffset);
     
     if (   (   brotherMenu.open
             && _brother == brotherMenu.brother)
-        || (   altModeActive
+        || (   !gamePaused
+            && altModeActive
             && _brother == brotherUnderMouse))
         brotherSprite.setColor({(sf::Uint8)195, (sf::Uint8)255, (sf::Uint8)195, (sf::Uint8)255});
     else
@@ -165,14 +178,14 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         if (spriteFound) {
             if (_brother->facingRight) {
                 selectedSprite->setScale(-1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
+                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
             } else {
                 selectedSprite->setScale(1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
+                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
             }
             if (   spriteName == SpriteName::Protector
-                && _brother->mainHandWeaponOrTool->type == EquipmentType::Weapon
                 && (   _brother->activeOrder == OrderType::SwingWeapon
+                    || _brother->activeOrder == OrderType::SwingBuildingHammer
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-130.0f);
@@ -181,9 +194,9 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 window.draw(*selectedSprite);
                 selectedSprite->setRotation(0.0f);
             } else if (spriteName == SpriteName::Harvester
-                && _brother->mainHandWeaponOrTool->type == EquipmentType::Tool
                 && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::Harvest
+                    || _brother->activeOrder == OrderType::SwingBuildingHammer
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-50.0f);
@@ -198,11 +211,11 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (_brother->shield != NULL) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
         if (_brother->facingRight) {
-            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
+            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
             woodenShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenShield).width, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         } else {
-            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + (_brother->inParty ? 0.0f : 400.0f));
+            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
             woodenShieldSprite.setTextureRect({0, 0,
                                                Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
         }

@@ -52,6 +52,10 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 		switch (activeOrder) {
 			case OrderType::None:
 				break;
+			case OrderType::Rest:
+				if (!checkSwitchToBuild(_engine))
+					move(_engine, _seconds, restingPosition, position < 0);
+				break;
 			case OrderType::SwingWeapon:
 				checkSwing(_engine, _seconds);
 				break;
@@ -64,6 +68,12 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 				break;
 			case OrderType::Harvest:
 				checkOngoingHarvest(_engine);
+				break;
+			case OrderType::ConstructBuilding:
+				checkOngoingConstruction(_engine, _seconds, _playerFacingRight);
+				break;
+			case OrderType::SwingBuildingHammer:
+				checkHammerSwing(_engine, _seconds);
 				break;
 			case OrderType::Patrol:
 			case OrderType::Charge:
@@ -78,6 +88,8 @@ void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(swingCountdown, _seconds);
 	countDownBy(swingRecoveryCountdown, _seconds);
 	countDownBy(blockCooldown, _seconds);
+	countDownBy(hammerSwingCountdown, _seconds);
+	countDownBy(hammerSwingRecoveryCountdown, _seconds);
 	countDownBy(harvestCountdown, _seconds);
 };
 
@@ -138,6 +150,17 @@ void Brother::checkAggro(I_Engine* _engine) {
 	}
 };
 
+bool Brother::checkSwitchToBuild(I_Engine* _engine) {
+	if (   !inParty
+		&& roles.at(BrotherRole::Builder)
+		&& _engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+	{
+		activeOrder = OrderType::ConstructBuilding;
+		return true;
+	}
+	return false;
+};
+
 void Brother::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 
 };
@@ -176,6 +199,32 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 	}
 };
 
+void Brother::checkHammerSwing(I_Engine* _engine, const float& _seconds) {
+	if (hammerSwingCountdown <= 0.0f) {
+		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed;
+		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
+							   && mainHandWeaponOrTool->type == EquipmentType::Tool
+							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
+		if (_engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
+			bool finished{_engine->getWorkshop()->registerProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
+			if (   finished
+				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::Building)))
+			{
+				improveSkill(SkillName::Building, 1);
+			}
+			if (hasAHammerEquiped) {
+				mainHandWeaponOrTool->decreaseDurability();
+				if (mainHandWeaponOrTool->durability == 0) {
+					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+					mainHandWeaponOrTool->brother = NULL;
+					mainHandWeaponOrTool = NULL;
+				}
+			}
+		}
+		activeOrder = OrderType::ConstructBuilding;
+	}
+};
+
 void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
 	for (unsigned int i{0}; i < _engine->getInteractibleDoodads()->size(); i++) {
 		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
@@ -190,6 +239,26 @@ void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosi
 			harvestTarget = doodad;
 			activeOrder = OrderType::Harvest;
 			harvestCountdown = harvestSpeed;
+		}
+	}
+};
+
+void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+	if (   hp > 0
+		&& hammerSwingRecoveryCountdown <= 0.0f)
+	{
+		if (position != _engine->getWorkshop()->position)
+			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight);
+		else {
+			if (   !inParty
+				&& roles.at(BrotherRole::Builder)
+				&& _engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+			{
+				activeOrder = OrderType::SwingBuildingHammer;
+				hammerSwingCountdown = hammerSwingSpeed;
+			} else {
+				activeOrder = OrderType::Rest;
+			}
 		}
 	}
 };
@@ -305,7 +374,18 @@ int Brother::getTotalAttackDamage() {
 };
 
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
-	return calculateDistance({(float)position, 450.0f + (inParty ? 0.0f : 400.0f)}, _mousePosition) < 145.0f;
+    float yOffset{0.0f};
+    if (!inParty) {
+        if (activeOrder == OrderType::Rest)
+            yOffset = 400.0f;
+        else if (activeOrder == OrderType::SwingBuildingHammer)
+            yOffset = -150.0f;
+        else if (activeOrder == OrderType::ConstructBuilding) {
+            float brothersDistanceToBuilding{(float)std::abs(engine->getWorkshop()->position - position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        }
+    }
+	return calculateDistance({(float)position, 450.0f + yOffset}, _mousePosition) < 145.0f;
 };
 
 void Brother::improveSkill(const SkillName& _skillName, const int& _level) {

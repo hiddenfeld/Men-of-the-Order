@@ -7,6 +7,7 @@ enum class OrderType {
 	Follow,
 	Harvest,
 	Patrol,
+	Rest,
 	SwingBuildingHammer,
 	SwingWeapon
 };

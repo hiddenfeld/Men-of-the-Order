@@ -33,6 +33,7 @@ struct Atlas {
 	static sf::Color inventoryCardRectangleOutlineColor;
 	static bool loaded;
 	static int distanceBetweenPositions;
+	static int woodNeededPerConstruction;
 	static std::map<SpriteName, sf::Texture> textures;
 	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;

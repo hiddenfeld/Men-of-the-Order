@@ -12,7 +12,7 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	backBrotherPosition3  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -3 :  3);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
-	updateParty(_elapsedSeconds);
+	updateBrothers(_elapsedSeconds);
 	updateInventory();
 };
 
@@ -55,6 +55,18 @@ void C_Engine::updateGoblins(const float& _elapsedSeconds) {
 		Goblin* goblin{*it};
         goblin->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
     }
+};
+
+void C_Engine::updateBrothers(const float& _elapsedSeconds) {
+	updateParty(_elapsedSeconds);
+	for (unsigned int i{0}; i < brothers.size(); i++) {
+		Brother* brother{brothers.at(i)};
+		if (   brother != NULL
+			&& !brother->inParty)
+		{
+			brother->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
+		}
+	}
 };
 
 void C_Engine::updateParty(const float& _elapsedSeconds) {

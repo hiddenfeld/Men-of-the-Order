@@ -4,6 +4,57 @@ void C_Engine::drawGUI() {
     window.setView(guiView);
     cursorSprite.setColor(sf::Color::White);
 
+    if (brotherMenu.open) {
+        bool openSubMenuFound{false};
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+            if (brotherMenu.subMenus.at(i).open) {
+                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
+                openSubMenuFound = true;
+            }
+        }
+        if (!openSubMenuFound)
+            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+    }
+
+    if (inventoryMenu.open)
+        inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+    if (workshopMenu.open)
+        workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+
+    if (gamePaused) {
+        rectangle.setPosition({0.0f, 0.0f});
+        rectangle.setFillColor({0, 0, 0, 150});
+        rectangle.setSize(guiView.getSize());
+        window.draw(rectangle);
+    }
+
+    if (altModeActive) {
+        rectangle.setFillColor(sf::Color::Black);
+        rectangle.setPosition({0.0f, 0.0f});
+        rectangle.setSize({45.0f, 35.0f});
+        window.draw(rectangle);
+        helpText.setPosition({5.0f, 0.0f});
+        helpText.setString("Alt");
+        helpText.setFillColor(sf::Color::Blue);
+        window.draw(helpText);
+    }
+
+    if (   gamePaused
+        && !travelMenu.open) {
+        sf::RectangleShape rectangle{{400.0f, 200.0f}};
+        rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 100.f);
+        rectangle.setFillColor(sf::Color::Black);
+        window.draw(rectangle);
+        helpText.setFillColor(sf::Color::Blue);
+        helpText.setString("Paused");
+        helpText.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 17.0f);
+        window.draw(helpText);
+    }
+
+    if (travelMenu.open) {
+        travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
+    }
+
     if (!gamePaused) {
         for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++) {
 		    InteractibleDoodad* id{*it};
@@ -64,57 +115,6 @@ void C_Engine::drawGUI() {
             }
             drawInfoWindow({-16, 20}, lines, sf::Color::Yellow);
         }
-    }
-
-    if (brotherMenu.open) {
-        bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
-            if (brotherMenu.subMenus.at(i).open) {
-                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
-                openSubMenuFound = true;
-            }
-        }
-        if (!openSubMenuFound)
-            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
-    }
-
-    if (inventoryMenu.open)
-        inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
-    if (workshopMenu.open)
-        workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
-
-    if (gamePaused) {
-        rectangle.setPosition({0.0f, 0.0f});
-        rectangle.setFillColor({0, 0, 0, 150});
-        rectangle.setSize(guiView.getSize());
-        window.draw(rectangle);
-    }
-
-    if (altModeActive) {
-        rectangle.setFillColor(sf::Color::Black);
-        rectangle.setPosition({0.0f, 0.0f});
-        rectangle.setSize({45.0f, 35.0f});
-        window.draw(rectangle);
-        helpText.setPosition({5.0f, 0.0f});
-        helpText.setString("Alt");
-        helpText.setFillColor(sf::Color::Blue);
-        window.draw(helpText);
-    }
-
-    if (   gamePaused
-        && !travelMenu.open) {
-        sf::RectangleShape rectangle{{400.0f, 200.0f}};
-        rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 100.f);
-        rectangle.setFillColor(sf::Color::Black);
-        window.draw(rectangle);
-        helpText.setFillColor(sf::Color::Blue);
-        helpText.setString("Paused");
-        helpText.setPosition(guiView.getCenter().x - 48.0f, guiView.getCenter().y - 17.0f);
-        window.draw(helpText);
-    }
-
-    if (travelMenu.open) {
-        travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
     }
 
     if (debugModeEnabled) {
