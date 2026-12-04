@@ -55,6 +55,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::WoodenShield		, newTexture("spritesheets/wooden shield.png"		)});
 	textures.insert({SpriteName::WoodenSickle		, newTexture("spritesheets/wooden sickle.png"		)});
 	textures.insert({SpriteName::WoodenSword		, newTexture("spritesheets/wooden sword.png"		)});
+	textures.insert({SpriteName::Workshop			, newTexture("spritesheets/workshop.png"			)});
 
 	spriteBounds.insert({SpriteName::ArrowHead		   , {0, 0,   86,  127}});
 	spriteBounds.insert({SpriteName::Bush			   , {0, 0,  270,  290}});
@@ -72,6 +73,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenShield      , {0, 0,   93,  121}});
 	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
+	spriteBounds.insert({SpriteName::Workshop	       , {0, 0,  730,  575}});
 
 	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"});
 	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"});
