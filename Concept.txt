@@ -173,4 +173,7 @@
 	Workshop constructionSite and Building graphics.
 	New Shield and Armor items.
 	Ranged combat introduction so the rest of the party doesn't feel so useless.
+	Rework inventory menu to show more than 4 items per screen and not render the text udner the card, but in an info window instead.
+	Clicking on the card let's you do the same as clicking on the equip button.
+	Then there can be multiple rows of inventory cards under one another.
 */

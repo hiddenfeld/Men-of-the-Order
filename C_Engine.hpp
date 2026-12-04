@@ -35,7 +35,6 @@
 #include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
-#include "Recipe.hpp"
 #include "Sickle.hpp"
 #include "SpellOrb.hpp"
 #include "Sword.hpp"
@@ -95,7 +94,6 @@ class C_Engine : public I_Engine {
 
     std::vector<SpellOrb*> spellOrbs;
     Building* workshop;
-    std::vector<Recipe*> workshopRecipes;
 
     Font arialFont;
     sf::Text debugText;
