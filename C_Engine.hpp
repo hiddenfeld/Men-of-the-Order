@@ -85,7 +85,7 @@ class C_Engine : public I_Engine {
     int backBrotherPosition2;
     int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 10000}, {ResourceType::Herbs, 0}};
+    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 500}, {ResourceType::Herbs, 0}};
     std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
     int inventorySlotAttachedToCursor{-1};
 

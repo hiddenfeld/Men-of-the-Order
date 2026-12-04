@@ -12,7 +12,7 @@ struct Building {
 	I_Engine* engine;
 	BuildingType type;
 	int position{0};
-	int level{1};
+	int level{0};
 	int constructionPoints{0};
 	int constructionPointsAccu{0};
 	int requiredConstructionPointsForLevelUp{100};
