@@ -4,6 +4,7 @@ void C_Engine::drawGameWorld() {
     window.setView(gameWorldView);
     gameWorldView.setCenter((float)playerPosition, (float)400);
     drawLevelBackground();
+    drawBuildings();
     drawInteractibleDoodads();
     drawUnits();
     drawSpellOrbs();
@@ -27,6 +28,23 @@ void C_Engine::drawLevelBackground() {
             window.draw(treeSprite);
     }
 }
+
+void C_Engine::drawBuildings() {
+    if (currentLocation == TravelLocation::Campsite) {
+        if (workshop->level > 0) {
+            workshopSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Workshop).width, 0, 
+                                           Atlas::spriteBounds.at(SpriteName::Workshop).width, Atlas::spriteBounds.at(SpriteName::Workshop).height});
+            workshopSprite.setPosition(-600.0f, 220.0f);
+            window.draw(workshopSprite);
+        } else if (   workshop->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
+            || workshop->constructionPoints > 0)
+        {
+            workshopSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::Workshop));
+            workshopSprite.setPosition(-600.0f, 220.0f);
+            window.draw(workshopSprite);
+        }
+    }
+};
 
 void C_Engine::drawInteractibleDoodads() {
     for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++)
