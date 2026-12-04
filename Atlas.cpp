@@ -27,7 +27,11 @@ std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
 std::map<ItemName, std::string> Atlas::itemDescriptions;
 std::map<ItemName, SpriteName> Atlas::itemNameSpriteNames;
+std::map<ItemName, EquipmentType> Atlas::itemNameEquipmentTypes;
+std::map<ItemName, ToolType> Atlas::itemNameToolTypes;
+std::map<ItemName, int> Atlas::itemNameStrength;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
+std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> Atlas::recipes;
 
 void Atlas::load() {
 	if (loaded) {
@@ -69,7 +73,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
 
-	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building"		 });
+	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"});
 	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"});
 	itemDescriptions.insert({ItemName::WoodenShield     , "Enables blocking of enemy attacks"});
 	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"});
@@ -80,23 +84,37 @@ void Atlas::load() {
 	itemNameSpriteNames.insert({ItemName::WoodenShield   , SpriteName::WoodenShield});
 	itemNameSpriteNames.insert({ItemName::WoodenSickle   , SpriteName::WoodenSickle});
 	itemNameSpriteNames.insert({ItemName::WoodenSword    , SpriteName::WoodenSword});
+	itemNameEquipmentTypes.insert({ItemName::WoodenHammer	, EquipmentType::Tool});
+	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet	, EquipmentType::Tool});
+	itemNameEquipmentTypes.insert({ItemName::WoodenShield   , EquipmentType::Shield});
+	itemNameEquipmentTypes.insert({ItemName::WoodenSickle   , EquipmentType::Tool});
+	itemNameEquipmentTypes.insert({ItemName::WoodenSword    , EquipmentType::Weapon});
+	itemNameToolTypes.insert({ItemName::WoodenHammer	, ToolType::Hammer});
+	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
+	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
+	itemNameStrength.insert({ItemName::WoodenShield	, 1});
+	itemNameStrength.insert({ItemName::WoodenSword	, 1});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ConstructBuilding	}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::CraftItem			}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol				}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingWeapon		}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingBuildingHammer}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingCraftingHammer}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge				}, {85,  28}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Rest				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ConstructBuilding	}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::CraftItem			}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol				}, {30, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingWeapon		}, {98, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest			}, {98, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingBuildingHammer}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingCraftingHammer}, {98, 145}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge				}, {98, 145}});
 
 	shieldAttachmentCoordinates.insert({SpriteName::Protector, {-80, 140}});
@@ -165,6 +183,12 @@ void Atlas::load() {
 	buffer.loadFromFile("sounds/herbs3.ogg");
 	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::HarvestHerbs	}, localSounds});
+
+	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer	, {{ResourceType::Wood, 25}}},
+											 {ItemName::WoodenHatchet	, {{ResourceType::Wood, 25}}},
+											 {ItemName::WoodenShield	, {{ResourceType::Wood, 25}}},
+											 {ItemName::WoodenSickle	, {{ResourceType::Wood, 25}}},
+											 {ItemName::WoodenSword		, {{ResourceType::Wood, 25}}}}});
 };
 
 bool Atlas::rollChanceToSucceed(const int& _chanceToSucceed) {

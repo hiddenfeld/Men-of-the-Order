@@ -136,6 +136,8 @@
     <ClCompile Include="ArrowHead.cpp" />
     <ClCompile Include="Atlas.cpp" />
     <ClCompile Include="Building.cpp" />
+    <ClCompile Include="CraftingProcess.cpp" />
+    <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
     <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
@@ -180,7 +182,9 @@
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
     <ClInclude Include="Building.hpp" />
+    <ClInclude Include="BuildingType.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
+    <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
@@ -216,6 +220,7 @@
     <ClInclude Include="SpellOrb.hpp" />
     <ClInclude Include="Sword.hpp" />
     <ClInclude Include="I_Tool.hpp" />
+    <ClInclude Include="TextRenderMode.hpp" />
     <ClInclude Include="ToolType.hpp" />
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />

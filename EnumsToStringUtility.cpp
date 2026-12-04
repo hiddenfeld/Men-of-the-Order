@@ -40,8 +40,12 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 	switch (_br) {
 		case BrotherRole::None:
 			return "None";
+		case BrotherRole::Builder:
+			return "Builder";
 		case BrotherRole::HerbHarvester:
 			return "Herbs harvester";
+		case BrotherRole::WoodCrafter:
+			return "Wood crafter";
 		case BrotherRole::WoodHarvester:
 			return "Wood harvester";
 		default:
@@ -95,6 +99,8 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 			return "Hitting";
 		case SkillName::Toughness:
 			return "Toughness";
+		case SkillName::WoodCrafting:
+			return "WoodCrafting";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertSkillNameToString on line #" << __LINE__ << ". Unknown SkillName." << std::endl;
 			break;
@@ -104,6 +110,8 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 
 inline std::string convertItemNameToString(const ItemName& _in) {
 	switch (_in) {
+		case ItemName::None:
+			return "None";
 		case ItemName::WoodenHammer:
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:

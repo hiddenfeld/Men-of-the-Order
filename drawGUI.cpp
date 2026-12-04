@@ -56,6 +56,11 @@ void C_Engine::drawGUI() {
     }
 
     if (!gamePaused) {
+        if (   inventoryCardUnderMouse != NULL
+            && inventoryCardUnderMouse->textRenderMode == TextRenderMode::ScrollOverRectangle)
+        {
+            drawInventoryCardInfoWindow(inventoryCardUnderMouse);
+        }
         for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++) {
 		    InteractibleDoodad* id{*it};
             if (   std::abs(relativeMousePosition.x - id->position) < 130
@@ -67,7 +72,6 @@ void C_Engine::drawGUI() {
                 cursorSprite.setColor(sf::Color::Blue);
             }
         }
-
         for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		    Goblin* goblin{*it};
             if (   std::abs(relativeMousePosition.x - goblin->position) < 80
@@ -79,7 +83,6 @@ void C_Engine::drawGUI() {
                 cursorSprite.setColor(sf::Color::Red);
             }
         }
-
         if (   brotherUnderMouse != NULL
             && menuUnderMouse    == NULL)
         {
@@ -88,16 +91,15 @@ void C_Engine::drawGUI() {
                 drawBrotherInfoWindow(brotherUnderMouse);
             }
         }
-
         if (altModeActive) {
             std::vector<std::string> lines;
             lines.push_back("Inventory");
-            lines.push_back("Stockpile wood: "  +  std::to_string(stockpileWood));
-            lines.push_back("Stockpile herbs: " +  std::to_string(stockpileHerbs));
-            if (partyWood > 0)
-                lines.push_back("Party wood: "  +  std::to_string(partyWood));
-            if (partyHerbs > 0)
-                lines.push_back("Party herbs: " +  std::to_string(partyHerbs));
+            lines.push_back("Stockpile wood: "  +  std::to_string(stockpileResources.at(ResourceType::Wood)));
+            lines.push_back("Stockpile herbs: " +  std::to_string(stockpileResources.at(ResourceType::Herbs)));
+            if (partyResources.at(ResourceType::Wood) > 0)
+                lines.push_back("Party wood: "  +  std::to_string(partyResources.at(ResourceType::Wood)));
+            if (partyResources.at(ResourceType::Herbs) > 0)
+                lines.push_back("Party herbs: " +  std::to_string(partyResources.at(ResourceType::Herbs)));
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
@@ -173,6 +175,9 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     if (   _brother->getSkillLevel(SkillName::Building) > 0
         && _brother->roles.at(BrotherRole::Builder))
         lines.push_back("- Building: " + std::to_string(_brother->getSkillLevel(SkillName::Building)));
+    if (   _brother->getSkillLevel(SkillName::WoodCrafting) > 0
+        && _brother->roles.at(BrotherRole::WoodCrafter))
+        lines.push_back("- Wood craft: " + std::to_string(_brother->getSkillLevel(SkillName::WoodCrafting)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
             lines.push_back("Sword:");
@@ -206,6 +211,25 @@ void C_Engine::drawInfoWindow(
     }
 };
 
+void C_Engine::drawNotifications() {
+    for (unsigned int i{0}; i < notifications.size(); i++) {
+        Notification* notification{notifications.at(i)};
+        helpText.setString(notification->text);
+        if (   notification->position.x != 0
+            || notification->position.y != 0)
+            helpText.setPosition(notification->position);
+        else {
+            helpText.setPosition({15.0f, window.getSize().y - 50.0f - 45.0f * i});
+            rectangle.setPosition({5.0f, window.getSize().y - 50.0f - 45.0f * i});
+            rectangle.setSize({12.0f + helpText.getString().getSize() * 15.0f, 40.0f});
+            rectangle.setFillColor(sf::Color::Black);
+            window.draw(rectangle);
+        }
+        helpText.setFillColor(*notification->textFillColor);
+        window.draw(helpText);
+    }
+};
+
 void C_Engine::drawEquipmentAttachedToCursor() {
     if (   inventorySlotAttachedToCursor >= 0
         && inventorySlotAttachedToCursor < inventory.size())
@@ -224,21 +248,7 @@ void C_Engine::drawEquipmentAttachedToCursor() {
     }
 };
 
-void C_Engine::drawNotifications() {
-    for (unsigned int i{0}; i < notifications.size(); i++) {
-        Notification* notification{notifications.at(i)};
-        helpText.setString(notification->text);
-        if (   notification->position.x != 0
-            || notification->position.y != 0)
-            helpText.setPosition(notification->position);
-        else {
-            helpText.setPosition({15.0f, window.getSize().y - 50.0f - 45.0f * i});
-            rectangle.setPosition({5.0f, window.getSize().y - 50.0f - 45.0f * i});
-            rectangle.setSize({12.0f + helpText.getString().getSize() * 15.0f, 40.0f});
-            rectangle.setFillColor(sf::Color::Black);
-            window.draw(rectangle);
-        }
-        helpText.setFillColor(*notification->textFillColor);
-        window.draw(helpText);
-    }
+void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
+    if (_card->lines.size() > 0)
+        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Blue);
 };

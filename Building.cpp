@@ -1,13 +1,16 @@
 #include "Building.hpp"
 
-Building::Building(I_Engine* _engine)
-	:	engine(_engine)
+Building::Building(I_Engine* _engine, const BuildingType& _type)
+	:	engine(_engine),
+		type(_type)
 {
-	depositedResources.insert({ResourceType::Wood, 0});
-	depositedResources.insert({ResourceType::Herbs, 0});
+	depositedResourcesForConstruction.insert({ResourceType::Wood, 0});
+	depositedResourcesForConstruction.insert({ResourceType::Herbs, 0});
+	depositedResourcesForCrafting.insert({ResourceType::Wood, 0});
+	depositedResourcesForCrafting.insert({ResourceType::Herbs, 0});
 };
 
-bool Building::registerProgress(const int& _qualityPoints) {
+bool Building::registerConstructionProgress(const int& _qualityPoints) {
 	bool finished{false};
 	progress++;
 	constructionPointsAccu += _qualityPoints;
@@ -16,7 +19,7 @@ bool Building::registerProgress(const int& _qualityPoints) {
 		progress = 0;
 		constructionPoints += constructionPointsAccu / 5;
 		constructionPointsAccu = 0;
-		depositedResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
+		depositedResourcesForConstruction.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
 		if (constructionPoints >= requiredConstructionPointsForLevelUp) {
 			level++;
 			requiredConstructionPointsForLevelUp += 100 * (int)pow(2, level);
@@ -24,4 +27,37 @@ bool Building::registerProgress(const int& _qualityPoints) {
 	}
 	engine->notifyAboutConstructionProgress();
 	return finished;
+};
+
+bool Building::registerCraftingProgress(const int& _durabilityPoints) {
+	bool finished{false};
+	CraftingProcess& cp{craftingQueue.front()};
+	cp.craftingStepProgress++;
+	cp.craftingStepAccumulatedDurability += _durabilityPoints;
+	if (cp.craftingStepProgress >= 5) {
+		finished = true;
+		cp.craftingStepProgress = 0;
+		cp.overAllProgress++;
+		cp.overAllAccumulatedDurability += cp.craftingStepAccumulatedDurability / 5;
+		cp.craftingStepAccumulatedDurability = 0;
+		if (cp.overAllProgress >= level) {
+			// item is finished
+			std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(cp.itemName)};
+			for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++)
+				depositedResourcesForCrafting.at(it->first) -= it->second;
+			engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
+			craftingQueue.pop();
+		}
+	}
+	engine->notifyAboutCraftingProgress();
+	return finished;
+};
+
+bool Building::hasEnoughResourcesForCraftingQueueTop() {
+	std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(craftingQueue.front().itemName)};
+	for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++) {
+		if (depositedResourcesForCrafting.at(it->first) < it->second)
+			return false;
+	}
+	return true;
 };

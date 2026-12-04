@@ -43,6 +43,7 @@ Brother::Brother(
 	roles.insert({BrotherRole::Builder, false});
 	roles.insert({BrotherRole::HerbHarvester, false});
 	roles.insert({BrotherRole::WoodHarvester, false});
+	roles.insert({BrotherRole::WoodCrafter, false});
 };
 
 
@@ -53,7 +54,8 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 			case OrderType::None:
 				break;
 			case OrderType::Rest:
-				if (!checkSwitchToBuild(_engine))
+				if (   !checkSwitchToBuild(_engine)
+					&& !checkSwitchToWoodCraft(_engine))
 					move(_engine, _seconds, restingPosition, position < 0);
 				break;
 			case OrderType::SwingWeapon:
@@ -72,8 +74,14 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 			case OrderType::ConstructBuilding:
 				checkOngoingConstruction(_engine, _seconds, _playerFacingRight);
 				break;
+			case OrderType::CraftItem:
+				checkOngoingCrafting(_engine, _seconds, _playerFacingRight);
+				break;
 			case OrderType::SwingBuildingHammer:
-				checkHammerSwing(_engine, _seconds);
+				checkBuildingHammerSwing(_engine, _seconds);
+				break;
+			case OrderType::SwingCraftingHammer:
+				checkCraftingHammerSwing(_engine, _seconds);
 				break;
 			case OrderType::Patrol:
 			case OrderType::Charge:
@@ -153,9 +161,21 @@ void Brother::checkAggro(I_Engine* _engine) {
 bool Brother::checkSwitchToBuild(I_Engine* _engine) {
 	if (   !inParty
 		&& roles.at(BrotherRole::Builder)
-		&& _engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+		&& _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 	{
 		activeOrder = OrderType::ConstructBuilding;
+		return true;
+	}
+	return false;
+};
+
+bool Brother::checkSwitchToWoodCraft(I_Engine* _engine) {
+	if (   !inParty
+		&& roles.at(BrotherRole::WoodCrafter)
+		&& _engine->getWorkshop()->craftingQueue.size() > 0
+		&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
+	{
+		activeOrder = OrderType::CraftItem;
 		return true;
 	}
 	return false;
@@ -199,14 +219,14 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 	}
 };
 
-void Brother::checkHammerSwing(I_Engine* _engine, const float& _seconds) {
+void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds) {
 	if (hammerSwingCountdown <= 0.0f) {
 		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed;
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
-		if (_engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-			bool finished{_engine->getWorkshop()->registerProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
+		if (_engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
+			bool finished{_engine->getWorkshop()->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
 			if (   finished
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::Building)))
 			{
@@ -222,6 +242,32 @@ void Brother::checkHammerSwing(I_Engine* _engine, const float& _seconds) {
 			}
 		}
 		activeOrder = OrderType::ConstructBuilding;
+	}
+};
+
+void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds) {
+	if (hammerSwingCountdown <= 0.0f) {
+		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed;
+		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
+							   && mainHandWeaponOrTool->type == EquipmentType::Tool
+							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
+		if (_engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop()) {
+			bool finished{_engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
+			if (   finished
+				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::WoodCrafting)))
+			{
+				improveSkill(SkillName::WoodCrafting, 1);
+			}
+			if (hasAHammerEquiped) {
+				mainHandWeaponOrTool->decreaseDurability();
+				if (mainHandWeaponOrTool->durability == 0) {
+					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+					mainHandWeaponOrTool->brother = NULL;
+					mainHandWeaponOrTool = NULL;
+				}
+			}
+		}
+		activeOrder = OrderType::CraftItem;
 	}
 };
 
@@ -252,9 +298,30 @@ void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds,
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
-				&& _engine->getWorkshop()->depositedResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+				&& _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 			{
 				activeOrder = OrderType::SwingBuildingHammer;
+				hammerSwingCountdown = hammerSwingSpeed;
+			} else {
+				activeOrder = OrderType::Rest;
+			}
+		}
+	}
+};
+
+void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+	if (   hp > 0
+		&& hammerSwingRecoveryCountdown <= 0.0f)
+	{
+		if (position != _engine->getWorkshop()->position)
+			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight);
+		else {
+			if (   !inParty
+				&& roles.at(BrotherRole::WoodCrafter)
+				&& _engine->getWorkshop()->craftingQueue.size() > 0
+				&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
+			{
+				activeOrder = OrderType::SwingCraftingHammer;
 				hammerSwingCountdown = hammerSwingSpeed;
 			} else {
 				activeOrder = OrderType::Rest;
@@ -378,9 +445,11 @@ bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
     if (!inParty) {
         if (activeOrder == OrderType::Rest)
             yOffset = 400.0f;
-        else if (activeOrder == OrderType::SwingBuildingHammer)
+        else if (   activeOrder == OrderType::SwingBuildingHammer
+				 || activeOrder == OrderType::SwingCraftingHammer)
             yOffset = -150.0f;
-        else if (activeOrder == OrderType::ConstructBuilding) {
+        else if (   activeOrder == OrderType::ConstructBuilding
+				 || activeOrder == OrderType::CraftItem) {
             float brothersDistanceToBuilding{(float)std::abs(engine->getWorkshop()->position - position)};
             yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }

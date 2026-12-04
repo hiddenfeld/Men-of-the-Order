@@ -198,6 +198,12 @@
     <ClCompile Include="Hammer.cpp">
       <Filter>Source Files\Items</Filter>
     </ClCompile>
+    <ClCompile Include="C_Engine - prepare.cpp">
+      <Filter>Source Files\C_Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="CraftingProcess.cpp">
+      <Filter>Source Files\Building</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -331,6 +337,21 @@
     </ClInclude>
     <ClInclude Include="Hammer.hpp">
       <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="RecursiveMenuCloseMode.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Recipe.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildingType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="TextRenderMode.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="CraftingProcess.hpp">
+      <Filter>Header Files\Buildings</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

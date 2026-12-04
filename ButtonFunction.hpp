@@ -1,6 +1,7 @@
 #pragma once
 
 enum class ButtonFunction {
+	None,
 	ChooseCampsiteForTravel,
 	ChooseNoPosition,
 	ChoosePositionFront1,
@@ -13,6 +14,7 @@ enum class ButtonFunction {
 	ChooseWoodsForTravel,
 	CommitResourcesToConstruction,
 	OpenInventoryMenuForBrotherEquipmentSubMenu,
+	EnqueueItemRecipeIntoCraftingQueue,
 	EquipItem1,
 	EquipItem2,
 	EquipItem3,
@@ -28,6 +30,7 @@ enum class ButtonFunction {
 	ToggleRoleBuilder,
 	ToggleRoleHerbHarvester,
 	ToggleRoleWoodHarvester,
+	ToggleRoleWoodCrafter,
 	UnequipShield,
 	UnequipWeaponOrTool
 };

@@ -6,6 +6,7 @@ enum class SkillName {
 	Hitting,
 	Blocking,
 	Building,
+	WoodCrafting,
 	Toughness,
 	HarvestHerbs,
 	HarvestWood
