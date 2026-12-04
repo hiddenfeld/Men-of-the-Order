@@ -3,6 +3,7 @@
 void C_Engine::spawnNewPlayer() {
     playerFacingRight = false;
     playerPosition = 0;
+    /*
     Shield* shield1{new Shield(ItemName::WoodenShield, 32, 1)};
     inventory.push_back(shield1);
     Shield* shield2{new Shield(ItemName::WoodenShield, 28, 1)};
@@ -17,13 +18,14 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(sickle);
     Hammer* hammer{new Hammer(ItemName::WoodenHammer, 20)};
     inventory.push_back(hammer);
+    */
     Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 40);
     hugo->improveSkill(SkillName::HarvestHerbs, 10);
     hugo->improveSkill(SkillName::HarvestWood, 10);
     hugo->improveSkill(SkillName::Hitting, 40);
-    marry(hugo, sword);
-    marry(hugo, shield1);
+  //marry(hugo, sword);
+  //marry(hugo, shield1);
     party.at(1) = hugo;
     hugo->restingPosition = -800;
     brothers.push_back(hugo);
@@ -33,8 +35,8 @@ void C_Engine::spawnNewPlayer() {
     dante->roles.at(BrotherRole::HerbHarvester) = false;
     dante->roles.at(BrotherRole::WoodHarvester) = true;
     dante->roles.at(BrotherRole::Builder) = false;
-    marry(dante, hatchet);
-    marry(dante, shield2);
+  //marry(dante, hatchet);
+  //marry(dante, shield2);
     party.at(5) = dante;
     dante->restingPosition = -575;
     brothers.push_back(dante);
@@ -44,7 +46,7 @@ void C_Engine::spawnNewPlayer() {
     fiono->roles.at(BrotherRole::HerbHarvester) = false;
     fiono->roles.at(BrotherRole::WoodHarvester) = false;
     fiono->roles.at(BrotherRole::Builder) = true;
-    marry(fiono, hammer);
+  //marry(fiono, hammer);
     party.at(6) = fiono;
     fiono->restingPosition = -350;
     brothers.push_back(fiono);
@@ -54,7 +56,7 @@ void C_Engine::spawnNewPlayer() {
     gallo->roles.at(BrotherRole::HerbHarvester) = true;
     gallo->roles.at(BrotherRole::WoodHarvester) = false;
     gallo->roles.at(BrotherRole::Builder) = false;
-    marry(gallo, sickle);
+  //marry(gallo, sickle);
     party.at(3) = gallo;
     gallo->restingPosition = -125;
     brothers.push_back(gallo);

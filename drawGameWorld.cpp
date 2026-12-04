@@ -35,14 +35,26 @@ void C_Engine::drawInteractibleDoodads() {
 
 void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
     switch (_id->interactibleDoodadType) {
-        case InteractibleDoodadType::Bush:
+        case InteractibleDoodadType::Bush: {
+            int xOffset{0};
+            if (_id->remainingHarvestAmount == 0)
+                xOffset = Atlas::spriteBounds.at(SpriteName::Bush).width * 2;
+            else if (_id->remainingHarvestAmount < 300)
+                xOffset = Atlas::spriteBounds.at(SpriteName::Bush).width;
             bushSprite.setPosition((float)(_id->position - Atlas::spriteBounds.at(SpriteName::Bush).width / 2), 280);
+            bushSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Bush).width, Atlas::spriteBounds.at(SpriteName::Bush).height});
             window.draw(bushSprite);
-            break;
-        case InteractibleDoodadType::Log:
+            break;}
+        case InteractibleDoodadType::Log: {
+            int xOffset{0};
+            if (_id->remainingHarvestAmount == 0)
+                xOffset = Atlas::spriteBounds.at(SpriteName::Log).width * 2;
+            else if (_id->remainingHarvestAmount < 300)
+                xOffset = Atlas::spriteBounds.at(SpriteName::Log).width;
             logSprite.setPosition((float)(_id->position - Atlas::spriteBounds.at(SpriteName::Log).width / 2), 390);
+            logSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Log).width, Atlas::spriteBounds.at(SpriteName::Log).height});
             window.draw(logSprite);
-            break;
+            break;}
         default:
             std::cout << "ERROR in C_Engine::drawGameWorld.cpp on line #" << __LINE__ << ". Unknown InteractibleDoodadType!" << std::endl;
             break;
@@ -121,6 +133,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     int textureRectYOffset{0};
     if (   _brother->activeOrder == OrderType::SwingWeapon
         || _brother->activeOrder == OrderType::SwingBuildingHammer
+        || _brother->activeOrder == OrderType::SwingCraftingHammer
         || _brother->activeOrder == OrderType::Harvest)
         textureRectYOffset = 295;
     if (_brother->facingRight)
@@ -131,9 +144,11 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (!_brother->inParty) {
         if (_brother->activeOrder == OrderType::Rest)
             yOffset = 400.0f;
-        else if (_brother->activeOrder == OrderType::SwingBuildingHammer)
+        else if (   _brother->activeOrder == OrderType::SwingBuildingHammer
+                 || _brother->activeOrder == OrderType::SwingCraftingHammer)
             yOffset = -150.0f;
-        else if (_brother->activeOrder == OrderType::ConstructBuilding) {
+        else if (   _brother->activeOrder == OrderType::ConstructBuilding
+                 || _brother->activeOrder == OrderType::CraftItem) {
             float brothersDistanceToBuilding{(float)std::abs(workshop->position - _brother->position)};
             yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
@@ -186,6 +201,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
             if (   spriteName == SpriteName::Protector
                 && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::SwingBuildingHammer
+                    || _brother->activeOrder == OrderType::SwingCraftingHammer
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-130.0f);
@@ -197,6 +213,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::Harvest
                     || _brother->activeOrder == OrderType::SwingBuildingHammer
+                    || _brother->activeOrder == OrderType::SwingCraftingHammer
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-50.0f);

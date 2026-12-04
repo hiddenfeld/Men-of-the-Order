@@ -91,6 +91,7 @@ void C_Engine::updateInventory() {
 };
 
 void C_Engine::deleteBrokenEquipment() {
+	bool itemDeleted{false};
 	for (unsigned int i{0}; i < inventory.size(); i++) {
 		if (inventory.at(i)->durability == 0) {
 			delete(inventory.at(i));
@@ -98,6 +99,10 @@ void C_Engine::deleteBrokenEquipment() {
 		}
 	}
 	auto it{remove_if(inventory.begin(), inventory.end(), [&](I_Equipment* _eq){return _eq == NULL;})};
-    if (it != inventory.end())
+    if (it != inventory.end()) {
         inventory.erase(it);
+		itemDeleted = true;
+	}
+	if (itemDeleted)
+		refreshInventoryMenu();
 };

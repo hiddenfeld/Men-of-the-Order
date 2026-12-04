@@ -130,6 +130,7 @@ void C_Engine::input() {
         determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
         determineBrotherUnderMouse();
+        determineInventoryCardUnderMouse();
         determineMenuUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
             if (!leftMouseButtonDown)
@@ -211,7 +212,7 @@ void C_Engine::toggleInventoryMenu() {
 
 void C_Engine::toggleWorkshopMenu() {
     if (workshopMenu.open)
-        inventoryMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+        workshopMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
     else {
         I_Menu* openIMenu{determineDominantMenu()};
         if (openIMenu != NULL)
@@ -262,6 +263,20 @@ void C_Engine::determineBrotherUnderMouse() {
     brotherUnderMouse = NULL;
 };
 
+void C_Engine::determineInventoryCardUnderMouse() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        Menu* menu{static_cast<Menu*>(openMenu)};
+        for (unsigned int i{0}; i < menu->inventoryCards.size(); i++) {
+            if (menu->inventoryCards.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                inventoryCardUnderMouse = menu->inventoryCards.at(i);
+                return;
+            }
+        }
+    }
+    inventoryCardUnderMouse = NULL;
+};
+
 void C_Engine::determineMenuUnderMouse() {
     menuUnderMouse = NULL;
     I_Menu* openMenu{determineDominantMenu()};
@@ -271,6 +286,11 @@ void C_Engine::determineMenuUnderMouse() {
 };
 
 void C_Engine::leftClick() {
+    if (   inventoryCardUnderMouse != NULL
+        && inventoryCardUnderMouse->enabled) {
+        executeButtonFunction(inventoryCardUnderMouse->buttonFunction);
+        return;
+    }
     if (   buttonUnderMouse != NULL
         && buttonUnderMouse->enabled) {
         executeButtonFunction(buttonUnderMouse->function);
@@ -309,6 +329,8 @@ void C_Engine::leftClick() {
 
 void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
     switch (_function) {
+        case ButtonFunction::None:
+            break;
         case ButtonFunction::ChooseCampsiteForTravel:
             travelToCampsite();
             break;
@@ -371,15 +393,18 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             choosePositionForBrotherInMenu(6);
             break;
         case ButtonFunction::CommitResourcesToConstruction:
-            if (stockpileWood >= Atlas::woodNeededPerConstruction) {
-                workshop->depositedResources.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
-                stockpileWood -= Atlas::woodNeededPerConstruction;
+            if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
+                workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
                 refreshWorkshopMenu();
             }
             break;
         case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
             inventoryMenu.open = true;
             refreshInventoryMenu();
+            break;
+        case ButtonFunction::EnqueueItemRecipeIntoCraftingQueue:
+            enqueueItemRecipeIntoCraftingQueue();
             break;
         case ButtonFunction::EquipItem1:
             executeButtonFunctionEquipItem(0);
@@ -399,6 +424,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::ToggleRoleHerbHarvester:
             brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleWoodCrafter:
+            brotherMenu.brother->toggleRole(BrotherRole::WoodCrafter);
             openBrotherMenu(brotherMenu.brother);
             break;
         case ButtonFunction::ToggleRoleWoodHarvester:
@@ -482,10 +511,10 @@ void C_Engine::travelToCampsite() {
 };
 
 void C_Engine::stockpilePartyResources() {
-    stockpileWood += partyWood;
-    partyWood = 0;
-    stockpileHerbs += partyHerbs;
-    partyHerbs = 0;
+    stockpileResources.at(ResourceType::Wood)  += partyResources.at(ResourceType::Wood);
+    stockpileResources.at(ResourceType::Herbs) += partyResources.at(ResourceType::Herbs);
+    partyResources.at(ResourceType::Wood)  = 0;
+    partyResources.at(ResourceType::Herbs) = 0;
 };
 
 void C_Engine::removeIncapacitatedBrothersFromParty() {
@@ -547,9 +576,9 @@ void C_Engine::reviveTheFallen() {
 };
 
 void C_Engine::reviveFallenBrother(Brother* _brother) {
-    if (partyHerbs >= revivalCost) {
+    if (stockpileResources.at(ResourceType::Herbs) >= revivalCost) {
         _brother->hp++;
-        partyHerbs -= revivalCost;
+        stockpileResources.at(ResourceType::Herbs) -= revivalCost;
         notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
 };
@@ -617,9 +646,10 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
 
     brotherMenu.subMenus.at(2).table.clear();
-    brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester) ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester) ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder) ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester)    ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester)    ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder)          ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Wood crafter:"         , _brother->roles.at(BrotherRole::WoodCrafter)      ? "Yes" : "No"});
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
@@ -643,6 +673,7 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
 };
 
 void C_Engine::refreshInventoryMenu() {
+    // Was an item destroyed and the inventory must be shrunk?
     if (inventoryMenu.scrollLimit + 1 > inventory.size()) {
         inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
         if (inventoryMenu.scrollUntil > inventoryMenu.scrollLimit) {
@@ -654,6 +685,14 @@ void C_Engine::refreshInventoryMenu() {
             inventoryMenu.arrowHeads.at(1)->enabled = false;
         if (inventoryMenu.scrollFrom == 0)
             inventoryMenu.arrowHeads.at(0)->enabled = false;
+    }
+    // Was an item created and the inventory must be expanded?
+    if (inventoryMenu.scrollLimit + 1 < inventory.size()) {
+        inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
+        if (inventoryMenu.scrollUntil < 3)
+            inventoryMenu.scrollUntil++;
+        if (inventoryMenu.scrollUntil < inventoryMenu.scrollLimit)
+            inventoryMenu.arrowHeads.at(1)->enabled = true;
     }
     unsigned int j{0};
     for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4; i++, j++) {
@@ -689,8 +728,10 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
         if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
             _card->lines.push_back("- Enables efficient");
-            if (tool->toolType == ToolType::Hammer)
+            if (tool->toolType == ToolType::Hammer) {
                 _card->lines.push_back("  building");
+                _card->lines.push_back("& crafting");
+            }
             if (tool->toolType == ToolType::Hatchet)
                 _card->lines.push_back("  wood harvest");
             if (tool->toolType == ToolType::Sickle)
@@ -709,10 +750,75 @@ void C_Engine::refreshWorkshopMenu() {
     workshopMenu.table.push_back({"Construction points", std::to_string(workshop->constructionPoints) + " / " + std::to_string(workshop->requiredConstructionPointsForLevelUp)});
     workshopMenu.table.push_back({"Upgrade progress", std::to_string(workshop->progress)});
     workshopMenu.table.push_back({"Resources required for upgrade", std::to_string(Atlas::woodNeededPerConstruction) + " wood"});
-    for (std::map<ResourceType, int>::iterator it{workshop->depositedResources.begin()}; it != workshop->depositedResources.end();it++) {
+    for (std::map<ResourceType, int>::iterator it{workshop->depositedResourcesForConstruction.begin()}; it != workshop->depositedResourcesForConstruction.end();it++) {
         if (it->second > 0)
             workshopMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }
+
+    if (workshop->level == 0) {
+        workshopMenu.scrollFrom  = 0;
+        workshopMenu.scrollUntil = 7;
+        workshopMenu.scrollLimit = 7;
+    } else
+        workshopMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
+    if (workshopMenu.scrollFrom == 0)
+        workshopMenu.arrowHeads.at(0)->enabled = false;
+    if (workshopMenu.scrollUntil == workshopMenu.scrollLimit)
+        workshopMenu.arrowHeads.at(1)->enabled = false;
+    unsigned int j{0};
+    for (unsigned int i{workshopMenu.scrollFrom}; i < workshopMenu.scrollFrom + 8; i++, j++) {
+        if (   i < Atlas::recipes.at(BuildingType::Workshop).size()
+            && workshop->level > 0)
+        {
+            /*
+            if (currentLocation != TravelLocation::Campsite) {
+                workshopMenu.buttons.at(j)->enabled = false;
+                workshopMenu.buttons.at(j)->disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
+                workshopMenu.buttons.at(j)->disabledTextColor = &Atlas::disabledButtonTextColor;
+            } else
+                workshopMenu.buttons.at(j)->enabled = true;
+            */
+            std::map<ItemName, std::map<ResourceType, int>> map{Atlas::recipes.at(BuildingType::Workshop)};
+            std::map<ItemName, std::map<ResourceType, int>>::iterator it{map.begin()};
+            for (unsigned int k{0}; k < i; k++)
+                it++;
+            refreshWorkshopCardOntoRecipe(workshopMenu.inventoryCards.at(j), *it);
+        } else
+            refreshWorkshopCardWithoutRecipe(workshopMenu.inventoryCards.at(j));
+    };
+};
+
+void C_Engine::refreshWorkshopCardWithoutRecipe(InventoryCard* _card) {
+    _card->lines.clear();
+    _card->enabled = false;
+    _card->itemName = ItemName::None;
+    _card->spriteName = SpriteName::None;
+};
+
+void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pair<ItemName, std::map<ResourceType, int>>& _recipe) {
+    _card->lines.clear();
+    _card->enabled = true;
+    _card->itemName = _recipe.first;
+    _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
+    _card->lines.push_back(convertItemNameToString(_recipe.first));
+    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Shield)
+        _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Weapon)
+        _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
+        ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
+        _card->lines.push_back("- Enables efficient");
+        if (type == ToolType::Hammer)
+            _card->lines.push_back("  building");
+        else if (type == ToolType::Hatchet)
+            _card->lines.push_back("  wood harvest");
+        else if (type == ToolType::Sickle)
+            _card->lines.push_back("  herb harvest");
+    }
+    _card->lines.push_back("Costs:");
+    for (std::map<ResourceType, int>::const_iterator it{_recipe.second.begin()}; it != _recipe.second.end(); it++)
+        if (it->second > 0)
+            _card->lines.push_back(" " + std::to_string(it->second) + " " + convertResourceTypeToString(it->first));
 };
 
 int C_Engine::ascertainPartyPosition(Brother* _brother) {
@@ -754,6 +860,8 @@ void C_Engine::scrollLeft() {
         openMenu->scrollLeft();
         if (openMenu == &inventoryMenu)
             refreshInventoryMenu();
+        else if (openMenu == &workshopMenu)
+            refreshWorkshopMenu();
     }
 };
 
@@ -763,6 +871,8 @@ void C_Engine::scrollRight() {
         openMenu->scrollRight();
         if (openMenu == &inventoryMenu)
             refreshInventoryMenu();
+        else if (openMenu == &workshopMenu)
+            refreshWorkshopMenu();
     }
 };
 
@@ -777,4 +887,28 @@ I_Menu* C_Engine::determineDominantMenu() {
     if (openMenu != NULL)
         return openMenu;
     return workshopMenu.getOpenMenu();
+};
+
+void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
+    if (   inventoryCardUnderMouse != NULL
+        && inventoryCardUnderMouse->buildingType != BuildingType::None
+        && inventoryCardUnderMouse->itemName != ItemName::None)
+    {
+        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
+                                                           .at(inventoryCardUnderMouse->itemName)};
+        for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+            if (stockpileResources.at(it->first) < it->second)
+                return;
+        }
+        bool enqueued{false};
+        if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
+            workshop->craftingQueue.push({workshop, inventoryCardUnderMouse->itemName});
+            enqueued = true;
+        }
+        if (enqueued)
+            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                stockpileResources.at(it->first) -= it->second;
+                workshop->depositedResourcesForCrafting.at(it->first) += it->second;
+            }
+    }
 };

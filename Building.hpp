@@ -2,21 +2,28 @@
 #include <iostream>
 #include <map>
 #include <math.h>
+#include <queue>
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
+#include "CraftingProcess.hpp"
 #include "ResourceType.hpp"
 
 struct Building {
 	I_Engine* engine;
+	BuildingType type;
 	int position{0};
-	int level{0};
+	int level{1};
 	int constructionPoints{0};
 	int constructionPointsAccu{0};
 	int requiredConstructionPointsForLevelUp{100};
-	std::map<ResourceType, int> depositedResources;
+	std::map<ResourceType, int> depositedResourcesForConstruction;
+	std::map<ResourceType, int> depositedResourcesForCrafting;
+	std::queue<CraftingProcess> craftingQueue;
 	int progress{0};
 
-	Building(I_Engine* _engine);
+	Building(I_Engine* _engine, const BuildingType&);
 
-	bool registerProgress(const int&);
+	bool registerConstructionProgress(const int&);
+	bool registerCraftingProgress(const int&);
+	bool hasEnoughResourcesForCraftingQueueTop();
 };

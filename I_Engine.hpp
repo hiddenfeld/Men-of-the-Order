@@ -8,6 +8,7 @@ struct Brother;
 struct InteractibleDoodad;
 struct I_Equipment;
 struct Building;
+struct CraftingProcess;
 
 struct I_Engine {
 	virtual void notifyAboutBrokenEquipment(I_Equipment*) = 0;
@@ -19,4 +20,6 @@ struct I_Engine {
 	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;
 	virtual I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*) = 0;
 	virtual void notifyAboutConstructionProgress() = 0;
+	virtual void notifyAboutCraftingProgress() = 0;
+	virtual void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*) = 0;
 };

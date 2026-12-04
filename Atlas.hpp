@@ -2,6 +2,8 @@
 #include <map>
 #include "SFML/Audio.hpp"
 #include "SFML/Graphics.hpp"
+#include "BuildingType.hpp"
+#include "EquipmentType.hpp"
 #include "ItemName.hpp"
 #include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
@@ -40,7 +42,11 @@ struct Atlas {
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<ItemName, std::string> itemDescriptions;
 	static std::map<ItemName, SpriteName> itemNameSpriteNames;
+	static std::map<ItemName, EquipmentType> itemNameEquipmentTypes;
+	static std::map<ItemName, ToolType> itemNameToolTypes;
+	static std::map<ItemName, int> itemNameStrength;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
+	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 
 	static void load();
 	static bool rollChanceToSucceed(const int&);

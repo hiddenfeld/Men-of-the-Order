@@ -27,14 +27,27 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 		sprite->setScale(finalChosenFactor, finalChosenFactor);
 		_window->draw(*sprite);
 	}
-	for (unsigned int i{0}; i < lines.size(); i++) {
-		_linesText->setPosition(rectangle.getPosition().x + 10.0f,
-								rectangle.getPosition().y + 15.0f + rectangle.getSize().y + i * _menu->getLineHeight());
-		_linesText->setString(lines.at(i));
-		_window->draw(*_linesText);
-	}
+	if (textRenderMode == TextRenderMode::UnderRectangle)
+		for (unsigned int i{0}; i < lines.size(); i++) {
+			_linesText->setPosition(rectangle.getPosition().x + 10.0f,
+									rectangle.getPosition().y + 15.0f + rectangle.getSize().y + i * _menu->getLineHeight());
+			_linesText->setString(lines.at(i));
+			_window->draw(*_linesText);
+		}
 };
 
 void InventoryCard::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
-	rectangle.setPosition({_rectangle->getPosition().x + 180.0f + (rectangle.getSize().x + 50.0f) * (float)_rowFactor, _rectangle->getPosition().y + 100.0f });
+	rectangle.setPosition({_rectangle->getPosition().x + 180.0f + (rectangle.getSize().x + _menu->getInventoryCardGapWidth()) * (float)_rowFactor, _rectangle->getPosition().y + _menu->getTopInventoryCardMargin() });
+};
+
+bool InventoryCard::containsMouseAt(const sf::Vector2i& _mousePosition) {
+	if (rectangle.getPosition().x > _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().x + rectangle.getSize().x < _mousePosition.x)
+		return false;
+	if (rectangle.getPosition().y > _mousePosition.y)
+		return false;
+	if (rectangle.getPosition().y + rectangle.getSize().y < _mousePosition.y)
+		return false;
+	return true;
 };

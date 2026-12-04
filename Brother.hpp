@@ -39,11 +39,14 @@ struct Brother : public I_Unit {
 	CollisionType checkCollision(I_Engine*);
 	void checkAggro(I_Engine*);
 	bool checkSwitchToBuild(I_Engine*);
+	bool checkSwitchToWoodCraft(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
 	void checkSwing(I_Engine*, const float&);
-	void checkHammerSwing(I_Engine*, const float&);
+	void checkBuildingHammerSwing(I_Engine*, const float&);
+	void checkCraftingHammerSwing(I_Engine*, const float&);
 	void checkInitiateHarvest(I_Engine*, const int&);
 	void checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
+	void checkOngoingCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingHarvest(I_Engine*);
 	int determineHarvestAmount();
 	void getHurt(const int&);

@@ -7,6 +7,7 @@
 #include <vector>
 #include <unordered_map>
 #include <iostream>
+#include <iterator>
 #include <fstream>
 #include <string>
 #include <sstream>
@@ -34,6 +35,7 @@
 #include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
+#include "Recipe.hpp"
 #include "Sickle.hpp"
 #include "SpellOrb.hpp"
 #include "Sword.hpp"
@@ -83,10 +85,8 @@ class C_Engine : public I_Engine {
     int backBrotherPosition2;
     int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    int partyWood{0};
-    int partyHerbs{0};
-    int stockpileWood{0};
-    int stockpileHerbs{0};
+    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 10000}, {ResourceType::Herbs, 0}};
+    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
     int inventorySlotAttachedToCursor{-1};
 
     std::vector<Goblin*> goblins;
@@ -95,6 +95,7 @@ class C_Engine : public I_Engine {
 
     std::vector<SpellOrb*> spellOrbs;
     Building* workshop;
+    std::vector<Recipe*> workshopRecipes;
 
     Font arialFont;
     sf::Text debugText;
@@ -128,11 +129,13 @@ class C_Engine : public I_Engine {
     ArrowHead* arrowHeadUnderMouse{NULL};
     Button* buttonUnderMouse{NULL};
     Brother* brotherUnderMouse{NULL};
+    InventoryCard* inventoryCardUnderMouse{NULL};
     Menu* menuUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
 
     void prepareSprites();
+    void prepareMenus();
     void prepareTravelMenu();
     void prepareBrotherMenu();
     void prepareInventoryMenu();
@@ -154,12 +157,16 @@ class C_Engine : public I_Engine {
     void determineArrowHeadUnderMouse();
     void determineButtonUnderMouse();
     void determineBrotherUnderMouse();
+    void determineInventoryCardUnderMouse();
     void determineMenuUnderMouse();
     void openBrotherMenu(Brother*);
     void loadBrotherMenu(Brother*);
     void refreshInventoryMenu();
     void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
     void refreshWorkshopMenu();
+    void refreshWorkshopCardWithoutRecipe(InventoryCard*);
+    void refreshWorkshopCardOntoRecipe(InventoryCard*,
+                                       const std::pair<ItemName, std::map<ResourceType, int>>&);
     int ascertainPartyPosition(Brother*);
     String convertPartyPositionToString(const int&);
     void leftClick();
@@ -178,6 +185,7 @@ class C_Engine : public I_Engine {
     void scrollLeft();
     void scrollRight();
     I_Menu* determineDominantMenu();
+    void enqueueItemRecipeIntoCraftingQueue();
 
 
     void update(const float&);
@@ -191,6 +199,7 @@ class C_Engine : public I_Engine {
     void updateInventory();
     void deleteBrokenEquipment();
     void notifyAboutBrokenEquipment(I_Equipment*);
+    I_Equipment* createItem(const CraftingProcess&);
 
     void draw();
     void drawGameWorld();
@@ -214,6 +223,7 @@ class C_Engine : public I_Engine {
     int calculateMissingHealthPercentile(const int&, const int&);
     void drawNotifications();
     void drawEquipmentAttachedToCursor();
+    void drawInventoryCardInfoWindow(InventoryCard*);
 
     void clearLevel();
     void generateForestLevel();
@@ -233,4 +243,6 @@ public:
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutConstructionProgress();
+    void notifyAboutCraftingProgress();
+    void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
 };

@@ -162,4 +162,15 @@
 	They player could have a donkey that picks up items during a raid.
 	If the donkey is hit, he drops resources on the floor for the goblins to steal.
 
+	Suits of armor give a damage reduction that - other than the damage reduction from shields - doesn't have to roll.
+	It always reduces damage, but it slows the brothers every action down:
+	Blocking speed, movement speed, harvest speed, build speed, crafting speed, weapon swing speed, attack recovery speed
+
+	ToDo after thursday evening:
+	Crafting queue rendering in a new menu or in the bottom of the workshop menu.
+	Progress visualization via progress bars in the workshop menu.
+	Inventory cards with pretty item sprites in the brotherMenu->equipmentMenu.
+	Workshop constructionSite and Building graphics.
+	New Shield and Armor items.
+	Ranged combat introduction so the rest of the party doesn't feel so useless.
 */

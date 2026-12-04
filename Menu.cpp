@@ -89,6 +89,10 @@ float Menu::getTopButtonMargin() {
 	return topButtonMargin;
 };
 
+float Menu::getTopInventoryCardMargin() {
+	return topInventoryCardMargin;
+};
+
 float Menu::getLeftButtonMargin() {
 	return leftButtonMargin;
 };
@@ -107,6 +111,10 @@ float Menu::getButtonRowHeight() {
 
 float Menu::getButtonColumnWidth() {
 	return buttonColumnWidth;
+};
+
+float Menu::getInventoryCardGapWidth() {
+	return inventoryCardGapWidth;
 };
 
 I_Menu* Menu::getOpenMenu() {
