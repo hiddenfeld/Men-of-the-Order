@@ -91,6 +91,16 @@ void C_Engine::drawGUI() {
                 drawBrotherInfoWindow(brotherUnderMouse);
             }
         }
+        if (   brotherUnderMouse == NULL
+            && menuUnderMouse == NULL
+            && buildingUnderMouse != NULL)
+        {
+            if (buildingUnderMouse == workshop) {
+                cursorSprite.setColor(sf::Color::Yellow);
+                if (altModeActive)
+                    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {"Workshop", "click to open menu"}, sf::Color::Yellow, 275.0f);
+            }
+        }
         if (altModeActive) {
             std::vector<std::string> lines;
             lines.push_back("Inventory");
@@ -115,7 +125,7 @@ void C_Engine::drawGUI() {
                         lines.push_back("Sword (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                 }
             }
-            drawInfoWindow({-16, 20}, lines, sf::Color::Yellow);
+            drawInfoWindow({-16, 20}, lines, sf::Color::Yellow, -1.0f);
         }
     }
 
@@ -146,7 +156,7 @@ void C_Engine::drawInteractibleDoodadInfoWindow(InteractibleDoodad* _id) {
     lines.push_back(convertInteractibleDoodadTypeToString(_id->interactibleDoodadType));
     lines.push_back("ResourceType: " + convertResourceTypeToString(_id->resourceType));
     lines.push_back("Quantity: " + std::to_string(_id->remainingHarvestAmount));
-    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Blue);
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Blue, -1.0f);
 };
 
 void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
@@ -155,7 +165,7 @@ void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
     lines.push_back("HP: " + std::to_string(_goblin->hp) + " / " + std::to_string(_goblin->maxHp));
     lines.push_back("Dmg: " + std::to_string(_goblin->attackDamage));
     lines.push_back("Chance to hit: " + std::to_string(_goblin->chanceToHit) + "%");
-    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red);
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
 };
 
 void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
@@ -191,17 +201,19 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- BlockValue: " + std::to_string(_brother->shield->blockValue));
         lines.push_back("- Durability: " + std::to_string(_brother->shield->durability));
     }
-    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Green);
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Green, -1.0f);
 };
 
 void C_Engine::drawInfoWindow(
     const Vector2i& _pos,
     const std::vector<std::string>& _lines,
-    const sf::Color& _textFillColor)
+    const sf::Color& _textFillColor,
+    const float& _width)
 {
+    float width{_width >= 0.0f ? _width : 330.0f};
     rectangle.setFillColor(sf::Color::Black);
     rectangle.setPosition({(float)(_pos.x + 15), (float)(_pos.y + 15)});
-    rectangle.setSize({330.0f, 10.0f + (float)_lines.size() * 35.0f});
+    rectangle.setSize({width, 10.0f + (float)_lines.size() * 35.0f});
     window.draw(rectangle);
     helpText.setFillColor(_textFillColor);
     for (unsigned int i{0}; i < _lines.size(); i++) {
@@ -250,5 +262,5 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0)
-        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Blue);
+        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Blue, -1.0f);
 };

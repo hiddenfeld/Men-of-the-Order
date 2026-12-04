@@ -23,6 +23,9 @@ void C_Engine::prepareSprites() {
     woodenSickleSprite.setOrigin(40.0f, 68.0f);
     woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
     woodenSwordSprite.setOrigin(43.0f, 100.0f);
+    workshopSprite.setTexture(Atlas::textures.at(SpriteName::Workshop));
+    workshopSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Workshop).width  / 2.0f,
+                             (float)Atlas::spriteBounds.at(SpriteName::Workshop).height / 2.0f);
 };
 
 void C_Engine::prepareMenus() {
@@ -98,8 +101,8 @@ void C_Engine::prepareBrotherMenu() {
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
     equipMenu.buttonColumnWidth = 360.0f;
-    brotherMenu.subMenus.push_back(equipMenu);
     equipMenu.parentMenu = &brotherMenu;
+    brotherMenu.subMenus.push_back(equipMenu);
 
     Menu positionMenu{};
     positionMenu.alignmentType = MenuAlignmentType::Top;
@@ -148,8 +151,8 @@ void C_Engine::prepareBrotherMenu() {
 	positionMenu.linesTempText.setCharacterSize(26);
 	positionMenu.linesTempText.setFillColor(sf::Color::Blue);
     positionMenu.buttonColumnWidth = (float)Atlas::distanceBetweenPositions;
-    brotherMenu.subMenus.push_back(positionMenu);
     positionMenu.parentMenu = &brotherMenu;
+    brotherMenu.subMenus.push_back(positionMenu);
 
     Menu roleMenu{};
     roleMenu.rectangle.setSize({600.0f, 730.0f});
@@ -185,8 +188,8 @@ void C_Engine::prepareBrotherMenu() {
     roleMenu.lineHeight = 60.0f;
     roleMenu.buttonRowHeight = 60.0f;
     roleMenu.tableColumnWidth = 270.0f;
-    brotherMenu.subMenus.push_back(roleMenu);
     roleMenu.parentMenu = &brotherMenu;
+    brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};
     statsMenu.rectangle.setSize({600.0f, 730.0f});
@@ -198,8 +201,8 @@ void C_Engine::prepareBrotherMenu() {
 	statsMenu.linesTempText.setFont(arialFont);
 	statsMenu.linesTempText.setCharacterSize(26);
 	statsMenu.linesTempText.setFillColor(sf::Color::Blue);
-    brotherMenu.subMenus.push_back(statsMenu);
     statsMenu.parentMenu = &brotherMenu;
+    brotherMenu.subMenus.push_back(statsMenu);
 
     Menu skillsMenu{};
     skillsMenu.rectangle.setSize({600.0f, 730.0f});
@@ -211,8 +214,8 @@ void C_Engine::prepareBrotherMenu() {
 	skillsMenu.linesTempText.setFont(arialFont);
 	skillsMenu.linesTempText.setCharacterSize(26);
 	skillsMenu.linesTempText.setFillColor(sf::Color::Blue);
-    brotherMenu.subMenus.push_back(skillsMenu);
     skillsMenu.parentMenu = &brotherMenu;
+    brotherMenu.subMenus.push_back(skillsMenu);
 };
 
 void C_Engine::prepareInventoryMenu() {

@@ -61,3 +61,16 @@ bool Building::hasEnoughResourcesForCraftingQueueTop() {
 	}
 	return true;
 };
+
+bool Building::containsMouseAt(const sf::Vector2i& _mousePosition) {
+	sf::IntRect spriteBounds{Atlas::spriteBounds.at(Atlas::buildingTypeSpriteNames.at(type))};
+	if (_mousePosition.x < position - 100 - spriteBounds.width  / 3)
+		return false;
+	if (_mousePosition.x > position - 100 + spriteBounds.width  / 3)
+		return false;
+	if (_mousePosition.y < 225 - spriteBounds.height / 3)
+		return false;
+	if (_mousePosition.y > 225 + spriteBounds.height / 3)
+		return false;
+	return true;
+};

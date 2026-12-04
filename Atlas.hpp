@@ -41,6 +41,7 @@ struct Atlas {
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<ItemName, std::string> itemDescriptions;
+	static std::map<BuildingType, SpriteName> buildingTypeSpriteNames;
 	static std::map<ItemName, SpriteName> itemNameSpriteNames;
 	static std::map<ItemName, EquipmentType> itemNameEquipmentTypes;
 	static std::map<ItemName, ToolType> itemNameToolTypes;

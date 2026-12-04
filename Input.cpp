@@ -132,6 +132,7 @@ void C_Engine::input() {
         determineBrotherUnderMouse();
         determineInventoryCardUnderMouse();
         determineMenuUnderMouse();
+        determineBuildingUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
             if (!leftMouseButtonDown)
                 leftClick();
@@ -285,6 +286,17 @@ void C_Engine::determineMenuUnderMouse() {
             menuUnderMouse = static_cast<Menu*>(openMenu);
 };
 
+void C_Engine::determineBuildingUnderMouse() {
+    if (   currentLocation == TravelLocation::Campsite
+        && workshop->containsMouseAt(relativeMousePosition)
+        && (   workshop->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
+            || workshop->constructionPoints > 0
+            || workshop->level > 0))
+        buildingUnderMouse = workshop;
+    else
+        buildingUnderMouse = NULL;
+};
+
 void C_Engine::leftClick() {
     if (   inventoryCardUnderMouse != NULL
         && inventoryCardUnderMouse->enabled) {
@@ -301,7 +313,6 @@ void C_Engine::leftClick() {
         executeButtonFunction(arrowHeadUnderMouse->function);
         return;
     }
-
     if (   brotherUnderMouse != NULL
         && inventorySlotAttachedToCursor >= 0
         && inventorySlotAttachedToCursor < inventory.size()) {
@@ -315,7 +326,6 @@ void C_Engine::leftClick() {
         inventorySlotAttachedToCursor = -1;
         return;
     }
-
     if (   currentLocation == TravelLocation::Campsite
         && !gamePaused
         && (   brotherMenu.open
@@ -324,6 +334,23 @@ void C_Engine::leftClick() {
         && brotherUnderMouse != NULL
         && !rightMouseButtonDown) {
         openBrotherMenu(brotherUnderMouse);
+        return;
+    }
+    if (   currentLocation == TravelLocation::Campsite
+        && buildingUnderMouse == workshop
+        && menuUnderMouse == NULL)
+    {
+        I_Menu* openMenu{determineDominantMenu()};
+        if (openMenu == NULL)
+            workshopMenu.open = true;
+        else {
+            if (openMenu == &workshopMenu)
+                workshopMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+            else {
+                openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
+                workshopMenu.open = true;
+            }
+        }
     }
 };
 

@@ -26,6 +26,7 @@ std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachme
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
 std::map<ItemName, std::string> Atlas::itemDescriptions;
+std::map<BuildingType, SpriteName> Atlas::buildingTypeSpriteNames;
 std::map<ItemName, SpriteName> Atlas::itemNameSpriteNames;
 std::map<ItemName, EquipmentType> Atlas::itemNameEquipmentTypes;
 std::map<ItemName, ToolType> Atlas::itemNameToolTypes;
@@ -81,19 +82,24 @@ void Atlas::load() {
 	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"});
 	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"       });
 
+	buildingTypeSpriteNames.insert({BuildingType::Workshop, SpriteName::Workshop});
+
 	itemNameSpriteNames.insert({ItemName::WoodenHammer	 , SpriteName::WoodenHammer});
 	itemNameSpriteNames.insert({ItemName::WoodenHatchet	 , SpriteName::WoodenHatchet});
 	itemNameSpriteNames.insert({ItemName::WoodenShield   , SpriteName::WoodenShield});
 	itemNameSpriteNames.insert({ItemName::WoodenSickle   , SpriteName::WoodenSickle});
 	itemNameSpriteNames.insert({ItemName::WoodenSword    , SpriteName::WoodenSword});
+
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer	, EquipmentType::Tool});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet	, EquipmentType::Tool});
 	itemNameEquipmentTypes.insert({ItemName::WoodenShield   , EquipmentType::Shield});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSickle   , EquipmentType::Tool});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSword    , EquipmentType::Weapon});
+
 	itemNameToolTypes.insert({ItemName::WoodenHammer	, ToolType::Hammer});
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
 	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
+
 	itemNameStrength.insert({ItemName::WoodenShield	, 1});
 	itemNameStrength.insert({ItemName::WoodenSword	, 1});
 

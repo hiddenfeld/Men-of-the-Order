@@ -66,6 +66,7 @@ class C_Engine : public I_Engine {
     Sprite woodenSwordSprite;
     Sprite inventoryCardSprite;
     Sprite equipmentSprite;
+    Sprite workshopSprite;
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
@@ -129,6 +130,7 @@ class C_Engine : public I_Engine {
     Brother* brotherUnderMouse{NULL};
     InventoryCard* inventoryCardUnderMouse{NULL};
     Menu* menuUnderMouse{NULL};
+    Building* buildingUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
 
@@ -157,6 +159,7 @@ class C_Engine : public I_Engine {
     void determineBrotherUnderMouse();
     void determineInventoryCardUnderMouse();
     void determineMenuUnderMouse();
+    void determineBuildingUnderMouse();
     void openBrotherMenu(Brother*);
     void loadBrotherMenu(Brother*);
     void refreshInventoryMenu();
@@ -202,6 +205,7 @@ class C_Engine : public I_Engine {
     void draw();
     void drawGameWorld();
     void drawLevelBackground();
+    void drawBuildings();
     void drawInteractibleDoodads();
     void drawInteractibleDoodad(InteractibleDoodad*);
     void drawUnits();
@@ -217,7 +221,7 @@ class C_Engine : public I_Engine {
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
     void drawBrotherInfoWindow(Brother*);
-    void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&);
+    void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
     int calculateMissingHealthPercentile(const int&, const int&);
     void drawNotifications();
     void drawEquipmentAttachedToCursor();
