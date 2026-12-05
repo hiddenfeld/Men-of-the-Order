@@ -171,9 +171,23 @@
 	Progress visualization via progress bars in the workshop menu.
 	Inventory cards with pretty item sprites in the brotherMenu->equipmentMenu.
 	Workshop constructionSite and Building graphics.
-	New Shield and Armor items.
+	New Shield and Armor items. -> heavy shield and armor slow the brother down.
 	Ranged combat introduction so the rest of the party doesn't feel so useless.
 	Rework inventory menu to show more than 4 items per screen and not render the text udner the card, but in an info window instead.
 	Clicking on the card let's you do the same as clicking on the equip button.
 	Then there can be multiple rows of inventory cards under one another.
+
+
+	While the party is adventuring in the woods, party members should be able to share items.
+	Only items unequipped and equipped by brothers not in the party should be off limits.
+	Items unequipped during the adventure should be stored in the donkey.
+
+	Fix bug: WoodCrafters are only updated while the player is at the campsite.
+	They should always be updated and craft while the player is on the adventure.
+	
+	Fix bug:
+	When a brothers changes position, a busy wood crafter is teleported back to y = 0 and runs up to the workshop again.
+	Why?
+
+	Notify when an item is created and play a sound
 */

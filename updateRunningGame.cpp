@@ -30,24 +30,26 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 			if (   party.at(i) != NULL
 				&& calculateDistance(spellOrb->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
 				&& party.at(i)->hp > 0
-				&& party.at(i)->hp < party.at(i)->maxHp) {
+				&& party.at(i)->hp < party.at(i)->maxHp)
+			{
 				party.at(i)->getHealed(1);
 				if (spellOrb->timeToLive > 0.15f)
 					spellOrb->timeToLive = 0.15f;
 				spellOrb->spent = true;
 			}
 		}
-		if (   spellOrb->timeToLive <= 0.0f
-			|| spellOrb->position.y > 600.0f) {
-			if (spellOrb->position.y > 600.0f)
-				SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
+		if (spellOrb->position.y > 600.0f) {
+			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
+			spellOrb->timeToLive = 0.0f;
+		}
+		if (spellOrb->timeToLive <= 0.0f) {
 			delete(spellOrbs.at(i));
 			spellOrbs.at(i) = NULL;
 		}
     }
 	auto it{remove_if(spellOrbs.begin(), spellOrbs.end(), [&](SpellOrb* _orb){return _orb == NULL;})};
     if (it != spellOrbs.end())
-        spellOrbs.erase(it);
+        spellOrbs.erase(it, spellOrbs.end());
 };
 
 void C_Engine::updateGoblins(const float& _elapsedSeconds) {

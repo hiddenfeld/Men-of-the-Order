@@ -351,11 +351,11 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 };
 
 int Brother::determineHarvestAmount() {
-	int harvestSkillLevel;
+	int harvestSkillLevel{0};
 	if (harvestTarget->resourceType == ResourceType::Wood)
-		harvestSkillLevel = skills.at(SkillName::HarvestWood);
+		harvestSkillLevel = getSkillLevel(SkillName::HarvestWood);
 	else
-		harvestSkillLevel = skills.at(SkillName::HarvestHerbs);
+		harvestSkillLevel = getSkillLevel(SkillName::HarvestHerbs);
 	int harvestAmount{harvestSkillLevel};
 	bool unfittingTool{true};
 	if (mainHandWeaponOrTool != NULL)
@@ -383,12 +383,12 @@ void Brother::getHurt(const int& _amount) {
 		if (   shield != NULL
 			&& blockCooldown <= 0.0f
 			&& activeOrder != OrderType::Harvest) {
-			if (skills.at(SkillName::Blocking) >= 100)
+			if (getSkillLevel(SkillName::Blocking) >= 100)
 				attackBlocked = true;
 			else {
-				if (Atlas::rollChanceToSucceed(skills.at(SkillName::Blocking)))
+				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Blocking)))
 					attackBlocked = true;
-				if (Atlas::rollChanceToImprove(skills.at(SkillName::Blocking)))
+				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Blocking)))
 					improveSkill(SkillName::Blocking, 1);
 			}
 			blockCooldown = blockSpeed;

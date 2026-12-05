@@ -15,5 +15,5 @@ void C_Engine::update(const float& _elapsedSeconds) {
     }
 	auto it{remove_if(notifications.begin(), notifications.end(), [&](Notification* _notification){return _notification == NULL;})};
     if (it != notifications.end())
-        notifications.erase(it);
+        notifications.erase(it, notifications.end());
 };
