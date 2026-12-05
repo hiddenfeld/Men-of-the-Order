@@ -154,7 +154,7 @@ void C_Engine::drawGUI() {
         drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
             {"Heal setting",
                 "Hit points: " + std::to_string(healingStrength) + " - click left to change",
-                "Speed: once every " + formatToStringWithoutTralingZeroesOrDecimals(playerSpellOrbLaunchSpeed / pow(2, (int)castingSpeedSetting)) + " seconds"},
+                "Speed: once every " + formatToStringWithoutTralingZeroesOrDecimals(playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)) + " seconds"},
             sf::Color::Green,
             450.0f);
 
