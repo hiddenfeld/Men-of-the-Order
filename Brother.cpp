@@ -211,6 +211,7 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 						mainHandWeaponOrTool->brother = NULL;
 						mainHandWeaponOrTool = NULL;
 					}
+					engine->notifyAboutBrotherChange(this, NULL);
 				}
 			}
 		}
@@ -239,6 +240,7 @@ void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds)
 					mainHandWeaponOrTool->brother = NULL;
 					mainHandWeaponOrTool = NULL;
 				}
+				engine->notifyAboutBrotherChange(this, NULL);
 			}
 		}
 		activeOrder = OrderType::ConstructBuilding;
@@ -265,6 +267,7 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 					mainHandWeaponOrTool->brother = NULL;
 					mainHandWeaponOrTool = NULL;
 				}
+				engine->notifyAboutBrotherChange(this, NULL);
 			}
 		}
 		activeOrder = OrderType::CraftItem;
@@ -403,6 +406,7 @@ void Brother::getHurt(const int& _amount) {
 					shield->brother = NULL;
 					shield = NULL;
 				}
+				engine->notifyAboutBrotherChange(this, NULL);
 			}
 		}
 		hp -= damage;
