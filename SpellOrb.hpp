@@ -11,8 +11,10 @@ struct SpellOrb {
 	bool spent{false};
 	float timeAlive{0.0f};
 	float timeToLive;
+	int strength{1};
 
 	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&);
+	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&, const int&);
 	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&, I_Unit*);
 
 	void update(const float&);

@@ -32,7 +32,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 				&& party.at(i)->hp > 0
 				&& party.at(i)->hp < party.at(i)->maxHp)
 			{
-				party.at(i)->getHealed(1);
+				party.at(i)->getHealed(spellOrb->strength);
 				if (spellOrb->timeToLive > 0.15f)
 					spellOrb->timeToLive = 0.15f;
 				spellOrb->spent = true;

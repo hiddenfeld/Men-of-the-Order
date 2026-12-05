@@ -47,6 +47,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::DirtRoadInTheWoods	, newTexture("spritesheets/dirtRoadInTheWoods.jpg"	)});
 	textures.insert({SpriteName::Goblin				, newTexture("spritesheets/goblin.png"				)});
 	textures.insert({SpriteName::Harvester			, newTexture("spritesheets/harvester.png"			)});
+	textures.insert({SpriteName::HealConfigOrb		, newTexture("spritesheets/heal config orb.png"		)});
 	textures.insert({SpriteName::Log				, newTexture("spritesheets/log.png"					)});
 	textures.insert({SpriteName::Protector			, newTexture("spritesheets/protector.png"			)});
 	textures.insert({SpriteName::Squire				, newTexture("spritesheets/squire.png"				)});
@@ -65,6 +66,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods, {0, 0, 1175, 1689}});
 	spriteBounds.insert({SpriteName::Goblin			   , {0, 0,  160,  220}});
 	spriteBounds.insert({SpriteName::Harvester         , {0, 0,  260,  295}});
+	spriteBounds.insert({SpriteName::HealConfigOrb     , {0, 0,  254,  254}});
 	spriteBounds.insert({SpriteName::Log			   , {0, 0,  360,  180}});
 	spriteBounds.insert({SpriteName::Protector         , {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Squire            , {0, 0,  260,  295}});

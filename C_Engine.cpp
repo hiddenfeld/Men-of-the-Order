@@ -1,6 +1,8 @@
 #include "C_Engine.hpp"
 
-C_Engine::C_Engine() {
+C_Engine::C_Engine()
+    :   healConfigOrb({0.0f, 0.0f}, &castingSpeedSetting, &healingStrength)
+{
     Vector2f resolution(
         {(float)VideoMode::getDesktopMode().width,
          (float)VideoMode::getDesktopMode().height}

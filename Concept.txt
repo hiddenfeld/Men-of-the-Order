@@ -189,5 +189,11 @@
 	When a brothers changes position, a busy wood crafter is teleported back to y = 0 and runs up to the workshop again.
 	Why?
 
-	Notify when an item is created and play a sound
+	Play a sound when an item is created (and the player is at the campsite)
+	
+	Fix bug: The item attached to the cursor disappears are switches to a different item if an item is destroyed or created.
+	
+	The player should be able to cast healing orbs that heal more hp and he should be able to cast quicker.
+	Doing so will cost spellbeads however.
+	Spellbeads are crafted from herbs by brothers at the campsite at a building with this purpose.
 */

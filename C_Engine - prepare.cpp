@@ -26,6 +26,9 @@ void C_Engine::prepareSprites() {
     workshopSprite.setTexture(Atlas::textures.at(SpriteName::Workshop));
     workshopSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Workshop).width  / 2.0f,
                              (float)Atlas::spriteBounds.at(SpriteName::Workshop).height / 2.0f);
+    healConfigOrbSprite.setTexture(Atlas::textures.at(SpriteName::HealConfigOrb));
+    healConfigOrbSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width  / 2.0f,
+                                  (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height / 2.0f);
 };
 
 void C_Engine::prepareMenus() {

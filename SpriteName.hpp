@@ -9,6 +9,7 @@ enum class SpriteName{
 	DirtRoadInTheWoods,
 	Goblin,
 	Harvester,
+	HealConfigOrb,
 	Log,
 	Protector,
 	Tree,
