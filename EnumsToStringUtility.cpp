@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include "BrotherRole.hpp"
+#include "BuildingType.hpp"
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
 #include "ItemName.hpp"
@@ -124,6 +125,19 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "Wooden sword";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertItemNameToString on line #" << __LINE__ << ". Unknown ItemName." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertBuildingTypeToString(const BuildingType& _bt) {
+	switch (_bt) {
+		case BuildingType::None:
+			return "None";
+		case BuildingType::Workshop:
+			return "Workshop";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBuildingTypeToString on line #" << __LINE__ << ". Unknown BuildingType." << std::endl;
 			break;
 	}
 	return "<NULL>";

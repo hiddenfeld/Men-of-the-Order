@@ -12,6 +12,7 @@ Building::Building(I_Engine* _engine, const BuildingType& _type)
 
 bool Building::registerConstructionProgress(const int& _qualityPoints) {
 	bool finished{false};
+	Notification* notification{NULL};
 	progress++;
 	constructionPointsAccu += _qualityPoints;
 	if (progress >= 5) {
@@ -22,15 +23,20 @@ bool Building::registerConstructionProgress(const int& _qualityPoints) {
 		depositedResourcesForConstruction.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
 		if (constructionPoints >= requiredConstructionPointsForLevelUp) {
 			level++;
+			if (level == 1)
+				notification = new Notification(convertBuildingTypeToString(BuildingType::Workshop) + " construction finished", &Atlas::pleasentNotificationTextFillColor);
+			else
+				notification = new Notification(convertBuildingTypeToString(BuildingType::Workshop) + " upgrade finished", &Atlas::pleasentNotificationTextFillColor);
 			requiredConstructionPointsForLevelUp += 100 * (int)pow(2, level);
 		}
 	}
-	engine->notifyAboutConstructionProgress();
+	engine->notifyAboutConstructionProgress(notification);
 	return finished;
 };
 
 bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 	bool finished{false};
+	Notification* notification{NULL};
 	CraftingProcess& cp{craftingQueue.front()};
 	cp.craftingStepProgress++;
 	cp.craftingStepAccumulatedDurability += _durabilityPoints;
@@ -46,10 +52,11 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 			for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++)
 				depositedResourcesForCrafting.at(it->first) -= it->second;
 			engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
+			notification = new Notification("New " + convertItemNameToString(cp.itemName) + " crafted", &Atlas::pleasentNotificationTextFillColor);
 			craftingQueue.pop();
 		}
 	}
-	engine->notifyAboutCraftingProgress();
+	engine->notifyAboutCraftingProgress(notification);
 	return finished;
 };
 

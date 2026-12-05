@@ -245,7 +245,8 @@ public:
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
-    void notifyAboutConstructionProgress();
-    void notifyAboutCraftingProgress();
+    void notifyAboutBrotherChange(Brother*, Notification*);
+    void notifyAboutConstructionProgress(Notification*);
+    void notifyAboutCraftingProgress(Notification*);
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
 };

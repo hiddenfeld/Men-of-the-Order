@@ -113,10 +113,21 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
     return closestTarget;
 };
 
-void C_Engine::notifyAboutConstructionProgress() {
+void C_Engine::notifyAboutBrotherChange(Brother* _brother, Notification* _notification) {
+    if (_notification != NULL)
+        notifications.push_back(_notification);
+    if (   brotherMenu.open
+        && brotherMenu.brother == _brother)
+        loadBrotherMenu(_brother);
+};
+void C_Engine::notifyAboutConstructionProgress(Notification* _notification) {
+    if (_notification != NULL)
+        notifications.push_back(_notification);
     refreshWorkshopMenu();
 };
-void C_Engine::notifyAboutCraftingProgress() {
+void C_Engine::notifyAboutCraftingProgress(Notification* _notification) {
+    if (_notification != NULL)
+        notifications.push_back(_notification);
     refreshWorkshopMenu();
 };
 
@@ -163,7 +174,7 @@ void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
 	if (_eq->brother != NULL)
 		notificationText = "Brother " + _eq->brother->name + "'s ";
 	notificationText = notificationText + convertEquipmentTypeToString(_eq->type) + " has broken";
-	notifications.push_back(new Notification({0.0f, 0.0f}, notificationText, &Atlas::warningNotificationTextFillColor));
+	notifications.push_back(new Notification(notificationText, &Atlas::warningNotificationTextFillColor));
 };
 
 I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
