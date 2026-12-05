@@ -354,7 +354,9 @@ void C_Engine::leftClick() {
             }
         }
     }
-    if (healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+    if (   !gamePaused
+        && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
+    {
         if (healingStrength < 3)
             healingStrength++;
         else
@@ -364,7 +366,9 @@ void C_Engine::leftClick() {
 
 void C_Engine::rightClick() {
     inventorySlotAttachedToCursor = -1;
-    if (healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+    if (   !gamePaused
+        && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
+    {
         if (castingSpeedSetting == CastingSpeedSetting::Slow)
             castingSpeedSetting = CastingSpeedSetting::Medium;
         else if (castingSpeedSetting == CastingSpeedSetting::Medium)

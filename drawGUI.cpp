@@ -21,6 +21,8 @@ void C_Engine::drawGUI() {
     if (workshopMenu.open)
         workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
 
+    drawHealConfigOrb();
+
     if (gamePaused) {
         rectangle.setPosition({0.0f, 0.0f});
         rectangle.setFillColor({0, 0, 0, 150});
@@ -54,8 +56,6 @@ void C_Engine::drawGUI() {
     if (travelMenu.open) {
         travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
     }
-
-    drawHealConfigOrb();
 
     if (!gamePaused) {
         if (   inventoryCardUnderMouse != NULL
@@ -143,9 +143,6 @@ void C_Engine::drawGUI() {
         window.draw(debugText);
         debugText.setPosition(0.0f, 80.0f);
         debugText.setString("gameWorldView.center: (" + std::to_string((int)gameWorldView.getCenter().x) + " | " + std::to_string((int)gameWorldView.getCenter().y) + ")");
-        window.draw(debugText);
-        debugText.setPosition(0.0f, 110.0f);
-        debugText.setString("playerSpellOrbLaunchCooldown: " + std::to_string(playerSpellOrbLaunchCooldown) + "s");
         window.draw(debugText);
     }
 
