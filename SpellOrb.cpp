@@ -16,6 +16,19 @@ SpellOrb::SpellOrb(
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
+	const int& _strength)
+	:	position(_position),
+		movement(_movement),
+		timeToLive(_timeToLive),
+		strength(_strength)
+{
+	target = NULL;
+};
+
+SpellOrb::SpellOrb(
+	const sf::Vector2f& _position,
+	const sf::Vector2f& _movement,
+	const float& _timeToLive,
 	I_Unit* _target)
 	:	position(_position),
 		movement(_movement),

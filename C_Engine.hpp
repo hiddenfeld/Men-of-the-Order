@@ -79,7 +79,7 @@ class C_Engine : public I_Engine {
     bool playerFacingRight;
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
-    float playerSpellOrbLaunchSpeed{1.0f};
+    float playerSpellOrbLaunchSpeed{1.6f};
     int frontBrotherPosition1;
     int frontBrotherPosition2;
     int frontBrotherPosition3;
@@ -177,6 +177,7 @@ class C_Engine : public I_Engine {
     int ascertainPartyPosition(Brother*);
     String convertPartyPositionToString(const int&);
     void leftClick();
+    void rightClick();
     void executeButtonFunction(const ButtonFunction&);
     void executeButtonFunctionEquipItem(const int&);
     void escape();

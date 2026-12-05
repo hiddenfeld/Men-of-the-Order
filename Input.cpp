@@ -141,7 +141,7 @@ void C_Engine::input() {
             leftMouseButtonDown = false;
         if (Mouse::isButtonPressed(Mouse::Right)) {
             if (!rightMouseButtonDown)
-                inventorySlotAttachedToCursor = -1;
+                rightClick();
             rightMouseButtonDown = true;
         } else
             rightMouseButtonDown = false;
@@ -177,8 +177,9 @@ void C_Engine::inputTriggersSpellOrbShot() {
                                       (float)(relativeMousePosition.y) - 400.0f};
         spellOrbs.push_back(new SpellOrb({(float)playerPosition, gameWorldView.getCenter().y},
                                          lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
-                                         5.0f));
-        playerSpellOrbLaunchCooldown = playerSpellOrbLaunchSpeed;
+                                         5.0f,
+                                         healingStrength));
+        playerSpellOrbLaunchCooldown = playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting);
         SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
     }
 };
@@ -352,6 +353,24 @@ void C_Engine::leftClick() {
                 workshopMenu.open = true;
             }
         }
+    }
+    if (healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+        if (healingStrength < 3)
+            healingStrength++;
+        else
+            healingStrength = 1;
+    }
+};
+
+void C_Engine::rightClick() {
+    inventorySlotAttachedToCursor = -1;
+    if (healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+        if (castingSpeedSetting == CastingSpeedSetting::Slow)
+            castingSpeedSetting = CastingSpeedSetting::Medium;
+        else if (castingSpeedSetting == CastingSpeedSetting::Medium)
+            castingSpeedSetting = CastingSpeedSetting::Fast;
+        else if (castingSpeedSetting == CastingSpeedSetting::Fast)
+            castingSpeedSetting = CastingSpeedSetting::Slow;
     }
 };
 

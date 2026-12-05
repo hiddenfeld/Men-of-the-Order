@@ -24,5 +24,5 @@ void HealConfigOrb::realignAccordingToView(const sf::View& _view) {
 
 bool HealConfigOrb::containsMouseAt(const sf::Vector2i& _mousePosition) {
 	float distanceFromOrbCenterToMouse{calculateDistance(position, _mousePosition)};
-	return distanceFromOrbCenterToMouse < 63.0f;
+	return distanceFromOrbCenterToMouse < 127.0f;
 };

@@ -144,6 +144,9 @@ void C_Engine::drawGUI() {
         debugText.setPosition(0.0f, 80.0f);
         debugText.setString("gameWorldView.center: (" + std::to_string((int)gameWorldView.getCenter().x) + " | " + std::to_string((int)gameWorldView.getCenter().y) + ")");
         window.draw(debugText);
+        debugText.setPosition(0.0f, 110.0f);
+        debugText.setString("playerSpellOrbLaunchCooldown: " + std::to_string(playerSpellOrbLaunchCooldown) + "s");
+        window.draw(debugText);
     }
 
     drawNotifications();
