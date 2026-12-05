@@ -1,6 +1,7 @@
 #include "C_Engine.hpp"
 
 void C_Engine::spawnNewPlayer() {
+    stockpileResources.at(ResourceType::Wood) = 500;
     playerFacingRight = false;
     playerPosition = 0;
     Shield* shield1{new Shield(ItemName::WoodenShield, 32, 1)};
@@ -58,6 +59,39 @@ void C_Engine::spawnNewPlayer() {
     party.at(3) = gallo;
     gallo->restingPosition = -125;
     brothers.push_back(gallo);
+};
+
+void C_Engine::spawnNewPlayerRockBottomBlankSlate() {
+    playerFacingRight = false;
+    playerPosition = 0;
+    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(0) = hugo;
+    hugo->restingPosition = -800;
+    brothers.push_back(hugo);
+    Brother* krill = new Brother(this, "Krill", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(1) = krill;
+    krill->restingPosition = -575;
+    brothers.push_back(krill);
+    Brother* zing = new Brother(this, "Zing", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(2) = zing;
+    zing->restingPosition = -350;
+    brothers.push_back(zing);
+    Brother* dante = new Brother(this, "Dante", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(3) = dante;
+    dante->restingPosition = -125;
+    brothers.push_back(dante);
+    Brother* fiono = new Brother(this, "Fiono", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(4) = fiono;
+    fiono->restingPosition = 100;
+    brothers.push_back(fiono);
+    Brother* gallo = new Brother(this, "Gallo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(5) = gallo;
+    gallo->restingPosition = 325;
+    brothers.push_back(gallo);
+    Brother* joggle = new Brother(this, "Joggle", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(6) = joggle;
+    joggle->restingPosition = 550;
+    brothers.push_back(joggle);
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
