@@ -148,6 +148,16 @@ void C_Engine::drawGUI() {
 
     drawNotifications();
 
+    if (   !gamePaused
+        && altModeActive
+        && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
+        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
+            {"Heal setting",
+                "Hit points: " + std::to_string(healingStrength) + " - click left to change",
+                "Speed: once every " + formatToStringWithoutTralingZeroesOrDecimals(playerSpellOrbLaunchSpeed / pow(2, (int)castingSpeedSetting)) + " seconds"},
+            sf::Color::Green,
+            450.0f);
+
     drawEquipmentAttachedToCursor();
     cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
     window.draw(cursorSprite);
