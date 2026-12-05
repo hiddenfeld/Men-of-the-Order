@@ -204,6 +204,9 @@
     <ClCompile Include="CraftingProcess.cpp">
       <Filter>Source Files\Building</Filter>
     </ClCompile>
+    <ClCompile Include="HealConfigOrb.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -341,9 +344,6 @@
     <ClInclude Include="RecursiveMenuCloseMode.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Recipe.hpp">
-      <Filter>Header Files\Items</Filter>
-    </ClInclude>
     <ClInclude Include="BuildingType.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
@@ -352,6 +352,12 @@
     </ClInclude>
     <ClInclude Include="CraftingProcess.hpp">
       <Filter>Header Files\Buildings</Filter>
+    </ClInclude>
+    <ClInclude Include="HealConfigOrb.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="CastingSpeedSetting.hpp">
+      <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

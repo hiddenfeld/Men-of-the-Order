@@ -55,6 +55,8 @@ void C_Engine::drawGUI() {
         travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
     }
 
+    drawHealConfigOrb();
+
     if (!gamePaused) {
         if (   inventoryCardUnderMouse != NULL
             && inventoryCardUnderMouse->textRenderMode == TextRenderMode::ScrollOverRectangle)
@@ -231,8 +233,8 @@ void C_Engine::drawNotifications() {
             || notification->position.y != 0)
             helpText.setPosition(notification->position);
         else {
-            helpText.setPosition({15.0f, window.getSize().y - 50.0f - 45.0f * i});
-            rectangle.setPosition({5.0f, window.getSize().y - 50.0f - 45.0f * i});
+            helpText.setPosition({15.0f, window.getSize().y - Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height - 50.0f - 45.0f * i});
+            rectangle.setPosition({5.0f, window.getSize().y - Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height - 50.0f - 45.0f * i});
             rectangle.setSize({12.0f + helpText.getString().getSize() * 15.0f, 40.0f});
             rectangle.setFillColor(sf::Color::Black);
             window.draw(rectangle);
@@ -263,4 +265,25 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0)
         drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Blue, -1.0f);
+};
+
+void C_Engine::drawHealConfigOrb() {
+    int xOffset{xOffset = Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width * (healingStrength - 1)};
+    int yOffset{0};
+    healConfigOrbSprite.setPosition(healConfigOrb.position);
+    healConfigOrbSprite.setTextureRect({xOffset,
+                                        yOffset,
+                                        Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width,
+                                        Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height});
+    window.draw(healConfigOrbSprite);
+    if (castingSpeedSetting != CastingSpeedSetting::Slow) {
+        xOffset = Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width * ((int)castingSpeedSetting - 1);
+        yOffset = Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height;
+        healConfigOrbSprite.setPosition(healConfigOrb.position);
+        healConfigOrbSprite.setTextureRect({xOffset,
+                                            yOffset,
+                                            Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width,
+                                            Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height});
+        window.draw(healConfigOrbSprite);
+    }
 };

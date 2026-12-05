@@ -167,6 +167,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     brotherMenu.realignAccordingToView(guiView);
     inventoryMenu.realignAccordingToView(guiView);
     workshopMenu.realignAccordingToView(guiView);
+    healConfigOrb.realignAccordingToView(guiView);
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {

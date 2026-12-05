@@ -22,12 +22,14 @@
 #include "BrotherMenu.hpp"
 #include "Building.hpp"
 #include "Button.hpp"
+#include "CastingSpeedSetting.hpp"
 #include "CountDownByUtility.cpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
 #include "Hammer.hpp"
 #include "Hatchet.hpp"
+#include "HealConfigOrb.hpp"
 #include "InteractibleDoodad.hpp"
 #include "InventoryCard.hpp"
 #include "InventoryMenu.hpp"
@@ -55,7 +57,10 @@ class C_Engine : public I_Engine {
     Sprite campsiteBackgroundSprite;
     Sprite cursorSprite;
     Sprite dirtRoadInTheWoodsSprite;
+    Sprite equipmentSprite;
     Sprite goblinSprite;
+    Sprite healConfigOrbSprite;
+    Sprite inventoryCardSprite;
     Sprite logSprite;
     Sprite squireSprite;
     Sprite treeSprite;
@@ -64,8 +69,6 @@ class C_Engine : public I_Engine {
     Sprite woodenShieldSprite;
     Sprite woodenSickleSprite;
     Sprite woodenSwordSprite;
-    Sprite inventoryCardSprite;
-    Sprite equipmentSprite;
     Sprite workshopSprite;
 
     int xRenderBoundary;
@@ -88,6 +91,9 @@ class C_Engine : public I_Engine {
     std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
     std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
     int inventorySlotAttachedToCursor{-1};
+    CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
+    int healingStrength{1};
+    HealConfigOrb healConfigOrb;
 
     std::vector<Goblin*> goblins;
     std::vector<Brother*> brothers;
@@ -188,7 +194,6 @@ class C_Engine : public I_Engine {
     I_Menu* determineDominantMenu();
     void enqueueItemRecipeIntoCraftingQueue();
 
-
     void update(const float&);
     void updatePausedGame(const float&);
     void updateRunningGame(const float&);
@@ -226,6 +231,7 @@ class C_Engine : public I_Engine {
     void drawNotifications();
     void drawEquipmentAttachedToCursor();
     void drawInventoryCardInfoWindow(InventoryCard*);
+    void drawHealConfigOrb();
 
     void clearLevel();
     void generateForestLevel();

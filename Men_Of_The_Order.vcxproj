@@ -152,6 +152,7 @@
     <ClCompile Include="EnumsToStringUtility.cpp" />
     <ClCompile Include="generate.cpp" />
     <ClCompile Include="Goblin.cpp" />
+    <ClCompile Include="HealConfigOrb.cpp" />
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
     <ClCompile Include="InventoryCard.cpp" />
@@ -184,6 +185,7 @@
     <ClInclude Include="Building.hpp" />
     <ClInclude Include="BuildingType.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
+    <ClInclude Include="CastingSpeedSetting.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />
@@ -194,6 +196,7 @@
     <ClInclude Include="CollisionType.hpp" />
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
+    <ClInclude Include="HealConfigOrb.hpp" />
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
     <ClInclude Include="EquipmentType.hpp" />
