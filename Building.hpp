@@ -6,6 +6,8 @@
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
 #include "CraftingProcess.hpp"
+#include "EnumsToStringUtility.cpp"
+#include "Notification.hpp"
 #include "ResourceType.hpp"
 
 struct Building {

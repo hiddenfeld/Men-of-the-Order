@@ -467,6 +467,7 @@ void Brother::improveSkill(const SkillName& _skillName, const int& _level) {
 		}
 	} else
 		skills.insert({_skillName, _level});
+	engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " improved in " + convertSkillNameToString(_skillName) + " to " + std::to_string(skills.at(_skillName)), &Atlas::pleasentNotificationTextFillColor));
 };
 
 int Brother::getSkillLevel(const SkillName& _skillName) {
