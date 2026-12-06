@@ -117,11 +117,17 @@ void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designa
 		distanceTraveled++;
 	int distanceBetweenPositionAndDestination{std::abs(_designatedPosition - position)};
 	if (distanceBetweenPositionAndDestination <= distanceTraveled) {
-		position = _designatedPosition;
-		if (_playerFacingRight)
-			facingRight = true;
-		else
+		if (_designatedPosition < position) {
 			facingRight = false;
+			CollisionType collision{checkCollision(_engine)};
+			if (collision != CollisionType::ToTheLeft)
+				position = _designatedPosition;
+		} else {
+			facingRight = true;
+			CollisionType collision{checkCollision(_engine)};
+			if (collision != CollisionType::ToTheRight)
+				position = _designatedPosition;
+		}
 	}
 	else if (_designatedPosition < position) {
 		facingRight = false;
