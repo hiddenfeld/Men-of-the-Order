@@ -241,6 +241,8 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/buttonPressed2.ogg");
 	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/buttonPressed3.ogg");
+	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::Gui		, SoundReason::ButtonPressed}, localSounds});
 
 	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
