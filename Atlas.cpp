@@ -49,7 +49,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::Harvester			, newTexture("spritesheets/harvester.png"			)});
 	textures.insert({SpriteName::HealConfigOrb		, newTexture("spritesheets/heal config orb.png"		)});
 	textures.insert({SpriteName::Log				, newTexture("spritesheets/log.png"					)});
-	textures.insert({SpriteName::SpellBeadOrb		, newTexture("spritesheets/spell bead orb.png"					)});
+	textures.insert({SpriteName::SpellBeadOrb		, newTexture("spritesheets/spell bead orb.png"		)});
 	textures.insert({SpriteName::Protector			, newTexture("spritesheets/protector.png"			)});
 	textures.insert({SpriteName::Squire				, newTexture("spritesheets/squire.png"				)});
 	textures.insert({SpriteName::Tree				, newTexture("spritesheets/tree.png"				)});
