@@ -11,6 +11,7 @@ enum class SpriteName{
 	Harvester,
 	HealConfigOrb,
 	Log,
+	SpellBeadOrb,
 	Protector,
 	Tree,
 	Squire,

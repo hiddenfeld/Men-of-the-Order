@@ -5,11 +5,13 @@ enum class OrderType {
 	Charge,
 	ConstructBuilding,
 	CraftItem,
+	CraftSpellBeads,
 	Follow,
 	Harvest,
 	Patrol,
 	Rest,
 	SwingBuildingHammer,
 	SwingCraftingHammer,
+	SwingSpellBeadCrafter,
 	SwingWeapon
 };

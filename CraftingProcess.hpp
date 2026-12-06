@@ -12,4 +12,5 @@ struct CraftingProcess {
 	int craftingStepAccumulatedDurability{0};
 
 	CraftingProcess(Building*, const ItemName&);
+	CraftingProcess(Building*, const ItemName&, const int&);
 };

@@ -34,14 +34,26 @@ void C_Engine::drawBuildings() {
         if (workshop->level > 0) {
             workshopSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Workshop).width, 0, 
                                            Atlas::spriteBounds.at(SpriteName::Workshop).width, Atlas::spriteBounds.at(SpriteName::Workshop).height});
-            workshopSprite.setPosition(-600.0f, 220.0f);
+            workshopSprite.setPosition(workshop->position - 100.0f, 220.0f);
             window.draw(workshopSprite);
         } else if (   workshop->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
             || workshop->constructionPoints > 0)
         {
             workshopSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::Workshop));
-            workshopSprite.setPosition(-600.0f, 220.0f);
+            workshopSprite.setPosition(workshop->position - 100.0f, 220.0f);
             window.draw(workshopSprite);
+        }
+        if (spellBeadOrb->level > 0) {
+            spellBeadOrbSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width, 0, 
+                                               Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width, Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).height});
+            spellBeadOrbSprite.setPosition(180.0f, 40.0f);
+            window.draw(spellBeadOrbSprite);
+        } else if (   spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
+            || spellBeadOrb->constructionPoints > 0)
+        {
+            spellBeadOrbSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::SpellBeadOrb));
+            spellBeadOrbSprite.setPosition(180.0f, 40.0f);
+            window.draw(spellBeadOrbSprite);
         }
     }
 };
@@ -152,6 +164,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (   _brother->activeOrder == OrderType::SwingWeapon
         || _brother->activeOrder == OrderType::SwingBuildingHammer
         || _brother->activeOrder == OrderType::SwingCraftingHammer
+        || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
         || _brother->activeOrder == OrderType::Harvest)
         textureRectYOffset = 295;
     if (_brother->facingRight)
@@ -163,11 +176,19 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         if (_brother->activeOrder == OrderType::Rest)
             yOffset = 400.0f;
         else if (   _brother->activeOrder == OrderType::SwingBuildingHammer
-                 || _brother->activeOrder == OrderType::SwingCraftingHammer)
+                 || _brother->activeOrder == OrderType::SwingCraftingHammer
+                 || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
             yOffset = -150.0f;
-        else if (   _brother->activeOrder == OrderType::ConstructBuilding
-                 || _brother->activeOrder == OrderType::CraftItem) {
+        else if (_brother->activeOrder == OrderType::ConstructBuilding) {
+            float brothersDistanceToBuilding{(float)std::abs(_brother->constructionTarget->position - _brother->position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        }
+        else if (_brother->activeOrder == OrderType::CraftItem) {
             float brothersDistanceToBuilding{(float)std::abs(workshop->position - _brother->position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        }
+        else if (_brother->activeOrder == OrderType::CraftSpellBeads) {
+            float brothersDistanceToBuilding{(float)std::abs(spellBeadOrb->position - _brother->position)};
             yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
@@ -220,6 +241,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 && (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::SwingBuildingHammer
                     || _brother->activeOrder == OrderType::SwingCraftingHammer
+                    || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-130.0f);
@@ -232,6 +254,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                     || _brother->activeOrder == OrderType::Harvest
                     || _brother->activeOrder == OrderType::SwingBuildingHammer
                     || _brother->activeOrder == OrderType::SwingCraftingHammer
+                    || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
                     || _brother->activeOrder == OrderType::Charge)) {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-50.0f);

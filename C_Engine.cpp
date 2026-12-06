@@ -33,6 +33,8 @@ C_Engine::C_Engine()
     generateForestLevel();
     spawnNewPlayer();
 
+    spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
+    spellBeadOrb->position = 400;
     workshop = new Building(this, BuildingType::Workshop);
     workshop->position = -500;
 
@@ -56,20 +58,28 @@ void C_Engine::start() {
     }
 };
 
-Building* C_Engine::getWorkshop() {
-    return workshop;
+Building* C_Engine::getSpellBeadOrb() {
+    return spellBeadOrb;
 };
 
-std::vector<Goblin*>* C_Engine::getGoblins() {
-    return &goblins;
+Building* C_Engine::getWorkshop() {
+    return workshop;
 };
 
 std::vector<Brother*>* C_Engine::getBrothers() {
     return &brothers;
 };
 
+std::vector<Goblin*>* C_Engine::getGoblins() {
+    return &goblins;
+};
+
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
     return &interactibleDoodads;
+};
+
+std::map<ResourceType, int>* C_Engine::getStockpile() {
+    return &stockpileResources;
 };
 
 void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
@@ -122,14 +132,21 @@ void C_Engine::notifyAboutBrotherChange(Brother* _brother, Notification* _notifi
         && brotherMenu.brother == _brother)
         loadBrotherMenu(_brother);
 };
-void C_Engine::notifyAboutConstructionProgress(Notification* _notification) {
+void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
-    refreshWorkshopMenu();
+    if (_building == spellBeadOrb)
+        refreshSpellBeadOrbMenu();
+    else if (_building == workshop)
+        refreshWorkshopMenu();
+    if (currentLocation == TravelLocation::Campsite)
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, 0.0f);
 };
 void C_Engine::notifyAboutCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
+    if (currentLocation == TravelLocation::Campsite)
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, 0.0f);
     refreshWorkshopMenu();
 };
 

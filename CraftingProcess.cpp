@@ -6,3 +6,11 @@ CraftingProcess::CraftingProcess(Building* _hostBuilding, const ItemName& _itemN
 {
 
 };
+
+CraftingProcess::CraftingProcess(Building* _hostBuilding, const ItemName& _itemName, const int& _overAllAccumulatedDurability)
+	:	hostBuilding(_hostBuilding),
+		itemName(_itemName),
+	overAllAccumulatedDurability(_overAllAccumulatedDurability)
+{
+	
+};

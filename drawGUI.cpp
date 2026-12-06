@@ -18,6 +18,8 @@ void C_Engine::drawGUI() {
 
     if (inventoryMenu.open)
         inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+    if (spellBeadOrbMenu.open)
+        spellBeadOrbMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
     if (workshopMenu.open)
         workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
 
@@ -88,7 +90,7 @@ void C_Engine::drawGUI() {
         if (   brotherUnderMouse != NULL
             && menuUnderMouse    == NULL)
         {
-            cursorSprite.setColor(sf::Color::Green);
+            cursorSprite.setColor(sf::Color::Blue);
             if (altModeActive) {
                 drawBrotherInfoWindow(brotherUnderMouse);
             }
@@ -100,7 +102,11 @@ void C_Engine::drawGUI() {
             if (buildingUnderMouse == workshop) {
                 cursorSprite.setColor(sf::Color::Yellow);
                 if (altModeActive)
-                    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {"Workshop", "click to open menu"}, sf::Color::Yellow, 275.0f);
+                    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {convertBuildingTypeToString(buildingUnderMouse->type), "click to open menu"}, sf::Color::Yellow, 275.0f);
+            } else if (buildingUnderMouse == spellBeadOrb) {
+                cursorSprite.setColor(sf::Color::Green);
+                if (altModeActive)
+                    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {convertBuildingTypeToString(buildingUnderMouse->type), "click to open menu"}, sf::Color::Green, 275.0f);
             }
         }
         if (altModeActive) {
@@ -108,10 +114,13 @@ void C_Engine::drawGUI() {
             lines.push_back("Inventory");
             lines.push_back("Stockpile wood: "  +  std::to_string(stockpileResources.at(ResourceType::Wood)));
             lines.push_back("Stockpile herbs: " +  std::to_string(stockpileResources.at(ResourceType::Herbs)));
+            lines.push_back("Stockpile spell beads: " +  std::to_string(stockpileResources.at(ResourceType::SpellBeads)));
             if (partyResources.at(ResourceType::Wood) > 0)
                 lines.push_back("Party wood: "  +  std::to_string(partyResources.at(ResourceType::Wood)));
             if (partyResources.at(ResourceType::Herbs) > 0)
                 lines.push_back("Party herbs: " +  std::to_string(partyResources.at(ResourceType::Herbs)));
+            if (partyResources.at(ResourceType::SpellBeads) > 0)
+                lines.push_back("Party spell beads: " +  std::to_string(partyResources.at(ResourceType::SpellBeads)));
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
@@ -127,7 +136,7 @@ void C_Engine::drawGUI() {
                         lines.push_back("Sword (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                 }
             }
-            drawInfoWindow({-16, 20}, lines, sf::Color::Yellow, -1.0f);
+            drawInfoWindow({-16, 20}, lines, sf::Color::Yellow, 400.0f);
         }
     }
 
@@ -149,14 +158,17 @@ void C_Engine::drawGUI() {
     drawNotifications();
 
     if (   !gamePaused
-        && altModeActive
         && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
-        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
-            {"Heal setting",
-                "Hit points: " + std::to_string(healingStrength) + " - click left to change",
-                "Speed: once every " + formatToStringWithoutTralingZeroesOrDecimals(playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)) + " seconds"},
-            sf::Color::Green,
-            450.0f);
+    {
+        cursorSprite.setColor(sf::Color::Green);
+        if (altModeActive)
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
+                {"Heal setting",
+                    "Hit points: " + std::to_string(healingStrength) + " - click left to change",
+                    "Speed: once every " + formatToStringWithoutTralingZeroesOrDecimals(playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)) + " seconds"},
+                sf::Color::Green,
+                450.0f);
+    }
 
     drawEquipmentAttachedToCursor();
     cursorSprite.setPosition((Vector2f)mousePosRelativeToTopLeftCornerOfWindow);
@@ -200,6 +212,9 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     if (   _brother->getSkillLevel(SkillName::WoodCrafting) > 0
         && _brother->roles.at(BrotherRole::WoodCrafter))
         lines.push_back("- Wood craft: " + std::to_string(_brother->getSkillLevel(SkillName::WoodCrafting)));
+    if (   _brother->getSkillLevel(SkillName::SpellBeadCrafting) > 0
+        && _brother->roles.at(BrotherRole::SpellBeadCrafter))
+        lines.push_back("- Spell bead crafting: " + std::to_string(_brother->getSkillLevel(SkillName::SpellBeadCrafting)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
             lines.push_back("Sword:");
@@ -213,7 +228,7 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- BlockValue: " + std::to_string(_brother->shield->blockValue));
         lines.push_back("- Durability: " + std::to_string(_brother->shield->durability));
     }
-    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Green, -1.0f);
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Blue, -1.0f);
 };
 
 void C_Engine::drawInfoWindow(

@@ -44,6 +44,7 @@ Brother::Brother(
 	roles.insert({BrotherRole::HerbHarvester, false});
 	roles.insert({BrotherRole::WoodHarvester, false});
 	roles.insert({BrotherRole::WoodCrafter, false});
+	roles.insert({BrotherRole::SpellBeadCrafter, false});
 };
 
 
@@ -55,7 +56,8 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 				break;
 			case OrderType::Rest:
 				if (   !checkSwitchToBuild(_engine)
-					&& !checkSwitchToWoodCraft(_engine))
+					&& !checkSwitchToWoodCraft(_engine)
+					&& !checkSwitchToSpellBeadCraft(_engine))
 					move(_engine, _seconds, restingPosition, position < 0);
 				break;
 			case OrderType::SwingWeapon:
@@ -77,11 +79,17 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 			case OrderType::CraftItem:
 				checkOngoingCrafting(_engine, _seconds, _playerFacingRight);
 				break;
+			case OrderType::CraftSpellBeads:
+				checkOngoingSpellBeadCrafting(_engine, _seconds, _playerFacingRight);
+				break;
 			case OrderType::SwingBuildingHammer:
 				checkBuildingHammerSwing(_engine, _seconds);
 				break;
 			case OrderType::SwingCraftingHammer:
 				checkCraftingHammerSwing(_engine, _seconds);
+				break;
+			case OrderType::SwingSpellBeadCrafter:
+				checkSwingSpellBeadCrafter(_engine, _seconds);
 				break;
 			case OrderType::Patrol:
 			case OrderType::Charge:
@@ -99,6 +107,8 @@ void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(hammerSwingCountdown, _seconds);
 	countDownBy(hammerSwingRecoveryCountdown, _seconds);
 	countDownBy(harvestCountdown, _seconds);
+	countDownBy(spellBeadCraftingCountdown, _seconds);
+	countDownBy(spellBeadCraftingRecoveryCountdown, _seconds);
 };
 
 void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
@@ -161,9 +171,14 @@ void Brother::checkAggro(I_Engine* _engine) {
 bool Brother::checkSwitchToBuild(I_Engine* _engine) {
 	if (   !inParty
 		&& roles.at(BrotherRole::Builder)
-		&& _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+		&& (   _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction
+			|| _engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction))
 	{
 		activeOrder = OrderType::ConstructBuilding;
+		if (_engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+			constructionTarget = _engine->getWorkshop();
+		else if (_engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+			constructionTarget = _engine->getSpellBeadOrb();
 		return true;
 	}
 	return false;
@@ -176,6 +191,18 @@ bool Brother::checkSwitchToWoodCraft(I_Engine* _engine) {
 		&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
 	{
 		activeOrder = OrderType::CraftItem;
+		return true;
+	}
+	return false;
+};
+
+bool Brother::checkSwitchToSpellBeadCraft(I_Engine* _engine) {
+	if (   !inParty
+		&& roles.at(BrotherRole::SpellBeadCrafter)
+		&& _engine->getSpellBeadOrb()->level > 0
+		&& _engine->getStockpile()->at(ResourceType::Herbs) >= 100)
+	{
+		activeOrder = OrderType::CraftSpellBeads;
 		return true;
 	}
 	return false;
@@ -226,8 +253,8 @@ void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds)
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
-		if (_engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-			bool finished{_engine->getWorkshop()->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
+		if (constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
+			bool finished{constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
 			if (   finished
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::Building)))
 			{
@@ -274,6 +301,21 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 	}
 };
 
+void Brother::checkSwingSpellBeadCrafter(I_Engine* _engine, const float& _seconds) {
+	if (spellBeadCraftingCountdown <= 0.0f) {
+		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed;
+		if (_engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
+			bool finished{_engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
+			if (   finished
+				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::SpellBeadCrafting)))
+			{
+				improveSkill(SkillName::SpellBeadCrafting, 1);
+			}
+		}
+		activeOrder = OrderType::CraftSpellBeads;
+	}
+};
+
 void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
 	for (unsigned int i{0}; i < _engine->getInteractibleDoodads()->size(); i++) {
 		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
@@ -296,17 +338,18 @@ void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds,
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position != _engine->getWorkshop()->position)
-			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight);
+		if (position != constructionTarget->position)
+			move(_engine, _seconds, constructionTarget->position, _playerFacingRight);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
-				&& _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+				&& constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 			{
 				activeOrder = OrderType::SwingBuildingHammer;
 				hammerSwingCountdown = hammerSwingSpeed;
 			} else {
 				activeOrder = OrderType::Rest;
+				constructionTarget = NULL;
 			}
 		}
 	}
@@ -329,6 +372,42 @@ void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, con
 			} else {
 				activeOrder = OrderType::Rest;
 			}
+		}
+	}
+};
+
+void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+	if (   hp > 0
+		&& spellBeadCraftingRecoveryCountdown <= 0.0f)
+	{
+		if (position != _engine->getSpellBeadOrb()->position)
+			move(_engine, _seconds, _engine->getSpellBeadOrb()->position, _playerFacingRight);
+		else {
+			bool workFound{false};
+			if (   !inParty
+				&& roles.at(BrotherRole::SpellBeadCrafter)
+				&& _engine->getSpellBeadOrb()->level > 0)
+				//&& _engine->getStockpile()->at(ResourceType::Herbs) >= 100)
+			{
+				if (  !_engine->getSpellBeadOrb()->craftingQueue.empty()
+					&& _engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100)
+				{
+					workFound = true;
+				} else if (   _engine->getSpellBeadOrb()->craftingQueue.empty()
+						   && _engine->getStockpile()->at(ResourceType::Herbs) >= 100)
+				{
+					_engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) += 100;
+					_engine->getStockpile()->at(ResourceType::Herbs) -= 100;
+					_engine->getSpellBeadOrb()->craftingQueue.push(*new CraftingProcess(_engine->getSpellBeadOrb(), ItemName::SpellBeads, 0));
+					workFound = true;
+				}
+				if (workFound) {
+					activeOrder = OrderType::SwingSpellBeadCrafter;
+					spellBeadCraftingCountdown = spellBeadCraftingSpeed;
+				}
+			}
+			if (!workFound)
+				activeOrder = OrderType::Rest;
 		}
 	}
 };
@@ -450,11 +529,17 @@ bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
         if (activeOrder == OrderType::Rest)
             yOffset = 400.0f;
         else if (   activeOrder == OrderType::SwingBuildingHammer
-				 || activeOrder == OrderType::SwingCraftingHammer)
+				 || activeOrder == OrderType::SwingCraftingHammer
+                 || activeOrder == OrderType::SwingSpellBeadCrafter)
             yOffset = -150.0f;
-        else if (   activeOrder == OrderType::ConstructBuilding
-				 || activeOrder == OrderType::CraftItem) {
+        else if (activeOrder == OrderType::ConstructBuilding) {
+            float brothersDistanceToBuilding{(float)std::abs(constructionTarget->position - position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        } else if (activeOrder == OrderType::CraftItem) {
             float brothersDistanceToBuilding{(float)std::abs(engine->getWorkshop()->position - position)};
+            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+        } else if (activeOrder == OrderType::CraftSpellBeads) {
+            float brothersDistanceToBuilding{(float)std::abs(engine->getSpellBeadOrb()->position - position)};
             yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }

@@ -10,6 +10,7 @@ void C_Engine::prepareSprites() {
     dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
     goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
+    spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
@@ -35,6 +36,7 @@ void C_Engine::prepareMenus() {
     prepareTravelMenu();
     prepareBrotherMenu();
     prepareInventoryMenu();
+    prepareSpellBeadOrbMenu();
     prepareWorkshopMenu();
 };
 
@@ -184,6 +186,11 @@ void C_Engine::prepareBrotherMenu() {
     toggleWoodCrafterButton->rectangle.setSize(toggleButtonSize);
     toggleWoodCrafterButton->upperTextMargin = 2.0f;
     roleMenu.buttons.push_back(toggleWoodCrafterButton);
+    Button* toggleSpellBeadOrbCrafterButton{new Button(ButtonFunction::ToggleRoleSpellBeadCrafter, {0.0f, 0.0f}, "Toggle", arialFont)};
+    toggleSpellBeadOrbCrafterButton->alignmentType = ButtonAlignmentType::VerticalListUpperRightBound;
+    toggleSpellBeadOrbCrafterButton->rectangle.setSize(toggleButtonSize);
+    toggleSpellBeadOrbCrafterButton->upperTextMargin = 2.0f;
+    roleMenu.buttons.push_back(toggleSpellBeadOrbCrafterButton);
     roleMenu.buttons.push_back(createNewCloseButton());
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
@@ -231,7 +238,7 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.arrowHeads.push_back(arrowHeadRight);
     inventoryMenu.headline.setFont(arialFont);
     inventoryMenu.headline.setCharacterSize(30);
-    inventoryMenu.headline.setFillColor(sf::Color::Blue);
+    inventoryMenu.headline.setFillColor(sf::Color::Yellow);
     inventoryMenu.headline.setString("Inventory");
     inventoryMenu.scrollFrom = 0;
     inventoryMenu.scrollUntil = 3;
@@ -246,7 +253,7 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
     inventoryMenu.linesTempText.setFont(arialFont);
 	inventoryMenu.linesTempText.setCharacterSize(26);
-	inventoryMenu.linesTempText.setFillColor(sf::Color::Blue);
+	inventoryMenu.linesTempText.setFillColor(sf::Color::Yellow);
     inventoryMenu.buttonColumnWidth = 275.0f;
     inventoryMenu.leftButtonMargin = 140.0f;
     inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem1));
@@ -254,6 +261,46 @@ void C_Engine::prepareInventoryMenu() {
     inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem3));
     inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem4));
     inventoryMenu.buttons.push_back(createNewCloseButton());
+};
+
+void C_Engine::prepareSpellBeadOrbMenu() {
+    spellBeadOrbMenu.rectangle.setSize({1400.0f, 1000.0f});
+    spellBeadOrbMenu.rectangle.setFillColor(sf::Color::Black);
+    ArrowHead* arrowHeadLeft{new ArrowHead(ArrowHeadAlignmentType::LeftBound, ArrowHeadVariant::PointToTheLeft, ButtonFunction::ScrollLeft, {0.0f, 0.0f}, &arrowHeadSprite)};
+    arrowHeadLeft->enabled = false;
+    spellBeadOrbMenu.arrowHeads.push_back(arrowHeadLeft);
+    ArrowHead* arrowHeadRight{new ArrowHead(ArrowHeadAlignmentType::RightBound, ArrowHeadVariant::PointToTheRight, ButtonFunction::ScrollRight, {0.0f, 0.0f}, &arrowHeadSprite)};
+    arrowHeadRight->enabled = false;
+    spellBeadOrbMenu.arrowHeads.push_back(arrowHeadRight);
+    spellBeadOrbMenu.headline.setFont(arialFont);
+    spellBeadOrbMenu.headline.setCharacterSize(30);
+    spellBeadOrbMenu.headline.setFillColor(sf::Color::Green);
+    spellBeadOrbMenu.headline.setString("Spell bead orb");
+    
+    spellBeadOrbMenu.scrollFrom  = 0;
+    spellBeadOrbMenu.scrollUntil = 7;
+    spellBeadOrbMenu.scrollLimit = 7;
+    for (unsigned int i{0}; i < 8; i++) {
+        InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
+        inventoryCard->rectangle.setSize({110.0f, 150.0f});
+        inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
+        inventoryCard->buildingType = BuildingType::SpellBeadOrb;
+        inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingQueue;
+        spellBeadOrbMenu.inventoryCards.push_back(inventoryCard);
+    }
+    spellBeadOrbMenu.linesTempText.setFont(arialFont);
+	spellBeadOrbMenu.linesTempText.setCharacterSize(26);
+	spellBeadOrbMenu.linesTempText.setFillColor(sf::Color::Green);
+    spellBeadOrbMenu.buttonColumnWidth = 275.0f;
+    spellBeadOrbMenu.leftButtonMargin = 140.0f;
+    spellBeadOrbMenu.topButtonMargin = 300.0f;
+    spellBeadOrbMenu.topInventoryCardMargin = 400.0f;
+    spellBeadOrbMenu.tableColumnWidth = 440.0f;
+    spellBeadOrbMenu.inventoryCardGapWidth = 25.0f;
+    Button* commitButton{new Button(ButtonFunction::CommitResourcesToConstruction, {0.0f, 0.0f}, "Commit", arialFont)};
+    commitButton->rectangle.setSize({200.0f, commitButton->rectangle.getSize().y});
+    spellBeadOrbMenu.buttons.push_back(commitButton);
+    spellBeadOrbMenu.buttons.push_back(createNewCloseButton());
 };
 
 void C_Engine::prepareWorkshopMenu() {
@@ -267,7 +314,7 @@ void C_Engine::prepareWorkshopMenu() {
     workshopMenu.arrowHeads.push_back(arrowHeadRight);
     workshopMenu.headline.setFont(arialFont);
     workshopMenu.headline.setCharacterSize(30);
-    workshopMenu.headline.setFillColor(sf::Color::Blue);
+    workshopMenu.headline.setFillColor(sf::Color::Yellow);
     workshopMenu.headline.setString("Workshop");
     
     workshopMenu.scrollFrom  = 0;
@@ -283,7 +330,7 @@ void C_Engine::prepareWorkshopMenu() {
     }
     workshopMenu.linesTempText.setFont(arialFont);
 	workshopMenu.linesTempText.setCharacterSize(26);
-	workshopMenu.linesTempText.setFillColor(sf::Color::Blue);
+	workshopMenu.linesTempText.setFillColor(sf::Color::Yellow);
     workshopMenu.buttonColumnWidth = 275.0f;
     workshopMenu.leftButtonMargin = 140.0f;
     workshopMenu.topButtonMargin = 300.0f;

@@ -23,26 +23,33 @@ void C_Engine::input() {
         } else
             pauseButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::T)) {
-            if (!tButtonDown
+            if (   !tButtonDown
                 && !gamePaused)
                 toggleTravelMenu();
             tButtonDown = true;
         } else
             tButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::I)) {
-            if (!iButtonDown
+            if (   !iButtonDown
                 && !gamePaused)
                 toggleInventoryMenu();
             iButtonDown = true;
         } else
             iButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::W)) {
-            if (!wButtonDown
+            if (   !wButtonDown
                 && !gamePaused)
                 toggleWorkshopMenu();
             wButtonDown = true;
         } else
             wButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::O)) {
+            if (   !oButtonDown
+                && !gamePaused)
+                toggleSpellBeadOrbMenu();
+            oButtonDown = true;
+        } else
+            oButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::LShift))
             leftShiftButtonDown = true;
         else
@@ -73,9 +80,15 @@ void C_Engine::input() {
                         collisionToTheRightDetected = true;
 	            if (!collisionToTheRightDetected)
                     if (leftShiftButtonDown)
-                        playerPosition += 12;
+                        if (playerFacingRight)
+                            playerPosition += 12;
+                        else 
+                            playerPosition += 6;
                     else
-                        playerPosition += 6;
+                        if (playerFacingRight)
+                            playerPosition += 6;
+                        else 
+                            playerPosition += 3;
             } else {
                 dButtonPressed = false;
             }
@@ -104,9 +117,15 @@ void C_Engine::input() {
                         collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
-                        playerPosition -= 12;
+                        if (playerFacingRight)
+                            playerPosition -= 6;
+                        else
+                            playerPosition -= 12;
                     else
-                        playerPosition -= 6;
+                        if (playerFacingRight)
+                            playerPosition -= 3;
+                        else
+                            playerPosition -= 6;
             } else {
                 aButtonPressed = false;
             }
@@ -166,20 +185,37 @@ void C_Engine::resetViewsAndRenderBounds() {
     travelMenu.realignAccordingToView(guiView);
     brotherMenu.realignAccordingToView(guiView);
     inventoryMenu.realignAccordingToView(guiView);
+    spellBeadOrbMenu.realignAccordingToView(guiView);
     workshopMenu.realignAccordingToView(guiView);
     healConfigOrb.realignAccordingToView(guiView);
 };
 
 void C_Engine::inputTriggersSpellOrbShot() {
     if (   !leftShiftButtonDown
-        && playerSpellOrbLaunchCooldown <= 0.0f) {
+        && playerSpellOrbLaunchCooldown <= 0.0f)
+    {
+        // read settings and prepare cost check and launching
+        int effectiveHealingStrength{healingStrength};
+        float effectiveplayerSpellOrbLaunchSpeed{playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)};
+        int effectiveSpellOrbLaunchSpellBeadCost{(healingStrength - 1) + (int)castingSpeedSetting};
+        int* relevantResourcePool{currentLocation == TravelLocation::Campsite ?
+                                    &stockpileResources.at(ResourceType::SpellBeads) :
+                                    &partyResources.at(ResourceType::SpellBeads)};
+        // if the player can't afford the boosted cast, do a regular one
+        if (*relevantResourcePool < effectiveSpellOrbLaunchSpellBeadCost) {
+            effectiveHealingStrength = 1;
+            effectiveplayerSpellOrbLaunchSpeed = playerSpellOrbLaunchSpeed;
+            effectiveSpellOrbLaunchSpellBeadCost = 0;
+        }
+        // do the launch with the determined values
         sf::Vector2f spellOrbMovement{(float)(relativeMousePosition.x) - (float)playerPosition,
                                       (float)(relativeMousePosition.y) - 400.0f};
         spellOrbs.push_back(new SpellOrb({(float)playerPosition, gameWorldView.getCenter().y},
                                          lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
                                          5.0f,
-                                         healingStrength));
-        playerSpellOrbLaunchCooldown = playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting);
+                                         effectiveHealingStrength));
+        playerSpellOrbLaunchCooldown = effectiveplayerSpellOrbLaunchSpeed;
+        *relevantResourcePool -= effectiveSpellOrbLaunchSpellBeadCost;
         SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
     }
 };
@@ -198,6 +234,7 @@ void C_Engine::toggleTravelMenu() {
         travelMenu.open = true;
         inventorySlotAttachedToCursor = -1;
     }
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
 };
 
 void C_Engine::toggleInventoryMenu() {
@@ -211,6 +248,21 @@ void C_Engine::toggleInventoryMenu() {
         refreshInventoryMenu();
         inventorySlotAttachedToCursor = -1;
     }
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
+};
+
+void C_Engine::toggleSpellBeadOrbMenu() {
+    if (spellBeadOrbMenu.open)
+        spellBeadOrbMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    else {
+        I_Menu* openIMenu{determineDominantMenu()};
+        if (openIMenu != NULL)
+            openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
+        spellBeadOrbMenu.open = true;
+        refreshSpellBeadOrbMenu();
+        inventorySlotAttachedToCursor = -1;
+    }
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
 };
 
 void C_Engine::toggleWorkshopMenu() {
@@ -224,6 +276,7 @@ void C_Engine::toggleWorkshopMenu() {
         refreshWorkshopMenu();
         inventorySlotAttachedToCursor = -1;
     }
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
 };
 
 void C_Engine::determineArrowHeadUnderMouse() {
@@ -295,6 +348,12 @@ void C_Engine::determineBuildingUnderMouse() {
             || workshop->constructionPoints > 0
             || workshop->level > 0))
         buildingUnderMouse = workshop;
+    else if (   currentLocation == TravelLocation::Campsite
+        && spellBeadOrb->containsMouseAt(relativeMousePosition)
+        && (   spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
+            || spellBeadOrb->constructionPoints > 0
+            || spellBeadOrb->level > 0))
+        buildingUnderMouse = spellBeadOrb;
     else
         buildingUnderMouse = NULL;
 };
@@ -354,6 +413,22 @@ void C_Engine::leftClick() {
             }
         }
     }
+    if (   currentLocation == TravelLocation::Campsite
+        && buildingUnderMouse == spellBeadOrb
+        && menuUnderMouse == NULL)
+    {
+        I_Menu* openMenu{determineDominantMenu()};
+        if (openMenu == NULL)
+            spellBeadOrbMenu.open = true;
+        else {
+            if (openMenu == &workshopMenu)
+                spellBeadOrbMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+            else {
+                openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
+                spellBeadOrbMenu.open = true;
+            }
+        }
+    }
     if (   !gamePaused
         && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
     {
@@ -361,6 +436,7 @@ void C_Engine::leftClick() {
             healingStrength++;
         else
             healingStrength = 1;
+        SoundManager::playSound({SoundOrigin::Gui, SoundReason::TweakSetting}, 800.0f);
     }
 };
 
@@ -375,10 +451,12 @@ void C_Engine::rightClick() {
             castingSpeedSetting = CastingSpeedSetting::Fast;
         else if (castingSpeedSetting == CastingSpeedSetting::Fast)
             castingSpeedSetting = CastingSpeedSetting::Slow;
+        SoundManager::playSound({SoundOrigin::Gui, SoundReason::TweakSetting}, 800.0f);
     }
 };
 
 void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
     switch (_function) {
         case ButtonFunction::None:
             break;
@@ -445,9 +523,15 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::CommitResourcesToConstruction:
             if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-                workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
-                stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
-                refreshWorkshopMenu();
+                if (workshopMenu.open) {
+                    workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
+                    refreshWorkshopMenu();
+                } else if (spellBeadOrbMenu.open) {
+                    spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
+                    refreshSpellBeadOrbMenu();
+                }
             }
             break;
         case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
@@ -483,6 +567,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::ToggleRoleWoodHarvester:
             brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleSpellBeadCrafter:
+            brotherMenu.brother->toggleRole(BrotherRole::SpellBeadCrafter);
             openBrotherMenu(brotherMenu.brother);
             break;
         case ButtonFunction::ScrollLeft:
@@ -543,6 +631,7 @@ void C_Engine::escape() {
 void C_Engine::travelToWoods() {
     clearLevel();
     generateForestLevel();
+    takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
     travelMenu.open = false;
     currentLocation = TravelLocation::Woods;
@@ -562,10 +651,19 @@ void C_Engine::travelToCampsite() {
 };
 
 void C_Engine::stockpilePartyResources() {
-    stockpileResources.at(ResourceType::Wood)  += partyResources.at(ResourceType::Wood);
-    stockpileResources.at(ResourceType::Herbs) += partyResources.at(ResourceType::Herbs);
-    partyResources.at(ResourceType::Wood)  = 0;
-    partyResources.at(ResourceType::Herbs) = 0;
+    stockpileResources.at(ResourceType::Herbs     ) += partyResources.at(ResourceType::Herbs     );
+    stockpileResources.at(ResourceType::SpellBeads) += partyResources.at(ResourceType::SpellBeads);
+    stockpileResources.at(ResourceType::Wood      ) += partyResources.at(ResourceType::Wood      );
+    partyResources.at(ResourceType::Herbs     ) = 0;
+    partyResources.at(ResourceType::SpellBeads) = 0;
+    partyResources.at(ResourceType::Wood      ) = 0;
+};
+
+void C_Engine::takeResourcesOntoAdventure() {
+    if (currentLocation == TravelLocation::Campsite) {
+        partyResources.at(ResourceType::SpellBeads) = (int)((float)stockpileResources.at(ResourceType::SpellBeads) * 0.9f);
+        stockpileResources.at(ResourceType::SpellBeads) -= partyResources.at(ResourceType::SpellBeads);
+    }
 };
 
 void C_Engine::removeIncapacitatedBrothersFromParty() {
@@ -701,6 +799,7 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester)    ? "Yes" : "No"});
     brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder)          ? "Yes" : "No"});
     brotherMenu.subMenus.at(2).table.push_back({"Wood crafter:"         , _brother->roles.at(BrotherRole::WoodCrafter)      ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).table.push_back({"Spell bead crafter:"   , _brother->roles.at(BrotherRole::SpellBeadCrafter) ? "Yes" : "No"});
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
@@ -793,6 +892,43 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
             _card->lines.push_back("> " + _equipment->brother->name);
         }
     }
+};
+
+void C_Engine::refreshSpellBeadOrbMenu() {
+    spellBeadOrbMenu.table.clear();
+    spellBeadOrbMenu.table.push_back({"Level", std::to_string(spellBeadOrb->level)});
+    spellBeadOrbMenu.table.push_back({"Construction points", std::to_string(spellBeadOrb->constructionPoints) + " / " + std::to_string(spellBeadOrb->requiredConstructionPointsForLevelUp)});
+    spellBeadOrbMenu.table.push_back({"Upgrade progress", std::to_string(spellBeadOrb->progress)});
+    spellBeadOrbMenu.table.push_back({"Resources required for upgrade", std::to_string(Atlas::woodNeededPerConstruction) + " wood"});
+    for (std::map<ResourceType, int>::iterator it{spellBeadOrb->depositedResourcesForConstruction.begin()}; it != spellBeadOrb->depositedResourcesForConstruction.end();it++) {
+        if (it->second > 0)
+            spellBeadOrbMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
+    }
+    /*
+    if (workshop->level == 0) {
+        spellBeadOrbMenu.scrollFrom  = 0;
+        spellBeadOrbMenu.scrollUntil = 7;
+        spellBeadOrbMenu.scrollLimit = 7;
+    } else
+        spellBeadOrbMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
+    if (spellBeadOrbMenu.scrollFrom == 0)
+        spellBeadOrbMenu.arrowHeads.at(0)->enabled = false;
+    if (spellBeadOrbMenu.scrollUntil == spellBeadOrbMenu.scrollLimit)
+        spellBeadOrbMenu.arrowHeads.at(1)->enabled = false;
+    unsigned int j{0};
+    for (unsigned int i{spellBeadOrbMenu.scrollFrom}; i < spellBeadOrbMenu.scrollFrom + 8; i++, j++) {
+        if (   i < Atlas::recipes.at(BuildingType::SpellBeadOrb).size()
+            && spellBeadOrb->level > 0)
+        {
+            std::map<ItemName, std::map<ResourceType, int>> map{Atlas::recipes.at(BuildingType::SpellBeadOrb)};
+            std::map<ItemName, std::map<ResourceType, int>>::iterator it{map.begin()};
+            for (unsigned int k{0}; k < i; k++)
+                it++;
+            refreshSpellBeadOrbCardOntoRecipe(spellBeadOrbMenu.inventoryCards.at(j), *it);
+        } else
+            refreshSpellBeadOrbCardWithoutRecipe(spellBeadOrbMenu.inventoryCards.at(j));
+    };
+    */
 };
 
 void C_Engine::refreshWorkshopMenu() {
@@ -935,6 +1071,9 @@ I_Menu* C_Engine::determineDominantMenu() {
     if (openMenu != NULL)
         return openMenu;
     openMenu = brotherMenu.getOpenMenu();
+    if (openMenu != NULL)
+        return openMenu;
+    openMenu = spellBeadOrbMenu.getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
     return workshopMenu.getOpenMenu();
