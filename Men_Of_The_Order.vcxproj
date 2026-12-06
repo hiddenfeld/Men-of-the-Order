@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -139,6 +139,7 @@
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
+    <ClCompile Include="GoblinMage.cpp" />
     <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
     <ClCompile Include="Brother.cpp" />
@@ -187,6 +188,8 @@
     <ClInclude Include="ButtonAlignmentType.hpp" />
     <ClInclude Include="CastingSpeedSetting.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
+    <ClInclude Include="Force.hpp" />
+    <ClInclude Include="GoblinMage.hpp" />
     <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
@@ -221,6 +224,8 @@
     <ClInclude Include="SoundReason.hpp" />
     <ClInclude Include="I_Unit.hpp" />
     <ClInclude Include="SpellOrb.hpp" />
+    <ClInclude Include="SpellOrbType.hpp" />
+    <ClInclude Include="SpriteName.hpp" />
     <ClInclude Include="Sword.hpp" />
     <ClInclude Include="I_Tool.hpp" />
     <ClInclude Include="TextRenderMode.hpp" />

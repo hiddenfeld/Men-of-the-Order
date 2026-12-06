@@ -76,15 +76,31 @@ void C_Engine::drawGUI() {
                 cursorSprite.setColor(sf::Color::Blue);
             }
         }
-        for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
+        bool goblinFound{false};
+        for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end() && !goblinFound; it++) {
 		    Goblin* goblin{*it};
             if (   std::abs(relativeMousePosition.x - goblin->position) < 80
                 && relativeMousePosition.y > 400
-                && relativeMousePosition.y < 600)
+                && relativeMousePosition.y < 600
+                && goblin->hp > 0)
             {
                 if (altModeActive)
                     drawGoblinInfoWindow(goblin);
                 cursorSprite.setColor(sf::Color::Red);
+                goblinFound = true;
+            }
+        }
+        for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end() && !goblinFound; it++) {
+		    GoblinMage* goblinMage{*it};
+            if (   std::abs(relativeMousePosition.x - goblinMage->position) < 80
+                && relativeMousePosition.y > 400
+                && relativeMousePosition.y < 600
+                && goblinMage->hp > 0)
+            {
+                if (altModeActive)
+                    drawGoblinMageInfoWindow(goblinMage);
+                cursorSprite.setColor(sf::Color::Red);
+                goblinFound = true;
             }
         }
         if (   brotherUnderMouse != NULL
@@ -190,6 +206,14 @@ void C_Engine::drawGoblinInfoWindow(Goblin* _goblin) {
     lines.push_back("HP: " + std::to_string(_goblin->hp) + " / " + std::to_string(_goblin->maxHp));
     lines.push_back("Dmg: " + std::to_string(_goblin->attackDamage));
     lines.push_back("Chance to hit: " + std::to_string(_goblin->chanceToHit) + "%");
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
+};
+
+void C_Engine::drawGoblinMageInfoWindow(GoblinMage* _goblinMage) {
+    std::vector<std::string> lines;
+    lines.push_back("Goblin mage");
+    lines.push_back("HP: " + std::to_string(_goblinMage->hp) + " / " + std::to_string(_goblinMage->maxHp));
+    lines.push_back("Dmg: " + std::to_string(_goblinMage->attackDamage));
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
 };
 

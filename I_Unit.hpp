@@ -15,6 +15,7 @@ struct I_Unit {
 	int hp;
 	int maxHp;
 	int attackRange;
+	int castRange{600};
 	int aggroRange;
 	OrderType activeOrder;
 	I_Unit* attackTarget;
@@ -40,7 +41,7 @@ struct I_Unit {
 	virtual void move(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void checkAggro(I_Engine*) = 0;
 	virtual void checkCharge(I_Engine*, const float&, const int&, const bool&) = 0;
-	virtual void checkSwing(I_Engine*, const float&) = 0;
+	virtual void checkSwing(I_Engine*, const float&, const bool&) = 0;
 
 	virtual void getHurt(const int&) = 0;
 	virtual void getHealed(const int&) = 0;

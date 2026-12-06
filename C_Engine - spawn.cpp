@@ -3,9 +3,9 @@
 void C_Engine::spawnNewPlayer() {
     stockpileResources.at(ResourceType::Wood) = 750;
 
-    stockpileResources.at(ResourceType::Wood) = 1000;
+    stockpileResources.at(ResourceType::Wood) = 2000;
     stockpileResources.at(ResourceType::Herbs) = 1000;
-    stockpileResources.at(ResourceType::SpellBeads) = 1000;
+    stockpileResources.at(ResourceType::SpellBeads) = 2000;
 
     playerFacingRight = false;
     playerPosition = 0;
@@ -30,10 +30,14 @@ void C_Engine::spawnNewPlayer() {
     hugo->improveSkill(SkillName::Hitting, 40);
     marry(hugo, sword);
     marry(hugo, shield1);
-    party.at(1) = hugo;
+    party.at(0) = hugo;
     hugo->restingPosition = -800;
     brothers.push_back(hugo);
-    Brother* dante = new Brother(this, "Dante", 0, 375, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* krill = new Brother(this, "Krill", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    party.at(1) = krill;
+    krill->restingPosition = -575;
+    brothers.push_back(krill);
+    Brother* dante = new Brother(this, "Dante", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     dante->improveSkill(SkillName::Blocking, 5);
     dante->improveSkill(SkillName::HarvestWood, 18);
     dante->roles.at(BrotherRole::HerbHarvester) = false;
@@ -41,28 +45,28 @@ void C_Engine::spawnNewPlayer() {
     dante->roles.at(BrotherRole::Builder) = false;
     marry(dante, hatchet);
     marry(dante, shield2);
-    party.at(5) = dante;
-    dante->restingPosition = -575;
+    party.at(3) = dante;
+    dante->restingPosition = -350;
     brothers.push_back(dante);
-    Brother* fiono = new Brother(this, "Fiono", 0, 350, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* fiono = new Brother(this, "Fiono", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     fiono->improveSkill(SkillName::Building, 35);
     fiono->improveSkill(SkillName::HarvestWood, 10);
     fiono->roles.at(BrotherRole::HerbHarvester) = false;
     fiono->roles.at(BrotherRole::WoodHarvester) = false;
     fiono->roles.at(BrotherRole::Builder) = true;
     marry(fiono, hammer);
-    party.at(6) = fiono;
-    fiono->restingPosition = -350;
+    party.at(5) = fiono;
+    fiono->restingPosition = -125;
     brothers.push_back(fiono);
-    Brother* gallo = new Brother(this, "Gallo", 0, 300, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* gallo = new Brother(this, "Gallo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     gallo->improveSkill(SkillName::Building, 5);
     gallo->improveSkill(SkillName::HarvestHerbs, 12);
     gallo->roles.at(BrotherRole::HerbHarvester) = true;
     gallo->roles.at(BrotherRole::WoodHarvester) = false;
     gallo->roles.at(BrotherRole::Builder) = false;
     marry(gallo, sickle);
-    party.at(3) = gallo;
-    gallo->restingPosition = -125;
+    party.at(6) = gallo;
+    gallo->restingPosition = 100;
     brothers.push_back(gallo);
 };
 

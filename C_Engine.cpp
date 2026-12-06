@@ -82,6 +82,10 @@ std::vector<Goblin*>* C_Engine::getGoblins() {
     return &goblins;
 };
 
+std::vector<GoblinMage*>* C_Engine::getGoblinMages() {
+    return &goblinMages;
+};
+
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
     return &interactibleDoodads;
 };
@@ -161,6 +165,14 @@ void C_Engine::notifyAboutCraftingProgress(Notification* _notification) {
 void C_Engine::createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess* _cp) {
     inventory.push_back(createItem(*_cp));
     refreshInventoryMenu();
+};
+
+void C_Engine::launchSpellOrb(SpellOrb* _orb) {
+    spellOrbs.push_back(_orb);
+};
+
+int C_Engine::getWorldViewCenterY() {
+    return (int)gameWorldView.getCenter().y;
 };
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {

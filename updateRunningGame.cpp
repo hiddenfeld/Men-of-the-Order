@@ -29,13 +29,20 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 		for (unsigned int i{0}; i < party.size() && !spellOrb->spent; i++) {
 			if (   party.at(i) != NULL
 				&& calculateDistance(spellOrb->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
-				&& party.at(i)->hp > 0
-				&& party.at(i)->hp < party.at(i)->maxHp)
+				&& party.at(i)->hp > 0)
 			{
-				party.at(i)->getHealed(spellOrb->strength);
-				if (spellOrb->timeToLive > 0.15f)
-					spellOrb->timeToLive = 0.15f;
-				spellOrb->spent = true;
+				if (   spellOrb->type == SpellOrbType::Damage) {
+					party.at(i)->getHurt(spellOrb->strength);
+					if (spellOrb->timeToLive > 0.15f)
+						spellOrb->timeToLive = 0.15f;
+					spellOrb->spent = true;
+				} else if (   spellOrb->type == SpellOrbType::Heal
+					&& party.at(i)->hp < party.at(i)->maxHp) {
+					party.at(i)->getHealed(spellOrb->strength);
+					if (spellOrb->timeToLive > 0.15f)
+						spellOrb->timeToLive = 0.15f;
+					spellOrb->spent = true;
+				}
 			}
 		}
 		if (spellOrb->position.y > 600.0f) {
@@ -56,6 +63,10 @@ void C_Engine::updateGoblins(const float& _elapsedSeconds) {
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
         goblin->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
+		GoblinMage* goblinMage{*it};
+        goblinMage->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
     }
 };
 

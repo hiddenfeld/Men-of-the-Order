@@ -8,6 +8,7 @@
 #include "Building.hpp"
 #include "CollisionType.hpp"
 #include "Goblin.hpp"
+#include "GoblinMage.hpp"
 #include "InteractibleDoodad.hpp"
 #include "OrderType.hpp"
 #include "Shield.hpp"
@@ -50,7 +51,7 @@ struct Brother : public I_Unit {
 	bool checkSwitchToWoodCraft(I_Engine*);
 	bool checkSwitchToSpellBeadCraft(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
-	void checkSwing(I_Engine*, const float&);
+	void checkSwing(I_Engine*, const float&, const bool&);
 	void checkBuildingHammerSwing(I_Engine*, const float&);
 	void checkCraftingHammerSwing(I_Engine*, const float&);
 	void checkSwingSpellBeadCrafter(I_Engine*, const float&);

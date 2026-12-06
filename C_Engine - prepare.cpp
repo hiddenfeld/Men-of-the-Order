@@ -9,6 +9,7 @@ void C_Engine::prepareSprites() {
     cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
     dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
     goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
+    goblinMageSprite.setTexture(Atlas::textures.at(SpriteName::GoblinMage));
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
     spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));

@@ -2,10 +2,14 @@
 #include "SpellOrb.hpp"
 
 SpellOrb::SpellOrb(
+	const Force& _force,
+	const SpellOrbType& _type, 
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const float& _timeToLive)
-	:	position(_position),
+	:	force(_force),
+		type(_type),
+		position(_position),
 		movement(_movement),
 		timeToLive(_timeToLive)
 {
@@ -13,11 +17,15 @@ SpellOrb::SpellOrb(
 };
 
 SpellOrb::SpellOrb(
+	const Force& _force,
+	const SpellOrbType& _type, 
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
 	const int& _strength)
-	:	position(_position),
+	:	force(_force),
+		type(_type),
+		position(_position),
 		movement(_movement),
 		timeToLive(_timeToLive),
 		strength(_strength)
@@ -26,11 +34,15 @@ SpellOrb::SpellOrb(
 };
 
 SpellOrb::SpellOrb(
+	const Force& _force,
+	const SpellOrbType& _type, 
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
 	I_Unit* _target)
-	:	position(_position),
+	:	force(_force),
+		type(_type),
+		position(_position),
 		movement(_movement),
 		timeToLive(_timeToLive),
 		target(_target)

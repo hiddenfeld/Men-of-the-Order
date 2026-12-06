@@ -2,8 +2,9 @@
 
 enum class SoundOrigin {
 	None,
-	Goblin,
 	Brother,
+	Goblin,
+	GoblinMage,
 	Squire,
 	SpellOrb,
 	WoodenShield,

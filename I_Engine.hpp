@@ -3,14 +3,16 @@
 #include <map>
 #include "ResourceType.hpp"
 
-struct I_Unit;
-struct Goblin;
-struct Brother;
-struct InteractibleDoodad;
 struct I_Equipment;
+struct I_Unit;
+struct Brother;
 struct Building;
 struct CraftingProcess;
+struct Goblin;
+struct GoblinMage;
+struct InteractibleDoodad;
 struct Notification;
+struct SpellOrb;
 
 struct I_Engine {
 	virtual void notifyAboutBrokenEquipment(I_Equipment*) = 0;
@@ -19,6 +21,7 @@ struct I_Engine {
 	virtual Building* getWorkshop() = 0;
 	virtual std::map<ResourceType, int>* getStockpile() = 0;
 	virtual std::vector<Goblin*>* getGoblins() = 0;
+	virtual std::vector<GoblinMage*>* getGoblinMages() = 0;
 	virtual std::vector<Brother*>* getBrothers() = 0;
 	virtual std::vector<InteractibleDoodad*>* getInteractibleDoodads() = 0;
 	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;
@@ -27,4 +30,6 @@ struct I_Engine {
 	virtual void notifyAboutConstructionProgress(Building*, Notification*) = 0;
 	virtual void notifyAboutCraftingProgress(Notification*) = 0;
 	virtual void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*) = 0;
+	virtual void launchSpellOrb(SpellOrb*) = 0;
+	virtual int getWorldViewCenterY() = 0;
 };
