@@ -25,7 +25,7 @@ void C_Engine::prepareSprites() {
     woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
     woodenSwordSprite.setOrigin(43.0f, 100.0f);
     woodenTowerShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenTowerShield));
-    woodenTowerShieldSprite.setOrigin(46.0f, 60.0f);
+    woodenTowerShieldSprite.setOrigin(60.0f, 95.0f);
     workshopSprite.setTexture(Atlas::textures.at(SpriteName::Workshop));
     workshopSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Workshop).width  / 2.0f,
                              (float)Atlas::spriteBounds.at(SpriteName::Workshop).height / 2.0f);

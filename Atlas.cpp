@@ -79,7 +79,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenBuckler     , {0, 0,   93,  121}});
 	spriteBounds.insert({SpriteName::WoodenSickle      , {0, 0,   50,   80}});
 	spriteBounds.insert({SpriteName::WoodenSword       , {0, 0,   52,  111}});
-	spriteBounds.insert({SpriteName::WoodenTowerShield , {0, 0,   93,  121}});
+	spriteBounds.insert({SpriteName::WoodenTowerShield , {0, 0,  111,  210}});
 	spriteBounds.insert({SpriteName::Workshop	       , {0, 0,  730,  575}});
 
 	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"});
