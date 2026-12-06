@@ -267,17 +267,32 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         }
     }
     if (_brother->shield != NULL) {
-        sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
-        if (_brother->facingRight) {
-            woodenShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
-            woodenShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenShield).width, 0,
-                                               Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
-        } else {
-            woodenShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
-            woodenShieldSprite.setTextureRect({0, 0,
-                                               Atlas::spriteBounds.at(SpriteName::WoodenShield).width, Atlas::spriteBounds.at(SpriteName::WoodenShield).height});
+        if (_brother->shield->itemName == ItemName::WoodenBuckler) {
+            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
+            if (_brother->facingRight) {
+                woodenBucklerSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenBucklerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, 0,
+                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
+            } else {
+                woodenBucklerSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenBucklerSprite.setTextureRect({0, 0,
+                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
+            }
+            window.draw(woodenBucklerSprite);
         }
-        window.draw(woodenShieldSprite);
+        if (_brother->shield->itemName == ItemName::WoodenTowerShield) {
+            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
+            if (_brother->facingRight) {
+                woodenTowerShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenTowerShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, 0,
+                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
+            } else {
+                woodenTowerShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenTowerShieldSprite.setTextureRect({0, 0,
+                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
+            }
+            window.draw(woodenTowerShieldSprite);
+        }
     }
     if (debugModeEnabled) {
         debugText.setString("(" + std::to_string(_brother->position) + ")");

@@ -17,8 +17,9 @@ enum class SpriteName{
 	Squire,
 	WoodenHammer,
 	WoodenHatchet,
-	WoodenShield,
+	WoodenBuckler,
 	WoodenSickle,
 	WoodenSword,
+	WoodenTowerShield,
 	Workshop
 };

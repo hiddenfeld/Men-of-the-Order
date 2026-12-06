@@ -10,6 +10,7 @@ struct I_Unit {
 	I_Engine* engine;
 	int position;
 	int movementSpeed;
+	int movementSpeedExtra{0};
 	bool facingRight;
 	int hp;
 	int maxHp;
@@ -20,14 +21,18 @@ struct I_Unit {
 	Building* constructionTarget{NULL};
 	float swingCountdown;
 	float swingSpeed;
+	float swingSpeedExtra{0.0f};
 	float swingRecoveryCountdown;
 	float swingRecoverySpeed;
+	float swingRecoverySpeedExtra{0.0f};
 	int attackDamage;
 	int chanceToHit;
 	float hammerSwingCountdown{0.0f};
 	float hammerSwingSpeed{2.5f};
+	float hammerSwingSpeedExtra{0.0f};
 	float hammerSwingRecoveryCountdown{0.0f};
 	float hammerSwingRecoverySpeed{0.5f};
+	float hammerSwingRecoverySpeedExtra{0.0f};
 
 	I_Unit(I_Engine*, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 

@@ -18,12 +18,14 @@ void C_Engine::prepareSprites() {
     woodenHammerSprite.setOrigin(54.0f, 73.f);
     woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
     woodenHatchetSprite.setOrigin(34.0f, 104.f);
-    woodenShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenShield));
-    woodenShieldSprite.setOrigin(46.0f, 60.0f);
+    woodenBucklerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBuckler));
+    woodenBucklerSprite.setOrigin(46.0f, 60.0f);
     woodenSickleSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSickle));
     woodenSickleSprite.setOrigin(40.0f, 68.0f);
     woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
     woodenSwordSprite.setOrigin(43.0f, 100.0f);
+    woodenTowerShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenTowerShield));
+    woodenTowerShieldSprite.setOrigin(46.0f, 60.0f);
     workshopSprite.setTexture(Atlas::textures.at(SpriteName::Workshop));
     workshopSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Workshop).width  / 2.0f,
                              (float)Atlas::spriteBounds.at(SpriteName::Workshop).height / 2.0f);
@@ -202,7 +204,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};
-    statsMenu.rectangle.setSize({600.0f, 730.0f});
+    statsMenu.rectangle.setSize({775.0f, 850.0f});
     statsMenu.rectangle.setFillColor(sf::Color::Black);
 	statsMenu.headline.setFont(arialFont);
     statsMenu.headline.setCharacterSize(30);
@@ -212,6 +214,7 @@ void C_Engine::prepareBrotherMenu() {
 	statsMenu.linesTempText.setCharacterSize(26);
 	statsMenu.linesTempText.setFillColor(sf::Color::Blue);
     statsMenu.parentMenu = &brotherMenu;
+    statsMenu.tableColumnWidth = 480.0f;
     brotherMenu.subMenus.push_back(statsMenu);
 
     Menu skillsMenu{};

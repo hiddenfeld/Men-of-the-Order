@@ -22,6 +22,10 @@ struct Building {
 	std::map<ResourceType, int> depositedResourcesForCrafting;
 	std::queue<CraftingProcess> craftingQueue;
 	int progress{0};
+	int leftContainsMouseAtCorrector{0};
+	int rightContainsMouseAtCorrector{0};
+	int topContainsMouseAtCorrector{0};
+	int bottomContainsMouseAtCorrector{0};
 
 	Building(I_Engine* _engine, const BuildingType&);
 
