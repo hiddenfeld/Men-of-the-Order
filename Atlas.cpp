@@ -31,6 +31,8 @@ std::map<ItemName, SpriteName> Atlas::itemNameSpriteNames;
 std::map<ItemName, EquipmentType> Atlas::itemNameEquipmentTypes;
 std::map<ItemName, ToolType> Atlas::itemNameToolTypes;
 std::map<ItemName, int> Atlas::itemNameStrength;
+std::map<ItemName, float> Atlas::itemNameBlockAcceleration;
+std::map<ItemName, float> Atlas::itemNameSlowDown;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> Atlas::recipes;
 
@@ -82,12 +84,12 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenTowerShield , {0, 0,  111,  210}});
 	spriteBounds.insert({SpriteName::Workshop	       , {0, 0,  730,  575}});
 
-	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"});
-	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"});
-	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"});
-	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"});
-	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"       });
-	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables blocking of enemy attacks"});
+	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"	});
+	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"		});
+	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"		});
+	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"		});
+	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"				});
+	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables swift blocking of enemy attacks"	});
 
 	buildingTypeSpriteNames.insert({BuildingType::SpellBeadOrb, SpriteName::SpellBeadOrb});
 	buildingTypeSpriteNames.insert({BuildingType::Workshop, SpriteName::Workshop});
@@ -113,6 +115,10 @@ void Atlas::load() {
 	itemNameStrength.insert({ItemName::WoodenBuckler	, 1});
 	itemNameStrength.insert({ItemName::WoodenSword		, 1});
 	itemNameStrength.insert({ItemName::WoodenTowerShield, 2});
+	itemNameBlockAcceleration.insert({ItemName::WoodenBuckler, 0.0f});
+	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield, 0.5f});
+	itemNameSlowDown.insert({ItemName::WoodenBuckler, 0.0f});
+	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None					}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest					}, {25, 155}});

@@ -86,7 +86,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.buttons.push_back(createNewCloseButton());
 
     Menu equipMenu{};
-    equipMenu.rectangle.setSize({1000.0f, 830.0f});
+    equipMenu.rectangle.setSize({1000.0f, 880.0f});
     equipMenu.rectangle.setFillColor(sf::Color::Black);
 	equipMenu.headline.setFont(arialFont);
     equipMenu.headline.setCharacterSize(30);

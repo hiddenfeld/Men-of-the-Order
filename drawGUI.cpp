@@ -164,10 +164,11 @@ void C_Engine::drawGUI() {
         if (altModeActive)
             drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
                 {"Heal setting",
-                    "Hit points: " + std::to_string(healingStrength) + " - click left to change",
-                    "Speed: once every " + formCropStr(playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)) + " seconds"},
+                    "Hit points: " + std::to_string(healingStrength) + " - left click to change",
+                    "Speed: once every " + formCropStr(playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)) + " seconds - right click to change",
+                    "Spell bead cost: " + std::to_string(healingStrength - 1 + (int)castingSpeedSetting)},
                 sf::Color::Green,
-                450.0f);
+                750.0f);
     }
 
     drawEquipmentAttachedToCursor();
@@ -241,11 +242,17 @@ void C_Engine::drawInfoWindow(
     rectangle.setFillColor(sf::Color::Black);
     rectangle.setPosition({(float)(_pos.x + 15), (float)(_pos.y + 15)});
     rectangle.setSize({width, 10.0f + (float)_lines.size() * 35.0f});
+    float distanceToLowerEdgeOfScreen{rectangle.getPosition().y + rectangle.getSize().y - guiView.getSize().y};
+    if (distanceToLowerEdgeOfScreen > 0.0f)
+        rectangle.setPosition(rectangle.getPosition().x, rectangle.getPosition().y - distanceToLowerEdgeOfScreen);
+    float distanceToRightEdgeOfScreen{rectangle.getPosition().x + rectangle.getSize().x - guiView.getSize().x};
+    if (distanceToRightEdgeOfScreen > 0.0f)
+        rectangle.setPosition(rectangle.getPosition().x - distanceToRightEdgeOfScreen, rectangle.getPosition().y);
     window.draw(rectangle);
     helpText.setFillColor(_textFillColor);
     for (unsigned int i{0}; i < _lines.size(); i++) {
         helpText.setString(_lines.at(i));
-        helpText.setPosition({(float)(_pos.x + 25), (float)(_pos.y + 15 + i * 35)});
+        helpText.setPosition({rectangle.getPosition().x + 10.0f, rectangle.getPosition().y + (float)(i * 35)});
         window.draw(helpText);
     }
 };
@@ -289,7 +296,7 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0)
-        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Blue, -1.0f);
+        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, -1.0f);
 };
 
 void C_Engine::drawHealConfigOrb() {

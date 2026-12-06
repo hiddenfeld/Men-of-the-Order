@@ -784,6 +784,10 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
         brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->shield->itemName), ""});
         brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->shield->durability)});
         brotherMenu.subMenus.at(0).table.push_back({"- Block value", std::to_string(_brother->shield->blockValue)});
+        if (_brother->shield->blockingAcceleration != 0.0f)
+            brotherMenu.subMenus.at(0).table.push_back({"- Block cooldown", std::to_string((int)(100.0f - 100.0f * _brother->shield->blockingAcceleration)) + "%"});
+        if (_brother->shield->slowDown != 0.0f)
+            brotherMenu.subMenus.at(0).table.push_back({"- Slow down", std::to_string((int)(_brother->shield->slowDown * 100.0f)) + "%"});
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = true;
     } else {
         brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
@@ -920,8 +924,14 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
         _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
         _card->lines.push_back(convertItemNameToString(_equipment->itemName));
         _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
-        if (_equipment->type == EquipmentType::Shield)
-            _card->lines.push_back("- Block value: " + std::to_string((static_cast<Shield*>(_equipment))->blockValue));
+        if (_equipment->type == EquipmentType::Shield) {
+            Shield* shield{static_cast<Shield*>(_equipment)};
+            _card->lines.push_back("- Block value: " + std::to_string(shield->blockValue));
+            if (shield->blockingAcceleration != 0.0f)
+                _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - shield->blockingAcceleration * 100.0f)) + "%");
+            if (shield->slowDown != 0.0f)
+                _card->lines.push_back("- Slow: " + std::to_string((int)(shield->slowDown * 100.0f)) + "%");
+        }
         if (_equipment->type == EquipmentType::Weapon)
             _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
         if (_equipment->type == EquipmentType::Tool) {
@@ -1037,8 +1047,13 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
     _card->itemName = _recipe.first;
     _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Shield)
+    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Shield) {
         _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+        if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
+            _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
+        if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
+            _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
+    }
     if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Weapon)
         _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
     if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
