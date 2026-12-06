@@ -112,7 +112,7 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::SwingWeapon:
-				checkSwing(_engine, _seconds);
+				checkSwing(_engine, _seconds, _playerFacingRight);
 				break;
 			default:
 				std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -147,7 +147,8 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		return;
 	}
 	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
-	if (closestValidAttackTarget != attackTarget)
+	if (   closestValidAttackTarget != NULL
+		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
 	int distanceToTarget{std::abs(position - attackTarget->position)};
 	if (distanceToTarget > attackRange + attackTarget->attackRange)
@@ -161,7 +162,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 	}
 };
 
-void Goblin::checkSwing(I_Engine* _engine, const float& _seconds) {
+void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool&) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -194,6 +195,9 @@ void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designat
 			break;
 		case OrderType::Charge:
 			designatedPosition = attackTarget->position;
+			break;
+		case OrderType::Kite:
+			designatedPosition = _designatedPosition;
 			break;
 		default:
 			std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;

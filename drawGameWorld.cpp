@@ -98,8 +98,52 @@ void C_Engine::drawUnits() {
 };
 
 void C_Engine::drawGoblins() {
+    for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
+        drawGoblinMage(*it);
+    }
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
         drawGoblin(*it);
+    }
+};
+
+void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
+    int xOffset{0};
+    switch (_goblinMage->activeOrder) {
+        case OrderType::Patrol:
+            xOffset =   0;
+            break;
+        case OrderType::Charge:
+            xOffset = 160;
+            break;
+        case OrderType::SwingWeapon:
+            xOffset = 320;
+            break;
+        case OrderType::None:
+            if (_goblinMage->hp == 0)
+                xOffset = 480;
+            break;
+        default:
+            std::cout << "ERROR in C_Engine.cpp::drawGoblinMage() on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
+            break;
+    }
+    if (_goblinMage->facingRight)
+        goblinMageSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
+    else
+        goblinMageSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
+    goblinMageSprite.setPosition((float)(_goblinMage->position - 80), 360.0f);
+    if (   _goblinMage->hp > 0
+        && _goblinMage->hp < _goblinMage->maxHp)
+        goblinMageSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 0.5f)),
+                                   (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 1.0f)),
+                                   (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 1.0f)),
+                                               255});
+    else
+        goblinMageSprite.setColor(sf::Color::White);
+    window.draw(goblinMageSprite);
+    if (debugModeEnabled) {
+        debugText.setString("(" + std::to_string(_goblinMage->position) + ")");
+        debugText.setPosition((float)(_goblinMage->position - 50), 600.0f);
+        window.draw(debugText);
     }
 };
 
@@ -324,11 +368,17 @@ void C_Engine::drawSpellOrbs() {
 
 void C_Engine::drawSpellOrb(SpellOrb* _orb) {
     sf::CircleShape circleShape{};
-    circleShape.setFillColor(sf::Color::Green);
+    if (_orb->type == SpellOrbType::Heal)
+        circleShape.setFillColor(sf::Color::Green);
+    else
+        circleShape.setFillColor(sf::Color::Cyan);
     int pulseNumber{(int)(_orb->timeToLive * 10.0f) % 4};
     if (   pulseNumber == 0
         || pulseNumber == 1) {
-        circleShape.setOutlineColor(sf::Color::White);
+        if (_orb->type == SpellOrbType::Heal)
+            circleShape.setOutlineColor(sf::Color::White);
+        else
+            circleShape.setOutlineColor(sf::Color::Blue);
         circleShape.setOutlineThickness(3);
     }
     circleShape.setRadius(20.0f);

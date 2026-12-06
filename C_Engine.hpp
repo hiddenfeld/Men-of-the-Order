@@ -27,6 +27,7 @@
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
+#include "GoblinMage.hpp"
 #include "Hammer.hpp"
 #include "Hatchet.hpp"
 #include "HealConfigOrb.hpp"
@@ -59,6 +60,7 @@ class C_Engine : public I_Engine {
     Sprite dirtRoadInTheWoodsSprite;
     Sprite equipmentSprite;
     Sprite goblinSprite;
+    Sprite goblinMageSprite;
     Sprite healConfigOrbSprite;
     Sprite inventoryCardSprite;
     Sprite logSprite;
@@ -98,6 +100,7 @@ class C_Engine : public I_Engine {
     HealConfigOrb healConfigOrb;
 
     std::vector<Goblin*> goblins;
+    std::vector<GoblinMage*> goblinMages;
     std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
 
@@ -225,6 +228,7 @@ class C_Engine : public I_Engine {
     void drawInteractibleDoodad(InteractibleDoodad*);
     void drawUnits();
     void drawGoblins();
+    void drawGoblinMage(GoblinMage*);
     void drawGoblin(Goblin*);
     void drawBrothers();
     void drawBrother(Brother*, const int&);
@@ -235,6 +239,7 @@ class C_Engine : public I_Engine {
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
+    void drawGoblinMageInfoWindow(GoblinMage*);
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
     int calculateMissingHealthPercentile(const int&, const int&);
@@ -259,6 +264,7 @@ public:
     Building* getWorkshop();
     std::vector<Brother*>* getBrothers();
     std::vector<Goblin*>* getGoblins();
+    std::vector<GoblinMage*>* getGoblinMages();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     std::map<ResourceType, int>* getStockpile();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
@@ -267,4 +273,6 @@ public:
     void notifyAboutConstructionProgress(Building*, Notification*);
     void notifyAboutCraftingProgress(Notification*);
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
+    void launchSpellOrb(SpellOrb*);
+    int getWorldViewCenterY();
 };

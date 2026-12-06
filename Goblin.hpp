@@ -23,7 +23,7 @@ struct Goblin : public I_Unit {
 	void checkAggro(I_Engine*);
 	void checkAggroForUnit(I_Unit*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
-	void checkSwing(I_Engine*, const float&);
+	void checkSwing(I_Engine*, const float&, const bool&);
 	void getHurt(const int&);
 	void getHealed(const int&);
 };

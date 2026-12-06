@@ -8,6 +8,7 @@ enum class OrderType {
 	CraftSpellBeads,
 	Follow,
 	Harvest,
+	Kite,
 	Patrol,
 	Rest,
 	SwingBuildingHammer,

@@ -40,11 +40,11 @@ Brother::Brother(
 	blockCooldown = 0.0f;
 	shield = NULL;
 	harvestCountdown = 0.0f;
-	roles.insert({BrotherRole::Builder, false});
-	roles.insert({BrotherRole::HerbHarvester, false});
-	roles.insert({BrotherRole::WoodHarvester, false});
-	roles.insert({BrotherRole::WoodCrafter, false});
-	roles.insert({BrotherRole::SpellBeadCrafter, false});
+	roles.insert({BrotherRole::Builder			, false});
+	roles.insert({BrotherRole::HerbHarvester	, false});
+	roles.insert({BrotherRole::WoodHarvester	, false});
+	roles.insert({BrotherRole::WoodCrafter		, false});
+	roles.insert({BrotherRole::SpellBeadCrafter	, false});
 };
 
 
@@ -61,7 +61,7 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 					move(_engine, _seconds, restingPosition, position < 0);
 				break;
 			case OrderType::SwingWeapon:
-				checkSwing(_engine, _seconds);
+				checkSwing(_engine, _seconds, _playerFacingRight);
 				break;
 			case OrderType::Follow:
 				checkAggro(_engine);
@@ -154,6 +154,17 @@ CollisionType Brother::checkCollision(I_Engine* _engine) {
 					return CollisionType::ToTheRight;
 		}
 	}
+	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end(); it++) {
+		I_Unit* goblinMage{*it};
+		if (goblinMage->hp > 0) {
+			int distanceBetweenThisAndTarget{std::abs(position - goblinMage->position)};
+			if (distanceBetweenThisAndTarget <= attackRange + goblinMage->attackRange - 50)
+				if (goblinMage->position < position)
+					return CollisionType::ToTheLeft;
+				else
+					return CollisionType::ToTheRight;
+		}
+	}
 	return CollisionType::None;
 };
 
@@ -167,6 +178,20 @@ void Brother::checkAggro(I_Engine* _engine) {
 					// initiate melee attack
 					activeOrder = OrderType::SwingWeapon;
 					attackTarget = goblin;
+					swingCountdown = swingSpeed + swingSpeedExtra;
+				}
+			}
+		}
+	}
+	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end(); it++) {
+		I_Unit* goblinMage{*it};
+		if (goblinMage->hp > 0) {
+			int distanceBetweenThisAndTarget{std::abs(position - goblinMage->position)};
+			if (distanceBetweenThisAndTarget <= attackRange + goblinMage->attackRange) {
+				if (swingRecoveryCountdown <= 0.0f) {
+					// initiate melee attack
+					activeOrder = OrderType::SwingWeapon;
+					attackTarget = goblinMage;
 					swingCountdown = swingSpeed + swingSpeedExtra;
 				}
 			}
@@ -218,7 +243,7 @@ void Brother::checkCharge(I_Engine* _engine, const float& _seconds, const int& _
 
 };
 
-void Brother::checkSwing(I_Engine*, const float& _seconds) {
+void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -250,6 +275,10 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 		}
 		swingRecoveryCountdown = swingRecoverySpeed + swingRecoverySpeedExtra;
 		attackTarget = NULL;
+	} else if (attackTarget != NULL) {
+		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
+		if (distanceBetweenThisAndTarget > attackRange + attackTarget->attackRange)
+			move(_engine, _seconds, attackTarget->position, _playerFacingRight);
 	}
 };
 
@@ -489,7 +518,7 @@ void Brother::getHurt(const int& _amount) {
 				if (shield->durability == 0) {
 					engine->notifyAboutBrokenEquipment(shield);
 					shield->brother = NULL;
-					shield = NULL;
+					unequipShield();
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
 			}

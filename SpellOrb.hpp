@@ -2,9 +2,13 @@
 #include <math.h>
 #include "SFML/Graphics.hpp"
 #include "I_Unit.hpp"
+#include "Force.hpp"
+#include "SpellOrbType.hpp"
 
 struct SpellOrb {
 
+	Force force;
+	SpellOrbType type;
 	sf::Vector2f position;
 	sf::Vector2f movement;
 	I_Unit* target;
@@ -13,9 +17,9 @@ struct SpellOrb {
 	float timeToLive;
 	int strength{1};
 
-	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&);
-	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&, const int&);
-	SpellOrb(const sf::Vector2f&, const sf::Vector2f&, const float&, I_Unit*);
+	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&);
+	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&);
+	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, I_Unit*);
 
 	void update(const float&);
 	void moveAlongMovementVector(const float&);

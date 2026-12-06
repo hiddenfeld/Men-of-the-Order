@@ -8,6 +8,7 @@ enum class SpriteName{
 	Cursor,
 	DirtRoadInTheWoods,
 	Goblin,
+	GoblinMage,
 	Harvester,
 	HealConfigOrb,
 	Log,

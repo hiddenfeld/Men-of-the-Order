@@ -207,6 +207,9 @@
     <ClCompile Include="HealConfigOrb.cpp">
       <Filter>Source Files\GuiElements</Filter>
     </ClCompile>
+    <ClCompile Include="GoblinMage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -357,6 +360,12 @@
       <Filter>Header Files\guiElements</Filter>
     </ClInclude>
     <ClInclude Include="CastingSpeedSetting.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="GoblinMage.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteName.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>

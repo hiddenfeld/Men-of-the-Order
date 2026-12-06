@@ -76,7 +76,7 @@ void C_Engine::input() {
                     if (   (   currentLocation == TravelLocation::Campsite
                             && playerPosition > 4500)
                         || (   currentLocation == TravelLocation::Woods
-                            && playerPosition > 20000))
+                            && playerPosition > 25000))
                         collisionToTheRightDetected = true;
 	            if (!collisionToTheRightDetected)
                     if (leftShiftButtonDown)
@@ -113,7 +113,7 @@ void C_Engine::input() {
                     if (   (   currentLocation == TravelLocation::Campsite
                             && playerPosition < -4500)
                         || (   currentLocation == TravelLocation::Woods
-                            && playerPosition < -20000))
+                            && playerPosition < -25000))
                         collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
@@ -210,7 +210,9 @@ void C_Engine::inputTriggersSpellOrbShot() {
         // do the launch with the determined values
         sf::Vector2f spellOrbMovement{(float)(relativeMousePosition.x) - (float)playerPosition,
                                       (float)(relativeMousePosition.y) - 400.0f};
-        spellOrbs.push_back(new SpellOrb({(float)playerPosition, gameWorldView.getCenter().y},
+        spellOrbs.push_back(new SpellOrb(Force::MenOfTheOrder,
+                                         SpellOrbType::Heal,
+                                         {(float)playerPosition, gameWorldView.getCenter().y},
                                          lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
                                          5.0f,
                                          effectiveHealingStrength));
