@@ -35,8 +35,16 @@ C_Engine::C_Engine()
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
     spellBeadOrb->position = 400;
+    spellBeadOrb->leftContainsMouseAtCorrector = -75;
+	spellBeadOrb->rightContainsMouseAtCorrector = -40;
+	spellBeadOrb->topContainsMouseAtCorrector = 250;
+	spellBeadOrb->bottomContainsMouseAtCorrector = 275;
     workshop = new Building(this, BuildingType::Workshop);
     workshop->position = -500;
+    workshop->leftContainsMouseAtCorrector = -100;
+	workshop->rightContainsMouseAtCorrector = -100;
+	workshop->topContainsMouseAtCorrector = 175;
+	workshop->bottomContainsMouseAtCorrector = 215;
 
     prepareSprites();
     prepareMenus();
