@@ -100,8 +100,10 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 			return "Hitting";
 		case SkillName::Toughness:
 			return "Toughness";
+		case SkillName::SpellBeadCrafting:
+			return "Spell bead crafting";
 		case SkillName::WoodCrafting:
-			return "WoodCrafting";
+			return "Wood crafting";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertSkillNameToString on line #" << __LINE__ << ". Unknown SkillName." << std::endl;
 			break;
@@ -134,6 +136,8 @@ inline std::string convertBuildingTypeToString(const BuildingType& _bt) {
 	switch (_bt) {
 		case BuildingType::None:
 			return "None";
+		case BuildingType::SpellBeadOrb:
+			return "Spell bead orb";
 		case BuildingType::Workshop:
 			return "Workshop";
 		default:

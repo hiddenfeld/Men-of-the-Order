@@ -62,6 +62,7 @@ class C_Engine : public I_Engine {
     Sprite healConfigOrbSprite;
     Sprite inventoryCardSprite;
     Sprite logSprite;
+    Sprite spellBeadOrbSprite;
     Sprite squireSprite;
     Sprite treeSprite;
     Sprite woodenHammerSprite;
@@ -79,7 +80,7 @@ class C_Engine : public I_Engine {
     bool playerFacingRight;
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
-    float playerSpellOrbLaunchSpeed{1.6f};
+    float playerSpellOrbLaunchSpeed{2.4f};
     int frontBrotherPosition1;
     int frontBrotherPosition2;
     int frontBrotherPosition3;
@@ -88,8 +89,8 @@ class C_Engine : public I_Engine {
     int backBrotherPosition2;
     int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
-    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}};
+    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}};
+    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}};
     int inventorySlotAttachedToCursor{-1};
     CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
     int healingStrength{1};
@@ -100,6 +101,7 @@ class C_Engine : public I_Engine {
     std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
+    Building* spellBeadOrb;
     Building* workshop;
 
     Font arialFont;
@@ -111,6 +113,7 @@ class C_Engine : public I_Engine {
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
+    Menu spellBeadOrbMenu;
     Menu workshopMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
@@ -119,6 +122,7 @@ class C_Engine : public I_Engine {
     bool dButtonPressed{false};
     bool iButtonDown{false};
     bool tButtonDown{false};
+    bool oButtonDown{false};
     bool wButtonDown{false};
     bool pauseButtonDown{false};
     bool escapeKeyDown{false};
@@ -145,6 +149,7 @@ class C_Engine : public I_Engine {
     void prepareTravelMenu();
     void prepareBrotherMenu();
     void prepareInventoryMenu();
+    void prepareSpellBeadOrbMenu();
     void prepareWorkshopMenu();
     Button* createNewEquipButton(const ButtonFunction&);
     Button* createNewCloseButton();
@@ -159,6 +164,7 @@ class C_Engine : public I_Engine {
     void togglePaused();
     void toggleTravelMenu();
     void toggleInventoryMenu();
+    void toggleSpellBeadOrbMenu();
     void toggleWorkshopMenu();
     void determineArrowHeadUnderMouse();
     void determineButtonUnderMouse();
@@ -170,6 +176,7 @@ class C_Engine : public I_Engine {
     void loadBrotherMenu(Brother*);
     void refreshInventoryMenu();
     void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
+    void refreshSpellBeadOrbMenu();
     void refreshWorkshopMenu();
     void refreshWorkshopCardWithoutRecipe(InventoryCard*);
     void refreshWorkshopCardOntoRecipe(InventoryCard*,
@@ -184,6 +191,7 @@ class C_Engine : public I_Engine {
     void travelToWoods();
     void travelToCampsite();
     void stockpilePartyResources();
+    void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
     void rePositionInactiveBrothersAtCampsite();
     void rePositionPartyAtCampsite();
@@ -246,14 +254,16 @@ public:
 
     void start();
     void save();
+    Building* getSpellBeadOrb();
     Building* getWorkshop();
-    std::vector<Goblin*>* getGoblins();
     std::vector<Brother*>* getBrothers();
+    std::vector<Goblin*>* getGoblins();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
+    std::map<ResourceType, int>* getStockpile();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutBrotherChange(Brother*, Notification*);
-    void notifyAboutConstructionProgress(Notification*);
+    void notifyAboutConstructionProgress(Building*, Notification*);
     void notifyAboutCraftingProgress(Notification*);
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
 };

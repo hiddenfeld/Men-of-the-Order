@@ -31,6 +31,7 @@ enum class ButtonFunction {
 	ToggleRoleHerbHarvester,
 	ToggleRoleWoodHarvester,
 	ToggleRoleWoodCrafter,
+	ToggleRoleSpellBeadCrafter,
 	UnequipShield,
 	UnequipWeaponOrTool
 };

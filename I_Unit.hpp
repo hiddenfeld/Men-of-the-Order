@@ -3,6 +3,8 @@
 #include "CountDownByUtility.cpp"
 #include "OrderType.hpp"
 
+struct Building;
+
 struct I_Unit {
 	
 	I_Engine* engine;
@@ -15,6 +17,7 @@ struct I_Unit {
 	int aggroRange;
 	OrderType activeOrder;
 	I_Unit* attackTarget;
+	Building* constructionTarget{NULL};
 	float swingCountdown;
 	float swingSpeed;
 	float swingRecoveryCountdown;

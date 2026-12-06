@@ -1,7 +1,12 @@
 #include "C_Engine.hpp"
 
 void C_Engine::spawnNewPlayer() {
-    stockpileResources.at(ResourceType::Wood) = 500;
+    stockpileResources.at(ResourceType::Wood) = 750;
+
+    stockpileResources.at(ResourceType::Wood) = 1000;
+    stockpileResources.at(ResourceType::Herbs) = 1000;
+    stockpileResources.at(ResourceType::SpellBeads) = 1000;
+
     playerFacingRight = false;
     playerPosition = 0;
     Shield* shield1{new Shield(ItemName::WoodenShield, 32, 1)};
@@ -16,7 +21,7 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(hatchet);
     Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
     inventory.push_back(sickle);
-    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 20)};
+    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 50)};
     inventory.push_back(hammer);
     Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 40);
@@ -40,7 +45,7 @@ void C_Engine::spawnNewPlayer() {
     dante->restingPosition = -575;
     brothers.push_back(dante);
     Brother* fiono = new Brother(this, "Fiono", 0, 350, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    fiono->improveSkill(SkillName::Building, 15);
+    fiono->improveSkill(SkillName::Building, 35);
     fiono->improveSkill(SkillName::HarvestWood, 10);
     fiono->roles.at(BrotherRole::HerbHarvester) = false;
     fiono->roles.at(BrotherRole::WoodHarvester) = false;

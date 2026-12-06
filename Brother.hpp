@@ -30,6 +30,10 @@ struct Brother : public I_Unit {
 	Shield* shield{NULL};
 	std::map<SkillName, int> skills;
 	int restingPosition{0};
+	float spellBeadCraftingCountdown{0.0f};
+	float spellBeadCraftingSpeed{2.0f};
+	float spellBeadCraftingRecoveryCountdown{0.0f};
+	float spellBeadCraftingRecoverySpeed{0.5f};
 
 	Brother(I_Engine*, const std::string&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
@@ -40,13 +44,16 @@ struct Brother : public I_Unit {
 	void checkAggro(I_Engine*);
 	bool checkSwitchToBuild(I_Engine*);
 	bool checkSwitchToWoodCraft(I_Engine*);
+	bool checkSwitchToSpellBeadCraft(I_Engine*);
 	void checkCharge(I_Engine*, const float&, const int&, const bool&);
 	void checkSwing(I_Engine*, const float&);
 	void checkBuildingHammerSwing(I_Engine*, const float&);
 	void checkCraftingHammerSwing(I_Engine*, const float&);
+	void checkSwingSpellBeadCrafter(I_Engine*, const float&);
 	void checkInitiateHarvest(I_Engine*, const int&);
 	void checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
+	void checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingHarvest(I_Engine*);
 	int determineHarvestAmount();
 	void getHurt(const int&);

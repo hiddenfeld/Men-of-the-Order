@@ -24,13 +24,13 @@ bool Building::registerConstructionProgress(const int& _qualityPoints) {
 		if (constructionPoints >= requiredConstructionPointsForLevelUp) {
 			level++;
 			if (level == 1)
-				notification = new Notification(convertBuildingTypeToString(BuildingType::Workshop) + " construction finished", &Atlas::pleasentNotificationTextFillColor);
+				notification = new Notification(convertBuildingTypeToString(type) + " construction finished", &Atlas::pleasentNotificationTextFillColor);
 			else
-				notification = new Notification(convertBuildingTypeToString(BuildingType::Workshop) + " upgrade finished", &Atlas::pleasentNotificationTextFillColor);
+				notification = new Notification(convertBuildingTypeToString(type) + " upgrade finished", &Atlas::pleasentNotificationTextFillColor);
 			requiredConstructionPointsForLevelUp += 100 * (int)pow(2, level);
 		}
 	}
-	engine->notifyAboutConstructionProgress(notification);
+	engine->notifyAboutConstructionProgress(this, notification);
 	return finished;
 };
 
@@ -51,12 +51,17 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 			std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(cp.itemName)};
 			for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++)
 				depositedResourcesForCrafting.at(it->first) -= it->second;
-			engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
-			notification = new Notification("New " + convertItemNameToString(cp.itemName) + " crafted", &Atlas::pleasentNotificationTextFillColor);
+			if (type == BuildingType::Workshop) {
+				engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
+				notification = new Notification("New " + convertItemNameToString(cp.itemName) + " crafted", &Atlas::pleasentNotificationTextFillColor);
+			}
+			if (type == BuildingType::SpellBeadOrb)
+				engine->getStockpile()->at(ResourceType::SpellBeads) += cp.overAllAccumulatedDurability;
 			craftingQueue.pop();
 		}
 	}
-	engine->notifyAboutCraftingProgress(notification);
+	if (type == BuildingType::Workshop)
+		engine->notifyAboutCraftingProgress(notification);
 	return finished;
 };
 

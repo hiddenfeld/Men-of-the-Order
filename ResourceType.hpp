@@ -1,6 +1,7 @@
 #pragma once
 
 enum class ResourceType {
-	Wood,
-	Herbs
+	Herbs,
+	SpellBeads,
+	Wood
 };
