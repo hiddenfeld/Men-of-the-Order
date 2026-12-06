@@ -9,11 +9,11 @@ void C_Engine::spawnNewPlayer() {
 
     playerFacingRight = false;
     playerPosition = 0;
-    Shield* shield1{new Shield(ItemName::WoodenShield, 32, 1)};
+    Shield* shield1{new Shield(ItemName::WoodenBuckler, 32, 1)};
     inventory.push_back(shield1);
-    Shield* shield2{new Shield(ItemName::WoodenShield, 28, 1)};
+    Shield* shield2{new Shield(ItemName::WoodenTowerShield, 28, 2, 0.5f, 0.2f)};
     inventory.push_back(shield2);
-    Shield* shield3{new Shield(ItemName::WoodenShield, 25, 1)};
+    Shield* shield3{new Shield(ItemName::WoodenBuckler, 25, 1)};
     inventory.push_back(shield3);
     Sword* sword{new Sword(ItemName::WoodenSword, 40, 1)};
     inventory.push_back(sword);

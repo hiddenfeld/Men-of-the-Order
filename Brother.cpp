@@ -112,7 +112,7 @@ void Brother::countDownCountdowns(const float& _seconds) {
 };
 
 void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
-	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
+	int distanceTraveled{(int)(_seconds * (float)(movementSpeed + movementSpeedExtra))};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
 	int distanceBetweenPositionAndDestination{std::abs(_designatedPosition - position)};
@@ -161,7 +161,7 @@ void Brother::checkAggro(I_Engine* _engine) {
 					// initiate melee attack
 					activeOrder = OrderType::SwingWeapon;
 					attackTarget = goblin;
-					swingCountdown = swingSpeed;
+					swingCountdown = swingSpeed + swingSpeedExtra;
 				}
 			}
 		}
@@ -242,14 +242,14 @@ void Brother::checkSwing(I_Engine*, const float& _seconds) {
 				}
 			}
 		}
-		swingRecoveryCountdown = swingRecoverySpeed;
+		swingRecoveryCountdown = swingRecoverySpeed + swingRecoverySpeedExtra;
 		attackTarget = NULL;
 	}
 };
 
 void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds) {
 	if (hammerSwingCountdown <= 0.0f) {
-		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed;
+		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed + hammerSwingRecoverySpeedExtra;
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
@@ -276,7 +276,7 @@ void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds)
 
 void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds) {
 	if (hammerSwingCountdown <= 0.0f) {
-		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed;
+		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed + hammerSwingRecoverySpeedExtra;
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
@@ -303,7 +303,7 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 
 void Brother::checkSwingSpellBeadCrafter(I_Engine* _engine, const float& _seconds) {
 	if (spellBeadCraftingCountdown <= 0.0f) {
-		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed;
+		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed + spellBeadCraftingRecoverySpeedExtra;
 		if (_engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
 			bool finished{_engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
 			if (   finished
@@ -329,7 +329,7 @@ void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosi
 				facingRight = true;
 			harvestTarget = doodad;
 			activeOrder = OrderType::Harvest;
-			harvestCountdown = harvestSpeed;
+			harvestCountdown = harvestSpeed + harvestSpeedExtra;
 		}
 	}
 };
@@ -346,7 +346,7 @@ void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds,
 				&& constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 			{
 				activeOrder = OrderType::SwingBuildingHammer;
-				hammerSwingCountdown = hammerSwingSpeed;
+				hammerSwingCountdown = hammerSwingSpeed + hammerSwingSpeedExtra;
 			} else {
 				activeOrder = OrderType::Rest;
 				constructionTarget = NULL;
@@ -368,7 +368,7 @@ void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, con
 				&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
 			{
 				activeOrder = OrderType::SwingCraftingHammer;
-				hammerSwingCountdown = hammerSwingSpeed;
+				hammerSwingCountdown = hammerSwingSpeed + hammerSwingSpeedExtra;
 			} else {
 				activeOrder = OrderType::Rest;
 			}
@@ -403,7 +403,7 @@ void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _sec
 				}
 				if (workFound) {
 					activeOrder = OrderType::SwingSpellBeadCrafter;
-					spellBeadCraftingCountdown = spellBeadCraftingSpeed;
+					spellBeadCraftingCountdown = spellBeadCraftingSpeed + spellBeadCraftingSpeedExtra;
 				}
 			}
 			if (!workFound)
@@ -473,7 +473,7 @@ void Brother::getHurt(const int& _amount) {
 				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Blocking)))
 					improveSkill(SkillName::Blocking, 1);
 			}
-			blockCooldown = blockSpeed;
+			blockCooldown = blockSpeed + blockSpeedExtra;
 			if (attackBlocked) {
 				SoundManager::playSound({SoundOrigin::WoodenShield, SoundReason::Block}, 50.0f);
 				damage -= shield->blockValue;
@@ -582,4 +582,30 @@ bool Brother::checkIfRoleForResourceIsActive(InteractibleDoodad* _doodad) {
 
 void Brother::toggleRole(const BrotherRole& _role) {
 	roles.at(_role) = !roles.at(_role);
+};
+
+void Brother::equipShield(Shield* _shield) {
+	shield = _shield;
+	blockSpeedExtra -= blockSpeed * _shield->blockingAcceleration;
+	movementSpeedExtra					-= (int)((float)movementSpeed		* _shield->speedReduction);
+	harvestSpeedExtra					+= harvestSpeed						* _shield->speedReduction;
+	swingSpeedExtra						+= swingSpeed						* _shield->speedReduction;
+	swingRecoverySpeedExtra				+= swingRecoverySpeed				* _shield->speedReduction;
+	hammerSwingSpeedExtra				+= hammerSwingSpeed					* _shield->speedReduction;
+	hammerSwingRecoverySpeedExtra		+= hammerSwingRecoverySpeed			* _shield->speedReduction;
+	spellBeadCraftingSpeedExtra			+= spellBeadCraftingSpeed			* _shield->speedReduction;
+	spellBeadCraftingRecoverySpeedExtra	+= spellBeadCraftingRecoverySpeed	* _shield->speedReduction;
+};
+
+void Brother::unequipShield() {
+	blockSpeedExtra += blockSpeed * shield->blockingAcceleration;
+	movementSpeedExtra					+= (int)((float)movementSpeed		* shield->speedReduction);
+	harvestSpeedExtra					-= harvestSpeed						* shield->speedReduction;
+	swingSpeedExtra						-= swingSpeed						* shield->speedReduction;
+	swingRecoverySpeedExtra				-= swingRecoverySpeed				* shield->speedReduction;
+	hammerSwingSpeedExtra				-= hammerSwingSpeed					* shield->speedReduction;
+	hammerSwingRecoverySpeedExtra		-= hammerSwingRecoverySpeed			* shield->speedReduction;
+	spellBeadCraftingSpeedExtra			-= spellBeadCraftingSpeed			* shield->speedReduction;
+	spellBeadCraftingRecoverySpeedExtra	-= spellBeadCraftingRecoverySpeed	* shield->speedReduction;
+	shield = NULL;
 };

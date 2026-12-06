@@ -167,7 +167,7 @@ void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
         case EquipmentType::Shield: {
             if (_brother->shield != NULL)
                 divorce(_brother, _brother->shield);
-            _brother->shield = static_cast<Shield*>(_equipment);
+            _brother->equipShield(static_cast<Shield*>(_equipment));
             break;
         }
         default:
@@ -182,8 +182,9 @@ void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
 void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
     if (_brother->mainHandWeaponOrTool == _equipment)
         _brother->mainHandWeaponOrTool = NULL;
-    else if (_brother->shield == _equipment)
-        _brother->shield = NULL;
+    else if (_brother->shield == _equipment) {
+        _brother->unequipShield();
+    }
     if (_equipment->brother == _brother)
         _equipment->brother = NULL;
 };
@@ -205,14 +206,17 @@ I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
 		case ItemName::WoodenHatchet:
 			item = new Hatchet(_cp.itemName, _cp.overAllAccumulatedDurability);
 			break;
-		case ItemName::WoodenShield:
-			item = new Shield(_cp.itemName, _cp.overAllAccumulatedDurability, 1);
+		case ItemName::WoodenBuckler:
+			item = new Shield(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName));
 			break;
 		case ItemName::WoodenSickle:
 			item = new Sickle(_cp.itemName, _cp.overAllAccumulatedDurability);
 			break;
 		case ItemName::WoodenSword:
-			item = new Sword(_cp.itemName, _cp.overAllAccumulatedDurability, 1);
+			item = new Sword(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName));
+			break;
+		case ItemName::WoodenTowerShield:
+			item = new Shield(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), 0.5f, 0.2f);
 			break;
 		default:
 			std::cout << "ERROR in createItemUtility::createItem on line #" << __LINE__ << ". Unknown itemName." << std::endl;

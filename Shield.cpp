@@ -7,3 +7,17 @@ Shield::Shield(const ItemName& _itemName, const int& _durability, const int& _bl
 {
 
 };
+
+Shield::Shield(
+	const ItemName& _itemName,
+	const int& _durability,
+	const int& _blockValue,
+	const float& _blockingAcceleration,
+	const float& _speedReduction)
+	:	I_Equipment(_itemName, EquipmentType::Shield, _durability),
+		blockValue(_blockValue),
+		blockingAcceleration(_blockingAcceleration),
+		speedReduction(_speedReduction)
+{
+
+};

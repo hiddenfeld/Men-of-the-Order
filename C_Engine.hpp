@@ -67,9 +67,10 @@ class C_Engine : public I_Engine {
     Sprite treeSprite;
     Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;
-    Sprite woodenShieldSprite;
+    Sprite woodenBucklerSprite;
     Sprite woodenSickleSprite;
     Sprite woodenSwordSprite;
+    Sprite woodenTowerShieldSprite;
     Sprite workshopSprite;
 
     int xRenderBoundary;

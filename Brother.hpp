@@ -22,8 +22,10 @@ struct Brother : public I_Unit {
 	std::string name;
 	float blockCooldown;
 	float blockSpeed;
+	float blockSpeedExtra{0.0f};
 	float harvestCountdown;
 	float harvestSpeed;
+	float harvestSpeedExtra{0.0f};
 	InteractibleDoodad* harvestTarget{NULL};
 	std::map<BrotherRole, bool> roles;
 	I_Equipment* mainHandWeaponOrTool{NULL};
@@ -32,8 +34,10 @@ struct Brother : public I_Unit {
 	int restingPosition{0};
 	float spellBeadCraftingCountdown{0.0f};
 	float spellBeadCraftingSpeed{2.0f};
+	float spellBeadCraftingSpeedExtra{0.0f};
 	float spellBeadCraftingRecoveryCountdown{0.0f};
 	float spellBeadCraftingRecoverySpeed{0.5f};
+	float spellBeadCraftingRecoverySpeedExtra{0.0f};
 
 	Brother(I_Engine*, const std::string&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
@@ -64,4 +68,6 @@ struct Brother : public I_Unit {
 	int getSkillLevel(const SkillName&);
 	bool checkIfRoleForResourceIsActive(InteractibleDoodad*);
 	void toggleRole(const BrotherRole&);
+	void equipShield(Shield*);
+	void unequipShield();
 };

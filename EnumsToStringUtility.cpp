@@ -119,12 +119,14 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:
 			return "Wooden hatchet";
-		case ItemName::WoodenShield:
-			return "Wooden shield";
+		case ItemName::WoodenBuckler:
+			return "Wooden buckler";
 		case ItemName::WoodenSickle:
 			return "Wooden sickle";
 		case ItemName::WoodenSword:
 			return "Wooden sword";
+		case ItemName::WoodenTowerShield:
+			return "Wooden tower shield";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertItemNameToString on line #" << __LINE__ << ". Unknown ItemName." << std::endl;
 			break;

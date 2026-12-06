@@ -805,14 +805,63 @@ void C_Engine::loadBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
     brotherMenu.subMenus.at(3).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
     brotherMenu.subMenus.at(3).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
-    brotherMenu.subMenus.at(3).table.push_back({"Swing speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingSpeed) + "s"});
-    brotherMenu.subMenus.at(3).table.push_back({"Swing recovery speed"  , formatToStringWithoutTralingZeroesOrDecimals(_brother->swingRecoverySpeed) + "s"});
+    std::string swingSpeed;
+    if (_brother->swingSpeedExtra == 0.0f)
+        swingSpeed = formCropStr(_brother->swingSpeed) + "s";
+    else
+        swingSpeed = formCropStr(_brother->swingSpeed + _brother->swingSpeedExtra) + "s (" + formCropStr(_brother->swingSpeed) + "s + " + formCropStr(_brother->swingSpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Swing speed"           , swingSpeed});
+    std::string swingRecoverySpeed;
+    if (_brother->swingRecoverySpeedExtra == 0.0f)
+        swingRecoverySpeed = formCropStr(_brother->swingRecoverySpeed) + "s";
+    else
+        swingRecoverySpeed = formCropStr(_brother->swingRecoverySpeed + _brother->swingRecoverySpeedExtra) + "s (" + formCropStr(_brother->swingRecoverySpeed) + "s + " + formCropStr(_brother->swingRecoverySpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Swing recovery speed"  , swingRecoverySpeed});
     brotherMenu.subMenus.at(3).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
     brotherMenu.subMenus.at(3).table.push_back({"Chance to hit"         , std::to_string(_brother->getSkillLevel(SkillName::Hitting))});
     brotherMenu.subMenus.at(3).table.push_back({"Chance to block"       , std::to_string(_brother->getSkillLevel(SkillName::Blocking))});
-    brotherMenu.subMenus.at(3).table.push_back({"Movement speed"        , std::to_string(_brother->movementSpeed)});
-    brotherMenu.subMenus.at(3).table.push_back({"Block speed"           , formatToStringWithoutTralingZeroesOrDecimals(_brother->blockSpeed) + "s"});
-    brotherMenu.subMenus.at(3).table.push_back({"Harvest speed"         , formatToStringWithoutTralingZeroesOrDecimals(_brother->harvestSpeed) + "s"});
+    std::string movementSpeed;
+    if (_brother->movementSpeedExtra == 0)
+        movementSpeed = std::to_string(_brother->movementSpeed);
+    else
+        movementSpeed = std::to_string(_brother->movementSpeed + _brother->movementSpeedExtra) + " (" + std::to_string(_brother->movementSpeed) + " + " + std::to_string(_brother->movementSpeedExtra) + ")";
+    brotherMenu.subMenus.at(3).table.push_back({"Movement speed"        , movementSpeed});
+    std::string blockSpeed;
+    if (_brother->blockSpeedExtra == 0.0f)
+        blockSpeed = formCropStr(_brother->blockSpeed) + "s";
+    else
+        blockSpeed = formCropStr(_brother->blockSpeed + _brother->blockSpeedExtra) + "s (" + formCropStr(_brother->blockSpeed) + "s + " + formCropStr(_brother->blockSpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Block speed"           , blockSpeed});
+    std::string harvestSpeed;
+    if (_brother->harvestSpeedExtra == 0.0f)
+        harvestSpeed = formCropStr(_brother->harvestSpeed) + "s";
+    else
+        harvestSpeed = formCropStr(_brother->harvestSpeed + _brother->harvestSpeedExtra) + "s (" + formCropStr(_brother->harvestSpeed) + "s + " + formCropStr(_brother->harvestSpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Harvest speed"         , harvestSpeed});
+    std::string spellBeadCraftingSpeed;
+    if (_brother->spellBeadCraftingSpeedExtra == 0.0f)
+        spellBeadCraftingSpeed = formCropStr(_brother->spellBeadCraftingSpeed) + "s";
+    else
+        spellBeadCraftingSpeed = formCropStr(_brother->spellBeadCraftingSpeed + _brother->spellBeadCraftingSpeedExtra) + "s (" + formCropStr(_brother->spellBeadCraftingSpeed) + "s + " + formCropStr(_brother->spellBeadCraftingSpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Spell bead crafting speed", spellBeadCraftingSpeed});
+    std::string spellBeadCraftingRecoverySpeed;
+    if (_brother->spellBeadCraftingRecoverySpeedExtra == 0.0f)
+        spellBeadCraftingRecoverySpeed = formCropStr(_brother->spellBeadCraftingRecoverySpeed) + "s";
+    else
+        spellBeadCraftingRecoverySpeed = formCropStr(_brother->spellBeadCraftingRecoverySpeed + _brother->spellBeadCraftingRecoverySpeedExtra) + "s (" + formCropStr(_brother->spellBeadCraftingRecoverySpeed) + "s + " + formCropStr(_brother->spellBeadCraftingRecoverySpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Spell bead crafting recovery speed", spellBeadCraftingRecoverySpeed});
+    std::string hammerSwingSpeed;
+    if (_brother->hammerSwingSpeedExtra == 0.0f)
+        hammerSwingSpeed = formCropStr(_brother->hammerSwingSpeed) + "s";
+    else
+        hammerSwingSpeed = formCropStr(_brother->hammerSwingSpeed + _brother->hammerSwingSpeedExtra) + "s (" + formCropStr(_brother->hammerSwingSpeed) + "s + " + formCropStr(_brother->hammerSwingSpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Hammer swing speed", hammerSwingSpeed});
+    std::string hammerSwingRecoverySpeed;
+    if (_brother->hammerSwingRecoverySpeedExtra == 0.0f)
+        hammerSwingRecoverySpeed = formCropStr(_brother->hammerSwingRecoverySpeed) + "s";
+    else
+        hammerSwingRecoverySpeed = formCropStr(_brother->hammerSwingRecoverySpeed + _brother->hammerSwingRecoverySpeedExtra) + "s (" + formCropStr(_brother->hammerSwingRecoverySpeed) + "s + " + formCropStr(_brother->hammerSwingRecoverySpeedExtra) + "s)";
+    brotherMenu.subMenus.at(3).table.push_back({"Hammer swing recovery speed", hammerSwingRecoverySpeed});
 
     brotherMenu.subMenus.at(4).table.clear();
     for (std::map<SkillName, int>::iterator it{_brother->skills.begin()}; it != _brother->skills.end(); it++) {
