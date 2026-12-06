@@ -46,6 +46,8 @@ struct Atlas {
 	static std::map<ItemName, EquipmentType> itemNameEquipmentTypes;
 	static std::map<ItemName, ToolType> itemNameToolTypes;
 	static std::map<ItemName, int> itemNameStrength;
+	static std::map<ItemName, float> itemNameBlockAcceleration;
+	static std::map<ItemName, float> itemNameSlowDown;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 

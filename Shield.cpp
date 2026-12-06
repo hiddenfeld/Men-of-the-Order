@@ -17,7 +17,7 @@ Shield::Shield(
 	:	I_Equipment(_itemName, EquipmentType::Shield, _durability),
 		blockValue(_blockValue),
 		blockingAcceleration(_blockingAcceleration),
-		speedReduction(_speedReduction)
+		slowDown(_speedReduction)
 {
 
 };

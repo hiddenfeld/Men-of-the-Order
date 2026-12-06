@@ -587,25 +587,25 @@ void Brother::toggleRole(const BrotherRole& _role) {
 void Brother::equipShield(Shield* _shield) {
 	shield = _shield;
 	blockSpeedExtra -= blockSpeed * _shield->blockingAcceleration;
-	movementSpeedExtra					-= (int)((float)movementSpeed		* _shield->speedReduction);
-	harvestSpeedExtra					+= harvestSpeed						* _shield->speedReduction;
-	swingSpeedExtra						+= swingSpeed						* _shield->speedReduction;
-	swingRecoverySpeedExtra				+= swingRecoverySpeed				* _shield->speedReduction;
-	hammerSwingSpeedExtra				+= hammerSwingSpeed					* _shield->speedReduction;
-	hammerSwingRecoverySpeedExtra		+= hammerSwingRecoverySpeed			* _shield->speedReduction;
-	spellBeadCraftingSpeedExtra			+= spellBeadCraftingSpeed			* _shield->speedReduction;
-	spellBeadCraftingRecoverySpeedExtra	+= spellBeadCraftingRecoverySpeed	* _shield->speedReduction;
+	movementSpeedExtra					-= (int)((float)movementSpeed		* _shield->slowDown);
+	harvestSpeedExtra					+= harvestSpeed						* _shield->slowDown;
+	swingSpeedExtra						+= swingSpeed						* _shield->slowDown;
+	swingRecoverySpeedExtra				+= swingRecoverySpeed				* _shield->slowDown;
+	hammerSwingSpeedExtra				+= hammerSwingSpeed					* _shield->slowDown;
+	hammerSwingRecoverySpeedExtra		+= hammerSwingRecoverySpeed			* _shield->slowDown;
+	spellBeadCraftingSpeedExtra			+= spellBeadCraftingSpeed			* _shield->slowDown;
+	spellBeadCraftingRecoverySpeedExtra	+= spellBeadCraftingRecoverySpeed	* _shield->slowDown;
 };
 
 void Brother::unequipShield() {
 	blockSpeedExtra += blockSpeed * shield->blockingAcceleration;
-	movementSpeedExtra					+= (int)((float)movementSpeed		* shield->speedReduction);
-	harvestSpeedExtra					-= harvestSpeed						* shield->speedReduction;
-	swingSpeedExtra						-= swingSpeed						* shield->speedReduction;
-	swingRecoverySpeedExtra				-= swingRecoverySpeed				* shield->speedReduction;
-	hammerSwingSpeedExtra				-= hammerSwingSpeed					* shield->speedReduction;
-	hammerSwingRecoverySpeedExtra		-= hammerSwingRecoverySpeed			* shield->speedReduction;
-	spellBeadCraftingSpeedExtra			-= spellBeadCraftingSpeed			* shield->speedReduction;
-	spellBeadCraftingRecoverySpeedExtra	-= spellBeadCraftingRecoverySpeed	* shield->speedReduction;
+	movementSpeedExtra					+= (int)((float)movementSpeed		* shield->slowDown);
+	harvestSpeedExtra					-= harvestSpeed						* shield->slowDown;
+	swingSpeedExtra						-= swingSpeed						* shield->slowDown;
+	swingRecoverySpeedExtra				-= swingRecoverySpeed				* shield->slowDown;
+	hammerSwingSpeedExtra				-= hammerSwingSpeed					* shield->slowDown;
+	hammerSwingRecoverySpeedExtra		-= hammerSwingRecoverySpeed			* shield->slowDown;
+	spellBeadCraftingSpeedExtra			-= spellBeadCraftingSpeed			* shield->slowDown;
+	spellBeadCraftingRecoverySpeedExtra	-= spellBeadCraftingRecoverySpeed	* shield->slowDown;
 	shield = NULL;
 };
