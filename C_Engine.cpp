@@ -29,9 +29,10 @@ C_Engine::C_Engine()
     for (unsigned int i{0}; i <= 6; i++)
         party.insert({i, NULL});
     clearLevel();
-    currentLocation = TravelLocation::Woods;
-    generateForestLevel();
-    spawnNewPlayer();
+    currentLocation = TravelLocation::EasyWoods;
+    generateEasyForestLevel();
+  //spawnNewPlayer();
+    spawnNewTestingPlayer();
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
     spellBeadOrb->position = 400;
@@ -173,6 +174,14 @@ void C_Engine::launchSpellOrb(SpellOrb* _orb) {
 
 int C_Engine::getWorldViewCenterY() {
     return (int)gameWorldView.getCenter().y;
+};
+
+int C_Engine::getLeftEdgeOfTheMap() {
+    return leftEdgeOfTheMap;
+};
+
+int C_Engine::getRightEdgeOfTheMap() {
+    return rightEdgeOfTheMap;
 };
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {

@@ -29,12 +29,15 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 		for (unsigned int i{0}; i < party.size() && !spellOrb->spent; i++) {
 			if (   party.at(i) != NULL
 				&& calculateDistance(spellOrb->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
-				&& party.at(i)->hp > 0)
+				&& party.at(i)->hp > 0
+				&& (   (   spellOrb->mayOnlyHitTarget
+					    && party.at(i) == spellOrb->target)
+					|| !spellOrb->mayOnlyHitTarget))
 			{
-				if (   spellOrb->type == SpellOrbType::Damage) {
-					party.at(i)->getHurt(spellOrb->strength);
-					if (spellOrb->timeToLive > 0.15f)
-						spellOrb->timeToLive = 0.15f;
+				if (spellOrb->type == SpellOrbType::Damage) {
+					party.at(i)->getHurt(spellOrb->strength, (int)spellOrb->position.x);
+					if (spellOrb->timeToLive > 0.05f)
+						spellOrb->timeToLive = 0.05f;
 					spellOrb->spent = true;
 				} else if (   spellOrb->type == SpellOrbType::Heal
 					&& party.at(i)->hp < party.at(i)->maxHp) {
@@ -60,13 +63,18 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 };
 
 void C_Engine::updateGoblins(const float& _elapsedSeconds) {
+	bool respawnGrouped{false};
+	if (respawnTriggeredAt < inMissionMinutesClock - 3) {
+ 		respawnGrouped = true;
+		respawnTriggeredAt = inMissionMinutesClock;
+	}
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
-        goblin->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
+        goblin->update(this, _elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
     for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
 		GoblinMage* goblinMage{*it};
-        goblinMage->update(this, _elapsedSeconds, 0, playerFacingRight);	// 0 is a dummy value here that is not used at all
+        goblinMage->update(this, _elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
 };
 
@@ -77,26 +85,26 @@ void C_Engine::updateBrothers(const float& _elapsedSeconds) {
 		if (   brother != NULL
 			&& !brother->inParty)
 		{
-			brother->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
+			brother->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight, false);
 		}
 	}
 };
 
 void C_Engine::updateParty(const float& _elapsedSeconds) {
 	if (party.at(0) != NULL)
-		party.at(0)->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight);
+		party.at(0)->update(this, _elapsedSeconds, frontBrotherPosition1, playerFacingRight, false);
 	if (party.at(1) != NULL)
-		party.at(1)->update(this, _elapsedSeconds, frontBrotherPosition2, playerFacingRight);
+		party.at(1)->update(this, _elapsedSeconds, frontBrotherPosition2, playerFacingRight, false);
 	if (party.at(2) != NULL)
-		party.at(2)->update(this, _elapsedSeconds, frontBrotherPosition3, playerFacingRight);
+		party.at(2)->update(this, _elapsedSeconds, frontBrotherPosition3, playerFacingRight, false);
 	if (party.at(3) != NULL)
-		party.at(3)->update(this, _elapsedSeconds, frontBrotherPosition4, playerFacingRight);
+		party.at(3)->update(this, _elapsedSeconds, frontBrotherPosition4, playerFacingRight, false);
 	if (party.at(4) != NULL)
-		party.at(4)->update(this, _elapsedSeconds,  backBrotherPosition1, playerFacingRight);
+		party.at(4)->update(this, _elapsedSeconds,  backBrotherPosition1, playerFacingRight, false);
 	if (party.at(5) != NULL)
-		party.at(5)->update(this, _elapsedSeconds,  backBrotherPosition2, playerFacingRight);
+		party.at(5)->update(this, _elapsedSeconds,  backBrotherPosition2, playerFacingRight, false);
 	if (party.at(6) != NULL)
-		party.at(6)->update(this, _elapsedSeconds,  backBrotherPosition3, playerFacingRight);
+		party.at(6)->update(this, _elapsedSeconds,  backBrotherPosition3, playerFacingRight, false);
 };
 
 void C_Engine::updateInventory() {

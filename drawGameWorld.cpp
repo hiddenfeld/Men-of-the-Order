@@ -112,7 +112,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
         case OrderType::Patrol:
             xOffset =   0;
             break;
-        case OrderType::Charge:
+        case OrderType::Kite:
             xOffset = 160;
             break;
         case OrderType::SwingWeapon:

@@ -63,6 +63,40 @@ GoblinMage::GoblinMage(
 
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
+	const int& _spawnPosition,
+	const int& _patrolPosition1,
+	const int& _patrolPosition2,
+	const RespawnMode& _respawnMode)
+	:	Goblin(
+			_engine,
+			_spawnPosition,
+			_spawnPosition,
+			_patrolPosition1,
+			_patrolPosition2,
+			300,
+			false,
+			5,
+			5,
+			OrderType::Patrol,
+			90,
+			900,
+			NULL,
+			0.8f,
+			2.7f,
+			2,
+			95)
+{
+	spawnPosition = _spawnPosition;
+	patrolPosition1 = _patrolPosition1;
+	patrolPosition2 = _patrolPosition2;
+	patrolingToPoint1 = false;
+	swingCountdown = 0.0f;
+	swingRecoveryCountdown = 0.0f;
+	respawnMode = _respawnMode;
+};
+
+GoblinMage::GoblinMage(
+	I_Engine* _engine,
 	const int& _position,
 	const int& _spawnPosition,
 	const int& _patrolPosition1,
@@ -107,7 +141,7 @@ GoblinMage::GoblinMage(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -125,6 +159,23 @@ void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _de
 			default:
 				std::cout << "ERROR in GoblinMage.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
 				break;
+		}
+	} else {
+		if (respawnMode != RespawnMode::None)
+			deadTimer += _seconds;
+		if (   respawnMode == RespawnMode::Individual 
+			&& deadTimer >= 150.0f) {
+			deadTimer = 0.0f;
+			hp = maxHp;
+			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+		} else if (   respawnMode == RespawnMode::Group
+				   && _groupedRespawnTriggered)
+		{
+			deadTimer = 0.0f;
+			hp = maxHp;
+			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			activeOrder = OrderType::Patrol;
+			attackTarget = NULL;
 		}
 	}
 };
@@ -183,12 +234,27 @@ void GoblinMage::checkSwing(I_Engine* _engine, const float& _seconds) {
 	else
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
-		_engine->launchSpellOrb(new SpellOrb(Force::Monsters,
-											 SpellOrbType::Damage,
-											 {(float)position, (float)_engine->getWorldViewCenterY()},
-											 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 600.0f),
-											 5.0f,
-											 2));
+		if (   (   attackTarget->position < position
+			    && attackTarget->facingRight)
+			|| (   attackTarget->position > position
+				&& !attackTarget->facingRight))
+		{
+			_engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+												 SpellOrbType::Damage,
+												 {(float)position, (float)_engine->getWorldViewCenterY()},
+												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												 10.0f,
+												 attackDamage,
+												 attackTarget,
+												 true));
+		} else {
+			_engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+												 SpellOrbType::Damage,
+												 {(float)position, (float)_engine->getWorldViewCenterY()},
+												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												 10.0f,
+												 attackDamage));
+		}
 		swingRecoveryCountdown = swingRecoverySpeed;
 		activeOrder = OrderType::Kite;
 	}

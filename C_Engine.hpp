@@ -98,7 +98,14 @@ class C_Engine : public I_Engine {
     CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
     int healingStrength{1};
     HealConfigOrb healConfigOrb;
+    float secondsClock{0.0f};
+    int minutesClock{0};
+    float inMissionSecondsClock{0.0f};
+    int inMissionMinutesClock{0};
+    int respawnTriggeredAt{0};
 
+    int leftEdgeOfTheMap{0};
+    int rightEdgeOfTheMap{0};
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
     std::vector<Brother*> brothers;
@@ -192,8 +199,9 @@ class C_Engine : public I_Engine {
     void executeButtonFunction(const ButtonFunction&);
     void executeButtonFunctionEquipItem(const int&);
     void escape();
-    void travelToWoods();
     void travelToCampsite();
+    void travelToEasyWoods();
+    void travelToHarderWoods();
     void stockpilePartyResources();
     void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
@@ -249,9 +257,11 @@ class C_Engine : public I_Engine {
     void drawHealConfigOrb();
 
     void clearLevel();
-    void generateForestLevel();
+    void generateEasyForestLevel();
+    void generateHarderForestLevel();
     void generateCampsiteLevel();
     void spawnNewPlayer();
+    void spawnNewTestingPlayer();
     void spawnNewPlayerRockBottomBlankSlate();
     void spawnPlayerIntoLevel();
 
@@ -275,4 +285,6 @@ public:
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
     void launchSpellOrb(SpellOrb*);
     int getWorldViewCenterY();
+    int getLeftEdgeOfTheMap();
+	int getRightEdgeOfTheMap();
 };

@@ -169,6 +169,18 @@ void C_Engine::drawGUI() {
         debugText.setPosition(0.0f, 80.0f);
         debugText.setString("gameWorldView.center: (" + std::to_string((int)gameWorldView.getCenter().x) + " | " + std::to_string((int)gameWorldView.getCenter().y) + ")");
         window.draw(debugText);
+        debugText.setPosition(0.0f, 110.0f);
+        debugText.setString("secondsClock: (" + std::to_string(secondsClock) + ")");
+        window.draw(debugText);
+        debugText.setPosition(0.0f, 140.0f);
+        debugText.setString("minuteClock: (" + std::to_string(minutesClock) + ")");
+        window.draw(debugText);
+        debugText.setPosition(0.0f, 170.0f);
+        debugText.setString("inMissionSecondsClock: (" + std::to_string(inMissionSecondsClock) + ")");
+        window.draw(debugText);
+        debugText.setPosition(0.0f, 200.0f);
+        debugText.setString("inMissionMinutesClock: (" + std::to_string(inMissionMinutesClock) + ")");
+        window.draw(debugText);
     }
 
     drawNotifications();

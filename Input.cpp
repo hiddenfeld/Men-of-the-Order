@@ -58,7 +58,7 @@ void C_Engine::input() {
             if (Keyboard::isKeyPressed(Keyboard::D)) {
                 if (!dButtonPressed) {
                     if (doubleTapDButtonTimeWindow > 0.0f)
-                playerFacingRight = true;
+                        playerFacingRight = true;
                     doubleTapDButtonTimeWindow = 0.35f;
                 }
                 dButtonPressed = true;
@@ -72,30 +72,29 @@ void C_Engine::input() {
 				            collisionToTheRightDetected = true;
 		            }
 	            }
-                if (!collisionToTheRightDetected)
-                    if (   (   currentLocation == TravelLocation::Campsite
-                            && playerPosition > 4500)
-                        || (   currentLocation == TravelLocation::Woods
-                            && playerPosition > 25000))
-                        collisionToTheRightDetected = true;
-	            if (!collisionToTheRightDetected)
-                    if (leftShiftButtonDown)
+                if (   !collisionToTheRightDetected
+                    && playerPosition > rightEdgeOfTheMap)
+                    collisionToTheRightDetected = true;
+	            if (!collisionToTheRightDetected) {
+                    if (leftShiftButtonDown) {
                         if (playerFacingRight)
                             playerPosition += 12;
                         else 
                             playerPosition += 6;
-                    else
+                    } else {
                         if (playerFacingRight)
                             playerPosition += 6;
                         else 
                             playerPosition += 3;
+                    }
+                }
             } else {
                 dButtonPressed = false;
             }
             if (Keyboard::isKeyPressed(Keyboard::A)) {
                 if (!aButtonPressed) {
                     if (doubleTapAButtonTimeWindow > 0.0f)
-                playerFacingRight = false;
+                        playerFacingRight = false;
                     doubleTapAButtonTimeWindow = 0.35f;
                 }
                 aButtonPressed = true;
@@ -109,12 +108,9 @@ void C_Engine::input() {
 				            collisionToTheLeftDetected = true;
 		            }
 	            }
-                if (!collisionToTheLeftDetected)
-                    if (   (   currentLocation == TravelLocation::Campsite
-                            && playerPosition < -4500)
-                        || (   currentLocation == TravelLocation::Woods
-                            && playerPosition < -25000))
-                        collisionToTheLeftDetected = true;
+                if (   !collisionToTheLeftDetected
+                    && playerPosition < leftEdgeOfTheMap)
+                    collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
                         if (playerFacingRight)
@@ -465,8 +461,11 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChooseCampsiteForTravel:
             travelToCampsite();
             break;
-        case ButtonFunction::ChooseWoodsForTravel:
-            travelToWoods();
+        case ButtonFunction::ChooseEasyWoodsForTravel:
+            travelToEasyWoods();
+            break;
+        case ButtonFunction::ChooseHarderWoodsForTravel:
+            travelToHarderWoods();
             break;
         case ButtonFunction::Escape:
             if (   (   brotherMenu.open
@@ -630,13 +629,28 @@ void C_Engine::escape() {
         menu->close();
 };
 
-void C_Engine::travelToWoods() {
+void C_Engine::travelToEasyWoods() {
     clearLevel();
-    generateForestLevel();
+    generateEasyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
     travelMenu.open = false;
-    currentLocation = TravelLocation::Woods;
+    currentLocation = TravelLocation::EasyWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
+void C_Engine::travelToHarderWoods() {
+    clearLevel();
+    generateHarderForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::HarderWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
 };
 
 void C_Engine::travelToCampsite() {

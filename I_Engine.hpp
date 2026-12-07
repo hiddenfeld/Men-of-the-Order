@@ -32,4 +32,6 @@ struct I_Engine {
 	virtual void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*) = 0;
 	virtual void launchSpellOrb(SpellOrb*) = 0;
 	virtual int getWorldViewCenterY() = 0;
+	virtual int getLeftEdgeOfTheMap() = 0;
+	virtual int getRightEdgeOfTheMap() = 0;
 };

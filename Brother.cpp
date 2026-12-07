@@ -48,7 +48,7 @@ Brother::Brother(
 };
 
 
-void Brother::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool&) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -260,7 +260,7 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 				improveSkill(SkillName::Hitting, 1);
 		}
 		if (swingSuccess) {
-			attackTarget->getHurt(getTotalAttackDamage());
+			attackTarget->getHurt(getTotalAttackDamage(), position);
 			if (mainHandWeaponOrTool != NULL) {
 				if (mainHandWeaponOrTool->type == EquipmentType::Weapon) {
 					mainHandWeaponOrTool->decreaseDurability();
@@ -493,13 +493,18 @@ int Brother::determineHarvestAmount() {
 	return harvestAmount;
 };
 
-void Brother::getHurt(const int& _amount) {
+void Brother::getHurt(const int& _amount, const int& _attackerPosition) {
 	if (hp > 0) {
 		bool attackBlocked{false};
 		int damage(_amount);
 		if (   shield != NULL
 			&& blockCooldown <= 0.0f
-			&& activeOrder != OrderType::Harvest) {
+			&& activeOrder != OrderType::Harvest
+			&& (   (   _attackerPosition < position
+			        && !facingRight)
+				|| (   _attackerPosition >= position
+					&& facingRight)))
+		{
 			if (getSkillLevel(SkillName::Blocking) >= 100)
 				attackBlocked = true;
 			else {

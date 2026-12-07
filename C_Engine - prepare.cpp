@@ -54,11 +54,15 @@ void C_Engine::prepareTravelMenu() {
     travelMenu.headline.setCharacterSize(30);
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseCampsiteForTravel,
                                             {0.0f, 0.0f},
-                                            "Camp site",
+                                            "Order's camp site",
                                             arialFont));
-    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWoodsForTravel,
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseEasyWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            "Woods",
+                                            "Tranquil woods",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHarderWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Broken forest",
                                             arialFont));
     travelMenu.buttons.push_back(createNewCloseButton());
 };

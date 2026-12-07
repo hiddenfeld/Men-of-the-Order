@@ -37,13 +37,13 @@ struct I_Unit {
 
 	I_Unit(I_Engine*, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
-	virtual void update(I_Engine*, const float&, const int&, const bool&) = 0;
+	virtual void update(I_Engine*, const float&, const int&, const bool&, const bool&) = 0;
 	virtual void move(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void checkAggro(I_Engine*) = 0;
 	virtual void checkCharge(I_Engine*, const float&, const int&, const bool&) = 0;
 	virtual void checkSwing(I_Engine*, const float&, const bool&) = 0;
 
-	virtual void getHurt(const int&) = 0;
+	virtual void getHurt(const int&, const int&) = 0;
 	virtual void getHealed(const int&) = 0;
 	virtual int getTotalAttackDamage();
 };

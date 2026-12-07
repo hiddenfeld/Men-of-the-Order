@@ -70,6 +70,38 @@ void C_Engine::spawnNewPlayer() {
     brothers.push_back(gallo);
 };
 
+void C_Engine::spawnNewTestingPlayer() {
+    stockpileResources.at(ResourceType::Wood) = 750;
+
+    stockpileResources.at(ResourceType::Wood) = 2000;
+    stockpileResources.at(ResourceType::Herbs) = 1000;
+    stockpileResources.at(ResourceType::SpellBeads) = 2000;
+
+    playerFacingRight = false;
+    playerPosition = 0;
+    Shield* shield1{new Shield(ItemName::WoodenTowerShield, 228, 2, 0.5f, 0.2f)};
+    inventory.push_back(shield1);
+    Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
+    inventory.push_back(sword);
+    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
+    inventory.push_back(hatchet);
+    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
+    inventory.push_back(sickle);
+    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 50)};
+    inventory.push_back(hammer);
+    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8000, 8000, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    hugo->improveSkill(SkillName::Blocking, 100);
+    hugo->improveSkill(SkillName::HarvestHerbs, 10);
+    hugo->improveSkill(SkillName::HarvestWood, 10);
+    hugo->improveSkill(SkillName::Hitting, 100);
+    hugo->improveSkill(SkillName::Toughness, 100);
+    marry(hugo, sword);
+    marry(hugo, shield1);
+    party.at(0) = hugo;
+    hugo->restingPosition = -800;
+    brothers.push_back(hugo);
+};
+
 void C_Engine::spawnNewPlayerRockBottomBlankSlate() {
     playerFacingRight = false;
     playerPosition = 0;
