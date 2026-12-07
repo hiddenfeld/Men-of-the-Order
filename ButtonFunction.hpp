@@ -34,5 +34,6 @@ enum class ButtonFunction {
 	ToggleRoleWoodCrafter,
 	ToggleRoleSpellBeadCrafter,
 	UnequipShield,
-	UnequipWeaponOrTool
+	UnequipWeaponOrTool,
+	UnqueueItemRecipeFromCraftingQueue
 };

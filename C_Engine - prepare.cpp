@@ -336,6 +336,23 @@ void C_Engine::prepareWorkshopMenu() {
         inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingQueue;
         workshopMenu.inventoryCards.push_back(inventoryCard);
     }
+    InventoryCard* inventoryCard1{new InventoryCard(&inventoryCardSprite)};
+    inventoryCard1->rectangle.setSize({110.0f, 150.0f});
+    inventoryCard1->textRenderMode = TextRenderMode::ScrollOverRectangle;
+    inventoryCard1->buildingType = BuildingType::Workshop;
+    inventoryCard1->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingQueue;
+    inventoryCard1->auxiliaryReferenceIndex = 0;
+    inventoryCard1->rectangle.setOutlineColor(sf::Color::Yellow);
+    workshopMenu.secondaryInventoryCards.push_back(inventoryCard1);
+    for (unsigned int i{1}; i < 8; i++) {
+        InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
+        inventoryCard->rectangle.setSize({88.0f, 120.0f});
+        inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
+        inventoryCard->buildingType = BuildingType::Workshop;
+        inventoryCard->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingQueue;
+        inventoryCard->auxiliaryReferenceIndex = i;
+        workshopMenu.secondaryInventoryCards.push_back(inventoryCard);
+    }
     workshopMenu.linesTempText.setFont(arialFont);
 	workshopMenu.linesTempText.setCharacterSize(26);
 	workshopMenu.linesTempText.setFillColor(sf::Color::Yellow);

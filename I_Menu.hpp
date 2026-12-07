@@ -8,6 +8,7 @@ struct I_Menu {
 	virtual float getTopButtonMargin() = 0;
 	virtual float getTopInventoryCardMargin() = 0;
 	virtual float getLeftButtonMargin() = 0;
+	virtual float getLeftInventoryCardMargin() = 0;
 	virtual float getLeftContentMargin() = 0;
 	virtual float getRightContentMargin() = 0;
 	virtual float getButtonRowHeight() = 0;

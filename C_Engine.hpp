@@ -24,6 +24,7 @@
 #include "Button.hpp"
 #include "CastingSpeedSetting.hpp"
 #include "CountDownByUtility.cpp"
+#include "CraftingProcess.hpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
@@ -44,6 +45,7 @@
 #include "Sword.hpp"
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
+#include "WorkshopMenu.hpp"
 
 using namespace sf;
 
@@ -129,7 +131,7 @@ class C_Engine : public I_Engine {
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
     Menu spellBeadOrbMenu;
-    Menu workshopMenu;
+    WorkshopMenu workshopMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
@@ -190,7 +192,7 @@ class C_Engine : public I_Engine {
     void determineMenuUnderMouse();
     void determineBuildingUnderMouse();
     void openBrotherMenu(Brother*);
-    void loadBrotherMenu(Brother*);
+    void refreshBrotherMenu(Brother*);
     void refreshInventoryMenu();
     void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
     void refreshSpellBeadOrbMenu();
@@ -220,6 +222,7 @@ class C_Engine : public I_Engine {
     void scrollRight();
     I_Menu* determineDominantMenu();
     void enqueueItemRecipeIntoCraftingQueue();
+    void unqueueItemRecipeFromCraftingQueue();
 
     void update(const float&);
     void updatePausedGame(const float&);

@@ -218,8 +218,8 @@ bool Brother::checkSwitchToBuild(I_Engine* _engine) {
 bool Brother::checkSwitchToWoodCraft(I_Engine* _engine) {
 	if (   !inParty
 		&& roles.at(BrotherRole::WoodCrafter)
-		&& _engine->getWorkshop()->craftingQueue.size() > 0
-		&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
+		&& _engine->getWorkshop()->craftingDeque.size() > 0
+		&& _engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTop())
 	{
 		activeOrder = OrderType::CraftItem;
 		return true;
@@ -315,7 +315,7 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
-		if (_engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop()) {
+		if (_engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTop()) {
 			bool finished{_engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
 			if (   finished
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::WoodCrafting)))
@@ -399,8 +399,8 @@ void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, con
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::WoodCrafter)
-				&& _engine->getWorkshop()->craftingQueue.size() > 0
-				&& _engine->getWorkshop()->hasEnoughResourcesForCraftingQueueTop())
+				&& _engine->getWorkshop()->craftingDeque.size() > 0
+				&& _engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTop())
 			{
 				activeOrder = OrderType::SwingCraftingHammer;
 				hammerSwingCountdown = hammerSwingSpeed + hammerSwingSpeedExtra;
@@ -424,16 +424,16 @@ void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _sec
 				&& _engine->getSpellBeadOrb()->level > 0)
 				//&& _engine->getStockpile()->at(ResourceType::Herbs) >= 100)
 			{
-				if (  !_engine->getSpellBeadOrb()->craftingQueue.empty()
+				if (  !_engine->getSpellBeadOrb()->craftingDeque.empty()
 					&& _engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100)
 				{
 					workFound = true;
-				} else if (   _engine->getSpellBeadOrb()->craftingQueue.empty()
+				} else if (   _engine->getSpellBeadOrb()->craftingDeque.empty()
 						   && _engine->getStockpile()->at(ResourceType::Herbs) >= 100)
 				{
 					_engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) += 100;
 					_engine->getStockpile()->at(ResourceType::Herbs) -= 100;
-					_engine->getSpellBeadOrb()->craftingQueue.push(*new CraftingProcess(_engine->getSpellBeadOrb(), ItemName::SpellBeads, 0));
+					_engine->getSpellBeadOrb()->craftingDeque.push_back(*new CraftingProcess(_engine->getSpellBeadOrb(), ItemName::SpellBeads, 0));
 					workFound = true;
 				}
 				if (workFound) {

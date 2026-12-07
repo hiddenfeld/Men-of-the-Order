@@ -2,7 +2,7 @@
 #include <iostream>
 #include <map>
 #include <math.h>
-#include <queue>
+#include <deque>
 #include "I_Engine.hpp"
 #include "Atlas.hpp"
 #include "CraftingProcess.hpp"
@@ -20,7 +20,7 @@ struct Building {
 	int requiredConstructionPointsForLevelUp{100};
 	std::map<ResourceType, int> depositedResourcesForConstruction;
 	std::map<ResourceType, int> depositedResourcesForCrafting;
-	std::queue<CraftingProcess> craftingQueue;
+	std::deque<CraftingProcess> craftingDeque;
 	int progress{0};
 	int leftContainsMouseAtCorrector{0};
 	int rightContainsMouseAtCorrector{0};
@@ -31,6 +31,6 @@ struct Building {
 
 	bool registerConstructionProgress(const int&);
 	bool registerCraftingProgress(const int&);
-	bool hasEnoughResourcesForCraftingQueueTop();
+	bool hasEnoughResourcesForCraftingDequeTop();
 	bool containsMouseAt(const sf::Vector2i&);
 };

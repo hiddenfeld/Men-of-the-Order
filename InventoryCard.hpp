@@ -5,6 +5,8 @@
 #include "I_Menu.hpp"
 #include "Atlas.hpp"
 #include "ButtonFunction.hpp"
+#include "Building.hpp"
+#include "CraftingProcess.hpp"
 #include "TextRenderMode.hpp"
 
 struct InventoryCard {
@@ -17,6 +19,8 @@ struct InventoryCard {
 	std::vector<std::string> lines;
 	TextRenderMode textRenderMode{TextRenderMode::UnderRectangle};
 	ButtonFunction buttonFunction{ButtonFunction::None};
+	unsigned int auxiliaryReferenceIndex{0};
+	CraftingProcess* craftingProcess{NULL};
 
 	InventoryCard(sf::Sprite*);
 

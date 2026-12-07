@@ -138,6 +138,7 @@
     <ClCompile Include="Building.cpp" />
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
+    <ClCompile Include="C_Engine - refresh.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
     <ClCompile Include="EarieMagicPulse.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
@@ -177,6 +178,7 @@
     <ClCompile Include="updatePausedGame.cpp" />
     <ClCompile Include="updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />
+    <ClCompile Include="WorkshopMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArrowHead.hpp" />
@@ -235,6 +237,7 @@
     <ClInclude Include="ToolType.hpp" />
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
+    <ClInclude Include="WorkshopMenu.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="openal32.dll" />
