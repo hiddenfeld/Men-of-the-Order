@@ -10,6 +10,7 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	backBrotherPosition1  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -1 :  1);
 	backBrotherPosition2  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -2 :  2);
 	backBrotherPosition3  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -3 :  3);
+	updateEMPs(_elapsedSeconds);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
 	updateBrothers(_elapsedSeconds);
@@ -20,6 +21,33 @@ void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
 	countDownBy(playerSpellOrbLaunchCooldown, _seconds);
 	countDownBy(doubleTapAButtonTimeWindow, _seconds);
 	countDownBy(doubleTapDButtonTimeWindow, _seconds);
+	countDownBy(playerEMPCooldown, _seconds);
+};
+
+void C_Engine::updateEMPs(const float& _elapsedSeconds) {
+	for (unsigned int i{0}; i < emps.size(); i++) {
+		EarieMagicPulse* emp{emps.at(i)};
+        emp->update(_elapsedSeconds);
+		for (unsigned int i{0}; i < spellOrbs.size(); i++) {
+			if (   calculateDistance(spellOrbs.at(i)->position, emp->position) < emp->radius
+				&& Atlas::forcesAreEnemies(emp->force, spellOrbs.at(i)->force))
+			{
+				delete(spellOrbs.at(i));
+				spellOrbs.at(i) = NULL;
+			}
+		}
+		if (   emp->radius >= emp->maxRadius
+			|| emp->maxRadius < 100.0f) {
+			delete(emps.at(i));
+			emps.at(i) = NULL;
+		}
+    }
+	auto it{remove_if(emps.begin(), emps.end(), [&](EarieMagicPulse* _emp){return _emp == NULL;})};
+    if (it != emps.end())
+        emps.erase(it, emps.end());
+	auto itSO{remove_if(spellOrbs.begin(), spellOrbs.end(), [&](SpellOrb* _orb){return _orb == NULL;})};
+    if (itSO != spellOrbs.end())
+        spellOrbs.erase(itSO, spellOrbs.end());
 };
 
 void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {

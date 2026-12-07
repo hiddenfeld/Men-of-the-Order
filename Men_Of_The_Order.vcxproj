@@ -139,6 +139,7 @@
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
+    <ClCompile Include="EarieMagicPulse.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
     <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
@@ -188,6 +189,7 @@
     <ClInclude Include="ButtonAlignmentType.hpp" />
     <ClInclude Include="CastingSpeedSetting.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
+    <ClInclude Include="EarieMagicPulse.hpp" />
     <ClInclude Include="Force.hpp" />
     <ClInclude Include="GoblinMage.hpp" />
     <ClInclude Include="Hammer.hpp" />

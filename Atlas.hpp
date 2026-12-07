@@ -4,6 +4,7 @@
 #include "SFML/Graphics.hpp"
 #include "BuildingType.hpp"
 #include "EquipmentType.hpp"
+#include "Force.hpp"
 #include "ItemName.hpp"
 #include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
@@ -52,6 +53,7 @@ struct Atlas {
 	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 
 	static void load();
+	static bool forcesAreEnemies(const Force&, const Force&);
 	static bool rollChanceToSucceed(const int&);
 	static bool rollChanceToImprove(const int&);
 	static int calculateChanceToImprove(const int&);

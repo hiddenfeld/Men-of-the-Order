@@ -25,6 +25,7 @@
 #include "CastingSpeedSetting.hpp"
 #include "CountDownByUtility.cpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
+#include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
 #include "Goblin.hpp"
 #include "GoblinMage.hpp"
@@ -84,6 +85,8 @@ class C_Engine : public I_Engine {
     int playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
     float playerSpellOrbLaunchSpeed{2.4f};
+    float playerEMPCooldown{0.0f};
+    float playerEMPSpeed{3.0f};
     int frontBrotherPosition1;
     int frontBrotherPosition2;
     int frontBrotherPosition3;
@@ -112,6 +115,7 @@ class C_Engine : public I_Engine {
     std::map<unsigned int, Brother*> party;
 
     std::vector<SpellOrb*> spellOrbs;
+    std::vector<EarieMagicPulse*> emps;
     Building* spellBeadOrb;
     Building* workshop;
 
@@ -136,7 +140,8 @@ class C_Engine : public I_Engine {
     bool oButtonDown{false};
     bool wButtonDown{false};
     bool pauseButtonDown{false};
-    bool escapeKeyDown{false};
+    bool escapeButtonDown{false};
+    bool spaceButtonDown{false};
     bool leftShiftButtonDown{false};
     bool leftMouseButtonDown{false};
     bool rightMouseButtonDown{false};
@@ -172,6 +177,7 @@ class C_Engine : public I_Engine {
 	Vector2i ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector2i&) const;
     void resetViewsAndRenderBounds();
     void inputTriggersSpellOrbShot();
+    void triggerEMP();
     void togglePaused();
     void toggleTravelMenu();
     void toggleInventoryMenu();
@@ -219,6 +225,7 @@ class C_Engine : public I_Engine {
     void updatePausedGame(const float&);
     void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
+    void updateEMPs(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
     void updateBrothers(const float&);
@@ -243,6 +250,8 @@ class C_Engine : public I_Engine {
     void drawSquire();
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
+    void drawEMPs();
+    void drawEMP(EarieMagicPulse*);
     void drawLevelForeground();
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);

@@ -207,8 +207,11 @@
     <ClCompile Include="HealConfigOrb.cpp">
       <Filter>Source Files\GuiElements</Filter>
     </ClCompile>
+    <ClCompile Include="EarieMagicPulse.cpp">
+      <Filter>Source Files\Projectiles</Filter>
+    </ClCompile>
     <ClCompile Include="GoblinMage.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -344,9 +347,6 @@
     <ClInclude Include="Hammer.hpp">
       <Filter>Header Files\Items</Filter>
     </ClInclude>
-    <ClInclude Include="RecursiveMenuCloseMode.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="BuildingType.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
@@ -366,6 +366,21 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SpriteName.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="EarieMagicPulse.hpp">
+      <Filter>Header Files\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="Force.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="RecursiveMenuCloseMode.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="SpellOrbType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="RespawnMode.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>

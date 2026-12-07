@@ -8,6 +8,7 @@ void C_Engine::drawGameWorld() {
     drawInteractibleDoodads();
     drawUnits();
     drawSpellOrbs();
+    drawEMPs();
     window.setView(foregroundView);
     foregroundView.setCenter((float)(playerPosition * 2), (float)400);
     drawLevelForeground();
@@ -357,7 +358,7 @@ void C_Engine::drawSquire() {
         debugText.setPosition((float)(playerPosition - 50), 600.0f);
         window.draw(debugText);
     }
-}
+};
 
 void C_Engine::drawSpellOrbs() {
     for (unsigned int i{0}; i < spellOrbs.size(); i++)
@@ -384,6 +385,27 @@ void C_Engine::drawSpellOrb(SpellOrb* _orb) {
     circleShape.setRadius(20.0f);
     circleShape.setPosition(_orb->position);
     circleShape.setOrigin(10.0f,10.0f);
+    window.draw(circleShape);
+};
+
+void C_Engine::drawEMPs() {
+    for (unsigned int i{0}; i < emps.size(); i++)
+        if (emps.at(i) != NULL)
+            drawEMP(emps.at(i));
+};
+
+void C_Engine::drawEMP(EarieMagicPulse* _emp) {
+    sf::CircleShape circleShape{};
+    if (_emp->force == Force::MenOfTheOrder)
+        circleShape.setOutlineColor(sf::Color::Blue);
+    else
+        circleShape.setOutlineColor(sf::Color::Red);
+    circleShape.setOutlineThickness(10.0f);
+    circleShape.setFillColor({155, 155, 255, 25});
+    circleShape.setOrigin(_emp->radius,_emp->radius);
+    circleShape.setRadius(_emp->radius);
+    circleShape.setPosition(_emp->position);
+    circleShape.setPointCount(100);
     window.draw(circleShape);
 };
 
