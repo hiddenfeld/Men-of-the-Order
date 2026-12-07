@@ -401,7 +401,7 @@ void C_Engine::drawEMP(EarieMagicPulse* _emp) {
     else
         circleShape.setOutlineColor(sf::Color::Red);
     circleShape.setOutlineThickness(10.0f);
-    circleShape.setFillColor({255, 255, 255, 25});
+    circleShape.setFillColor({155, 155, 255, 25});
     circleShape.setOrigin(_emp->radius,_emp->radius);
     circleShape.setRadius(_emp->radius);
     circleShape.setPosition(_emp->position);
