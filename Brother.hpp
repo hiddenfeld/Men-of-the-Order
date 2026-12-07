@@ -42,7 +42,7 @@ struct Brother : public I_Unit {
 
 	Brother(I_Engine*, const std::string&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
-	void update(I_Engine*, const float&, const int&, const bool&);
+	void update(I_Engine*, const float&, const int&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
 	void move(I_Engine*, const float&, const int&, const bool&);
 	CollisionType checkCollision(I_Engine*);
@@ -61,7 +61,7 @@ struct Brother : public I_Unit {
 	void checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingHarvest(I_Engine*);
 	int determineHarvestAmount();
-	void getHurt(const int&);
+	void getHurt(const int&, const int&);
 	void getHealed(const int&);
 	int getTotalAttackDamage();
 	bool containsMouseAt(const sf::Vector2i&);

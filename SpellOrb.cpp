@@ -39,13 +39,17 @@ SpellOrb::SpellOrb(
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
-	I_Unit* _target)
+	const int& _strength,
+	I_Unit* _target,
+	const bool& _mayOnlyHitTarget)
 	:	force(_force),
 		type(_type),
 		position(_position),
 		movement(_movement),
 		timeToLive(_timeToLive),
-		target(_target)
+		strength(_strength),
+		target(_target),
+		mayOnlyHitTarget(_mayOnlyHitTarget)
 {
 
 };
@@ -71,11 +75,11 @@ void SpellOrb::accelerateTowardsTarget(const float& _seconds) {
 	float originX{position.x};
 	float originY{position.y};
 	float targetX{(float)(target->position)};
-	float targetY{400.0f};
-	float xDistance{std::abs(originX - targetX)};
-	float yDistance{std::abs(originY - targetY)};
-	float xAcceleration{(float)xDistance * _seconds};
-	float yAcceleration{(float)yDistance * _seconds};
-	movement.x += xAcceleration;
-	movement.y += yAcceleration;
+	float targetY{300.0f};
+	float xCorrector{targetX - originX};
+	float yCorrector{targetY - originY};
+	float xAcceleration{(float)xCorrector * _seconds};
+	float yAcceleration{(float)yCorrector * _seconds};
+	movement.x += 1.5f * xAcceleration;
+	movement.y += 1.45f * yAcceleration;
 };

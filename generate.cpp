@@ -21,7 +21,9 @@ void C_Engine::clearLevel() {
 	foregroundTreePositions.clear();
 };
 
-void C_Engine::generateForestLevel() {
+void C_Engine::generateEasyForestLevel() {
+	leftEdgeOfTheMap  = -24000;
+	rightEdgeOfTheMap =  24000;
 	for (int i{0}; i <= 40; i++) {
 		backgroundTreePositions.push_back((i - 20) * 1100);
 	}
@@ -36,6 +38,82 @@ void C_Engine::generateForestLevel() {
 	}
 	goblins.push_back(new Goblin(this, -4200, 900));
     goblins.push_back(new Goblin(this,  4200, 900));
+
+	goblins.push_back(new Goblin(this, -8200, 900));
+    goblins.push_back(new Goblin(this,  8200, 900));
+
+    goblins.push_back(new Goblin(this, -12200, 820));
+    goblins.push_back(new Goblin(this,  12250, 820));
+	goblins.push_back(new Goblin(this, -12600, 850));
+    goblins.push_back(new Goblin(this,  12700, 850));
+
+    goblins.push_back(new Goblin(this, -16000, 500));
+    goblins.push_back(new Goblin(this,  16500, 500));
+    goblins.push_back(new Goblin(this, -16100, 550));
+    goblins.push_back(new Goblin(this,  16200, 600));
+
+	goblins.push_back(new Goblin(this, -20000, 500));
+    goblins.push_back(new Goblin(this,  20500, 500));
+    goblins.push_back(new Goblin(this, -20100, 550));
+    goblins.push_back(new Goblin(this,  20200, 600));
+    goblins.push_back(new Goblin(this, -19900, 530));
+    goblins.push_back(new Goblin(this,  19900, 530));
+    goblinMages.push_back(new GoblinMage(this, -20200, 615));
+    goblinMages.push_back(new GoblinMage(this,  20250, 615));
+};
+
+void C_Engine::generateHarderForestLevel() {
+	leftEdgeOfTheMap  = -24000;
+	rightEdgeOfTheMap =  24000;
+	for (int i{0}; i <= 40; i++) {
+		backgroundTreePositions.push_back((i - 20) * 1100);
+	}
+	int logs{0};
+	int herbs{0};
+	const int totalNumber{20};
+	for (int i{-6}; i <= 6; i++) {
+		if (std::abs(i) > 1) {
+			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+				&& logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad(i * 3620 + 300, type, std::abs(i) * 200));
+			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+					 && logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad(i * 3620 - 300, type, std::abs(i) * 200));
+		}
+	}
+	for (int i{0}; i <= 40; i++) {
+		foregroundTreePositions.push_back((i - 20) * 2050);
+	}
+
+	int randomDirection{-1};
+	if (randomIntFromZeroTo(1) == 1)
+		randomDirection = 1;
+	goblins.push_back(new Goblin(this, -21900 * randomDirection, -22000, 22000, RespawnMode::Group));
+	goblins.push_back(new Goblin(this, -21950 * randomDirection, -22000, 22000, RespawnMode::Group));
+    goblinMages.push_back(new GoblinMage(this, -22000 * randomDirection, -22000, 22000, RespawnMode::Group));
+
+	goblins.push_back(new Goblin(this, -4200, 900));
+    goblins.push_back(new Goblin(this,  4300, 850));
+	goblinMages.push_back(new GoblinMage(this, -4300, 750));
+    goblinMages.push_back(new GoblinMage(this,  4400, 700));
 
 	goblins.push_back(new Goblin(this, -8200, 900));
     goblins.push_back(new Goblin(this,  8200, 900));
@@ -73,6 +151,8 @@ void C_Engine::generateForestLevel() {
 };
 
 void C_Engine::generateCampsiteLevel() {
+	leftEdgeOfTheMap  = -4500;
+	rightEdgeOfTheMap =  4500;
 	backgroundTreePositions.push_back(-5800);
 	backgroundTreePositions.push_back(-5400);
 	for (int i{0}; i <= 10; i++)

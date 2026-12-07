@@ -2,5 +2,6 @@
 
 enum class TravelLocation {
 	Campsite,
-	Woods
+	EasyWoods,
+	HarderWoods
 };

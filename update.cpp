@@ -2,6 +2,16 @@
 
 void C_Engine::update(const float& _elapsedSeconds) {
 	SoundManager::update();
+	secondsClock += _elapsedSeconds;
+	if (secondsClock >= 60.0f) {
+		secondsClock -= 60.0f;
+		minutesClock++;
+	}
+	inMissionSecondsClock += _elapsedSeconds;
+	if (inMissionSecondsClock >= 60.0f) {
+		inMissionSecondsClock -= 60.0f;
+		inMissionMinutesClock++;
+	}
 	if (gamePaused)
 		updatePausedGame(_elapsedSeconds);
 	else

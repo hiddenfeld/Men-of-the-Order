@@ -215,6 +215,7 @@
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="RecursiveMenuCloseMode.hpp" />
     <ClInclude Include="ResourceType.hpp" />
+    <ClInclude Include="RespawnMode.hpp" />
     <ClInclude Include="ScrollMode.hpp" />
     <ClInclude Include="Shield.hpp" />
     <ClInclude Include="Sickle.hpp" />

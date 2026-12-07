@@ -16,10 +16,11 @@ struct SpellOrb {
 	float timeAlive{0.0f};
 	float timeToLive;
 	int strength{1};
+	bool mayOnlyHitTarget{false};
 
 	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&);
 	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&);
-	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, I_Unit*);
+	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&, I_Unit*, const bool&);
 
 	void update(const float&);
 	void moveAlongMovementVector(const float&);

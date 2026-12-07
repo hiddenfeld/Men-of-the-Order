@@ -59,6 +59,37 @@ Goblin::Goblin(
 
 Goblin::Goblin(
 	I_Engine* _engine,
+	const int& _spawnPosition,
+	const int& _patrolPosition1,
+	const int& _patrolPosition2,
+	const RespawnMode& _respawnMode)
+	:	I_Unit(
+			_engine,
+			_spawnPosition,
+			300,
+			false,
+			6,
+			6,
+			OrderType::Patrol,
+			90,
+			900,
+			NULL,
+			0.8f,
+			2.7f,
+			2,
+			95),
+		spawnPosition(_spawnPosition),
+		patrolPosition1(_patrolPosition1),
+		patrolPosition2(_patrolPosition2),
+		respawnMode(_respawnMode)
+{
+	patrolingToPoint1 = false;
+	swingCountdown = 0.0f;
+	swingRecoveryCountdown = 0.0f;
+};
+
+Goblin::Goblin(
+	I_Engine* _engine,
 	const int& _position,
 	const int& _spawnPosition,
 	const int& _patrolPosition1,
@@ -99,7 +130,7 @@ Goblin::Goblin(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -117,6 +148,23 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 			default:
 				std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
 				break;
+		}
+	} else {
+		if (respawnMode != RespawnMode::None)
+			deadTimer += _seconds;
+		if (   respawnMode == RespawnMode::Individual 
+			&& deadTimer >= 150.0f) {
+			deadTimer = 0.0f;
+			hp = maxHp;
+			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+		} else if (   respawnMode == RespawnMode::Group
+				   && _groupedRespawnTriggered)
+		{
+			deadTimer = 0.0f;
+			hp = maxHp;
+			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			activeOrder = OrderType::Patrol;
+			attackTarget = NULL;
 		}
 	}
 };
@@ -169,7 +217,7 @@ void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool&) {
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
 		if (Atlas::rollChanceToSucceed(chanceToHit))
-			attackTarget->getHurt(attackDamage);
+			attackTarget->getHurt(attackDamage, position);
 		swingRecoveryCountdown = swingRecoverySpeed;
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
@@ -221,7 +269,7 @@ void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designat
 	}
 };
 
-void Goblin::getHurt(const int& _amount) {
+void Goblin::getHurt(const int& _amount, const int& _attackerPosition) {
 	if (hp > 0) {
 		hp -= _amount;
 		if (hp < 0)
