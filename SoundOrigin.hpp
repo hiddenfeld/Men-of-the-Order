@@ -3,6 +3,7 @@
 enum class SoundOrigin {
 	None,
 	Brother,
+	EMP,
 	Goblin,
 	GoblinMage,
 	Squire,

@@ -10,12 +10,17 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
-        if (Keyboard::isKeyPressed(Keyboard::Escape)) {
-            if (!escapeKeyDown)
-                escape();
-            escapeKeyDown = true;
+        if (Keyboard::isKeyPressed(Keyboard::Space)) {
+            triggerEMP();
+            spaceButtonDown = true;
         } else
-            escapeKeyDown = false;
+            spaceButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::Escape)) {
+            if (!escapeButtonDown)
+                escape();
+            escapeButtonDown = true;
+        } else
+            escapeButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::Pause)) {
             if (!pauseButtonDown)
                 togglePaused();
@@ -215,6 +220,26 @@ void C_Engine::inputTriggersSpellOrbShot() {
         playerSpellOrbLaunchCooldown = effectiveplayerSpellOrbLaunchSpeed;
         *relevantResourcePool -= effectiveSpellOrbLaunchSpellBeadCost;
         SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
+    }
+};
+
+void C_Engine::triggerEMP() {
+    if (playerEMPCooldown <= 0.0f) {
+        bool pricePaid{false};
+        if (   currentLocation == TravelLocation::Campsite
+            && stockpileResources.at(ResourceType::SpellBeads) >= 100) {
+            stockpileResources.at(ResourceType::SpellBeads) -= 100;
+            pricePaid = true;
+        } else if (   currentLocation != TravelLocation::Campsite
+                   && partyResources.at(ResourceType::SpellBeads) >= 100) {
+            partyResources.at(ResourceType::SpellBeads) -= 100;
+            pricePaid = true;
+        }
+        if (pricePaid) {
+            emps.push_back(new EarieMagicPulse(Force::MenOfTheOrder, {(float)playerPosition, 400.0f}));
+            playerEMPCooldown = playerEMPSpeed;
+            SoundManager::playSound({SoundOrigin::EMP, SoundReason::Spawn}, 500.0f);
+        }
     }
 };
 

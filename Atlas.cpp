@@ -243,7 +243,7 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/tweakSetting3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Gui		, SoundReason::TweakSetting}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::Gui			, SoundReason::TweakSetting		}, localSounds});
 	localSounds.clear();
 	buffer.loadFromFile("sounds/buttonPressed1.ogg");
 	localSounds.push_back(buffer);
@@ -251,7 +251,15 @@ void Atlas::load() {
 	localSounds.push_back(buffer);
 	buffer.loadFromFile("sounds/buttonPressed3.ogg");
 	localSounds.push_back(buffer);
-	bufferedSounds.insert({{SoundOrigin::Gui		, SoundReason::ButtonPressed}, localSounds});
+	bufferedSounds.insert({{SoundOrigin::Gui			, SoundReason::ButtonPressed	}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/shockWave1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/shockWave2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/shockWave3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::EMP			, SoundReason::Spawn			}, localSounds});
 
 	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
@@ -260,6 +268,17 @@ void Atlas::load() {
 											 {ItemName::WoodenSword			, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenTowerShield	, {{ResourceType::Wood, 250}}}}});
 	recipes.insert({BuildingType::SpellBeadOrb, {{ItemName::SpellBeads	, {{ResourceType::Herbs, 100}}}}});
+};
+
+bool Atlas::forcesAreEnemies(const Force& _blue, const Force& _red) {
+	if (_blue == Force::MenOfTheOrder) {
+		if (_red == Force::Monsters)
+			return true;
+	} else if (_blue == Force::Monsters) {
+		if (_red == Force::MenOfTheOrder)
+			return true;
+	}
+	return false;
 };
 
 bool Atlas::rollChanceToSucceed(const int& _chanceToSucceed) {
