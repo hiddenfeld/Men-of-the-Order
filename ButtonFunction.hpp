@@ -15,7 +15,7 @@ enum class ButtonFunction {
 	ChooseHarderWoodsForTravel,
 	CommitResourcesToConstruction,
 	OpenInventoryMenuForBrotherEquipmentSubMenu,
-	EnqueueItemRecipeIntoCraftingQueue,
+	EnqueueItemRecipeIntoCraftingDeque,
 	EquipItem1,
 	EquipItem2,
 	EquipItem3,
@@ -35,5 +35,5 @@ enum class ButtonFunction {
 	ToggleRoleSpellBeadCrafter,
 	UnequipShield,
 	UnequipWeaponOrTool,
-	UnqueueItemRecipeFromCraftingQueue
+	UnqueueItemRecipeFromCraftingDeque
 };

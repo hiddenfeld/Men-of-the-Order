@@ -293,7 +293,7 @@ void C_Engine::prepareSpellBeadOrbMenu() {
         inventoryCard->rectangle.setSize({110.0f, 150.0f});
         inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
         inventoryCard->buildingType = BuildingType::SpellBeadOrb;
-        inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingQueue;
+        inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingDeque;
         spellBeadOrbMenu.inventoryCards.push_back(inventoryCard);
     }
     spellBeadOrbMenu.linesTempText.setFont(arialFont);
@@ -333,14 +333,14 @@ void C_Engine::prepareWorkshopMenu() {
         inventoryCard->rectangle.setSize({110.0f, 150.0f});
         inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
         inventoryCard->buildingType = BuildingType::Workshop;
-        inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingQueue;
+        inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingDeque;
         workshopMenu.inventoryCards.push_back(inventoryCard);
     }
     InventoryCard* inventoryCard1{new InventoryCard(&inventoryCardSprite)};
     inventoryCard1->rectangle.setSize({110.0f, 150.0f});
     inventoryCard1->textRenderMode = TextRenderMode::ScrollOverRectangle;
     inventoryCard1->buildingType = BuildingType::Workshop;
-    inventoryCard1->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingQueue;
+    inventoryCard1->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
     inventoryCard1->auxiliaryReferenceIndex = 0;
     inventoryCard1->rectangle.setOutlineColor(sf::Color::Yellow);
     workshopMenu.secondaryInventoryCards.push_back(inventoryCard1);
@@ -349,7 +349,7 @@ void C_Engine::prepareWorkshopMenu() {
         inventoryCard->rectangle.setSize({88.0f, 120.0f});
         inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
         inventoryCard->buildingType = BuildingType::Workshop;
-        inventoryCard->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingQueue;
+        inventoryCard->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
         inventoryCard->auxiliaryReferenceIndex = i;
         workshopMenu.secondaryInventoryCards.push_back(inventoryCard);
     }

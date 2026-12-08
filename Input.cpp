@@ -573,7 +573,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             inventoryMenu.open = true;
             refreshInventoryMenu();
             break;
-        case ButtonFunction::EnqueueItemRecipeIntoCraftingQueue:
+        case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
             enqueueItemRecipeIntoCraftingQueue();
             break;
         case ButtonFunction::EquipItem1:
@@ -626,7 +626,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
                 refreshBrotherMenu(brotherMenu.brother);
             }
             break;
-        case ButtonFunction::UnqueueItemRecipeFromCraftingQueue:
+        case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
             unqueueItemRecipeFromCraftingQueue();
             break;
         default:

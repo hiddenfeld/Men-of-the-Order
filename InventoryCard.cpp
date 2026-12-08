@@ -34,7 +34,7 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 			_linesText->setString(lines.at(i));
 			_window->draw(*_linesText);
 		}
-	else if (   buttonFunction == ButtonFunction::UnqueueItemRecipeFromCraftingQueue
+	else if (   buttonFunction == ButtonFunction::UnqueueItemRecipeFromCraftingDeque
 			 && auxiliaryReferenceIndex == 0
 			 && craftingProcess != NULL
 			 && spriteName != SpriteName::None)
