@@ -734,7 +734,11 @@ void C_Engine::rePositionInactiveBrothersAtCampsite() {
         if (   brothers.at(i) != NULL
             && !brothers.at(i)->inParty
             && brothers.at(i)->activeOrder != OrderType::SwingBuildingHammer
-            && brothers.at(i)->activeOrder != OrderType::ConstructBuilding)
+            && brothers.at(i)->activeOrder != OrderType::SwingCraftingHammer
+            && brothers.at(i)->activeOrder != OrderType::SwingSpellBeadCrafter
+            && brothers.at(i)->activeOrder != OrderType::ConstructBuilding
+            && brothers.at(i)->activeOrder != OrderType::CraftItem
+            && brothers.at(i)->activeOrder != OrderType::CraftSpellBeads)
         {
             brothers.at(i)->activeOrder = OrderType::Rest;
             brothers.at(i)->position = brothers.at(i)->restingPosition;
