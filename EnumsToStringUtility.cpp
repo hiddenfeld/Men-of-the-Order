@@ -28,6 +28,8 @@ inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 	switch (_rt) {
 		case ResourceType::Herbs:
 			return "Herbs";
+		case ResourceType::SpellBeads:
+			return "SpellBeads";
 		case ResourceType::Wood:
 			return "Wood";
 		default:

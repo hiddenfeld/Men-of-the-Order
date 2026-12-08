@@ -23,6 +23,7 @@ void C_Engine::drawGUI() {
     if (workshopMenu.open)
         workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
 
+    drawResourceIcons();
     drawHealConfigOrb();
 
     if (gamePaused) {
@@ -127,16 +128,7 @@ void C_Engine::drawGUI() {
         }
         if (altModeActive) {
             std::vector<std::string> lines;
-            lines.push_back("Inventory");
-            lines.push_back("Stockpile wood: "  +  std::to_string(stockpileResources.at(ResourceType::Wood)));
-            lines.push_back("Stockpile herbs: " +  std::to_string(stockpileResources.at(ResourceType::Herbs)));
-            lines.push_back("Stockpile spell beads: " +  std::to_string(stockpileResources.at(ResourceType::SpellBeads)));
-            if (partyResources.at(ResourceType::Wood) > 0)
-                lines.push_back("Party wood: "  +  std::to_string(partyResources.at(ResourceType::Wood)));
-            if (partyResources.at(ResourceType::Herbs) > 0)
-                lines.push_back("Party herbs: " +  std::to_string(partyResources.at(ResourceType::Herbs)));
-            if (partyResources.at(ResourceType::SpellBeads) > 0)
-                lines.push_back("Party spell beads: " +  std::to_string(partyResources.at(ResourceType::SpellBeads)));
+            lines.push_back("Equipment");
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
@@ -152,7 +144,15 @@ void C_Engine::drawGUI() {
                         lines.push_back("Sword (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                 }
             }
-            drawInfoWindow({-16, 20}, lines, sf::Color::Yellow, 400.0f);
+            drawInfoWindow({-16, 130}, lines, sf::Color::Yellow, 400.0f);
+            if (resourceIconUnderMouse != NULL) {
+                drawInfoWindow(
+                    mousePosRelativeToTopLeftCornerOfWindow,
+                    {convertResourceTypeToString(resourceIconUnderMouse->resourceType),
+                        "Stockpile: " + std::to_string(stockpileResources.at(resourceIconUnderMouse->resourceType)),
+                        "Party: " + std::to_string(partyResources.at(resourceIconUnderMouse->resourceType))},
+                    sf::Color::White, 300.0f);
+            }
         }
     }
 
@@ -333,6 +333,23 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0)
         drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, -1.0f);
+};
+
+void C_Engine::drawResourceIcons() {
+    for (unsigned int i{0}; i < resourceIcons.size(); i++) {
+        if (   partyResources    .at(resourceIcons.at(i).resourceType) > 0
+            || stockpileResources.at(resourceIcons.at(i).resourceType) > 0)
+        {
+            resourceIcons.at(i).draw(&window);
+            helpText.setPosition(resourceIcons.at(i).position.x + 20.0f, resourceIcons.at(i).position.y +  80.0f);
+            helpText.setString(std::to_string(stockpileResources.at(resourceIcons.at(i).resourceType)));
+            helpText.setFillColor(sf::Color::White);
+            window.draw(helpText);
+            helpText.setPosition(resourceIcons.at(i).position.x + 20.0f, resourceIcons.at(i).position.y + 110.0f);
+            helpText.setString(std::to_string(partyResources.at(resourceIcons.at(i).resourceType)));
+            window.draw(helpText);
+        }
+    }
 };
 
 void C_Engine::drawHealConfigOrb() {
