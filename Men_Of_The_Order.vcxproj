@@ -218,6 +218,7 @@
     <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="RecursiveMenuCloseMode.hpp" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="RespawnMode.hpp" />
     <ClInclude Include="ScrollMode.hpp" />
@@ -240,6 +241,34 @@
     <ClInclude Include="WorkshopMenu.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="Concept.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Men_Of_The_Order.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="spritesheets\arrow head.png" />
+    <Image Include="spritesheets\bush.png" />
+    <Image Include="spritesheets\cursor.png" />
+    <Image Include="spritesheets\goblin mage.png" />
+    <Image Include="spritesheets\goblin.png" />
+    <Image Include="spritesheets\harvester.png" />
+    <Image Include="spritesheets\heal config orb.png" />
+    <Image Include="spritesheets\log.png" />
+    <Image Include="spritesheets\pack mule.png" />
+    <Image Include="spritesheets\protector.png" />
+    <Image Include="spritesheets\spell bead orb.png" />
+    <Image Include="spritesheets\squire.png" />
+    <Image Include="spritesheets\tree.png" />
+    <Image Include="spritesheets\wooden buckler.png" />
+    <Image Include="spritesheets\wooden hammer.png" />
+    <Image Include="spritesheets\wooden hatchet.png" />
+    <Image Include="spritesheets\wooden sickle.png" />
+    <Image Include="spritesheets\wooden sword.png" />
+    <Image Include="spritesheets\wooden tower shield.png" />
+    <Image Include="spritesheets\workshop.png" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="openal32.dll" />
     <None Include="sfml-audio-2.dll" />
     <None Include="sfml-audio-d-2.dll" />
@@ -251,9 +280,6 @@
     <None Include="sfml-system-d-2.dll" />
     <None Include="sfml-window-2.dll" />
     <None Include="sfml-window-d-2.dll" />
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="Concept.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
