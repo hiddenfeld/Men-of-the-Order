@@ -105,7 +105,7 @@ void C_Engine::spawnNewTestingPlayer() {
     party.at(0) = hugo;
     hugo->restingPosition = -800;
     brothers.push_back(hugo);
-    Brother* grand = new Brother(this, "Grand", 0, 400, false, 8000, 8000, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* grand = new Brother(this, "Grand", 0, 400, false, 8000, 8000, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     grand->improveSkill(SkillName::Blocking, 100);
     grand->improveSkill(SkillName::HarvestHerbs, 10);
     grand->improveSkill(SkillName::HarvestWood, 10);

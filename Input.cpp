@@ -917,6 +917,13 @@ void C_Engine::unqueueItemRecipeFromCraftingQueue() {
         std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
                                                            .at(inventoryCardUnderMouse->itemName)};
         bool unqueued{false};
+        if (   inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+            && workshop->craftingDeque.front().craftingStepProgress == 0
+            && workshop->craftingDeque.front().overAllProgress == 0
+            && thereAreNoBrothersCurrentlyCraftingWoodItems()) {
+            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        }
         if (   inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
             && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size()) {
             workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
@@ -930,4 +937,12 @@ void C_Engine::unqueueItemRecipeFromCraftingQueue() {
             refreshWorkshopMenu();
         }
     }
+};
+
+bool C_Engine::thereAreNoBrothersCurrentlyCraftingWoodItems() {
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        if (brothers.at(i)->activeOrder == OrderType::SwingCraftingHammer)
+            return false;
+    }
+    return true;
 };

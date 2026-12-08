@@ -223,6 +223,7 @@ class C_Engine : public I_Engine {
     I_Menu* determineDominantMenu();
     void enqueueItemRecipeIntoCraftingQueue();
     void unqueueItemRecipeFromCraftingQueue();
+    bool thereAreNoBrothersCurrentlyCraftingWoodItems();
 
     void update(const float&);
     void updatePausedGame(const float&);
