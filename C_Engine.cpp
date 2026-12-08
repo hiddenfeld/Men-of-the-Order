@@ -143,7 +143,7 @@ void C_Engine::notifyAboutBrotherChange(Brother* _brother, Notification* _notifi
         notifications.push_back(_notification);
     if (   brotherMenu.open
         && brotherMenu.brother == _brother)
-        loadBrotherMenu(_brother);
+        refreshBrotherMenu(_brother);
 };
 void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification* _notification) {
     if (_notification != NULL)

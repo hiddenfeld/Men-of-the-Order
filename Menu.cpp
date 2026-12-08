@@ -97,6 +97,11 @@ float Menu::getLeftButtonMargin() {
 	return leftButtonMargin;
 };
 
+
+float Menu::getLeftInventoryCardMargin() {
+	return leftInventoryCardMargin;
+};
+
 float Menu::getLeftContentMargin() {
 	return leftContentMargin;
 };

@@ -87,7 +87,7 @@ void C_Engine::spawnNewTestingPlayer() {
     inventory.push_back(hatchet);
     Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
     inventory.push_back(sickle);
-    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 50)};
+    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
     inventory.push_back(hammer);
     Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8000, 8000, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkill(SkillName::Blocking, 100);
@@ -95,11 +95,34 @@ void C_Engine::spawnNewTestingPlayer() {
     hugo->improveSkill(SkillName::HarvestWood, 10);
     hugo->improveSkill(SkillName::Hitting, 100);
     hugo->improveSkill(SkillName::Toughness, 100);
+    hugo->improveSkill(SkillName::Building, 100);
+    hugo->improveSkill(SkillName::SpellBeadCrafting, 100);
+    hugo->improveSkill(SkillName::WoodCrafting, 100);
+    hugo->roles.at(BrotherRole::HerbHarvester) = true;
+    hugo->roles.at(BrotherRole::WoodHarvester) = true;
     marry(hugo, sword);
     marry(hugo, shield1);
     party.at(0) = hugo;
     hugo->restingPosition = -800;
     brothers.push_back(hugo);
+    Brother* grand = new Brother(this, "Grand", 0, 400, false, 8000, 8000, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    grand->improveSkill(SkillName::Blocking, 100);
+    grand->improveSkill(SkillName::HarvestHerbs, 10);
+    grand->improveSkill(SkillName::HarvestWood, 10);
+    grand->improveSkill(SkillName::Hitting, 100);
+    grand->improveSkill(SkillName::Toughness, 100);
+    grand->improveSkill(SkillName::Building, 100);
+    grand->improveSkill(SkillName::SpellBeadCrafting, 100);
+    grand->improveSkill(SkillName::WoodCrafting, 100);
+    grand->roles.at(BrotherRole::Builder) = true;
+    grand->roles.at(BrotherRole::SpellBeadCrafter) = true;
+    grand->roles.at(BrotherRole::WoodCrafter) = true;
+    grand->inParty = false;
+    marry(grand, hammer);
+    grand->restingPosition = -350;
+    brothers.push_back(grand);
+    grand->hammerSwingSpeedExtra = -2.4f;
+    grand->hammerSwingRecoverySpeedExtra = -0.45f;
 };
 
 void C_Engine::spawnNewPlayerRockBottomBlankSlate() {

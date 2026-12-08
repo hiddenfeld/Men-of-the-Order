@@ -34,10 +34,34 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 			_linesText->setString(lines.at(i));
 			_window->draw(*_linesText);
 		}
+	else if (   buttonFunction == ButtonFunction::UnqueueItemRecipeFromCraftingDeque
+			 && auxiliaryReferenceIndex == 0
+			 && craftingProcess != NULL
+			 && spriteName != SpriteName::None)
+	{
+		sf::RectangleShape progressBarBackground;
+		sf::RectangleShape progressBarForeground;
+		progressBarBackground.setPosition(rectangle.getPosition().x - rectangle.getOutlineThickness(), rectangle.getPosition().y + rectangle.getSize().y + 15.0f);
+		progressBarBackground.setSize({rectangle.getSize().x + rectangle.getOutlineThickness() * 2, 27.0f});
+		progressBarBackground.setFillColor({50, 50, 50, 255});
+		if (craftingProcess->hostBuilding->level > 1)_window->draw(progressBarBackground);
+		progressBarForeground.setPosition(progressBarBackground.getPosition().x + 4.0f, progressBarBackground.getPosition().y + 4.0f);
+		progressBarForeground.setSize({progressBarBackground.getSize().x - 8.0f, progressBarBackground.getSize().y - 8.0f});
+		progressBarForeground.setSize({progressBarForeground.getSize().x * ((float)craftingProcess->overAllProgress / (float)craftingProcess->hostBuilding->level), progressBarForeground.getSize().y});
+		progressBarForeground.setFillColor({100, 255, 100, 255});
+		if (craftingProcess->hostBuilding->level > 1)_window->draw(progressBarForeground);
+		progressBarBackground.setPosition(progressBarBackground.getPosition().x, progressBarBackground.getPosition().y + 37.0f);
+		_window->draw(progressBarBackground);
+		progressBarForeground.setPosition(progressBarBackground.getPosition().x + 4.0f, progressBarBackground.getPosition().y + 4.0f);
+		progressBarForeground.setSize({progressBarBackground.getSize().x - 8.0f, progressBarBackground.getSize().y - 8.0f});
+		progressBarForeground.setSize({progressBarForeground.getSize().x * ((float)craftingProcess->craftingStepProgress / 5.0f), progressBarForeground.getSize().y});
+		progressBarForeground.setFillColor({100, 100, 255, 255});
+		_window->draw(progressBarForeground);
+	}
 };
 
 void InventoryCard::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
-	rectangle.setPosition({_rectangle->getPosition().x + 180.0f + (rectangle.getSize().x + _menu->getInventoryCardGapWidth()) * (float)_rowFactor, _rectangle->getPosition().y + _menu->getTopInventoryCardMargin() });
+	rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftInventoryCardMargin() + (rectangle.getSize().x + _menu->getInventoryCardGapWidth()) * (float)_rowFactor, _rectangle->getPosition().y + _menu->getTopInventoryCardMargin() });
 };
 
 bool InventoryCard::containsMouseAt(const sf::Vector2i& _mousePosition) {

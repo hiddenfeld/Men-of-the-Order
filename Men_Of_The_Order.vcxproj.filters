@@ -213,6 +213,12 @@
     <ClCompile Include="GoblinMage.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
+    <ClCompile Include="WorkshopMenu.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine - refresh.cpp">
+      <Filter>Source Files\C_Engine - Input</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -362,9 +368,6 @@
     <ClInclude Include="CastingSpeedSetting.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
-    <ClInclude Include="GoblinMage.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="SpriteName.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
@@ -382,6 +385,12 @@
     </ClInclude>
     <ClInclude Include="RespawnMode.hpp">
       <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkshopMenu.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="GoblinMage.hpp">
+      <Filter>Header Files\Units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

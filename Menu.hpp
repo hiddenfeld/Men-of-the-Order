@@ -30,6 +30,7 @@ struct Menu : public I_Menu {
 	float topInventoryCardMargin{100.0f};
 	float inventoryCardGapWidth{50.0f};
 	float leftContentMargin{50.0f};
+	float leftInventoryCardMargin{180.0f};
 	float leftButtonMargin{0.0f};
 	float rightContentMargin{50.0f};
 	float tableColumnWidth{300.0f};
@@ -46,6 +47,7 @@ struct Menu : public I_Menu {
 	float getTopButtonMargin();
 	float getTopInventoryCardMargin();
 	float getLeftButtonMargin();
+	float getLeftInventoryCardMargin();
 	float getLeftContentMargin();
 	float getRightContentMargin();
 	float getButtonRowHeight();

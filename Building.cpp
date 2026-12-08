@@ -37,7 +37,7 @@ bool Building::registerConstructionProgress(const int& _qualityPoints) {
 bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 	bool finished{false};
 	Notification* notification{NULL};
-	CraftingProcess& cp{craftingQueue.front()};
+	CraftingProcess& cp{craftingDeque.front()};
 	cp.craftingStepProgress++;
 	cp.craftingStepAccumulatedDurability += _durabilityPoints;
 	if (cp.craftingStepProgress >= 5) {
@@ -57,7 +57,7 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 			}
 			if (type == BuildingType::SpellBeadOrb)
 				engine->getStockpile()->at(ResourceType::SpellBeads) += cp.overAllAccumulatedDurability;
-			craftingQueue.pop();
+			craftingDeque.pop_front();
 		}
 	}
 	if (type == BuildingType::Workshop)
@@ -65,8 +65,8 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 	return finished;
 };
 
-bool Building::hasEnoughResourcesForCraftingQueueTop() {
-	std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(craftingQueue.front().itemName)};
+bool Building::hasEnoughResourcesForCraftingDequeTop() {
+	std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(craftingDeque.front().itemName)};
 	for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++) {
 		if (depositedResourcesForCrafting.at(it->first) < it->second)
 			return false;

@@ -352,6 +352,15 @@ void C_Engine::determineInventoryCardUnderMouse() {
                 return;
             }
         }
+        if (menu == &workshopMenu) {
+            WorkshopMenu* workshopMenu{static_cast<WorkshopMenu*>(menu)};
+            for (unsigned int i{0}; i < workshopMenu->secondaryInventoryCards.size(); i++) {
+                if (workshopMenu->secondaryInventoryCards.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                    inventoryCardUnderMouse = workshopMenu->secondaryInventoryCards.at(i);
+                    return;
+                }
+            }
+        }
     }
     inventoryCardUnderMouse = NULL;
 };
@@ -564,7 +573,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             inventoryMenu.open = true;
             refreshInventoryMenu();
             break;
-        case ButtonFunction::EnqueueItemRecipeIntoCraftingQueue:
+        case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
             enqueueItemRecipeIntoCraftingQueue();
             break;
         case ButtonFunction::EquipItem1:
@@ -608,14 +617,17 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::UnequipShield:
             if (brotherMenu.brother->shield != NULL) {
                 divorce(brotherMenu.brother, brotherMenu.brother->shield);
-                loadBrotherMenu(brotherMenu.brother);
+                refreshBrotherMenu(brotherMenu.brother);
             }
             break;
         case ButtonFunction::UnequipWeaponOrTool:
             if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
                 divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
-                loadBrotherMenu(brotherMenu.brother);
+                refreshBrotherMenu(brotherMenu.brother);
             }
+            break;
+        case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
+            unqueueItemRecipeFromCraftingQueue();
             break;
         default:
             std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
@@ -633,7 +645,7 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         if (equipment->brother != NULL)
             divorce(equipment->brother, equipment);
         marry(brotherMenu.brother, equipment);
-        loadBrotherMenu(brotherMenu.brother);
+        refreshBrotherMenu(brotherMenu.brother);
         inventoryMenu.close();
     }
     if (   !brotherMenu.open
@@ -722,7 +734,11 @@ void C_Engine::rePositionInactiveBrothersAtCampsite() {
         if (   brothers.at(i) != NULL
             && !brothers.at(i)->inParty
             && brothers.at(i)->activeOrder != OrderType::SwingBuildingHammer
-            && brothers.at(i)->activeOrder != OrderType::ConstructBuilding)
+            && brothers.at(i)->activeOrder != OrderType::SwingCraftingHammer
+            && brothers.at(i)->activeOrder != OrderType::SwingSpellBeadCrafter
+            && brothers.at(i)->activeOrder != OrderType::ConstructBuilding
+            && brothers.at(i)->activeOrder != OrderType::CraftItem
+            && brothers.at(i)->activeOrder != OrderType::CraftSpellBeads)
         {
             brothers.at(i)->activeOrder = OrderType::Rest;
             brothers.at(i)->position = brothers.at(i)->restingPosition;
@@ -792,325 +808,8 @@ void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
 };
 
 void C_Engine::openBrotherMenu(Brother* _brother) {
-    loadBrotherMenu(_brother);
+    refreshBrotherMenu(_brother);
     brotherMenu.open = true;
-};
-
-void C_Engine::loadBrotherMenu(Brother* _brother) {
-    brotherMenu.brother = _brother;
-    brotherMenu.headline.setString("Brother " + _brother->name);
-    brotherMenu.subMenus.at(0).headline.setString("Brother " + _brother->name + " - Equipment");
-    brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Position");
-    brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Role");
-    brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Statistics");
-    brotherMenu.subMenus.at(4).headline.setString("Brother " + _brother->name + " - Skills");
-
-    brotherMenu.subMenus.at(0).table.clear();
-    brotherMenu.subMenus.at(0).table.push_back({"Main hand - - - - - - - - - - - - -", ""});
-    if (_brother->mainHandWeaponOrTool != NULL) {
-        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->mainHandWeaponOrTool->type) + " - " + convertItemNameToString(_brother->mainHandWeaponOrTool->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->mainHandWeaponOrTool->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->mainHandWeaponOrTool->durability)});
-        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon)
-            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->damage)});
-        brotherMenu.subMenus.at(0).buttons.at(0)->enabled = true;
-    } else {
-        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
-        brotherMenu.subMenus.at(0).buttons.at(0)->enabled = false;
-    }
-    brotherMenu.subMenus.at(0).table.push_back({"", ""});
-    brotherMenu.subMenus.at(0).table.push_back({"Shield hand - - - - - - - - - - - - -", ""});
-    if (_brother->shield != NULL) {
-        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->shield->type) + " - " + convertItemNameToString(_brother->shield->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->shield->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->shield->durability)});
-        brotherMenu.subMenus.at(0).table.push_back({"- Block value", std::to_string(_brother->shield->blockValue)});
-        if (_brother->shield->blockingAcceleration != 0.0f)
-            brotherMenu.subMenus.at(0).table.push_back({"- Block cooldown", std::to_string((int)(100.0f - 100.0f * _brother->shield->blockingAcceleration)) + "%"});
-        if (_brother->shield->slowDown != 0.0f)
-            brotherMenu.subMenus.at(0).table.push_back({"- Slow down", std::to_string((int)(_brother->shield->slowDown * 100.0f)) + "%"});
-        brotherMenu.subMenus.at(0).buttons.at(1)->enabled = true;
-    } else {
-        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
-        brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
-    }
-
-    int partyPosition{ascertainPartyPosition(_brother)};
-    brotherMenu.subMenus.at(1).table.clear();
-    brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
-
-    brotherMenu.subMenus.at(2).table.clear();
-    brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester)    ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester)    ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder)          ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Wood crafter:"         , _brother->roles.at(BrotherRole::WoodCrafter)      ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Spell bead crafter:"   , _brother->roles.at(BrotherRole::SpellBeadCrafter) ? "Yes" : "No"});
-
-    brotherMenu.subMenus.at(3).table.clear();
-    brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
-    brotherMenu.subMenus.at(3).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
-    brotherMenu.subMenus.at(3).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
-    std::string swingSpeed;
-    if (_brother->swingSpeedExtra == 0.0f)
-        swingSpeed = formCropStr(_brother->swingSpeed) + "s";
-    else
-        swingSpeed = formCropStr(_brother->swingSpeed + _brother->swingSpeedExtra) + "s (" + formCropStr(_brother->swingSpeed) + "s + " + formCropStr(_brother->swingSpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Swing speed"           , swingSpeed});
-    std::string swingRecoverySpeed;
-    if (_brother->swingRecoverySpeedExtra == 0.0f)
-        swingRecoverySpeed = formCropStr(_brother->swingRecoverySpeed) + "s";
-    else
-        swingRecoverySpeed = formCropStr(_brother->swingRecoverySpeed + _brother->swingRecoverySpeedExtra) + "s (" + formCropStr(_brother->swingRecoverySpeed) + "s + " + formCropStr(_brother->swingRecoverySpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Swing recovery speed"  , swingRecoverySpeed});
-    brotherMenu.subMenus.at(3).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
-    brotherMenu.subMenus.at(3).table.push_back({"Chance to hit"         , std::to_string(_brother->getSkillLevel(SkillName::Hitting))});
-    brotherMenu.subMenus.at(3).table.push_back({"Chance to block"       , std::to_string(_brother->getSkillLevel(SkillName::Blocking))});
-    std::string movementSpeed;
-    if (_brother->movementSpeedExtra == 0)
-        movementSpeed = std::to_string(_brother->movementSpeed);
-    else
-        movementSpeed = std::to_string(_brother->movementSpeed + _brother->movementSpeedExtra) + " (" + std::to_string(_brother->movementSpeed) + " + " + std::to_string(_brother->movementSpeedExtra) + ")";
-    brotherMenu.subMenus.at(3).table.push_back({"Movement speed"        , movementSpeed});
-    std::string blockSpeed;
-    if (_brother->blockSpeedExtra == 0.0f)
-        blockSpeed = formCropStr(_brother->blockSpeed) + "s";
-    else
-        blockSpeed = formCropStr(_brother->blockSpeed + _brother->blockSpeedExtra) + "s (" + formCropStr(_brother->blockSpeed) + "s + " + formCropStr(_brother->blockSpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Block speed"           , blockSpeed});
-    std::string harvestSpeed;
-    if (_brother->harvestSpeedExtra == 0.0f)
-        harvestSpeed = formCropStr(_brother->harvestSpeed) + "s";
-    else
-        harvestSpeed = formCropStr(_brother->harvestSpeed + _brother->harvestSpeedExtra) + "s (" + formCropStr(_brother->harvestSpeed) + "s + " + formCropStr(_brother->harvestSpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Harvest speed"         , harvestSpeed});
-    std::string spellBeadCraftingSpeed;
-    if (_brother->spellBeadCraftingSpeedExtra == 0.0f)
-        spellBeadCraftingSpeed = formCropStr(_brother->spellBeadCraftingSpeed) + "s";
-    else
-        spellBeadCraftingSpeed = formCropStr(_brother->spellBeadCraftingSpeed + _brother->spellBeadCraftingSpeedExtra) + "s (" + formCropStr(_brother->spellBeadCraftingSpeed) + "s + " + formCropStr(_brother->spellBeadCraftingSpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Spell bead crafting speed", spellBeadCraftingSpeed});
-    std::string spellBeadCraftingRecoverySpeed;
-    if (_brother->spellBeadCraftingRecoverySpeedExtra == 0.0f)
-        spellBeadCraftingRecoverySpeed = formCropStr(_brother->spellBeadCraftingRecoverySpeed) + "s";
-    else
-        spellBeadCraftingRecoverySpeed = formCropStr(_brother->spellBeadCraftingRecoverySpeed + _brother->spellBeadCraftingRecoverySpeedExtra) + "s (" + formCropStr(_brother->spellBeadCraftingRecoverySpeed) + "s + " + formCropStr(_brother->spellBeadCraftingRecoverySpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Spell bead crafting recovery speed", spellBeadCraftingRecoverySpeed});
-    std::string hammerSwingSpeed;
-    if (_brother->hammerSwingSpeedExtra == 0.0f)
-        hammerSwingSpeed = formCropStr(_brother->hammerSwingSpeed) + "s";
-    else
-        hammerSwingSpeed = formCropStr(_brother->hammerSwingSpeed + _brother->hammerSwingSpeedExtra) + "s (" + formCropStr(_brother->hammerSwingSpeed) + "s + " + formCropStr(_brother->hammerSwingSpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Hammer swing speed", hammerSwingSpeed});
-    std::string hammerSwingRecoverySpeed;
-    if (_brother->hammerSwingRecoverySpeedExtra == 0.0f)
-        hammerSwingRecoverySpeed = formCropStr(_brother->hammerSwingRecoverySpeed) + "s";
-    else
-        hammerSwingRecoverySpeed = formCropStr(_brother->hammerSwingRecoverySpeed + _brother->hammerSwingRecoverySpeedExtra) + "s (" + formCropStr(_brother->hammerSwingRecoverySpeed) + "s + " + formCropStr(_brother->hammerSwingRecoverySpeedExtra) + "s)";
-    brotherMenu.subMenus.at(3).table.push_back({"Hammer swing recovery speed", hammerSwingRecoverySpeed});
-
-    brotherMenu.subMenus.at(4).table.clear();
-    for (std::map<SkillName, int>::iterator it{_brother->skills.begin()}; it != _brother->skills.end(); it++) {
-        std::pair<SkillName, int> skill{*it};
-        brotherMenu.subMenus.at(4).table.push_back({convertSkillNameToString(skill.first), std::to_string(skill.second)});
-    }
-    brotherMenu.realignAccordingToView(guiView);
-};
-
-void C_Engine::refreshInventoryMenu() {
-    // Was an item destroyed and the inventory must be shrunk?
-    if (inventoryMenu.scrollLimit + 1 > inventory.size()) {
-        inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
-        if (inventoryMenu.scrollUntil > inventoryMenu.scrollLimit) {
-            inventoryMenu.scrollUntil--;
-            if (inventoryMenu.scrollFrom > 0)
-                inventoryMenu.scrollFrom--;
-        }
-        if (inventoryMenu.scrollUntil == inventoryMenu.scrollLimit)
-            inventoryMenu.arrowHeads.at(1)->enabled = false;
-        if (inventoryMenu.scrollFrom == 0)
-            inventoryMenu.arrowHeads.at(0)->enabled = false;
-    }
-    // Was an item created and the inventory must be expanded?
-    if (inventoryMenu.scrollLimit + 1 < inventory.size()) {
-        inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
-        if (inventoryMenu.scrollUntil < 3)
-            inventoryMenu.scrollUntil++;
-        if (inventoryMenu.scrollUntil < inventoryMenu.scrollLimit)
-            inventoryMenu.arrowHeads.at(1)->enabled = true;
-    }
-    unsigned int j{0};
-    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4; i++, j++) {
-        if (i < inventory.size()) {
-            if (currentLocation != TravelLocation::Campsite) {
-                inventoryMenu.buttons.at(j)->enabled = false;
-                inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
-                inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::disabledButtonTextColor;
-            } else
-                inventoryMenu.buttons.at(j)->enabled = true;
-            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
-        } else {
-            inventoryMenu.buttons.at(j)->enabled = false;
-            inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::invisibleColor;
-            inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::invisibleColor;
-            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), NULL);
-        }
-    };
-};
-
-void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equipment* _equipment) {
-    _card->lines.clear();
-    if (_equipment == NULL) {
-        _card->spriteName = SpriteName::None;
-    } else {
-        _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
-        _card->lines.push_back(convertItemNameToString(_equipment->itemName));
-        _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
-        if (_equipment->type == EquipmentType::Shield) {
-            Shield* shield{static_cast<Shield*>(_equipment)};
-            _card->lines.push_back("- Block value: " + std::to_string(shield->blockValue));
-            if (shield->blockingAcceleration != 0.0f)
-                _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - shield->blockingAcceleration * 100.0f)) + "%");
-            if (shield->slowDown != 0.0f)
-                _card->lines.push_back("- Slow: " + std::to_string((int)(shield->slowDown * 100.0f)) + "%");
-        }
-        if (_equipment->type == EquipmentType::Weapon)
-            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
-        if (_equipment->type == EquipmentType::Tool) {
-            I_Tool* tool{static_cast<I_Tool*>(_equipment)};
-            _card->lines.push_back("- Enables efficient");
-            if (tool->toolType == ToolType::Hammer) {
-                _card->lines.push_back("  building");
-                _card->lines.push_back("& crafting");
-            }
-            if (tool->toolType == ToolType::Hatchet)
-                _card->lines.push_back("  wood harvest");
-            if (tool->toolType == ToolType::Sickle)
-                _card->lines.push_back("  herb harvest");
-        }
-        if (_equipment->brother != NULL) {
-            _card->lines.push_back("Equipped by");
-            _card->lines.push_back("> " + _equipment->brother->name);
-        }
-    }
-};
-
-void C_Engine::refreshSpellBeadOrbMenu() {
-    spellBeadOrbMenu.table.clear();
-    spellBeadOrbMenu.table.push_back({"Level", std::to_string(spellBeadOrb->level)});
-    spellBeadOrbMenu.table.push_back({"Construction points", std::to_string(spellBeadOrb->constructionPoints) + " / " + std::to_string(spellBeadOrb->requiredConstructionPointsForLevelUp)});
-    spellBeadOrbMenu.table.push_back({"Upgrade progress", std::to_string(spellBeadOrb->progress)});
-    spellBeadOrbMenu.table.push_back({"Resources required for upgrade", std::to_string(Atlas::woodNeededPerConstruction) + " wood"});
-    for (std::map<ResourceType, int>::iterator it{spellBeadOrb->depositedResourcesForConstruction.begin()}; it != spellBeadOrb->depositedResourcesForConstruction.end();it++) {
-        if (it->second > 0)
-            spellBeadOrbMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
-    }
-    /*
-    if (workshop->level == 0) {
-        spellBeadOrbMenu.scrollFrom  = 0;
-        spellBeadOrbMenu.scrollUntil = 7;
-        spellBeadOrbMenu.scrollLimit = 7;
-    } else
-        spellBeadOrbMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
-    if (spellBeadOrbMenu.scrollFrom == 0)
-        spellBeadOrbMenu.arrowHeads.at(0)->enabled = false;
-    if (spellBeadOrbMenu.scrollUntil == spellBeadOrbMenu.scrollLimit)
-        spellBeadOrbMenu.arrowHeads.at(1)->enabled = false;
-    unsigned int j{0};
-    for (unsigned int i{spellBeadOrbMenu.scrollFrom}; i < spellBeadOrbMenu.scrollFrom + 8; i++, j++) {
-        if (   i < Atlas::recipes.at(BuildingType::SpellBeadOrb).size()
-            && spellBeadOrb->level > 0)
-        {
-            std::map<ItemName, std::map<ResourceType, int>> map{Atlas::recipes.at(BuildingType::SpellBeadOrb)};
-            std::map<ItemName, std::map<ResourceType, int>>::iterator it{map.begin()};
-            for (unsigned int k{0}; k < i; k++)
-                it++;
-            refreshSpellBeadOrbCardOntoRecipe(spellBeadOrbMenu.inventoryCards.at(j), *it);
-        } else
-            refreshSpellBeadOrbCardWithoutRecipe(spellBeadOrbMenu.inventoryCards.at(j));
-    };
-    */
-};
-
-void C_Engine::refreshWorkshopMenu() {
-    workshopMenu.table.clear();
-    workshopMenu.table.push_back({"Level", std::to_string(workshop->level)});
-    workshopMenu.table.push_back({"Construction points", std::to_string(workshop->constructionPoints) + " / " + std::to_string(workshop->requiredConstructionPointsForLevelUp)});
-    workshopMenu.table.push_back({"Upgrade progress", std::to_string(workshop->progress)});
-    workshopMenu.table.push_back({"Resources required for upgrade", std::to_string(Atlas::woodNeededPerConstruction) + " wood"});
-    for (std::map<ResourceType, int>::iterator it{workshop->depositedResourcesForConstruction.begin()}; it != workshop->depositedResourcesForConstruction.end();it++) {
-        if (it->second > 0)
-            workshopMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
-    }
-
-    if (workshop->level == 0) {
-        workshopMenu.scrollFrom  = 0;
-        workshopMenu.scrollUntil = 7;
-        workshopMenu.scrollLimit = 7;
-    } else
-        workshopMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
-    if (workshopMenu.scrollFrom == 0)
-        workshopMenu.arrowHeads.at(0)->enabled = false;
-    if (workshopMenu.scrollUntil == workshopMenu.scrollLimit)
-        workshopMenu.arrowHeads.at(1)->enabled = false;
-    unsigned int j{0};
-    for (unsigned int i{workshopMenu.scrollFrom}; i < workshopMenu.scrollFrom + 8; i++, j++) {
-        if (   i < Atlas::recipes.at(BuildingType::Workshop).size()
-            && workshop->level > 0)
-        {
-            /*
-            if (currentLocation != TravelLocation::Campsite) {
-                workshopMenu.buttons.at(j)->enabled = false;
-                workshopMenu.buttons.at(j)->disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
-                workshopMenu.buttons.at(j)->disabledTextColor = &Atlas::disabledButtonTextColor;
-            } else
-                workshopMenu.buttons.at(j)->enabled = true;
-            */
-            std::map<ItemName, std::map<ResourceType, int>> map{Atlas::recipes.at(BuildingType::Workshop)};
-            std::map<ItemName, std::map<ResourceType, int>>::iterator it{map.begin()};
-            for (unsigned int k{0}; k < i; k++)
-                it++;
-            refreshWorkshopCardOntoRecipe(workshopMenu.inventoryCards.at(j), *it);
-        } else
-            refreshWorkshopCardWithoutRecipe(workshopMenu.inventoryCards.at(j));
-    };
-};
-
-void C_Engine::refreshWorkshopCardWithoutRecipe(InventoryCard* _card) {
-    _card->lines.clear();
-    _card->enabled = false;
-    _card->itemName = ItemName::None;
-    _card->spriteName = SpriteName::None;
-};
-
-void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pair<ItemName, std::map<ResourceType, int>>& _recipe) {
-    _card->lines.clear();
-    _card->enabled = true;
-    _card->itemName = _recipe.first;
-    _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
-    _card->lines.push_back(convertItemNameToString(_recipe.first));
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Shield) {
-        _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-        if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
-            _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
-        if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
-            _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
-    }
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Weapon)
-        _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
-        ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
-        _card->lines.push_back("- Enables efficient");
-        if (type == ToolType::Hammer)
-            _card->lines.push_back("  building");
-        else if (type == ToolType::Hatchet)
-            _card->lines.push_back("  wood harvest");
-        else if (type == ToolType::Sickle)
-            _card->lines.push_back("  herb harvest");
-    }
-    _card->lines.push_back("Costs:");
-    for (std::map<ResourceType, int>::const_iterator it{_recipe.second.begin()}; it != _recipe.second.end(); it++)
-        if (it->second > 0)
-            _card->lines.push_back(" " + std::to_string(it->second) + " " + convertResourceTypeToString(it->first));
 };
 
 int C_Engine::ascertainPartyPosition(Brother* _brother) {
@@ -1197,13 +896,53 @@ void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
         }
         bool enqueued{false};
         if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
-            workshop->craftingQueue.push({workshop, inventoryCardUnderMouse->itemName});
+            workshop->craftingDeque.push_back({workshop, inventoryCardUnderMouse->itemName});
             enqueued = true;
         }
-        if (enqueued)
+        if (enqueued) {
             for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
                 stockpileResources.at(it->first) -= it->second;
                 workshop->depositedResourcesForCrafting.at(it->first) += it->second;
             }
+            refreshWorkshopMenu();
+        }
     }
+};
+
+void C_Engine::unqueueItemRecipeFromCraftingQueue() {
+    if (   inventoryCardUnderMouse != NULL
+        && inventoryCardUnderMouse->buildingType != BuildingType::None
+        && inventoryCardUnderMouse->itemName != ItemName::None)
+    {
+        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
+                                                           .at(inventoryCardUnderMouse->itemName)};
+        bool unqueued{false};
+        if (   inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+            && workshop->craftingDeque.front().craftingStepProgress == 0
+            && workshop->craftingDeque.front().overAllProgress == 0
+            && thereAreNoBrothersCurrentlyCraftingWoodItems()) {
+            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        }
+        if (   inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size()) {
+            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        }
+        if (unqueued) {
+            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                stockpileResources.at(it->first) += it->second;
+                workshop->depositedResourcesForCrafting.at(it->first) -= it->second;
+            }
+            refreshWorkshopMenu();
+        }
+    }
+};
+
+bool C_Engine::thereAreNoBrothersCurrentlyCraftingWoodItems() {
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        if (brothers.at(i)->activeOrder == OrderType::SwingCraftingHammer)
+            return false;
+    }
+    return true;
 };
