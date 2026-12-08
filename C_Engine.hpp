@@ -40,6 +40,7 @@
 #include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
 #include "RandomIntFromZeroTo.cpp"
+#include "ResourceIcon.hpp"
 #include "Sickle.hpp"
 #include "SpellOrb.hpp"
 #include "Sword.hpp"
@@ -65,9 +66,11 @@ class C_Engine : public I_Engine {
     Sprite goblinSprite;
     Sprite goblinMageSprite;
     Sprite healConfigOrbSprite;
+    Sprite herbResourceIconSprite;
     Sprite inventoryCardSprite;
     Sprite logSprite;
     Sprite spellBeadOrbSprite;
+    Sprite spellBeadResourceIconSprite;
     Sprite squireSprite;
     Sprite treeSprite;
     Sprite woodenHammerSprite;
@@ -76,6 +79,7 @@ class C_Engine : public I_Engine {
     Sprite woodenSickleSprite;
     Sprite woodenSwordSprite;
     Sprite woodenTowerShieldSprite;
+    Sprite woodResourceIconSprite;
     Sprite workshopSprite;
 
     int xRenderBoundary;
@@ -127,6 +131,7 @@ class C_Engine : public I_Engine {
     sf::RectangleShape rectangle;
 
     TravelLocation currentLocation;
+    std::vector<ResourceIcon> resourceIcons;
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
@@ -159,10 +164,12 @@ class C_Engine : public I_Engine {
     InventoryCard* inventoryCardUnderMouse{NULL};
     Menu* menuUnderMouse{NULL};
     Building* buildingUnderMouse{NULL};
+    ResourceIcon* resourceIconUnderMouse{NULL};
 
     sf::Vector2i relativeMousePosition;
 
     void prepareSprites();
+    void prepareResourceIcons();
     void prepareMenus();
     void prepareTravelMenu();
     void prepareBrotherMenu();
@@ -191,6 +198,7 @@ class C_Engine : public I_Engine {
     void determineInventoryCardUnderMouse();
     void determineMenuUnderMouse();
     void determineBuildingUnderMouse();
+    void determineResourceIconUnderMouse();
     void openBrotherMenu(Brother*);
     void refreshBrotherMenu(Brother*);
     void refreshInventoryMenu();
@@ -267,6 +275,7 @@ class C_Engine : public I_Engine {
     void drawNotifications();
     void drawEquipmentAttachedToCursor();
     void drawInventoryCardInfoWindow(InventoryCard*);
+    void drawResourceIcons();
     void drawHealConfigOrb();
 
     void clearLevel();

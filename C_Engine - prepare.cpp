@@ -8,10 +8,12 @@ void C_Engine::prepareSprites() {
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
     cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
     dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
+    herbResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::HerbResourceIcon));
     goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
     goblinMageSprite.setTexture(Atlas::textures.at(SpriteName::GoblinMage));
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
     spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
+    spellBeadResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadResourceIcon));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
@@ -27,12 +29,19 @@ void C_Engine::prepareSprites() {
     woodenSwordSprite.setOrigin(43.0f, 100.0f);
     woodenTowerShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenTowerShield));
     woodenTowerShieldSprite.setOrigin(60.0f, 95.0f);
+    woodResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::WoodResourceIcon));
     workshopSprite.setTexture(Atlas::textures.at(SpriteName::Workshop));
     workshopSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Workshop).width  / 2.0f,
                              (float)Atlas::spriteBounds.at(SpriteName::Workshop).height / 2.0f);
     healConfigOrbSprite.setTexture(Atlas::textures.at(SpriteName::HealConfigOrb));
     healConfigOrbSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width  / 2.0f,
                                   (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height / 2.0f);
+};
+
+void C_Engine::prepareResourceIcons() {
+    resourceIcons.push_back({ResourceType::Wood         , {  0.0f,   0.0f}, 120.0f, 120.0f, &woodResourceIconSprite       });
+    resourceIcons.push_back({ResourceType::Herbs        , {120.0f,   0.0f}, 120.0f, 120.0f, &herbResourceIconSprite       });
+    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f,   0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite  });
 };
 
 void C_Engine::prepareMenus() {

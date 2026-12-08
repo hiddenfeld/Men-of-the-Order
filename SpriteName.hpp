@@ -11,8 +11,10 @@ enum class SpriteName{
 	GoblinMage,
 	Harvester,
 	HealConfigOrb,
+	HerbResourceIcon,
 	Log,
 	SpellBeadOrb,
+	SpellBeadResourceIcon,
 	Protector,
 	Tree,
 	Squire,
@@ -22,5 +24,6 @@ enum class SpriteName{
 	WoodenSickle,
 	WoodenSword,
 	WoodenTowerShield,
+	WoodResourceIcon,
 	Workshop
 };

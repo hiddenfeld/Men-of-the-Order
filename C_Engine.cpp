@@ -48,6 +48,7 @@ C_Engine::C_Engine()
 	workshop->bottomContainsMouseAtCorrector = 215;
 
     prepareSprites();
+    prepareResourceIcons();
     prepareMenus();
 };
 

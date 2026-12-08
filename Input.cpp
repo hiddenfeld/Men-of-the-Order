@@ -153,6 +153,7 @@ void C_Engine::input() {
         determineInventoryCardUnderMouse();
         determineMenuUnderMouse();
         determineBuildingUnderMouse();
+        determineResourceIconUnderMouse();
         if (Mouse::isButtonPressed(Mouse::Left)) {
             if (!leftMouseButtonDown)
                 leftClick();
@@ -388,6 +389,16 @@ void C_Engine::determineBuildingUnderMouse() {
         buildingUnderMouse = spellBeadOrb;
     else
         buildingUnderMouse = NULL;
+};
+
+void C_Engine::determineResourceIconUnderMouse() {
+    for (unsigned int i{0}; i < resourceIcons.size(); i++) {
+        if (resourceIcons.at(i).containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+            resourceIconUnderMouse = &resourceIcons.at(i);
+            return;
+        }
+    }
+    resourceIconUnderMouse = NULL;
 };
 
 void C_Engine::leftClick() {

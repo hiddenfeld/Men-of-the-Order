@@ -168,6 +168,7 @@
     <ClCompile Include="FormatStringUtility.cpp" />
     <ClCompile Include="Pythagoras.cpp" />
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
+    <ClCompile Include="ResourceIcon.cpp" />
     <ClCompile Include="save.cpp" />
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Sickle.cpp" />
@@ -219,6 +220,7 @@
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="RecursiveMenuCloseMode.hpp" />
     <ClInclude Include="resource.h" />
+    <ClInclude Include="ResourceIcon.hpp" />
     <ClInclude Include="ResourceType.hpp" />
     <ClInclude Include="RespawnMode.hpp" />
     <ClInclude Include="ScrollMode.hpp" />
