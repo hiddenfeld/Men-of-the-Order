@@ -205,7 +205,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         return;
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
-    int textureRectXOffset{spriteName == SpriteName::Protector && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? Atlas::spriteBounds.at(spriteName).width * 2 : 0};
+    int textureRectXOffset{spriteName == SpriteName::Protector && _brother->mainHandWeaponOrTool != NULL && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? Atlas::spriteBounds.at(spriteName).width * 2 : 0};
     int textureRectYOffset{0};
     if (   _brother->activeOrder == OrderType::SwingWeapon
         || _brother->activeOrder == OrderType::SwingBuildingHammer
@@ -214,7 +214,8 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         || _brother->activeOrder == OrderType::Harvest)
     {
         textureRectYOffset = 295;
-        if (   _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon
+        if (   _brother->mainHandWeaponOrTool != NULL
+            && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon
             && _brother->swingCountdown < 0.2f)
         {
             textureRectYOffset *= 2;
