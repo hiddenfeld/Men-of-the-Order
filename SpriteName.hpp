@@ -2,6 +2,9 @@
 
 enum class SpriteName{
 	None,
+	Arrow,
+	Arrows,
+	ArrowsResourceIcon,
 	ArrowHead,
 	Bush,
 	CampsiteBackground,

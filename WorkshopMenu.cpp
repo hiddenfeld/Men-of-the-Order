@@ -1,6 +1,6 @@
 #include "WorkshopMenu.hpp"
 
-void WorkshopMenu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
+void CraftingBuildingMenu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
 	Menu::draw(_window, _buttonUnderMouse, _arrowHeadUnderMouse);
 	for (unsigned int i{0}; i < secondaryInventoryCards.size(); i++) {
 		secondaryInventoryCards.at(i)->draw(_window, &linesTempText, this);
@@ -21,14 +21,14 @@ void WorkshopMenu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, Ar
     }
 };
 
-void WorkshopMenu::realignAccordingToView(const sf::View& _view) {
+void CraftingBuildingMenu::realignAccordingToView(const sf::View& _view) {
 	if (alignmentType == MenuAlignmentType::Central)
 		realignAccordingToViewCenter(_view);
 	if (alignmentType == MenuAlignmentType::Top)
 		realignAccordingToViewTop(_view);
 };
 
-void WorkshopMenu::realignAccordingToViewCenter(const sf::View& _view) {
+void CraftingBuildingMenu::realignAccordingToViewCenter(const sf::View& _view) {
     Menu::realignAccordingToViewCenter(_view);
     float temp{topInventoryCardMargin};
     float temp2{inventoryCardGapWidth};
@@ -46,7 +46,7 @@ void WorkshopMenu::realignAccordingToViewCenter(const sf::View& _view) {
     leftInventoryCardMargin = temp3;
 };
 
-void WorkshopMenu::realignAccordingToViewTop(const sf::View& _view) {
+void CraftingBuildingMenu::realignAccordingToViewTop(const sf::View& _view) {
     Menu::realignAccordingToViewTop(_view);
     float temp{topInventoryCardMargin};
     float temp2{inventoryCardGapWidth};

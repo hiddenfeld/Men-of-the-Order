@@ -337,8 +337,13 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 };
 
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
-    if (_card->lines.size() > 0)
-        drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, -1.0f);
+    if (_card->lines.size() > 0) {
+        if (   _card->buildingType == BuildingType::Workshop
+            || _card->buildingType == BuildingType::None)
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, -1.0f);
+        else if (_card->buildingType == BuildingType::SpellBeadOrb)
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Green, -1.0f);
+    }
 };
 
 void C_Engine::drawResourceIcons() {

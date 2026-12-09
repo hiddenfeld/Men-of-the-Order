@@ -56,6 +56,9 @@ class C_Engine : public I_Engine {
     View foregroundView;
     View guiView;
 
+    Sprite arrowSprite;
+    Sprite arrowsSprite;
+    Sprite arrowsResourceIconSprite;
     Sprite arrowHeadSprite;
     Sprite brotherSprite;
     Sprite bushSprite;
@@ -102,8 +105,8 @@ class C_Engine : public I_Engine {
     int backBrotherPosition2;
     int backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}};
-    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}};
+    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
+    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
     int inventorySlotAttachedToCursor{-1};
     CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
     int healingStrength{1};
@@ -136,8 +139,8 @@ class C_Engine : public I_Engine {
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
-    Menu spellBeadOrbMenu;
-    WorkshopMenu workshopMenu;
+    CraftingBuildingMenu spellBeadOrbMenu;
+    CraftingBuildingMenu workshopMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
@@ -205,6 +208,9 @@ class C_Engine : public I_Engine {
     void refreshInventoryMenu();
     void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
     void refreshSpellBeadOrbMenu();
+    void refreshSpellBeadOrbCardWithoutRecipe(InventoryCard*);
+    void refreshSpellBeadOrbCardOntoRecipe(InventoryCard*,
+                                           const std::pair<ItemName, std::map<ResourceType, int>>&);
     void refreshWorkshopMenu();
     void refreshWorkshopCardWithoutRecipe(InventoryCard*);
     void refreshWorkshopCardOntoRecipe(InventoryCard*,
@@ -232,7 +238,7 @@ class C_Engine : public I_Engine {
     I_Menu* determineDominantMenu();
     void enqueueItemRecipeIntoCraftingQueue();
     void unqueueItemRecipeFromCraftingQueue();
-    bool thereAreNoBrothersCurrentlyCraftingWoodItems();
+    bool thereAreNoBrothersCurrentlyWithThisOrder(const OrderType&);
 
     void update(const float&);
     void updatePausedGame(const float&);
@@ -304,7 +310,8 @@ public:
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutBrotherChange(Brother*, Notification*);
     void notifyAboutConstructionProgress(Building*, Notification*);
-    void notifyAboutCraftingProgress(Notification*);
+    void notifyAboutWorkshopCraftingProgress(Notification*);
+    void notifyAboutSpellBeadOrbCraftingProgress(Notification*);
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
     void launchSpellOrb(SpellOrb*);
     int getWorldViewCenterY();

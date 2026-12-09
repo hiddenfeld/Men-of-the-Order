@@ -51,25 +51,28 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 			std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(cp.itemName)};
 			for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++)
 				depositedResourcesForCrafting.at(it->first) -= it->second;
-			if (type == BuildingType::Workshop) {
+			if (Atlas::itemNameEquipmentTypes.at(cp.itemName) != EquipmentType::None) {
 				engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
 				notification = new Notification("New " + convertItemNameToString(cp.itemName) + " crafted", &Atlas::pleasentNotificationTextFillColor);
-			}
-			if (type == BuildingType::SpellBeadOrb)
-				engine->getStockpile()->at(ResourceType::SpellBeads) += cp.overAllAccumulatedDurability;
+			} else
+				engine->getStockpile()->at(Atlas::itemNameResourceTypes.at(cp.itemName)) += cp.overAllAccumulatedDurability;
 			craftingDeque.pop_front();
 		}
 	}
 	if (type == BuildingType::Workshop)
-		engine->notifyAboutCraftingProgress(notification);
+		engine->notifyAboutWorkshopCraftingProgress(notification);
+	if (type == BuildingType::SpellBeadOrb)
+		engine->notifyAboutSpellBeadOrbCraftingProgress(notification);
 	return finished;
 };
 
-bool Building::hasEnoughResourcesForCraftingDequeTop() {
-	std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(craftingDeque.front().itemName)};
-	for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++) {
-		if (depositedResourcesForCrafting.at(it->first) < it->second)
-			return false;
+bool Building::hasEnoughResourcesForCraftingDequeTopOrItsEmpty() {
+	if (!craftingDeque.empty()) {
+		std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(craftingDeque.front().itemName)};
+		for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++) {
+			if (depositedResourcesForCrafting.at(it->first) < it->second)
+				return false;
+		}
 	}
 	return true;
 };

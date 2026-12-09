@@ -31,6 +31,6 @@ struct Building {
 
 	bool registerConstructionProgress(const int&);
 	bool registerCraftingProgress(const int&);
-	bool hasEnoughResourcesForCraftingDequeTop();
+	bool hasEnoughResourcesForCraftingDequeTopOrItsEmpty();
 	bool containsMouseAt(const sf::Vector2i&);
 };

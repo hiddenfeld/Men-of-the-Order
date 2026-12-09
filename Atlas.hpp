@@ -5,6 +5,7 @@
 #include "BuildingType.hpp"
 #include "EquipmentType.hpp"
 #include "Force.hpp"
+#include "FrameName.hpp"
 #include "ItemName.hpp"
 #include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
@@ -40,12 +41,14 @@ struct Atlas {
 	static std::map<SpriteName, sf::Texture> textures;
 	static std::map<SpriteName, sf::Texture> textureOverlays;
 	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
+	static std::map<std::pair<SpriteName, FrameName>, sf::Vector2i> frameNameMainHandAttachmentCoordinates;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
 	static std::map<ItemName, std::string> itemDescriptions;
 	static std::map<BuildingType, SpriteName> buildingTypeSpriteNames;
 	static std::map<ItemName, SpriteName> itemNameSpriteNames;
 	static std::map<ItemName, EquipmentType> itemNameEquipmentTypes;
+	static std::map<ItemName, ResourceType> itemNameResourceTypes;
 	static std::map<ItemName, ToolType> itemNameToolTypes;
 	static std::map<ItemName, int> itemNameStrength;
 	static std::map<ItemName, float> itemNameBlockAcceleration;

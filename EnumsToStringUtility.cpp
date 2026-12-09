@@ -26,6 +26,8 @@ inline std::string convertInteractibleDoodadTypeToString(const InteractibleDooda
 
 inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 	switch (_rt) {
+		case ResourceType::Arrows:
+			return "Arrows";
 		case ResourceType::Herbs:
 			return "Herbs";
 		case ResourceType::SpellBeads:
@@ -51,6 +53,8 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 			return "Wood crafter";
 		case BrotherRole::WoodHarvester:
 			return "Wood harvester";
+		case BrotherRole::SpellBeadCrafter:
+			return "Spell bead crafter";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBrotherRoleToString on line #" << __LINE__ << ". Unknown BrotherRole." << std::endl;
 			break;
@@ -60,6 +64,8 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 
 inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	switch (_et) {
+		case EquipmentType::None:
+			return "None";
 		case EquipmentType::ShortRangeMeleeWeapon:
 			return "Short range melee weapon";
 		case EquipmentType::Tool:
@@ -119,6 +125,10 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 	switch (_in) {
 		case ItemName::None:
 			return "None";
+		case ItemName::Arrows:
+			return "Arrows";
+		case ItemName::SpellBeads:
+			return "Spell beads";
 		case ItemName::WoodenHammer:
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:

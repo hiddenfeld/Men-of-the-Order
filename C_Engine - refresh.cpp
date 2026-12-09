@@ -74,7 +74,12 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     else
         swingRecoverySpeed = formCropStr(_brother->swingRecoverySpeed + _brother->swingRecoverySpeedExtra) + "s (" + formCropStr(_brother->swingRecoverySpeed) + "s + " + formCropStr(_brother->swingRecoverySpeedExtra) + "s)";
     brotherMenu.subMenus.at(3).table.push_back({"Swing recovery speed"  , swingRecoverySpeed});
-    brotherMenu.subMenus.at(3).table.push_back({"Attack range"          , std::to_string(_brother->attackRange)});
+        std::string attackRange;
+    if (_brother->attackRangeExtra == 0)
+        attackRange = std::to_string(_brother->attackRange);
+    else
+        attackRange = std::to_string(_brother->attackRange + _brother->attackRangeExtra) + " (" + std::to_string(_brother->attackRange) + " + " + std::to_string(_brother->attackRangeExtra) + ")";
+    brotherMenu.subMenus.at(3).table.push_back({"Attack range"          , attackRange});
     brotherMenu.subMenus.at(3).table.push_back({"Chance to hit"         , std::to_string(_brother->getSkillLevel(SkillName::Hitting))});
     brotherMenu.subMenus.at(3).table.push_back({"Chance to block"       , std::to_string(_brother->getSkillLevel(SkillName::Blocking))});
     std::string movementSpeed;
@@ -218,13 +223,12 @@ void C_Engine::refreshSpellBeadOrbMenu() {
         if (it->second > 0)
             spellBeadOrbMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }
-    /* // TODO enable user to choose a recipe at the orb and how many spell orbs to craft
     if (workshop->level == 0) {
         spellBeadOrbMenu.scrollFrom  = 0;
         spellBeadOrbMenu.scrollUntil = 7;
         spellBeadOrbMenu.scrollLimit = 7;
     } else
-        spellBeadOrbMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
+        spellBeadOrbMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::SpellBeadOrb).size();
     if (spellBeadOrbMenu.scrollFrom == 0)
         spellBeadOrbMenu.arrowHeads.at(0)->enabled = false;
     if (spellBeadOrbMenu.scrollUntil == spellBeadOrbMenu.scrollLimit)
@@ -241,8 +245,20 @@ void C_Engine::refreshSpellBeadOrbMenu() {
             refreshSpellBeadOrbCardOntoRecipe(spellBeadOrbMenu.inventoryCards.at(j), *it);
         } else
             refreshSpellBeadOrbCardWithoutRecipe(spellBeadOrbMenu.inventoryCards.at(j));
-    };
-    */
+    }
+    for (unsigned int i{0}; i < 8; i++) {
+        if (i < spellBeadOrb->craftingDeque.size()) {
+            CraftingProcess* cp{&spellBeadOrb->craftingDeque.at(i)};
+            refreshSpellBeadOrbCardOntoRecipe(spellBeadOrbMenu.secondaryInventoryCards.at(i), {cp->itemName, Atlas::recipes.at(BuildingType::SpellBeadOrb).at(cp->itemName)});
+            if (i == 0)
+                spellBeadOrbMenu.secondaryInventoryCards.at(i)->craftingProcess = cp;
+        } else
+            refreshSpellBeadOrbCardWithoutRecipe(spellBeadOrbMenu.secondaryInventoryCards.at(i));
+    }
+    if (spellBeadOrb->craftingDeque.size() > spellBeadOrbMenu.secondaryInventoryCards.size()) {
+        spellBeadOrbMenu.additionalUnrenderedCraftingProcessesInDeque = (int)(spellBeadOrb->craftingDeque.size() - spellBeadOrbMenu.secondaryInventoryCards.size());
+    } else
+        spellBeadOrbMenu.additionalUnrenderedCraftingProcessesInDeque = 0;
 };
 
 void C_Engine::refreshWorkshopMenu() {
@@ -307,27 +323,73 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
     _card->itemName = _recipe.first;
     _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Shield) {
-        _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-        if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
-            _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
-        if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
-            _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
-    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::ShortRangeMeleeWeapon) {
-        _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::LongRangeMeleeWeapon) {
-        _card->lines.push_back("- Two Hander");
-        _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-        _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
-    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
-        ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
-        _card->lines.push_back("- Enables efficient");
-        if (type == ToolType::Hammer)
-            _card->lines.push_back("  building");
-        else if (type == ToolType::Hatchet)
-            _card->lines.push_back("  wood harvest");
-        else if (type == ToolType::Sickle)
-            _card->lines.push_back("  herb harvest");
+    switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
+        case EquipmentType::Shield:
+            _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
+                _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
+            if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
+                _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
+            break;
+        case EquipmentType::ShortRangeMeleeWeapon:
+            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            break;
+        case EquipmentType::LongRangeMeleeWeapon:
+            _card->lines.push_back("- Two Hander");
+            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            break;
+        case EquipmentType::Tool: {
+            ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
+            _card->lines.push_back("- Enables efficient");
+            if (type == ToolType::Hammer)
+                _card->lines.push_back("  building");
+            else if (type == ToolType::Hatchet)
+                _card->lines.push_back("  wood harvest");
+            else if (type == ToolType::Sickle)
+                _card->lines.push_back("  herb harvest");
+            break; }
+        case EquipmentType::None: {
+            ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
+            if (resourceType == ResourceType::Arrows) {
+                _card->lines.push_back("- serve archers");
+                _card->lines.push_back("  as ammunition");
+            }
+            break; }
+        default:
+            std::cout << "ERROR in C_Engine - refresh->C_Engine::refreshWorkshopCardOntoRecipe on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
+            break;
+    }
+    _card->lines.push_back("Costs:");
+    for (std::map<ResourceType, int>::const_iterator it{_recipe.second.begin()}; it != _recipe.second.end(); it++)
+        if (it->second > 0)
+            _card->lines.push_back(" " + std::to_string(it->second) + " " + convertResourceTypeToString(it->first));
+};
+
+void C_Engine::refreshSpellBeadOrbCardWithoutRecipe(InventoryCard* _card) {
+    _card->lines.clear();
+    _card->enabled = false;
+    _card->itemName = ItemName::None;
+    _card->spriteName = SpriteName::None;
+};
+
+void C_Engine::refreshSpellBeadOrbCardOntoRecipe(InventoryCard* _card, const std::pair<ItemName, std::map<ResourceType, int>>& _recipe) {
+    _card->lines.clear();
+    _card->enabled = true;
+    _card->itemName = _recipe.first;
+    _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
+    _card->lines.push_back(convertItemNameToString(_recipe.first));
+    switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
+        case EquipmentType::None: {
+            ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
+            if (resourceType == ResourceType::SpellBeads) {
+                _card->lines.push_back("- enable spell");
+                _card->lines.push_back("  casting");
+            }
+            break; }
+        default:
+            std::cout << "ERROR in C_Engine - refresh->C_Engine::refreshSpellBeadOrbCardOntoRecipe on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
+            break;
     }
     _card->lines.push_back("Costs:");
     for (std::map<ResourceType, int>::const_iterator it{_recipe.second.begin()}; it != _recipe.second.end(); it++)

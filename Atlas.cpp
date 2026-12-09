@@ -30,6 +30,7 @@ std::map<ItemName, std::string> Atlas::itemDescriptions;
 std::map<BuildingType, SpriteName> Atlas::buildingTypeSpriteNames;
 std::map<ItemName, SpriteName> Atlas::itemNameSpriteNames;
 std::map<ItemName, EquipmentType> Atlas::itemNameEquipmentTypes;
+std::map<ItemName, ResourceType> Atlas::itemNameResourceTypes;
 std::map<ItemName, ToolType> Atlas::itemNameToolTypes;
 std::map<ItemName, int> Atlas::itemNameStrength;
 std::map<ItemName, float> Atlas::itemNameBlockAcceleration;
@@ -44,6 +45,9 @@ void Atlas::load() {
 	}
 	loaded = true;
 
+	textures.insert({SpriteName::Arrow					, newTexture("spritesheets/arrow.png"					)});
+	textures.insert({SpriteName::Arrows					, newTexture("spritesheets/arrows.png"					)});
+	textures.insert({SpriteName::ArrowsResourceIcon		, newTexture("spritesheets/arrowsResourceIcon.png"		)});
 	textures.insert({SpriteName::ArrowHead				, newTexture("spritesheets/arrow head.png"				)});
 	textures.insert({SpriteName::Bush					, newTexture("spritesheets/bush.png"					)});
 	textures.insert({SpriteName::CampsiteBackground		, newTexture("spritesheets/campsite.jpg"				)});
@@ -72,6 +76,9 @@ void Atlas::load() {
 
 	textureOverlays.insert({SpriteName::Protector		, newTexture("spritesheets/protector overlay.png"		)});
 
+	spriteBounds.insert({SpriteName::Arrow    				, {0, 0,   58,	  7}});
+	spriteBounds.insert({SpriteName::Arrows    				, {0, 0,   50,	 62}});
+	spriteBounds.insert({SpriteName::ArrowsResourceIcon		, {0, 0,  120,	120}});
 	spriteBounds.insert({SpriteName::ArrowHead				, {0, 0,   86,  127}});
 	spriteBounds.insert({SpriteName::Bush					, {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground		, {0, 0, 3010, 1694}});
@@ -106,17 +113,21 @@ void Atlas::load() {
 	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"				});
 	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables swift blocking of enemy attacks"	});
 
-	buildingTypeSpriteNames.insert({BuildingType::SpellBeadOrb, SpriteName::SpellBeadOrb});
-	buildingTypeSpriteNames.insert({BuildingType::Workshop, SpriteName::Workshop});
+	buildingTypeSpriteNames.insert({BuildingType::SpellBeadOrb	, SpriteName::SpellBeadOrb	});
+	buildingTypeSpriteNames.insert({BuildingType::Workshop		, SpriteName::Workshop		});
 
-	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer		});
-	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet		});
-	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler		});
-	itemNameSpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle		});
-	itemNameSpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear		});
-	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword		});
-	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield	});
+	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows				});
+	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon	});
+	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer			});
+	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet			});
+	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler			});
+	itemNameSpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle			});
+	itemNameSpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear			});
+	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword			});
+	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield		});
 
+	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::None					});
+	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::None					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Shield					});
@@ -124,6 +135,9 @@ void Atlas::load() {
 	itemNameEquipmentTypes.insert({ItemName::WoodenSpear		, EquipmentType::LongRangeMeleeWeapon	});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSword		, EquipmentType::ShortRangeMeleeWeapon	});
 	itemNameEquipmentTypes.insert({ItemName::WoodenTowerShield	, EquipmentType::Shield					});
+
+	itemNameResourceTypes.insert({ItemName::Arrows				, ResourceType::Arrows					});
+	itemNameResourceTypes.insert({ItemName::SpellBeads			, ResourceType::SpellBeads				});
 
 	itemNameToolTypes.insert({ItemName::WoodenHammer	, ToolType::Hammer});
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
@@ -341,8 +355,31 @@ void Atlas::load() {
 	buffer.loadFromFile("sounds/weaponSwing9.ogg");
 	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::WeaponSwing		}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/arrowHit1.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Arrow			, SoundReason::Hit				}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/shootArrow1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/shootArrow2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/shootArrow3.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/shootArrow4.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Arrow			, SoundReason::Spawn				}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/spellBeadCrafting1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spellBeadCrafting2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spellBeadCrafting3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::SpellBeadCrafterHit	}, localSounds});
 
-	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
+	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::Wood, 100}}},
+											 {ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenBuckler		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenSickle		, {{ResourceType::Wood,  25}}},

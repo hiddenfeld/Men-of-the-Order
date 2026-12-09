@@ -154,14 +154,22 @@ void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification
     else if (_building == workshop)
         refreshWorkshopMenu();
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, 0.0f);
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, (float)std::abs(workshop->position - playerPosition));
 };
-void C_Engine::notifyAboutCraftingProgress(Notification* _notification) {
+
+void C_Engine::notifyAboutWorkshopCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, 0.0f);
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, (float)std::abs(workshop->position - playerPosition));
     refreshWorkshopMenu();
+};
+void C_Engine::notifyAboutSpellBeadOrbCraftingProgress(Notification* _notification) {
+    if (_notification != NULL)
+        notifications.push_back(_notification);
+    if (currentLocation == TravelLocation::Campsite)
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpellBeadCrafterHit}, (float)std::abs(spellBeadOrb->position - playerPosition));
+    refreshSpellBeadOrbMenu();
 };
 
 void C_Engine::createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess* _cp) {
@@ -228,6 +236,9 @@ void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
 };
 
 I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
+    int durability{_cp.overAllAccumulatedDurability};
+    if (durability == 0)
+        durability++;
 	I_Equipment* item{NULL};
 	switch (_cp.itemName) {
 		case ItemName::WoodenHammer:

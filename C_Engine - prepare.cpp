@@ -1,6 +1,9 @@
 #include "C_Engine.hpp"
 
 void C_Engine::prepareSprites() {
+    arrowSprite.setTexture(Atlas::textures.at(SpriteName::Arrow));
+    arrowsSprite.setTexture(Atlas::textures.at(SpriteName::Arrows));
+    arrowsResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::ArrowsResourceIcon));
     arrowHeadSprite.setTexture(Atlas::textures.at(SpriteName::ArrowHead));
     bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
     campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
@@ -41,9 +44,10 @@ void C_Engine::prepareSprites() {
 };
 
 void C_Engine::prepareResourceIcons() {
-    resourceIcons.push_back({ResourceType::Wood         , {  0.0f,   0.0f}, 120.0f, 120.0f, &woodResourceIconSprite       });
-    resourceIcons.push_back({ResourceType::Herbs        , {120.0f,   0.0f}, 120.0f, 120.0f, &herbResourceIconSprite       });
-    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f,   0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite  });
+    resourceIcons.push_back({ResourceType::Wood         , {  0.0f,   0.0f}, 120.0f, 120.0f, &woodResourceIconSprite     });
+    resourceIcons.push_back({ResourceType::Herbs        , {120.0f,   0.0f}, 120.0f, 120.0f, &herbResourceIconSprite     });
+    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f,   0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite});
+    resourceIcons.push_back({ResourceType::Arrows       , {360.0f,   0.0f}, 120.0f, 120.0f, &arrowsResourceIconSprite   });
 };
 
 void C_Engine::prepareMenus() {
@@ -220,7 +224,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(roleMenu);
 
     Menu statsMenu{};
-    statsMenu.rectangle.setSize({775.0f, 850.0f});
+    statsMenu.rectangle.setSize({900.0f, 850.0f});
     statsMenu.rectangle.setFillColor(sf::Color::Black);
 	statsMenu.headline.setFont(arialFont);
     statsMenu.headline.setCharacterSize(30);
@@ -306,6 +310,23 @@ void C_Engine::prepareSpellBeadOrbMenu() {
         inventoryCard->buildingType = BuildingType::SpellBeadOrb;
         inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingDeque;
         spellBeadOrbMenu.inventoryCards.push_back(inventoryCard);
+    }
+    InventoryCard* inventoryCard1{new InventoryCard(&inventoryCardSprite)};
+    inventoryCard1->rectangle.setSize({110.0f, 150.0f});
+    inventoryCard1->textRenderMode = TextRenderMode::ScrollOverRectangle;
+    inventoryCard1->buildingType = BuildingType::SpellBeadOrb;
+    inventoryCard1->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
+    inventoryCard1->auxiliaryReferenceIndex = 0;
+    inventoryCard1->rectangle.setOutlineColor(sf::Color::Green);
+    spellBeadOrbMenu.secondaryInventoryCards.push_back(inventoryCard1);
+    for (unsigned int i{1}; i < 8; i++) {
+        InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
+        inventoryCard->rectangle.setSize({88.0f, 120.0f});
+        inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
+        inventoryCard->buildingType = BuildingType::SpellBeadOrb;
+        inventoryCard->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
+        inventoryCard->auxiliaryReferenceIndex = i;
+        spellBeadOrbMenu.secondaryInventoryCards.push_back(inventoryCard);
     }
     spellBeadOrbMenu.linesTempText.setFont(arialFont);
 	spellBeadOrbMenu.linesTempText.setCharacterSize(26);
