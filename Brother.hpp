@@ -14,6 +14,7 @@
 #include "Shield.hpp"
 #include "SkillName.hpp"
 #include "SoundManager.hpp"
+#include "Spear.hpp"
 #include "Sword.hpp"
 
 struct Goblin;
@@ -33,6 +34,7 @@ struct Brother : public I_Unit {
 	Shield* shield{NULL};
 	std::map<SkillName, int> skills;
 	int restingPosition{0};
+	I_Unit* kitingTarget{NULL};
 	float spellBeadCraftingCountdown{0.0f};
 	float spellBeadCraftingSpeed{2.0f};
 	float spellBeadCraftingSpeedExtra{0.0f};
@@ -44,9 +46,9 @@ struct Brother : public I_Unit {
 
 	void update(I_Engine*, const float&, const int&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(I_Engine*, const float&, const int&, const bool&);
+	void move(I_Engine*, const float&, const int&, const bool&, I_Unit*);
 	CollisionType checkCollision(I_Engine*);
-	void checkAggro(I_Engine*);
+	void checkAggro(I_Engine*, const float&, const bool&);
 	bool checkSwitchToBuild(I_Engine*);
 	bool checkSwitchToWoodCraft(I_Engine*);
 	bool checkSwitchToSpellBeadCraft(I_Engine*);
@@ -63,7 +65,6 @@ struct Brother : public I_Unit {
 	int determineHarvestAmount();
 	void getHurt(const int&, const int&);
 	void getHealed(const int&);
-	int getTotalAttackDamage();
 	bool containsMouseAt(const sf::Vector2i&);
 	void improveSkill(const SkillName&, const int&);
 	int getSkillLevel(const SkillName&);
@@ -71,4 +72,6 @@ struct Brother : public I_Unit {
 	void toggleRole(const BrotherRole&);
 	void equipShield(Shield*);
 	void unequipShield();
+	void equipMainHandWeaponOrTool(I_Equipment*);
+	void unequipMainHandWeaponOrTool();
 };

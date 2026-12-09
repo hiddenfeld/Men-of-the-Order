@@ -187,11 +187,12 @@ int C_Engine::getRightEdgeOfTheMap() {
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
-        case EquipmentType::Weapon:
+        case EquipmentType::ShortRangeMeleeWeapon:
+        case EquipmentType::LongRangeMeleeWeapon:
         case EquipmentType::Tool: {
             if (_brother->mainHandWeaponOrTool != NULL)
                 divorce(_brother, _brother->mainHandWeaponOrTool);
-            _brother->mainHandWeaponOrTool = _equipment;
+            _brother->equipMainHandWeaponOrTool(_equipment);
             break;
         }
         case EquipmentType::Shield: {
@@ -211,10 +212,9 @@ void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
 
 void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
     if (_brother->mainHandWeaponOrTool == _equipment)
-        _brother->mainHandWeaponOrTool = NULL;
-    else if (_brother->shield == _equipment) {
+        _brother->unequipMainHandWeaponOrTool();
+    else if (_brother->shield == _equipment)
         _brother->unequipShield();
-    }
     if (_equipment->brother == _brother)
         _equipment->brother = NULL;
 };
@@ -241,6 +241,9 @@ I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
 			break;
 		case ItemName::WoodenSickle:
 			item = new Sickle(_cp.itemName, _cp.overAllAccumulatedDurability);
+			break;
+		case ItemName::WoodenSpear:
+			item = new Spear(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), Atlas::itemNameAttackRangeExtra.at(_cp.itemName));
 			break;
 		case ItemName::WoodenSword:
 			item = new Sword(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName));

@@ -3,5 +3,6 @@
 enum class EquipmentType {
 	Shield,
 	Tool,
-	Weapon
+	ShortRangeMeleeWeapon,
+	LongRangeMeleeWeapon
 };

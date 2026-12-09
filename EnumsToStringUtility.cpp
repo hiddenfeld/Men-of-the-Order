@@ -60,12 +60,14 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 
 inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	switch (_et) {
-		case EquipmentType::Weapon:
-			return "Weapon";
+		case EquipmentType::ShortRangeMeleeWeapon:
+			return "Short range melee weapon";
 		case EquipmentType::Tool:
 			return "Tool";
 		case EquipmentType::Shield:
 			return "Shield";
+		case EquipmentType::LongRangeMeleeWeapon:
+			return "Long range melee weapon";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertEquipmentTypeToString on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
 			break;
@@ -125,6 +127,8 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "Wooden buckler";
 		case ItemName::WoodenSickle:
 			return "Wooden sickle";
+		case ItemName::WoodenSpear:
+			return "Wooden spear";
 		case ItemName::WoodenSword:
 			return "Wooden sword";
 		case ItemName::WoodenTowerShield:

@@ -38,6 +38,7 @@ struct Atlas {
 	static int distanceBetweenPositions;
 	static int woodNeededPerConstruction;
 	static std::map<SpriteName, sf::Texture> textures;
+	static std::map<SpriteName, sf::Texture> textureOverlays;
 	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
@@ -49,6 +50,7 @@ struct Atlas {
 	static std::map<ItemName, int> itemNameStrength;
 	static std::map<ItemName, float> itemNameBlockAcceleration;
 	static std::map<ItemName, float> itemNameSlowDown;
+	static std::map<ItemName, int> itemNameAttackRangeExtra;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 

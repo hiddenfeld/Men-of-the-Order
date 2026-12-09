@@ -15,8 +15,12 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
         brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->mainHandWeaponOrTool->type) + " - " + convertItemNameToString(_brother->mainHandWeaponOrTool->itemName), ""});
         brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->mainHandWeaponOrTool->itemName), ""});
         brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->mainHandWeaponOrTool->durability)});
-        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon)
-            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->damage)});
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon)
+            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra)});
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra)});
+            brotherMenu.subMenus.at(0).table.push_back({"- +Range", std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra)});
+        }
         brotherMenu.subMenus.at(0).buttons.at(0)->enabled = true;
     } else {
         brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
@@ -52,8 +56,12 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});
-    brotherMenu.subMenus.at(3).table.push_back({"Base melee damage"     , std::to_string(_brother->attackDamage)});
-    brotherMenu.subMenus.at(3).table.push_back({"Total melee damage"    , std::to_string(_brother->getTotalAttackDamage())});
+    std::string attackDamage;
+    if (_brother->attackDamageExtra == 0)
+        attackDamage = std::to_string(_brother->attackDamage);
+    else
+        attackDamage = std::to_string(_brother->attackDamage + _brother->attackDamageExtra) + " (" + std::to_string(_brother->attackDamage) + " + " + std::to_string(_brother->attackDamageExtra) + ")";
+    brotherMenu.subMenus.at(3).table.push_back({"Attack damage"         , attackDamage});
     std::string swingSpeed;
     if (_brother->swingSpeedExtra == 0.0f)
         swingSpeed = formCropStr(_brother->swingSpeed) + "s";
@@ -176,10 +184,12 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
                 _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - shield->blockingAcceleration * 100.0f)) + "%");
             if (shield->slowDown != 0.0f)
                 _card->lines.push_back("- Slow: " + std::to_string((int)(shield->slowDown * 100.0f)) + "%");
-        }
-        if (_equipment->type == EquipmentType::Weapon)
-            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->damage));
-        if (_equipment->type == EquipmentType::Tool) {
+        } else if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon) {
+            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->attackDamageExtra));
+        } else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon) {
+            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Spear*>(_equipment))->attackDamageExtra));
+            _card->lines.push_back("- +Range: " + std::to_string((static_cast<Spear*>(_equipment))->attackRangeExtra));
+        } else if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
             _card->lines.push_back("- Enables efficient");
             if (tool->toolType == ToolType::Hammer) {
@@ -208,7 +218,7 @@ void C_Engine::refreshSpellBeadOrbMenu() {
         if (it->second > 0)
             spellBeadOrbMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }
-    /*
+    /* // TODO enable user to choose a recipe at the orb and how many spell orbs to craft
     if (workshop->level == 0) {
         spellBeadOrbMenu.scrollFrom  = 0;
         spellBeadOrbMenu.scrollUntil = 7;
@@ -303,10 +313,13 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
             _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
         if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
             _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
-    }
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Weapon)
+    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::ShortRangeMeleeWeapon) {
         _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-    if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
+    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::LongRangeMeleeWeapon) {
+        _card->lines.push_back("- Two Hander");
+        _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+        _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+    } else if (Atlas::itemNameEquipmentTypes.at(_recipe.first) == EquipmentType::Tool) {
         ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
         _card->lines.push_back("- Enables efficient");
         if (type == ToolType::Hammer)

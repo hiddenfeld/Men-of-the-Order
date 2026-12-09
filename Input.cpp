@@ -419,16 +419,32 @@ void C_Engine::leftClick() {
     }
     if (   brotherUnderMouse != NULL
         && inventorySlotAttachedToCursor >= 0
-        && inventorySlotAttachedToCursor < inventory.size()) {
+        && inventorySlotAttachedToCursor < inventory.size())
+    
+    {
         I_Equipment* equipment{inventory.at(inventorySlotAttachedToCursor)};
-        if (equipment->brother != brotherUnderMouse) {
-            if (equipment->brother != NULL)
-                divorce(equipment->brother, equipment);
-            marry(brotherUnderMouse, equipment);
-            SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPutDown}, 0.0f);
+        if (   brotherUnderMouse->mainHandWeaponOrTool == NULL
+            || brotherUnderMouse->mainHandWeaponOrTool->twoHander == false
+            || equipment->type != EquipmentType::Shield)
+        {
+            if (equipment->brother != brotherUnderMouse) {
+                if (equipment->brother != NULL)
+                    divorce(equipment->brother, equipment);
+                marry(brotherUnderMouse, equipment);
+                SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPutDown}, 0.0f);
+            }
+            inventorySlotAttachedToCursor = -1;
+            return;
+        } else {
+            Notification* notification{new Notification(
+                {0.0f, 0.0f},
+                "Brother " + brotherUnderMouse->name +  " is wielding a two hander.",
+                &Atlas::warningNotificationTextFillColor)};
+            notification->age = 1.0f;
+            notifications.push_back(notification);
+            SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 0.0f);
+            return;
         }
-        inventorySlotAttachedToCursor = -1;
-        return;
     }
     if (   currentLocation == TravelLocation::Campsite
         && !gamePaused
@@ -653,11 +669,32 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         && brotherMenu.brother != NULL)
     {
         I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
-        if (equipment->brother != NULL)
-            divorce(equipment->brother, equipment);
-        marry(brotherMenu.brother, equipment);
-        refreshBrotherMenu(brotherMenu.brother);
-        inventoryMenu.close();
+        if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
+            || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
+            || equipment->type != EquipmentType::Shield)
+        {
+            if (equipment->brother != brotherMenu.brother) {
+                if (equipment->brother != NULL)
+                    divorce(equipment->brother, equipment);
+                marry(brotherMenu.brother, equipment);
+                refreshBrotherMenu(brotherMenu.brother);
+                inventoryMenu.close();
+            } else {
+                Notification* notification{new Notification(
+                    {0.0f, 0.0f},
+                    "Brother " + brotherMenu.brother->name +  " is already equipped with that.",
+                    &Atlas::warningNotificationTextFillColor)};
+                notification->age = 1.0f;
+                notifications.push_back(notification);
+            }
+        } else {
+            Notification* notification{new Notification(
+                {0.0f, 0.0f},
+                "Brother " + brotherMenu.brother->name +  " is wielding a two hander.",
+                &Atlas::warningNotificationTextFillColor)};
+            notification->age = 1.0f;
+            notifications.push_back(notification);
+        }
     }
     if (   !brotherMenu.open
         && inventoryMenu.open) {

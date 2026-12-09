@@ -219,6 +219,12 @@
     <ClCompile Include="C_Engine - refresh.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
     </ClCompile>
+    <ClCompile Include="ResourceIcon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Spear.cpp">
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -392,6 +398,15 @@
     <ClInclude Include="GoblinMage.hpp">
       <Filter>Header Files\Units</Filter>
     </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceIcon.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Spear.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="sfml-network-2.dll">
@@ -432,5 +447,72 @@
     <Text Include="Concept.txt">
       <Filter>Resource Files\Concept</Filter>
     </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Men_Of_The_Order.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="spritesheets\arrow head.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\bush.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\cursor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\goblin mage.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\goblin.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\harvester.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\heal config orb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\log.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\pack mule.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\protector.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\spell bead orb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\squire.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\tree.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden buckler.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden hammer.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden hatchet.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden sickle.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden sword.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\wooden tower shield.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="spritesheets\workshop.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

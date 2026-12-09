@@ -58,17 +58,22 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 				if (   !checkSwitchToBuild(_engine)
 					&& !checkSwitchToWoodCraft(_engine)
 					&& !checkSwitchToSpellBeadCraft(_engine))
-					move(_engine, _seconds, restingPosition, position < 0);
+					move(_engine, _seconds, restingPosition, position < 0, NULL);
 				break;
 			case OrderType::SwingWeapon:
 				checkSwing(_engine, _seconds, _playerFacingRight);
 				break;
+			case OrderType::WaitForWeaponCooldownToWearOff:
+				checkAggro(_engine, _seconds, _playerFacingRight);
+				break;
 			case OrderType::Follow:
-				checkAggro(_engine);
-				checkInitiateHarvest(_engine, _designatedPosition);
-				if (   activeOrder == OrderType::Follow
-					&& position != _designatedPosition)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+				checkAggro(_engine, _seconds, _playerFacingRight);
+				if (activeOrder == OrderType::Follow) {
+					checkInitiateHarvest(_engine, _designatedPosition);
+					if (   activeOrder == OrderType::Follow
+						&& position != _designatedPosition)
+						move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
+				}
 				break;
 			case OrderType::Harvest:
 				checkOngoingHarvest(_engine);
@@ -111,31 +116,55 @@ void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(spellBeadCraftingRecoveryCountdown, _seconds);
 };
 
-void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
 	int distanceTraveled{(int)(_seconds * (float)(movementSpeed + movementSpeedExtra))};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
 	int distanceBetweenPositionAndDestination{std::abs(_designatedPosition - position)};
 	if (distanceBetweenPositionAndDestination <= distanceTraveled) {
 		if (_designatedPosition < position) {
-			facingRight = false;
+			if (   _kitable != NULL
+				&& _kitable->position > position)
+			{
+				facingRight = true;
+				distanceTraveled /= 2;	// Move half as fast while kiting = back paddling
+			} else
+				facingRight = false;
 			CollisionType collision{checkCollision(_engine)};
 			if (collision != CollisionType::ToTheLeft)
 				position = _designatedPosition;
 		} else {
-			facingRight = true;
+			if (   _kitable != NULL
+				&& _kitable->position < position)
+			{
+				facingRight = false;
+				distanceTraveled /= 2;
+			} else
+				facingRight = true;
 			CollisionType collision{checkCollision(_engine)};
 			if (collision != CollisionType::ToTheRight)
 				position = _designatedPosition;
 		}
 	}
 	else if (_designatedPosition < position) {
-		facingRight = false;
+		if (   _kitable != NULL
+			&& _kitable->position > position)
+		{
+			facingRight = true;
+			distanceTraveled /= 2;
+		} else
+			facingRight = false;
 		CollisionType collision{checkCollision(_engine)};
 		if (collision != CollisionType::ToTheLeft)
 			position -= distanceTraveled;
 	} else {
-		facingRight = true;
+		if (   _kitable != NULL
+			&& _kitable->position < position)
+		{
+			facingRight = false;
+			distanceTraveled /= 2;
+		} else
+			facingRight = true;
 		CollisionType collision{checkCollision(_engine)};
 		if (collision != CollisionType::ToTheRight)
 			position += distanceTraveled;
@@ -168,34 +197,51 @@ CollisionType Brother::checkCollision(I_Engine* _engine) {
 	return CollisionType::None;
 };
 
-void Brother::checkAggro(I_Engine* _engine) {
-	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
+void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const bool& _playerFacingRight) {
+	I_Unit* attackTargetWithinMeleeRange{NULL};
+	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end() && attackTargetWithinMeleeRange == NULL; it++) {
 		I_Unit* goblin{*it};
-		if (goblin->hp > 0) {
-			int distanceBetweenThisAndTarget{std::abs(position - goblin->position)};
-			if (distanceBetweenThisAndTarget <= attackRange + goblin->attackRange) {
-				if (swingRecoveryCountdown <= 0.0f) {
-					// initiate melee attack
-					activeOrder = OrderType::SwingWeapon;
-					attackTarget = goblin;
-					swingCountdown = swingSpeed + swingSpeedExtra;
-				}
-			}
+		if (   goblin->hp > 0
+			&& std::abs(position - goblin->position) <= attackRange + attackRangeExtra + goblin->attackRange)
+		{
+			attackTargetWithinMeleeRange = goblin;
 		}
 	}
-	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end(); it++) {
+	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end() && attackTargetWithinMeleeRange == NULL; it++) {
 		I_Unit* goblinMage{*it};
-		if (goblinMage->hp > 0) {
-			int distanceBetweenThisAndTarget{std::abs(position - goblinMage->position)};
-			if (distanceBetweenThisAndTarget <= attackRange + goblinMage->attackRange) {
-				if (swingRecoveryCountdown <= 0.0f) {
-					// initiate melee attack
-					activeOrder = OrderType::SwingWeapon;
-					attackTarget = goblinMage;
-					swingCountdown = swingSpeed + swingSpeedExtra;
+		if (   goblinMage->hp > 0
+			&& std::abs(position - goblinMage->position) <= attackRange + attackRangeExtra + goblinMage->attackRange)
+		{
+			attackTargetWithinMeleeRange = goblinMage;
+		}
+	}
+	if (attackTargetWithinMeleeRange != NULL) {
+		if (swingRecoveryCountdown <= 0.0f) {
+			// initiate melee attack
+			activeOrder = OrderType::SwingWeapon;
+			if (mainHandWeaponOrTool != NULL) {
+				if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
+					SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
+				else
+					SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
+
+			}
+			attackTarget = attackTargetWithinMeleeRange;
+			swingCountdown = swingSpeed + swingSpeedExtra;
+		} else {
+			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
+			int distanceToTarget{std::abs(position - attackTargetWithinMeleeRange->position)};
+			int sufficientAttackRangeDistance{attackRange + attackRangeExtra + attackTargetWithinMeleeRange->attackRange};
+			if (distanceToTarget < sufficientAttackRangeDistance) {
+				if (position - attackTargetWithinMeleeRange->position > 0) {
+					move(_engine, _elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinMeleeRange);
+				} else {
+					move(_engine, _elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinMeleeRange);
 				}
 			}
 		}
+	} else {
+		activeOrder = OrderType::Follow;
 	}
 };
 
@@ -260,9 +306,10 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 				improveSkill(SkillName::Hitting, 1);
 		}
 		if (swingSuccess) {
-			attackTarget->getHurt(getTotalAttackDamage(), position);
+			attackTarget->getHurt(attackDamage + attackDamageExtra, position);
 			if (mainHandWeaponOrTool != NULL) {
-				if (mainHandWeaponOrTool->type == EquipmentType::Weapon) {
+				if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
+					|| mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 					mainHandWeaponOrTool->decreaseDurability();
 					if (mainHandWeaponOrTool->durability == 0) {
 						engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
@@ -277,8 +324,8 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 		attackTarget = NULL;
 	} else if (attackTarget != NULL) {
 		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
-		if (distanceBetweenThisAndTarget > attackRange + attackTarget->attackRange)
-			move(_engine, _seconds, attackTarget->position, _playerFacingRight);
+		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
+			move(_engine, _seconds, attackTarget->position, _playerFacingRight, NULL);
 	}
 };
 
@@ -374,7 +421,7 @@ void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds,
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
 		if (position != constructionTarget->position)
-			move(_engine, _seconds, constructionTarget->position, _playerFacingRight);
+			move(_engine, _seconds, constructionTarget->position, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
@@ -395,7 +442,7 @@ void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, con
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
 		if (position != _engine->getWorkshop()->position)
-			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight);
+			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::WoodCrafter)
@@ -416,7 +463,7 @@ void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _sec
 		&& spellBeadCraftingRecoveryCountdown <= 0.0f)
 	{
 		if (position != _engine->getSpellBeadOrb()->position)
-			move(_engine, _seconds, _engine->getSpellBeadOrb()->position, _playerFacingRight);
+			move(_engine, _seconds, _engine->getSpellBeadOrb()->position, _playerFacingRight, NULL);
 		else {
 			bool workFound{false};
 			if (   !inParty
@@ -555,14 +602,6 @@ void Brother::getHealed(const int& _amount) {
 	}
 };
 
-int Brother::getTotalAttackDamage() {
-	int additionalDamage{0};
-	if (   mainHandWeaponOrTool != NULL
-		&& mainHandWeaponOrTool->type == EquipmentType::Weapon)
-		additionalDamage = static_cast<Sword*>(mainHandWeaponOrTool)->damage;
-	return attackDamage + additionalDamage;
-};
-
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
     float yOffset{0.0f};
     if (!inParty) {
@@ -627,25 +666,59 @@ void Brother::toggleRole(const BrotherRole& _role) {
 void Brother::equipShield(Shield* _shield) {
 	shield = _shield;
 	blockSpeedExtra -= blockSpeed * _shield->blockingAcceleration;
-	movementSpeedExtra					-= (int)((float)movementSpeed		* _shield->slowDown);
-	harvestSpeedExtra					+= harvestSpeed						* _shield->slowDown;
-	swingSpeedExtra						+= swingSpeed						* _shield->slowDown;
-	swingRecoverySpeedExtra				+= swingRecoverySpeed				* _shield->slowDown;
-	hammerSwingSpeedExtra				+= hammerSwingSpeed					* _shield->slowDown;
-	hammerSwingRecoverySpeedExtra		+= hammerSwingRecoverySpeed			* _shield->slowDown;
-	spellBeadCraftingSpeedExtra			+= spellBeadCraftingSpeed			* _shield->slowDown;
-	spellBeadCraftingRecoverySpeedExtra	+= spellBeadCraftingRecoverySpeed	* _shield->slowDown;
+	if (_shield->slowDown != 0.0f) {
+		movementSpeedExtra					-= (int)((float)movementSpeed		* _shield->slowDown);
+		harvestSpeedExtra					+= harvestSpeed						* _shield->slowDown;
+		swingSpeedExtra						+= swingSpeed						* _shield->slowDown;
+		swingRecoverySpeedExtra				+= swingRecoverySpeed				* _shield->slowDown;
+		hammerSwingSpeedExtra				+= hammerSwingSpeed					* _shield->slowDown;
+		hammerSwingRecoverySpeedExtra		+= hammerSwingRecoverySpeed			* _shield->slowDown;
+		spellBeadCraftingSpeedExtra			+= spellBeadCraftingSpeed			* _shield->slowDown;
+		spellBeadCraftingRecoverySpeedExtra	+= spellBeadCraftingRecoverySpeed	* _shield->slowDown;
+	}
 };
 
 void Brother::unequipShield() {
 	blockSpeedExtra += blockSpeed * shield->blockingAcceleration;
-	movementSpeedExtra					+= (int)((float)movementSpeed		* shield->slowDown);
-	harvestSpeedExtra					-= harvestSpeed						* shield->slowDown;
-	swingSpeedExtra						-= swingSpeed						* shield->slowDown;
-	swingRecoverySpeedExtra				-= swingRecoverySpeed				* shield->slowDown;
-	hammerSwingSpeedExtra				-= hammerSwingSpeed					* shield->slowDown;
-	hammerSwingRecoverySpeedExtra		-= hammerSwingRecoverySpeed			* shield->slowDown;
-	spellBeadCraftingSpeedExtra			-= spellBeadCraftingSpeed			* shield->slowDown;
-	spellBeadCraftingRecoverySpeedExtra	-= spellBeadCraftingRecoverySpeed	* shield->slowDown;
+	if (shield->slowDown != 0.0f) {
+		movementSpeedExtra					+= (int)((float)movementSpeed		* shield->slowDown);
+		harvestSpeedExtra					-= harvestSpeed						* shield->slowDown;
+		swingSpeedExtra						-= swingSpeed						* shield->slowDown;
+		swingRecoverySpeedExtra				-= swingRecoverySpeed				* shield->slowDown;
+		hammerSwingSpeedExtra				-= hammerSwingSpeed					* shield->slowDown;
+		hammerSwingRecoverySpeedExtra		-= hammerSwingRecoverySpeed			* shield->slowDown;
+		spellBeadCraftingSpeedExtra			-= spellBeadCraftingSpeed			* shield->slowDown;
+		spellBeadCraftingRecoverySpeedExtra	-= spellBeadCraftingRecoverySpeed	* shield->slowDown;
+	}
 	shield = NULL;
+};
+
+void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
+	mainHandWeaponOrTool = _weaponOrTool;
+	if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
+		attackRangeExtra += spear->attackRangeExtra;
+		attackDamageExtra += spear->attackDamageExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
+		Sword* sword{static_cast<Sword*>(mainHandWeaponOrTool)};
+		attackDamageExtra += sword->attackDamageExtra;
+	}
+	if (   mainHandWeaponOrTool->twoHander
+		&& shield != NULL)
+	{
+		shield->brother = NULL;
+		unequipShield();
+	}
+};
+
+void Brother::unequipMainHandWeaponOrTool() {
+	if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
+		attackRangeExtra -= spear->attackRangeExtra;
+		attackDamageExtra -= spear->attackDamageExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
+		Sword* sword{static_cast<Sword*>(mainHandWeaponOrTool)};
+		attackDamageExtra -= sword->attackDamageExtra;
+	}
+	mainHandWeaponOrTool = NULL;
 };

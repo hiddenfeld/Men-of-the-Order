@@ -22,6 +22,7 @@ bool Atlas::loaded{false};
 int Atlas::distanceBetweenPositions{175};
 int Atlas::woodNeededPerConstruction{50};
 std::map<SpriteName, sf::Texture> Atlas::textures;
+std::map<SpriteName, sf::Texture> Atlas::textureOverlays;
 std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> Atlas::mainHandAttachmentCoordinates;
 std::map<SpriteName, sf::Vector2i> Atlas::shieldAttachmentCoordinates;
 std::map<SpriteName, IntRect> Atlas::spriteBounds;
@@ -33,6 +34,7 @@ std::map<ItemName, ToolType> Atlas::itemNameToolTypes;
 std::map<ItemName, int> Atlas::itemNameStrength;
 std::map<ItemName, float> Atlas::itemNameBlockAcceleration;
 std::map<ItemName, float> Atlas::itemNameSlowDown;
+std::map<ItemName, int> Atlas::itemNameAttackRangeExtra;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> Atlas::recipes;
 
@@ -62,10 +64,13 @@ void Atlas::load() {
 	textures.insert({SpriteName::WoodenHatchet			, newTexture("spritesheets/wooden hatchet.png"			)});
 	textures.insert({SpriteName::WoodenBuckler			, newTexture("spritesheets/wooden buckler.png"			)});
 	textures.insert({SpriteName::WoodenSickle			, newTexture("spritesheets/wooden sickle.png"			)});
+	textures.insert({SpriteName::WoodenSpear			, newTexture("spritesheets/wooden spear.png"			)});
 	textures.insert({SpriteName::WoodenSword			, newTexture("spritesheets/wooden sword.png"			)});
 	textures.insert({SpriteName::WoodenTowerShield		, newTexture("spritesheets/wooden tower shield.png"		)});
 	textures.insert({SpriteName::WoodResourceIcon		, newTexture("spritesheets/wood resource icon.png"		)});
 	textures.insert({SpriteName::Workshop				, newTexture("spritesheets/workshop.png"				)});
+
+	textureOverlays.insert({SpriteName::Protector		, newTexture("spritesheets/protector overlay.png"		)});
 
 	spriteBounds.insert({SpriteName::ArrowHead				, {0, 0,   86,  127}});
 	spriteBounds.insert({SpriteName::Bush					, {0, 0,  270,  290}});
@@ -87,6 +92,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodenHatchet			, {0, 0,   39,  114}});
 	spriteBounds.insert({SpriteName::WoodenBuckler			, {0, 0,   93,  121}});
 	spriteBounds.insert({SpriteName::WoodenSickle			, {0, 0,   50,   80}});
+	spriteBounds.insert({SpriteName::WoodenSpear			, {0, 0,  126,  280}});
 	spriteBounds.insert({SpriteName::WoodenSword			, {0, 0,   52,  111}});
 	spriteBounds.insert({SpriteName::WoodenTowerShield		, {0, 0,  111,  210}});
 	spriteBounds.insert({SpriteName::WoodResourceIcon		, {0, 0,  120,  120}});
@@ -96,6 +102,7 @@ void Atlas::load() {
 	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"		});
 	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"		});
 	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"		});
+	itemDescriptions.insert({ItemName::WoodenSpear		, "Long range melee two hander granting bonus attack damage and range"});
 	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"				});
 	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables swift blocking of enemy attacks"	});
 
@@ -106,53 +113,72 @@ void Atlas::load() {
 	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet		});
 	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler		});
 	itemNameSpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle		});
+	itemNameSpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear		});
 	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword		});
 	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield	});
 
-	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Shield	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenSickle		, EquipmentType::Tool	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenSword		, EquipmentType::Weapon	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenTowerShield	, EquipmentType::Shield	});
+	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Shield					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenSickle		, EquipmentType::Tool					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenSpear		, EquipmentType::LongRangeMeleeWeapon	});
+	itemNameEquipmentTypes.insert({ItemName::WoodenSword		, EquipmentType::ShortRangeMeleeWeapon	});
+	itemNameEquipmentTypes.insert({ItemName::WoodenTowerShield	, EquipmentType::Shield					});
 
 	itemNameToolTypes.insert({ItemName::WoodenHammer	, ToolType::Hammer});
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
 	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
 
 	itemNameStrength.insert({ItemName::WoodenBuckler	, 1});
+	itemNameStrength.insert({ItemName::WoodenSpear		, 1});
 	itemNameStrength.insert({ItemName::WoodenSword		, 1});
 	itemNameStrength.insert({ItemName::WoodenTowerShield, 2});
-	itemNameBlockAcceleration.insert({ItemName::WoodenBuckler, 0.0f});
-	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield, 0.5f});
-	itemNameSlowDown.insert({ItemName::WoodenBuckler, 0.0f});
+	itemNameBlockAcceleration.insert({ItemName::WoodenBuckler		, 0.0f});
+	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
+	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
+	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear, 110});
 
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None					}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest					}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ConstructBuilding		}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::CraftItem				}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::CraftSpellBeads		}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow					}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol					}, {25, 155}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingWeapon			}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingBuildingHammer	}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingCraftingHammer	}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingSpellBeadCrafter	}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge					}, {85,  28}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None					}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Rest					}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ConstructBuilding		}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::CraftItem				}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::CraftSpellBeads		}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow					}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol					}, {30, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingWeapon			}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest				}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingBuildingHammer	}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingCraftingHammer	}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingSpellBeadCrafter	}, {98, 145}});
-	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge					}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None							}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest							}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::ConstructBuilding				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::CraftItem						}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::CraftSpellBeads				}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Follow							}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Patrol							}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::WaitForWeaponCooldownToWearOff	}, {25, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingWeapon					}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingBuildingHammer			}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingCraftingHammer			}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::SwingSpellBeadCrafter			}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Charge							}, {85,  28}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::None							}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Rest							}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::ConstructBuilding				}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::CraftItem						}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::CraftSpellBeads				}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Follow							}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Patrol							}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::WaitForWeaponCooldownToWearOff	}, {13, 155}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingWeapon					}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingBuildingHammer			}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingCraftingHammer			}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingSpellBeadCrafter			}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Charge							}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::None							}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Rest							}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::ConstructBuilding				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::CraftItem						}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::CraftSpellBeads				}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Follow							}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Patrol							}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::WaitForWeaponCooldownToWearOff	}, {30, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingWeapon					}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Harvest						}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingBuildingHammer			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingCraftingHammer			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::SwingSpellBeadCrafter			}, {98, 145}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Harvester, OrderType::Charge							}, {98, 145}});
 
 	shieldAttachmentCoordinates.insert({SpriteName::Protector, {-80, 140}});
 	shieldAttachmentCoordinates.insert({SpriteName::Harvester, {-80, 140}});
@@ -266,12 +292,61 @@ void Atlas::load() {
 	buffer.loadFromFile("sounds/shockWave3.ogg");
 	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::EMP			, SoundReason::Spawn			}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/goblinHurt1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/goblinHurt2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/goblinHurt3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Goblin			, SoundReason::Hurt				}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/goblinDie1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/goblinDie2.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Goblin			, SoundReason::Die				}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/spearThrust1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spearThrust2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spearThrust3.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spearThrust4.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spearThrust5.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/spearThrust6.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::SpearThrust		}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/weaponSwing1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing3.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing4.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing5.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing6.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing7.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing8.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/weaponSwing9.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::WeaponSwing		}, localSounds});
 
 	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenBuckler		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenSickle		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenSword			, {{ResourceType::Wood,  25}}},
+											 {ItemName::WoodenSpear			, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenTowerShield	, {{ResourceType::Wood, 250}}}}});
 	recipes.insert({BuildingType::SpellBeadOrb, {{ItemName::SpellBeads	, {{ResourceType::Herbs, 100}}}}});
 };

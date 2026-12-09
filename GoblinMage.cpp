@@ -146,9 +146,9 @@ void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _de
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_engine);
+				checkAggro(_engine, _seconds, _playerFacingRight);
 				if (attackTarget == NULL)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
 			case OrderType::Kite:
 				checkKite(_engine, _seconds, _designatedPosition, _playerFacingRight);
@@ -180,7 +180,7 @@ void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _de
 	}
 };
 
-void GoblinMage::checkAggro(I_Engine* _engine) {
+void GoblinMage::checkAggro(I_Engine* _engine, const float&, const bool&) {
 	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -211,7 +211,7 @@ void GoblinMage::checkKite(
 		attackTarget = closestValidAttackTarget;
 	int distanceToTarget{std::abs(position - attackTarget->position)};
 	if (distanceToTarget > castRange + attackTarget->attackRange)
-		move(_engine, _seconds, attackTarget->position, _playerFacingRight);
+		move(_engine, _seconds, attackTarget->position, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate weapon swing
@@ -223,7 +223,7 @@ void GoblinMage::checkKite(
 				designatedFleeingPosition -= 100;
 			else
 				designatedFleeingPosition += 100;
-			move(_engine, _seconds, designatedFleeingPosition, _playerFacingRight);
+			move(_engine, _seconds, designatedFleeingPosition, _playerFacingRight, NULL);
 		}
 	}
 };

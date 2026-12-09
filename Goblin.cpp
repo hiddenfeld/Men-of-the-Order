@@ -135,9 +135,9 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_engine);
+				checkAggro(_engine, _seconds, _playerFacingRight);
 				if (attackTarget == NULL)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+					move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
 			case OrderType::Charge:
 				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
@@ -175,7 +175,7 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 	countDownBy(hammerSwingCountdown, _seconds);
 };
 
-void Goblin::checkAggro(I_Engine* _engine) {
+void Goblin::checkAggro(I_Engine* _engine, const float&, const bool&) {
 	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -200,7 +200,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 		attackTarget = closestValidAttackTarget;
 	int distanceToTarget{std::abs(position - attackTarget->position)};
 	if (distanceToTarget > attackRange + attackTarget->attackRange)
-		move(_engine, _seconds, _designatedPosition, _playerFacingRight);
+		move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
@@ -210,7 +210,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 	}
 };
 
-void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool&) {
+void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -222,13 +222,13 @@ void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool&) {
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_engine);
+			checkAggro(_engine, _seconds, _playerFacingRight);
 		} else
 			activeOrder = OrderType::Charge;
 	}
 };
 
-void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -274,10 +274,14 @@ void Goblin::getHurt(const int& _amount, const int& _attackerPosition) {
 		hp -= _amount;
 		if (hp < 0)
 			hp = 0;
-		if (hp == 0)
+		if (hp == 0) {
 			activeOrder = OrderType::None;
+			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Die}, 500.0f);
+		} else {
+			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, 500.0f);
+		}
 	}
-	//SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, 50.0f);
+	
 };
 
 void Goblin::getHealed(const int& _amount) {

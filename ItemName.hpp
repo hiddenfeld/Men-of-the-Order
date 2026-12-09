@@ -7,6 +7,7 @@ enum class ItemName {
 	WoodenHatchet,
 	WoodenBuckler,
 	WoodenSickle,
+	WoodenSpear,
 	WoodenSword,
 	WoodenTowerShield
 };
