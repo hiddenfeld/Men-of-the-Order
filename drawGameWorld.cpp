@@ -205,17 +205,25 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
         return;
     SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
+    int textureRectXOffset{spriteName == SpriteName::Protector && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? Atlas::spriteBounds.at(spriteName).width * 2 : 0};
     int textureRectYOffset{0};
     if (   _brother->activeOrder == OrderType::SwingWeapon
         || _brother->activeOrder == OrderType::SwingBuildingHammer
         || _brother->activeOrder == OrderType::SwingCraftingHammer
         || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
         || _brother->activeOrder == OrderType::Harvest)
+    {
         textureRectYOffset = 295;
+        if (   _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon
+            && _brother->swingCountdown < 0.2f)
+        {
+            textureRectYOffset *= 2;
+        }
+    }
     if (_brother->facingRight)
-        brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
+        brotherSprite.setTextureRect({Atlas::spriteBounds.at(spriteName).width + textureRectXOffset, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     else
-        brotherSprite.setTextureRect({                                       0, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
+        brotherSprite.setTextureRect({                                           textureRectXOffset, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     float yOffset{0.0f};
     if (!_brother->inParty) {
         if (_brother->activeOrder == OrderType::Rest)
@@ -251,12 +259,51 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                                 (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_brother->hp, _brother->maxHp) * 2.50f)),
                                             255});
     window.draw(brotherSprite);
+    if (_brother->shield != NULL) {
+        if (_brother->shield->itemName == ItemName::WoodenBuckler) {
+            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
+            if (_brother->facingRight) {
+                woodenBucklerSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenBucklerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, 0,
+                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
+            } else {
+                woodenBucklerSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenBucklerSprite.setTextureRect({0, 0,
+                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
+            }
+            window.draw(woodenBucklerSprite);
+        }
+        if (_brother->shield->itemName == ItemName::WoodenTowerShield) {
+            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
+            if (_brother->facingRight) {
+                woodenTowerShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenTowerShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, 0,
+                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
+            } else {
+                woodenTowerShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                woodenTowerShieldSprite.setTextureRect({0, 0,
+                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
+            }
+            window.draw(woodenTowerShieldSprite);
+        }
+    }
     if (_brother->mainHandWeaponOrTool != NULL) {
         bool spriteFound{false};
-        sf::Vector2i coords{Atlas::mainHandAttachmentCoordinates.at({spriteName, _brother->activeOrder})};
+        sf::Vector2i coords{Atlas::mainHandAttachmentCoordinates.at({_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? SpriteName::Spearman : spriteName, _brother->activeOrder})};
         SpriteName selectedSpriteName{SpriteName::WoodenSword};
         sf::Sprite* selectedSprite{&woodenSwordSprite};
-        if(_brother->mainHandWeaponOrTool->type == EquipmentType::Weapon) {
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
+            spriteFound = true;
+        } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+            selectedSpriteName = SpriteName::WoodenSpear;
+            selectedSprite = &woodenSpearSprite;
+            if (   _brother->swingCountdown < 0.2f
+                && _brother->activeOrder == OrderType::SwingWeapon) {
+                if (_brother->facingRight)
+                    coords.x -= 95;
+                else
+                    coords.x -= 95;
+            }
             spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)};
@@ -288,10 +335,17 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                     || _brother->activeOrder == OrderType::SwingCraftingHammer
                     || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
                     || _brother->activeOrder == OrderType::Charge)) {
-                if (_brother->facingRight)
-                    selectedSprite->setRotation(-130.0f);
-                else
-                    selectedSprite->setRotation(130.0f);
+                if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+                    if (_brother->facingRight)
+                        selectedSprite->setRotation(69.0f);
+                    else
+                        selectedSprite->setRotation(-69.0f);
+                } else {
+                    if (_brother->facingRight)
+                        selectedSprite->setRotation(-130.0f);
+                    else
+                        selectedSprite->setRotation(130.0f);
+                }
                 window.draw(*selectedSprite);
                 selectedSprite->setRotation(0.0f);
             } else if (spriteName == SpriteName::Harvester
@@ -311,34 +365,11 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 window.draw(*selectedSprite);
         }
     }
-    if (_brother->shield != NULL) {
-        if (_brother->shield->itemName == ItemName::WoodenBuckler) {
-            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
-            if (_brother->facingRight) {
-                woodenBucklerSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
-                woodenBucklerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, 0,
-                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
-            } else {
-                woodenBucklerSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
-                woodenBucklerSprite.setTextureRect({0, 0,
-                                                    Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
-            }
-            window.draw(woodenBucklerSprite);
-        }
-        if (_brother->shield->itemName == ItemName::WoodenTowerShield) {
-            sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(spriteName)};
-            if (_brother->facingRight) {
-                woodenTowerShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
-                woodenTowerShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, 0,
-                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
-            } else {
-                woodenTowerShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
-                woodenTowerShieldSprite.setTextureRect({0, 0,
-                                                        Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
-            }
-            window.draw(woodenTowerShieldSprite);
-        }
+    if (spriteName == SpriteName::Protector) {
+        brotherSprite.setTexture(Atlas::textureOverlays.at(SpriteName::Protector));
+        window.draw(brotherSprite);
     }
+
     if (debugModeEnabled) {
         debugText.setString("(" + std::to_string(_brother->position) + ")");
         debugText.setPosition((float)(_brother->position - 50), 600.0f);

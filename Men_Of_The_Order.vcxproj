@@ -173,6 +173,7 @@
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Sickle.cpp" />
     <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="Spear.cpp" />
     <ClCompile Include="SpellOrb.cpp" />
     <ClCompile Include="Sword.cpp" />
     <ClCompile Include="update.cpp" />
@@ -231,6 +232,7 @@
     <ClInclude Include="SoundOrigin.hpp" />
     <ClInclude Include="SoundReason.hpp" />
     <ClInclude Include="I_Unit.hpp" />
+    <ClInclude Include="Spear.hpp" />
     <ClInclude Include="SpellOrb.hpp" />
     <ClInclude Include="SpellOrbType.hpp" />
     <ClInclude Include="SpriteName.hpp" />

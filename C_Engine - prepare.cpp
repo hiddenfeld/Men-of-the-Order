@@ -25,6 +25,8 @@ void C_Engine::prepareSprites() {
     woodenBucklerSprite.setOrigin(46.0f, 60.0f);
     woodenSickleSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSickle));
     woodenSickleSprite.setOrigin(40.0f, 68.0f);
+    woodenSpearSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSpear));
+    woodenSpearSprite.setOrigin(90.0f, 218.0f);
     woodenSwordSprite.setTexture(Atlas::textures.at(SpriteName::WoodenSword));
     woodenSwordSprite.setOrigin(43.0f, 100.0f);
     woodenTowerShieldSprite.setTexture(Atlas::textures.at(SpriteName::WoodenTowerShield));

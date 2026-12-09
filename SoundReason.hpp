@@ -7,6 +7,7 @@ enum class SoundReason {
 	BuildingHammerHit,
 	ButtonPressed,
 	CraftingHammerHit,
+	Die,
 	EquipPickUp,
 	EquipPutDown,
 	Grunt,
@@ -15,5 +16,7 @@ enum class SoundReason {
 	Heal,
 	Hurt,
 	Spawn,
-	TweakSetting
+	SpearThrust,
+	TweakSetting,
+	WeaponSwing
 };

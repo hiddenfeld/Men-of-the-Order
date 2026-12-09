@@ -34,7 +34,3 @@ I_Unit::I_Unit(
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
 };
-
-int I_Unit::getTotalAttackDamage() {
-	return attackDamage;
-};

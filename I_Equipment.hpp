@@ -7,6 +7,7 @@ struct Brother;
 struct I_Equipment {
 	ItemName itemName;
 	EquipmentType type;
+	bool twoHander{false};
 	int durability;
 	Brother* brother{nullptr};
 
