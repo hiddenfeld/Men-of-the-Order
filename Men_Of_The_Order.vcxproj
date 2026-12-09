@@ -259,7 +259,6 @@
     <Image Include="spritesheets\harvester.png" />
     <Image Include="spritesheets\heal config orb.png" />
     <Image Include="spritesheets\log.png" />
-    <Image Include="spritesheets\pack mule.png" />
     <Image Include="spritesheets\protector.png" />
     <Image Include="spritesheets\spell bead orb.png" />
     <Image Include="spritesheets\squire.png" />
