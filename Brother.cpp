@@ -404,14 +404,21 @@ void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosi
 		if (   std::abs(doodad->position - position) < 100
 			&& doodad->remainingHarvestAmount > 0
 			&& position == _designatedPosition
-			&& checkIfRoleForResourceIsActive(doodad)) {
+			&& checkIfRoleForResourceIsActive(doodad)
+			&& (   mainHandWeaponOrTool != NULL
+				|| hp > 1)) {
 			if (doodad->position < position)
 				facingRight = false;
 			else
 				facingRight = true;
 			harvestTarget = doodad;
 			activeOrder = OrderType::Harvest;
-			harvestCountdown = harvestSpeed + harvestSpeedExtra;
+			if (   mainHandWeaponOrTool != NULL
+				&& mainHandWeaponOrTool->type == EquipmentType::Tool
+				&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, doodad->resourceType))
+				harvestCountdown = (harvestSpeed + harvestSpeedExtra) / 2.0f;
+			else
+				harvestCountdown = harvestSpeed + harvestSpeedExtra;
 		}
 	}
 };
@@ -499,15 +506,17 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
 		_engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
-		if (   mainHandWeaponOrTool != NULL
-			&& mainHandWeaponOrTool->type == EquipmentType::Tool
-			&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, harvestTarget->resourceType)) {
+		if (mainHandWeaponOrTool != NULL) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {
 				engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
 				mainHandWeaponOrTool->brother = NULL;
 				mainHandWeaponOrTool = NULL;
 			}
+		} else {
+			if (hp > 1)
+				hp--;
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, 500.0f);
 		}
 		harvestTarget = NULL;
 		activeOrder = OrderType::Follow;
@@ -528,8 +537,11 @@ int Brother::determineHarvestAmount() {
 			if (Atlas::toolTypeMatchesResourceType(tool->toolType, harvestTarget->resourceType))
 				unfittingTool = false;
 		}
-	if (unfittingTool)
+	if (unfittingTool) {
 		harvestAmount = harvestAmount / 2;
+		if (harvestAmount > 10)
+			harvestAmount = 10;
+	}
 	if (harvestSkillLevel < 100)
 		if (Atlas::rollChanceToImprove(harvestSkillLevel)) {
 			if (harvestTarget->resourceType == ResourceType::Wood)

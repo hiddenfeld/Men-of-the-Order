@@ -161,6 +161,7 @@ void Atlas::load() {
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Patrol							}, {13, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::WaitForWeaponCooldownToWearOff	}, {13, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingWeapon					}, {35, 160}});
+	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::Harvest						}, {35, 160}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingBuildingHammer			}, {35, 160}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingCraftingHammer			}, {35, 160}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Spearman	, OrderType::SwingSpellBeadCrafter			}, {35, 160}});
