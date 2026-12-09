@@ -2,6 +2,7 @@
 
 enum class SoundOrigin {
 	None,
+	Arrow,
 	Brother,
 	EMP,
 	Goblin,

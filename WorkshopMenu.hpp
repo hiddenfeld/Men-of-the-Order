@@ -1,7 +1,7 @@
 #pragma once
 #include "Menu.hpp"
 
-struct WorkshopMenu : public Menu {
+struct CraftingBuildingMenu : public Menu {
 	std::vector<InventoryCard*> secondaryInventoryCards;
 	int additionalUnrenderedCraftingProcessesInDeque{0};
 

@@ -28,7 +28,8 @@ struct I_Engine {
 	virtual I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*) = 0;
 	virtual void notifyAboutBrotherChange(Brother*, Notification*) = 0;
 	virtual void notifyAboutConstructionProgress(Building*, Notification*) = 0;
-	virtual void notifyAboutCraftingProgress(Notification*) = 0;
+	virtual void notifyAboutWorkshopCraftingProgress(Notification*) = 0;
+	virtual void notifyAboutSpellBeadOrbCraftingProgress(Notification*) = 0;
 	virtual void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*) = 0;
 	virtual void launchSpellOrb(SpellOrb*) = 0;
 	virtual int getWorldViewCenterY() = 0;

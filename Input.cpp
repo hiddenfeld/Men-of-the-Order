@@ -353,8 +353,10 @@ void C_Engine::determineInventoryCardUnderMouse() {
                 return;
             }
         }
-        if (menu == &workshopMenu) {
-            WorkshopMenu* workshopMenu{static_cast<WorkshopMenu*>(menu)};
+        if (   menu == &workshopMenu
+            || menu == &spellBeadOrbMenu)
+        {
+            CraftingBuildingMenu* workshopMenu{static_cast<CraftingBuildingMenu*>(menu)};
             for (unsigned int i{0}; i < workshopMenu->secondaryInventoryCards.size(); i++) {
                 if (workshopMenu->secondaryInventoryCards.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
                     inventoryCardUnderMouse = workshopMenu->secondaryInventoryCards.at(i);
@@ -752,9 +754,11 @@ void C_Engine::travelToCampsite() {
 };
 
 void C_Engine::stockpilePartyResources() {
+    stockpileResources.at(ResourceType::Arrows    ) += partyResources.at(ResourceType::Arrows    );
     stockpileResources.at(ResourceType::Herbs     ) += partyResources.at(ResourceType::Herbs     );
     stockpileResources.at(ResourceType::SpellBeads) += partyResources.at(ResourceType::SpellBeads);
     stockpileResources.at(ResourceType::Wood      ) += partyResources.at(ResourceType::Wood      );
+    partyResources.at(ResourceType::Arrows    ) = 0;
     partyResources.at(ResourceType::Herbs     ) = 0;
     partyResources.at(ResourceType::SpellBeads) = 0;
     partyResources.at(ResourceType::Wood      ) = 0;
@@ -764,6 +768,8 @@ void C_Engine::takeResourcesOntoAdventure() {
     if (currentLocation == TravelLocation::Campsite) {
         partyResources.at(ResourceType::SpellBeads) = (int)((float)stockpileResources.at(ResourceType::SpellBeads) * 0.9f);
         stockpileResources.at(ResourceType::SpellBeads) -= partyResources.at(ResourceType::SpellBeads);
+        partyResources.at(ResourceType::Arrows) = (int)((float)stockpileResources.at(ResourceType::Arrows) * 0.9f);
+        stockpileResources.at(ResourceType::Arrows) -= partyResources.at(ResourceType::Arrows);
     }
 };
 
@@ -939,20 +945,25 @@ void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
         std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
                                                            .at(inventoryCardUnderMouse->itemName)};
         for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-            if (stockpileResources.at(it->first) < it->second)
+            if (stockpileResources.at(it->first) < it->second) {
+                notifications.push_back(new Notification({0.0f, 0.0f}, "Insufficient " + convertResourceTypeToString(it->first), &Atlas::warningNotificationTextFillColor));
                 return;
+            }
         }
-        bool enqueued{false};
         if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
             workshop->craftingDeque.push_back({workshop, inventoryCardUnderMouse->itemName});
-            enqueued = true;
-        }
-        if (enqueued) {
             for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
                 stockpileResources.at(it->first) -= it->second;
                 workshop->depositedResourcesForCrafting.at(it->first) += it->second;
             }
             refreshWorkshopMenu();
+        } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
+            spellBeadOrb->craftingDeque.push_back({spellBeadOrb, inventoryCardUnderMouse->itemName});
+            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                stockpileResources.at(it->first) -= it->second;
+                spellBeadOrb->depositedResourcesForCrafting.at(it->first) += it->second;
+            }
+            refreshSpellBeadOrbMenu();
         }
     }
 };
@@ -965,31 +976,55 @@ void C_Engine::unqueueItemRecipeFromCraftingQueue() {
         std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
                                                            .at(inventoryCardUnderMouse->itemName)};
         bool unqueued{false};
-        if (   inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
             && workshop->craftingDeque.front().craftingStepProgress == 0
             && workshop->craftingDeque.front().overAllProgress == 0
-            && thereAreNoBrothersCurrentlyCraftingWoodItems()) {
+            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingCraftingHammer)) {
             workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
             unqueued = true;
+        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+            && spellBeadOrb->craftingDeque.front().craftingStepProgress == 0
+            && spellBeadOrb->craftingDeque.front().overAllProgress == 0
+            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingSpellBeadCrafter)) {
+            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
         }
-        if (   inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
-            && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size()) {
+        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size())
+        {
             workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
+                   && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
+                   && inventoryCardUnderMouse->auxiliaryReferenceIndex < spellBeadOrb->craftingDeque.size())
+        {
+            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
             unqueued = true;
         }
         if (unqueued) {
-            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-                stockpileResources.at(it->first) += it->second;
-                workshop->depositedResourcesForCrafting.at(it->first) -= it->second;
+            if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
+                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                    stockpileResources.at(it->first) += it->second;
+                    workshop->depositedResourcesForCrafting.at(it->first) -= it->second;
+                }
+                refreshWorkshopMenu();
+            } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
+                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                    stockpileResources.at(it->first) += it->second;
+                    spellBeadOrb->depositedResourcesForCrafting.at(it->first) -= it->second;
+                }
+                refreshSpellBeadOrbMenu();
             }
-            refreshWorkshopMenu();
         }
     }
 };
 
-bool C_Engine::thereAreNoBrothersCurrentlyCraftingWoodItems() {
+bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderType) {
     for (unsigned int i{0}; i < brothers.size(); i++) {
-        if (brothers.at(i)->activeOrder == OrderType::SwingCraftingHammer)
+        if (brothers.at(i)->activeOrder == _orderType)
             return false;
     }
     return true;

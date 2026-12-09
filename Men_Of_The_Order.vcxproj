@@ -195,6 +195,7 @@
     <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="EarieMagicPulse.hpp" />
     <ClInclude Include="Force.hpp" />
+    <ClInclude Include="FrameName.hpp" />
     <ClInclude Include="GoblinMage.hpp" />
     <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />

@@ -407,6 +407,9 @@
     <ClInclude Include="Spear.hpp">
       <Filter>Header Files\Items</Filter>
     </ClInclude>
+    <ClInclude Include="FrameName.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="sfml-network-2.dll">
@@ -476,9 +479,6 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="spritesheets\log.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="spritesheets\pack mule.png">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="spritesheets\protector.png">

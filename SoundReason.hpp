@@ -14,9 +14,11 @@ enum class SoundReason {
 	HarvestWood,
 	HarvestHerbs,
 	Heal,
+	Hit,
 	Hurt,
 	Spawn,
 	SpearThrust,
+	SpellBeadCrafterHit,
 	TweakSetting,
 	WeaponSwing
 };

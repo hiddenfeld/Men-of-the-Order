@@ -7,7 +7,7 @@ struct CraftingProcess {
 	Building* hostBuilding;
 	ItemName itemName;
 	int overAllProgress{0};
-	int overAllAccumulatedDurability{1};
+	int overAllAccumulatedDurability{0};
 	int craftingStepProgress{0};
 	int craftingStepAccumulatedDurability{0};
 
