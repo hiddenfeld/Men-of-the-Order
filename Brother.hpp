@@ -3,7 +3,10 @@
 #include "I_Engine.hpp"
 #include "I_Tool.hpp"
 #include "I_Unit.hpp"
+#include "Arrow.hpp"
 #include "Atlas.hpp"
+#include "AttackTargetDeterminationMode.hpp"
+#include "Bow.hpp"
 #include "BrotherRole.hpp"
 #include "Building.hpp"
 #include "CollisionType.hpp"
@@ -61,7 +64,10 @@ struct Brother : public I_Unit {
 	void checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
 	void checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight);
-	void checkOngoingHarvest(I_Engine*);
+	void checkOngoingHarvest();
+	I_Unit* determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode&);
+	bool theLineOfFireIsClear(I_Unit*);
+	bool theOtherBrotherIsInLineOfFire(I_Unit*, Brother*);
 	int determineHarvestAmount();
 	void getHurt(const int&, const int&);
 	void getHealed(const int&);
@@ -74,4 +80,5 @@ struct Brother : public I_Unit {
 	void unequipShield();
 	void equipMainHandWeaponOrTool(I_Equipment*);
 	void unequipMainHandWeaponOrTool();
+	bool heCouldAttack();
 };

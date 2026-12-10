@@ -8,6 +8,7 @@ enum class SoundReason {
 	ButtonPressed,
 	CraftingHammerHit,
 	Die,
+	DrawBow,
 	EquipPickUp,
 	EquipPutDown,
 	Grunt,

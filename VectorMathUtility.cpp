@@ -27,3 +27,12 @@ inline sf::Vector2f lengthenVector(const float& _x, const float& _y, const float
 inline sf::Vector2f lengthenVector(const sf::Vector2f& _vector, const float& _length) {
 	return {_vector.x * _length, _vector.y * _length};
 };
+
+inline float calculateRotation(const sf::Vector2f& _movement)
+{
+    if (_movement.x == 0.f && _movement.y == 0.f)
+        return 0.f;
+    float angleRad = std::atan2(-_movement.y, -_movement.x);
+    float angleDeg = angleRad * 180.f / 3.14159265358979323846f;
+    return angleDeg;
+};

@@ -146,6 +146,12 @@ void C_Engine::notifyAboutBrotherChange(Brother* _brother, Notification* _notifi
         && brotherMenu.brother == _brother)
         refreshBrotherMenu(_brother);
 };
+
+void C_Engine::notifyAboutInventoryChange() {
+    if (inventoryMenu.open)
+        refreshInventoryMenu();
+};
+
 void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
@@ -177,6 +183,11 @@ void C_Engine::createNewItemFromCraftingProcessAndPushItIntoTheInventory(Craftin
     refreshInventoryMenu();
 };
 
+void C_Engine::launchArrow(Arrow* _arrow) {
+    arrows.push_back(_arrow);
+    SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Spawn}, std::abs((float)(_arrow->position.x - playerPosition)));
+};
+
 void C_Engine::launchSpellOrb(SpellOrb* _orb) {
     spellOrbs.push_back(_orb);
 };
@@ -193,8 +204,46 @@ int C_Engine::getRightEdgeOfTheMap() {
     return rightEdgeOfTheMap;
 };
 
+bool C_Engine::gotAnArrowForAnArcherToShoot(Brother* _brother) {
+    if (  !_brother->inParty
+        && stockpileResources.at(ResourceType::Arrows) > 0)
+        return true;
+    if (   _brother->inParty
+        && currentLocation != TravelLocation::Campsite
+        && partyResources.at(ResourceType::Arrows) > 0)
+        return true;
+    if (   currentLocation == TravelLocation::Campsite
+        && stockpileResources.at(ResourceType::Arrows) > 0)
+        return true;
+    return false;
+};
+
+void C_Engine::consumeResources(
+    Brother* _consumingBrother,
+    const ResourceType& _resourceType,
+    const int& _amount)
+{
+    if (_consumingBrother != NULL) {
+        if (   _consumingBrother->inParty
+            && currentLocation != TravelLocation::Campsite)
+        {
+            partyResources.at(_resourceType) -= _amount;
+        } else {
+            stockpileResources.at(_resourceType) -= _amount;
+        }
+    } else {
+        if (currentLocation != TravelLocation::Campsite)
+        {
+            partyResources.at(_resourceType) -= _amount;
+        } else {
+            stockpileResources.at(_resourceType) -= _amount;
+        }
+    }
+};
+
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
+        case EquipmentType::Bow:
         case EquipmentType::ShortRangeMeleeWeapon:
         case EquipmentType::LongRangeMeleeWeapon:
         case EquipmentType::Tool: {
@@ -241,6 +290,9 @@ I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
         durability++;
 	I_Equipment* item{NULL};
 	switch (_cp.itemName) {
+		case ItemName::WoodenBow:
+			item = new Bow(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), Atlas::itemNameAttackRangeExtra.at(_cp.itemName));
+			break;
 		case ItemName::WoodenHammer:
 			item = new Hammer(_cp.itemName, _cp.overAllAccumulatedDurability);
 			break;

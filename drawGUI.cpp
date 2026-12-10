@@ -144,6 +144,8 @@ void C_Engine::drawGUI() {
                         lines.push_back("Sword (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                     else if (inventory.at(i)->type == EquipmentType::LongRangeMeleeWeapon)
                         lines.push_back("Spear (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
+                    else if (inventory.at(i)->type == EquipmentType::Bow)
+                        lines.push_back("Bow (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                 }
             }
             drawInfoWindow({-16, 130}, lines, sf::Color::Yellow, 400.0f);
@@ -255,7 +257,11 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         && _brother->roles.at(BrotherRole::SpellBeadCrafter))
         lines.push_back("- Spell bead crafting: " + std::to_string(_brother->getSkillLevel(SkillName::SpellBeadCrafting)));
     if (_brother->mainHandWeaponOrTool != NULL) {
-        if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
+        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
+            lines.push_back("Bow:");
+            lines.push_back("- Damage: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
+            lines.push_back("- +Range: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
+        } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
             lines.push_back("Sword:");
             lines.push_back("- Damage: " + std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {

@@ -10,6 +10,7 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	backBrotherPosition1  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -1 :  1);
 	backBrotherPosition2  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -2 :  2);
 	backBrotherPosition3  = playerPosition + Atlas::distanceBetweenPositions * (playerFacingRight ? -3 :  3);
+	updateArrows(_elapsedSeconds);
 	updateEMPs(_elapsedSeconds);
 	updateSpellOrbs(_elapsedSeconds);
 	updateGoblins(_elapsedSeconds);
@@ -48,6 +49,78 @@ void C_Engine::updateEMPs(const float& _elapsedSeconds) {
 	auto itSO{remove_if(spellOrbs.begin(), spellOrbs.end(), [&](SpellOrb* _orb){return _orb == NULL;})};
     if (itSO != spellOrbs.end())
         spellOrbs.erase(itSO, spellOrbs.end());
+};
+
+void C_Engine::updateArrows(const float& _elapsedSeconds) {
+	for (unsigned int i{0}; i < arrows.size(); i++) {
+		Arrow* arrow{arrows.at(i)};
+        arrow->update(_elapsedSeconds);
+		if (!arrow->spent) {
+			for (unsigned int i{0}; i < party.size() && !arrow->spent; i++) {
+				if (   party.at(i) != NULL
+					&& calculateDistance(arrow->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
+					&& (   (   arrow->movement.x > 0.0f
+							&& party.at(i)->position > arrow->position.x)
+					    || (   arrow->movement.x < 0.0f
+							&& party.at(i)->position < arrow->position.x))
+					&& party.at(i)->hp > 0
+					&& arrow->shooter != party.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& party.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					party.at(i)->getHurt(arrow->strength, (int)arrow->position.x);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
+			for (unsigned int i{0}; i < goblins.size() && !arrow->spent; i++) {
+				if (   goblins.at(i) != NULL
+					&& calculateDistance(arrow->position, sf::Vector2i{goblins.at(i)->position, 435}) < 140.0f
+					&& goblins.at(i)->hp > 0
+					&& arrow->shooter != goblins.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& goblins.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					goblins.at(i)->getHurt(arrow->strength, (int)arrow->position.x);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
+			for (unsigned int i{0}; i < goblinMages.size() && !arrow->spent; i++) {
+				if (   goblinMages.at(i) != NULL
+					&& calculateDistance(arrow->position, sf::Vector2i{goblinMages.at(i)->position, 435}) < 140.0f
+					&& goblinMages.at(i)->hp > 0
+					&& arrow->shooter != goblinMages.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& goblinMages.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					goblinMages.at(i)->getHurt(arrow->strength, (int)arrow->position.x);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
+		}
+		if (arrow->position.y > 600.0f) {
+			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
+			arrow->timeToLive = 0.0f;
+		}
+		if (arrow->timeToLive <= 0.0f) {
+			delete(arrows.at(i));
+			arrows.at(i) = NULL;
+		}
+    }
+	auto it{remove_if(arrows.begin(), arrows.end(), [&](Arrow* _arrow){return _arrow == NULL;})};
+    if (it != arrows.end())
+        arrows.erase(it, arrows.end());
 };
 
 void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {

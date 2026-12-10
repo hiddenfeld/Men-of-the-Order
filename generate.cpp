@@ -24,12 +24,12 @@ void C_Engine::clearLevel() {
 void C_Engine::generateEasyForestLevel() {
 	leftEdgeOfTheMap  = -24000;
 	rightEdgeOfTheMap =  24000;
-	for (int i{0}; i <= 40; i++) {
-		backgroundTreePositions.push_back((i - 20) * 1100);
+	for (int i{0}; i <= 44; i++) {
+		backgroundTreePositions.push_back((i - 22) * 1100);
 	}
 	for (int i{-7}; i <= 7; i++) {
 		if (std::abs(i) > 1) {
-			InteractibleDoodad* doodad{new InteractibleDoodad(i * 3550, (InteractibleDoodadType)randomIntFromZeroTo(1), std::abs(i) * 100)};
+			InteractibleDoodad* doodad{new InteractibleDoodad(i * 3250, (InteractibleDoodadType)randomIntFromZeroTo(1), std::abs(i) * 100)};
 			interactibleDoodads.push_back(doodad);
 		}
 	}

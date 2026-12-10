@@ -18,6 +18,7 @@
 #include "I_Engine.hpp"
 #include "ArrowHead.hpp"
 #include "Atlas.hpp"
+#include "Bow.hpp"
 #include "Brother.hpp"
 #include "BrotherMenu.hpp"
 #include "Building.hpp"
@@ -76,6 +77,7 @@ class C_Engine : public I_Engine {
     Sprite spellBeadResourceIconSprite;
     Sprite squireSprite;
     Sprite treeSprite;
+    Sprite woodenBowSprite;
     Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;
     Sprite woodenBucklerSprite;
@@ -124,6 +126,7 @@ class C_Engine : public I_Engine {
     std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
 
+    std::vector<Arrow*> arrows;
     std::vector<SpellOrb*> spellOrbs;
     std::vector<EarieMagicPulse*> emps;
     Building* spellBeadOrb;
@@ -244,6 +247,7 @@ class C_Engine : public I_Engine {
     void updatePausedGame(const float&);
     void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
+    void updateArrows(const float&);
     void updateEMPs(const float&);
     void updateSpellOrbs(const float&);
     void updateGoblins(const float&);
@@ -267,6 +271,8 @@ class C_Engine : public I_Engine {
     void drawBrothers();
     void drawBrother(Brother*, const int&);
     void drawSquire();
+    void drawArrows();
+    void drawArrow(Arrow*);
     void drawSpellOrbs();
     void drawSpellOrb(SpellOrb*);
     void drawEMPs();
@@ -309,12 +315,16 @@ public:
     void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutBrotherChange(Brother*, Notification*);
+    void notifyAboutInventoryChange();
     void notifyAboutConstructionProgress(Building*, Notification*);
     void notifyAboutWorkshopCraftingProgress(Notification*);
     void notifyAboutSpellBeadOrbCraftingProgress(Notification*);
     void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*);
+    void launchArrow(Arrow*);
     void launchSpellOrb(SpellOrb*);
     int getWorldViewCenterY();
     int getLeftEdgeOfTheMap();
 	int getRightEdgeOfTheMap();
+    bool gotAnArrowForAnArcherToShoot(Brother*);
+    void consumeResources(Brother*, const ResourceType&, const int&);
 };

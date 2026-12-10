@@ -2,6 +2,7 @@
 
 void C_Engine::prepareSprites() {
     arrowSprite.setTexture(Atlas::textures.at(SpriteName::Arrow));
+    arrowSprite.setOrigin(55.0f, 3.5f);
     arrowsSprite.setTexture(Atlas::textures.at(SpriteName::Arrows));
     arrowsResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::ArrowsResourceIcon));
     arrowHeadSprite.setTexture(Atlas::textures.at(SpriteName::ArrowHead));
@@ -20,6 +21,8 @@ void C_Engine::prepareSprites() {
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    woodenBowSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBow));
+    woodenBowSprite.setOrigin(2.0f, 70.0f);
     woodenHammerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHammer));
     woodenHammerSprite.setOrigin(54.0f, 73.f);
     woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
@@ -44,10 +47,10 @@ void C_Engine::prepareSprites() {
 };
 
 void C_Engine::prepareResourceIcons() {
-    resourceIcons.push_back({ResourceType::Wood         , {  0.0f,   0.0f}, 120.0f, 120.0f, &woodResourceIconSprite     });
-    resourceIcons.push_back({ResourceType::Herbs        , {120.0f,   0.0f}, 120.0f, 120.0f, &herbResourceIconSprite     });
-    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f,   0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite});
-    resourceIcons.push_back({ResourceType::Arrows       , {360.0f,   0.0f}, 120.0f, 120.0f, &arrowsResourceIconSprite   });
+    resourceIcons.push_back({ResourceType::Wood         , {  0.0f, 0.0f}, 120.0f, 120.0f, &woodResourceIconSprite     });
+    resourceIcons.push_back({ResourceType::Herbs        , {120.0f, 0.0f}, 120.0f, 120.0f, &herbResourceIconSprite     });
+    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f, 0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite});
+    resourceIcons.push_back({ResourceType::Arrows       , {360.0f, 0.0f}, 120.0f, 120.0f, &arrowsResourceIconSprite   });
 };
 
 void C_Engine::prepareMenus() {

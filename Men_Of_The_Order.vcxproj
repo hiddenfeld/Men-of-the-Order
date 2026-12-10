@@ -133,8 +133,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Arrow.cpp" />
     <ClCompile Include="ArrowHead.cpp" />
     <ClCompile Include="Atlas.cpp" />
+    <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Building.cpp" />
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
@@ -183,10 +185,13 @@
     <ClCompile Include="WorkshopMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Arrow.hpp" />
     <ClInclude Include="ArrowHead.hpp" />
     <ClInclude Include="ArrowHeadAlignmentType.hpp" />
     <ClInclude Include="ArrowHeadVariant.hpp" />
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="AttackTargetDeterminationMode.hpp" />
+    <ClInclude Include="Bow.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
     <ClInclude Include="Building.hpp" />
     <ClInclude Include="BuildingType.hpp" />

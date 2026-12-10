@@ -64,6 +64,7 @@ void Atlas::load() {
 	textures.insert({SpriteName::SpellBeadResourceIcon	, newTexture("spritesheets/spell bead resource icon.png")});
 	textures.insert({SpriteName::Squire					, newTexture("spritesheets/squire.png"					)});
 	textures.insert({SpriteName::Tree					, newTexture("spritesheets/tree.png"					)});
+	textures.insert({SpriteName::WoodenBow				, newTexture("spritesheets/wooden bow.png"				)});
 	textures.insert({SpriteName::WoodenHammer			, newTexture("spritesheets/wooden hammer.png"			)});
 	textures.insert({SpriteName::WoodenHatchet			, newTexture("spritesheets/wooden hatchet.png"			)});
 	textures.insert({SpriteName::WoodenBuckler			, newTexture("spritesheets/wooden buckler.png"			)});
@@ -76,7 +77,7 @@ void Atlas::load() {
 
 	textureOverlays.insert({SpriteName::Protector		, newTexture("spritesheets/protector overlay.png"		)});
 
-	spriteBounds.insert({SpriteName::Arrow    				, {0, 0,   58,	  7}});
+	spriteBounds.insert({SpriteName::Arrow    				, {0, 0,  110,	  7}});
 	spriteBounds.insert({SpriteName::Arrows    				, {0, 0,   50,	 62}});
 	spriteBounds.insert({SpriteName::ArrowsResourceIcon		, {0, 0,  120,	120}});
 	spriteBounds.insert({SpriteName::ArrowHead				, {0, 0,   86,  127}});
@@ -95,6 +96,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::SpellBeadResourceIcon	, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Squire					, {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree					, {0, 0,  476,  449}});
+	spriteBounds.insert({SpriteName::WoodenBow				, {0, 0,  111,  129}});
 	spriteBounds.insert({SpriteName::WoodenHammer			, {0, 0,   63,   87}});
 	spriteBounds.insert({SpriteName::WoodenHatchet			, {0, 0,   39,  114}});
 	spriteBounds.insert({SpriteName::WoodenBuckler			, {0, 0,   93,  121}});
@@ -105,6 +107,7 @@ void Atlas::load() {
 	spriteBounds.insert({SpriteName::WoodResourceIcon		, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Workshop				, {0, 0,  730,  575}});
 
+	itemDescriptions.insert({ItemName::WoodenBow		, "Allows to shoot arrows at enemies from a distance, if there is nothing in the way"});
 	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"	});
 	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"		});
 	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"		});
@@ -118,6 +121,7 @@ void Atlas::load() {
 
 	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows				});
 	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon	});
+	itemNameSpriteNames.insert({ItemName::WoodenBow			, SpriteName::WoodenBow				});
 	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer			});
 	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet			});
 	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler			});
@@ -128,6 +132,7 @@ void Atlas::load() {
 
 	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::None					});
 	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::None					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenBow			, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Shield					});
@@ -143,6 +148,7 @@ void Atlas::load() {
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
 	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
 
+	itemNameStrength.insert({ItemName::WoodenBow		, 1});
 	itemNameStrength.insert({ItemName::WoodenBuckler	, 1});
 	itemNameStrength.insert({ItemName::WoodenSpear		, 1});
 	itemNameStrength.insert({ItemName::WoodenSword		, 1});
@@ -151,7 +157,8 @@ void Atlas::load() {
 	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
 	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
-	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear, 110});
+	itemNameAttackRangeExtra.insert({ItemName::WoodenBow	, 800});
+	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear	, 110});
 
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::None							}, {25, 155}});
 	mainHandAttachmentCoordinates.insert({{SpriteName::Protector, OrderType::Rest							}, {25, 155}});
@@ -377,8 +384,18 @@ void Atlas::load() {
 	buffer.loadFromFile("sounds/spellBeadCrafting3.ogg");
 	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::SpellBeadCrafterHit	}, localSounds});
+	localSounds.clear();
+	buffer.loadFromFile("sounds/drawBow1.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/drawBow2.ogg");
+	localSounds.push_back(buffer);
+	buffer.loadFromFile("sounds/drawBow3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::DrawBow				}, localSounds});
 
-	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::Wood, 100}}},
+	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::Wood,  50},
+																			   {ResourceType::Herbs, 50}}},
+											 {ItemName::WoodenBow			, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenBuckler		, {{ResourceType::Wood,  25}}},

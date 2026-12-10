@@ -7,6 +7,7 @@ void C_Engine::drawGameWorld() {
     drawBuildings();
     drawInteractibleDoodads();
     drawUnits();
+    drawArrows();
     drawSpellOrbs();
     drawEMPs();
     window.setView(foregroundView);
@@ -306,6 +307,14 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                     coords.x -= 95;
             }
             spriteFound = true;
+        } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
+            selectedSpriteName = SpriteName::WoodenBow;
+            selectedSprite = &woodenBowSprite;
+            if (_brother->activeOrder == OrderType::SwingWeapon)
+                selectedSprite->setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBow).width, 0, Atlas::spriteBounds.at(SpriteName::WoodenBow).width, Atlas::spriteBounds.at(SpriteName::WoodenBow).height});
+            else
+                selectedSprite->setTextureRect({0, 0, Atlas::spriteBounds.at(SpriteName::WoodenBow).width, Atlas::spriteBounds.at(SpriteName::WoodenBow).height});
+            spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)};
             if (tool->toolType == ToolType::Hammer) {
@@ -330,22 +339,45 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
                 selectedSprite->setScale(1.2f, 1.2f);
                 selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
             }
-            if (   spriteName == SpriteName::Protector
-                && (   _brother->activeOrder == OrderType::SwingWeapon
+            if (spriteName == SpriteName::Protector) {
+                if (   _brother->activeOrder == OrderType::SwingWeapon
                     || _brother->activeOrder == OrderType::SwingBuildingHammer
                     || _brother->activeOrder == OrderType::SwingCraftingHammer
                     || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
-                    || _brother->activeOrder == OrderType::Charge)) {
-                if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
-                    if (_brother->facingRight)
-                        selectedSprite->setRotation(69.0f);
-                    else
-                        selectedSprite->setRotation(-69.0f);
+                    || _brother->activeOrder == OrderType::Charge)
+                {
+                    if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+                        if (_brother->facingRight)
+                            selectedSprite->setRotation(69.0f);
+                        else
+                            selectedSprite->setRotation(-69.0f);
+                    } else {
+                        if (_brother->facingRight)
+                            selectedSprite->setRotation(-130.0f);
+                        else
+                            selectedSprite->setRotation(130.0f);
+                        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
+                            arrowSprite.setPosition(selectedSprite->getPosition());
+                            arrowSprite.setRotation(selectedSprite->getRotation());
+                            arrowSprite.setScale(selectedSprite->getScale());
+                            sf::Vector2f originalOrigin{arrowSprite.getOrigin()};
+                            arrowSprite.setOrigin(10.0f, 3.5f);
+                            window.draw(arrowSprite);
+                            arrowSprite.setOrigin(originalOrigin);
+                        }
+                    }
                 } else {
-                    if (_brother->facingRight)
-                        selectedSprite->setRotation(-130.0f);
-                    else
-                        selectedSprite->setRotation(130.0f);
+                    if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
+                        if (_brother->facingRight) {
+                            selectedSprite->setRotation(45.0f);
+                        } else {
+                            selectedSprite->setRotation(-45.0f);
+                        }
+                        arrowSprite.setPosition(selectedSprite->getPosition());
+                        arrowSprite.setRotation(selectedSprite->getRotation());
+                        arrowSprite.setScale(selectedSprite->getScale());
+                        window.draw(arrowSprite);
+                    }
                 }
                 window.draw(*selectedSprite);
                 selectedSprite->setRotation(0.0f);
@@ -390,6 +422,19 @@ void C_Engine::drawSquire() {
         debugText.setPosition((float)(playerPosition - 50), 600.0f);
         window.draw(debugText);
     }
+};
+
+void C_Engine::drawArrows() {
+    for (unsigned int i{0}; i < arrows.size(); i++)
+        if (arrows.at(i) != NULL)
+            drawArrow(arrows.at(i));
+};
+
+void C_Engine::drawArrow(Arrow* _arrow) {
+    arrowSprite.setPosition(_arrow->position);
+    arrowSprite.setScale(1.0f, 1.0f);
+    arrowSprite.setRotation(calculateRotation(_arrow->movement));
+    window.draw(arrowSprite);
 };
 
 void C_Engine::drawSpellOrbs() {

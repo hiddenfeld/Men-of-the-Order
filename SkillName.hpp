@@ -5,6 +5,7 @@
 enum class SkillName {
 	Hitting,
 	Blocking,
+	Archer,
 	Building,
 	WoodCrafting,
 	SpellBeadCrafting,

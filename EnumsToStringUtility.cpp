@@ -66,6 +66,8 @@ inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	switch (_et) {
 		case EquipmentType::None:
 			return "None";
+		case EquipmentType::Bow:
+			return "Bow";
 		case EquipmentType::ShortRangeMeleeWeapon:
 			return "Short range melee weapon";
 		case EquipmentType::Tool:
@@ -98,6 +100,8 @@ inline std::string convertToolTypeToString(const ToolType& _tt) {
 
 inline std::string convertSkillNameToString(const SkillName& _sn) {
 	switch (_sn) {
+		case SkillName::Archer:
+			return "Archer";
 		case SkillName::Blocking:
 			return "Blocking";
 		case SkillName::Building:
@@ -129,6 +133,8 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "Arrows";
 		case ItemName::SpellBeads:
 			return "Spell beads";
+		case ItemName::WoodenBow:
+			return "Wooden bow";
 		case ItemName::WoodenHammer:
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:
