@@ -9,6 +9,7 @@
 #include "ItemName.hpp"
 #include "OrderType.hpp"
 #include "RandomIntFromZeroTo.cpp"
+#include "RenderPose.hpp"
 #include "ResourceType.hpp"
 #include "SoundOrigin.hpp"
 #include "SoundReason.hpp"
@@ -40,10 +41,13 @@ struct Atlas {
 	static int woodNeededPerConstruction;
 	static std::map<SpriteName, sf::Texture> textures;
 	static std::map<SpriteName, sf::Texture> textureOverlays;
-	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinates;
-	static std::map<std::pair<SpriteName, FrameName>, sf::Vector2i> frameNameMainHandAttachmentCoordinates;
+	static std::map<std::pair<SpriteName, OrderType>, sf::Vector2i> mainHandAttachmentCoordinatesOLD;
+	static std::map<std::pair<SpriteName, RenderPose>, sf::Vector2i> mainHandAttachmentCoordinates;
+	static std::map<std::pair<SpriteName, RenderPose>, float> mainHandAttachmentRotations;
 	static std::map<SpriteName, sf::Vector2i> shieldAttachmentCoordinates;
 	static std::map<SpriteName, IntRect> spriteBounds;
+	static std::map<SpriteName, std::map<EquipmentType, std::map<OrderType, RenderPose>>> animatedSpritePoses;
+	static std::map<SpriteName, std::map<RenderPose, IntRect>> renderPoseIntRects;
 	static std::map<ItemName, std::string> itemDescriptions;
 	static std::map<BuildingType, SpriteName> buildingTypeSpriteNames;
 	static std::map<ItemName, SpriteName> itemNameSpriteNames;
@@ -58,6 +62,11 @@ struct Atlas {
 	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 
 	static void load();
+	static void loadAnimatedSpritePoses();
+	static void loadRenderPoseIntRects();
+	static void loadSounds();
+	static void loadSpriteBounds();
+	static void loadTexturesAndTheirOverlays();
 	static bool forcesAreEnemies(const Force&, const Force&);
 	static bool rollChanceToSucceed(const int&);
 	static bool rollChanceToImprove(const int&);

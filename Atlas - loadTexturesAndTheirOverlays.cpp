@@ -1,0 +1,35 @@
+#include "Atlas.hpp"
+
+void Atlas::loadTexturesAndTheirOverlays() {
+	textures.insert({SpriteName::Arrow					, newTexture("spritesheets/arrow.png"					)});
+	textures.insert({SpriteName::Arrows					, newTexture("spritesheets/arrows.png"					)});
+	textures.insert({SpriteName::ArrowsResourceIcon		, newTexture("spritesheets/arrowsResourceIcon.png"		)});
+	textures.insert({SpriteName::ArrowHead				, newTexture("spritesheets/arrow head.png"				)});
+	textures.insert({SpriteName::Bush					, newTexture("spritesheets/bush.png"					)});
+	textures.insert({SpriteName::CampsiteBackground		, newTexture("spritesheets/campsite.jpg"				)});
+	textures.insert({SpriteName::Cursor					, newTexture("spritesheets/cursor.png"					)});
+	textures.insert({SpriteName::DirtRoadInTheWoods		, newTexture("spritesheets/dirtRoadInTheWoods.jpg"		)});
+	textures.insert({SpriteName::Goblin					, newTexture("spritesheets/goblin.png"					)});
+	textures.insert({SpriteName::GoblinMage				, newTexture("spritesheets/goblin mage.png"				)});
+	textures.insert({SpriteName::Harvester				, newTexture("spritesheets/harvester.png"				)});
+	textures.insert({SpriteName::HealConfigOrb			, newTexture("spritesheets/heal config orb.png"			)});
+	textures.insert({SpriteName::HerbResourceIcon		, newTexture("spritesheets/herb resource icon.png"		)});
+	textures.insert({SpriteName::Log					, newTexture("spritesheets/log.png"						)});
+	textures.insert({SpriteName::SpellBeadOrb			, newTexture("spritesheets/spell bead orb.png"			)});
+	textures.insert({SpriteName::Protector				, newTexture("spritesheets/protector.png"				)});
+	textures.insert({SpriteName::SpellBeadResourceIcon	, newTexture("spritesheets/spell bead resource icon.png")});
+	textures.insert({SpriteName::Squire					, newTexture("spritesheets/squire.png"					)});
+	textures.insert({SpriteName::Tree					, newTexture("spritesheets/tree.png"					)});
+	textures.insert({SpriteName::WoodenBow				, newTexture("spritesheets/wooden bow.png"				)});
+	textures.insert({SpriteName::WoodenHammer			, newTexture("spritesheets/wooden hammer.png"			)});
+	textures.insert({SpriteName::WoodenHatchet			, newTexture("spritesheets/wooden hatchet.png"			)});
+	textures.insert({SpriteName::WoodenBuckler			, newTexture("spritesheets/wooden buckler.png"			)});
+	textures.insert({SpriteName::WoodenSickle			, newTexture("spritesheets/wooden sickle.png"			)});
+	textures.insert({SpriteName::WoodenSpear			, newTexture("spritesheets/wooden spear.png"			)});
+	textures.insert({SpriteName::WoodenSword			, newTexture("spritesheets/wooden sword.png"			)});
+	textures.insert({SpriteName::WoodenTowerShield		, newTexture("spritesheets/wooden tower shield.png"		)});
+	textures.insert({SpriteName::WoodResourceIcon		, newTexture("spritesheets/wood resource icon.png"		)});
+	textures.insert({SpriteName::Workshop				, newTexture("spritesheets/workshop.png"				)});
+
+	textureOverlays.insert({SpriteName::Protector		, newTexture("spritesheets/protector overlay.png"		)});
+};

@@ -7,6 +7,7 @@
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
 #include "ItemName.hpp"
+#include "OrderType.hpp"
 #include "ResourceType.hpp"
 #include "SkillName.hpp"
 #include "ToolType.hpp"
@@ -166,6 +167,47 @@ inline std::string convertBuildingTypeToString(const BuildingType& _bt) {
 			return "Workshop";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBuildingTypeToString on line #" << __LINE__ << ". Unknown BuildingType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertOrderTypeToString(const OrderType& _ot) {
+	switch (_ot) {
+		case OrderType::None:
+			return "None";
+		case OrderType::Charge:
+			return "Charge";
+		case OrderType::ConstructBuilding:
+			return "Construct building";
+		case OrderType::CraftItem:
+			return "Craft item";
+		case OrderType::CraftSpellBeads:
+			return "Craft spell beads";
+		case OrderType::Follow:
+			return "Follow";
+		case OrderType::Harvest:
+			return "Harvest";
+		case OrderType::Kite:
+			return "Kite";
+		case OrderType::Patrol:
+			return "Patrol";
+		case OrderType::Rest:
+			return "Rest";
+		case OrderType::SwingBuildingHammer:
+			return "Swing building hammer";
+		case OrderType::SwingCraftingHammer:
+			return "Swing crafting hammer";
+		case OrderType::SwingSpellBeadCrafter:
+			return "Swing spell bead crafter";
+		case OrderType::SwingWeapon:
+			return "Swing weapon";
+		case OrderType::SwingWeaponFinish:
+			return "Swing weapon finish";
+		case OrderType::WaitForWeaponCooldownToWearOff:
+			return "Wait for weapon cooldown to wear off";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertOrderTypeToString on line #" << __LINE__ << ". Unknown OrderType." << std::endl;
 			break;
 	}
 	return "<NULL>";

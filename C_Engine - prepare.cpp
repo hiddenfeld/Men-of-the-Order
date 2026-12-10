@@ -2,11 +2,12 @@
 
 void C_Engine::prepareSprites() {
     arrowSprite.setTexture(Atlas::textures.at(SpriteName::Arrow));
-    arrowSprite.setOrigin(55.0f, 3.5f);
+    arrowSprite.setOrigin(71.5f, 4.5f);
     arrowsSprite.setTexture(Atlas::textures.at(SpriteName::Arrows));
     arrowsResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::ArrowsResourceIcon));
     arrowHeadSprite.setTexture(Atlas::textures.at(SpriteName::ArrowHead));
     bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
+    brotherSprite.setOrigin(130.0f, 145.0f);
     campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);

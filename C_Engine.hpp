@@ -25,6 +25,7 @@
 #include "Button.hpp"
 #include "CastingSpeedSetting.hpp"
 #include "CountDownByUtility.cpp"
+#include "CraftingBuildingMenu.hpp"
 #include "CraftingProcess.hpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EarieMagicPulse.hpp"
@@ -47,7 +48,6 @@
 #include "Sword.hpp"
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
-#include "WorkshopMenu.hpp"
 
 using namespace sf;
 
@@ -270,6 +270,12 @@ class C_Engine : public I_Engine {
     void drawGoblin(Goblin*);
     void drawBrothers();
     void drawBrother(Brother*, const int&);
+    void drawProtectorBrother(Brother*, const int&);
+    void drawBrotherBody(Brother*, const float&);
+    void drawBrotherShield(Brother*, const SpriteName&, const float&);
+    void drawBrotherMainHandWeaponOrTool(Brother*, const SpriteName&, const RenderPose&, const float&);
+    sf::Sprite* determineSpriteByEquipmentAndOrderType(I_Equipment*, const OrderType&);
+    void drawHarvesterBrother(Brother*, const int&);
     void drawSquire();
     void drawArrows();
     void drawArrow(Arrow*);

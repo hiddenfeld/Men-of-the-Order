@@ -15,5 +15,6 @@ enum class OrderType {
 	SwingCraftingHammer,
 	SwingSpellBeadCrafter,
 	SwingWeapon,
+	SwingWeaponFinish,
 	WaitForWeaponCooldownToWearOff
 };
