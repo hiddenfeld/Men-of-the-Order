@@ -643,6 +643,10 @@ bool Brother::theOtherBrotherIsInLineOfFire(I_Attackable* _target, Brother* _bro
 	return    _brother != this
 		   && !_brother->webbed
 		   && _brother->hp > 0
+		   && (   (   !_brother->inParty
+			       && !inParty)
+			   || (   _brother->inParty
+				   && inParty))
 		   && (   (   _brother->position > position
 			       && _brother->position <= _target->position)
 			   || (   _brother->position < position
