@@ -258,7 +258,9 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     lines.push_back("Brother " + _brother->name);
     lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
     lines.push_back("- Damage: " + std::to_string(_brother->attackDamage + _brother->attackDamageExtra));
-    lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
+    if (   _brother->mainHandWeaponOrTool == NULL
+        || _brother->mainHandWeaponOrTool->type != EquipmentType::Bow)
+        lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
     if (_brother->shield != NULL)
         lines.push_back("- Chance to block: " + std::to_string(_brother->getSkillLevel(SkillName::Blocking)) + "%");
     if (_brother->roles.at(BrotherRole::WoodHarvester))
@@ -278,6 +280,7 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- Spell bead crafting: " + std::to_string(_brother->getSkillLevel(SkillName::SpellBeadCrafting)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
+            lines.push_back("- Archer: " + std::to_string(_brother->getSkillLevel(SkillName::Archer)));
             lines.push_back("Bow:");
             lines.push_back("- Damage: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
             lines.push_back("- +Range: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));

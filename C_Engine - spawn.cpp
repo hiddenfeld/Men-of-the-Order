@@ -156,6 +156,14 @@ void C_Engine::spawnNewPlayerRockBottomBlankSlate() {
     party.at(6) = joggle;
     joggle->restingPosition = 550;
     brothers.push_back(joggle);
+    Brother* glee = new Brother(this, "Glee", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    glee->restingPosition = 775;
+    glee->inParty = false;
+    brothers.push_back(glee);
+    Brother* randal = new Brother(this, "Randal", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    randal->restingPosition = 1000;
+    randal->inParty = false;
+    brothers.push_back(randal);
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
