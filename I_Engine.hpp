@@ -5,6 +5,7 @@
 
 struct I_Equipment;
 struct I_Unit;
+struct Arrow;
 struct Brother;
 struct Building;
 struct CraftingProcess;
@@ -27,12 +28,16 @@ struct I_Engine {
 	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;
 	virtual I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*) = 0;
 	virtual void notifyAboutBrotherChange(Brother*, Notification*) = 0;
+	virtual void notifyAboutInventoryChange() = 0;
 	virtual void notifyAboutConstructionProgress(Building*, Notification*) = 0;
 	virtual void notifyAboutWorkshopCraftingProgress(Notification*) = 0;
 	virtual void notifyAboutSpellBeadOrbCraftingProgress(Notification*) = 0;
 	virtual void createNewItemFromCraftingProcessAndPushItIntoTheInventory(CraftingProcess*) = 0;
+	virtual void launchArrow(Arrow*) = 0;
 	virtual void launchSpellOrb(SpellOrb*) = 0;
 	virtual int getWorldViewCenterY() = 0;
 	virtual int getLeftEdgeOfTheMap() = 0;
 	virtual int getRightEdgeOfTheMap() = 0;
+	virtual bool gotAnArrowForAnArcherToShoot(Brother*) = 0;
+	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 };

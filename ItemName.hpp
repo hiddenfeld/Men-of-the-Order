@@ -4,6 +4,7 @@ enum class ItemName {
 	None,
     Arrows,
     SpellBeads,
+	WoodenBow,
 	WoodenHammer,
 	WoodenHatchet,
 	WoodenBuckler,

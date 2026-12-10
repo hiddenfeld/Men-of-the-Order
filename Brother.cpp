@@ -76,7 +76,7 @@ void Brother::update(I_Engine* _engine, const float& _seconds, const int& _desig
 				}
 				break;
 			case OrderType::Harvest:
-				checkOngoingHarvest(_engine);
+				checkOngoingHarvest();
 				break;
 			case OrderType::ConstructBuilding:
 				checkOngoingConstruction(_engine, _seconds, _playerFacingRight);
@@ -198,50 +198,57 @@ CollisionType Brother::checkCollision(I_Engine* _engine) {
 };
 
 void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const bool& _playerFacingRight) {
-	I_Unit* attackTargetWithinMeleeRange{NULL};
-	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end() && attackTargetWithinMeleeRange == NULL; it++) {
-		I_Unit* goblin{*it};
-		if (   goblin->hp > 0
-			&& std::abs(position - goblin->position) <= attackRange + attackRangeExtra + goblin->attackRange)
-		{
-			attackTargetWithinMeleeRange = goblin;
-		}
-	}
-	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end() && attackTargetWithinMeleeRange == NULL; it++) {
-		I_Unit* goblinMage{*it};
-		if (   goblinMage->hp > 0
-			&& std::abs(position - goblinMage->position) <= attackRange + attackRangeExtra + goblinMage->attackRange)
-		{
-			attackTargetWithinMeleeRange = goblinMage;
-		}
-	}
-	if (attackTargetWithinMeleeRange != NULL) {
+	I_Unit* attackTargetWithinAttackRange{determineAttackTargetWithinAttackRange(AttackTargetDeterminationMode::ValidateForFreeLineOfFire)};
+	if (   attackTargetWithinAttackRange != NULL
+		&& heCouldAttack())
+	{
 		if (swingRecoveryCountdown <= 0.0f) {
-			// initiate melee attack
+			// initiate attack
 			activeOrder = OrderType::SwingWeapon;
+			attackTarget = attackTargetWithinAttackRange;
+			swingCountdown = swingSpeed + swingSpeedExtra;
+			engine->consumeResources(this, ResourceType::Arrows, 1);
 			if (mainHandWeaponOrTool != NULL) {
-				if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
+				if (mainHandWeaponOrTool->type == EquipmentType::Bow)
+					SoundManager::playSound({SoundOrigin::Brother, SoundReason::DrawBow}, 1500.0f);
+				else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
 					SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
 				else
 					SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
-
 			}
-			attackTarget = attackTargetWithinMeleeRange;
-			swingCountdown = swingSpeed + swingSpeedExtra;
 		} else {
 			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
-			int distanceToTarget{std::abs(position - attackTargetWithinMeleeRange->position)};
-			int sufficientAttackRangeDistance{attackRange + attackRangeExtra + attackTargetWithinMeleeRange->attackRange};
+			int distanceToTarget{std::abs(position - attackTargetWithinAttackRange->position)};
+			int sufficientAttackRangeDistance{attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange};
 			if (distanceToTarget < sufficientAttackRangeDistance) {
-				if (position - attackTargetWithinMeleeRange->position > 0) {
-					move(_engine, _elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinMeleeRange);
+				if (position - attackTargetWithinAttackRange->position > 0) {
+					move(_engine, _elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
 				} else {
-					move(_engine, _elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinMeleeRange);
+					move(_engine, _elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
 				}
 			}
 		}
 	} else {
-		activeOrder = OrderType::Follow;
+		bool distancingFromThreatWithNoClearLineOfFire{false};
+		if (   mainHandWeaponOrTool != NULL
+			&& mainHandWeaponOrTool->type == EquipmentType::Bow)
+		{
+			I_Unit* nearbyThreat{determineAttackTargetWithinAttackRange(AttackTargetDeterminationMode::AnyEnemyWithinAttackRange)};
+			if (nearbyThreat != NULL) {
+				int distanceToTarget{std::abs(position - nearbyThreat->position)};
+				int halfOfSufficientAttackRangeDistance{(attackRange + attackRangeExtra + nearbyThreat->attackRange) / 2};
+				if (distanceToTarget < halfOfSufficientAttackRangeDistance) {
+					distancingFromThreatWithNoClearLineOfFire = true;
+					if (position - nearbyThreat->position > 0) {
+						move(_engine, _elapsedSeconds, position + (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+					} else {
+						move(_engine, _elapsedSeconds, position - (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+					}
+				}
+			}
+		}
+		if (!distancingFromThreatWithNoClearLineOfFire)
+			activeOrder = OrderType::Follow;
 	}
 };
 
@@ -297,19 +304,44 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 	if (swingCountdown <= 0.0f) {
 		activeOrder = OrderType::Follow;
 		bool swingSuccess{false};
-		if (getSkillLevel(SkillName::Hitting) >= 100)
+		if (   mainHandWeaponOrTool != NULL
+			&& mainHandWeaponOrTool->type == EquipmentType::Bow)
+		{
 			swingSuccess = true;
-		else {
-			if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
+		} else {
+			if (getSkillLevel(SkillName::Hitting) >= 100)
 				swingSuccess = true;
-			if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Hitting)))
-				improveSkill(SkillName::Hitting, 1);
+			else {
+				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
+					swingSuccess = true;
+				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Hitting)))
+					improveSkill(SkillName::Hitting, 1);
+			}
 		}
 		if (swingSuccess) {
-			attackTarget->getHurt(attackDamage + attackDamageExtra, position);
+			if (   mainHandWeaponOrTool != NULL
+				&& mainHandWeaponOrTool->type == EquipmentType::Bow)
+			{
+				int effectiveAttackDamage{attackDamage + attackDamageExtra};
+				if (!Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Archer)))
+					effectiveAttackDamage /= 2;
+				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Archer)))
+					improveSkill(SkillName::Archer, 1);
+				_engine->launchArrow(new Arrow(	this,
+												{(float)position, (float)_engine->getWorldViewCenterY()},
+												lengthenVector(normalizeVector({(float)(attackTarget->position - position),
+													50.0f + (30.0f * (float)randomIntFromZeroTo(2))}),
+												2750.0f),
+												effectiveAttackDamage,
+												attackTarget,
+												false));
+			} else
+				attackTarget->getHurt(attackDamage + attackDamageExtra, position);
 			if (mainHandWeaponOrTool != NULL) {
 				if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
-					|| mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+					|| mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon
+					|| mainHandWeaponOrTool->type == EquipmentType::Bow)
+				{
 					mainHandWeaponOrTool->decreaseDurability();
 					if (mainHandWeaponOrTool->durability == 0) {
 						engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
@@ -317,6 +349,7 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 						mainHandWeaponOrTool = NULL;
 					}
 					engine->notifyAboutBrotherChange(this, NULL);
+					engine->notifyAboutInventoryChange();
 				}
 			}
 		}
@@ -350,6 +383,7 @@ void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds)
 					mainHandWeaponOrTool = NULL;
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
+				engine->notifyAboutInventoryChange();
 			}
 		}
 		activeOrder = OrderType::ConstructBuilding;
@@ -377,6 +411,7 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 					mainHandWeaponOrTool = NULL;
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
+				engine->notifyAboutInventoryChange();
 			}
 		}
 		activeOrder = OrderType::CraftItem;
@@ -485,11 +520,11 @@ void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _sec
 	}
 };
 
-void Brother::checkOngoingHarvest(I_Engine* _engine) {
+void Brother::checkOngoingHarvest() {
 	if (   hp > 0
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
-		_engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
+		engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
 		if (mainHandWeaponOrTool != NULL) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {
@@ -497,6 +532,8 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 				mainHandWeaponOrTool->brother = NULL;
 				mainHandWeaponOrTool = NULL;
 			}
+			engine->notifyAboutBrotherChange(this, NULL);
+			engine->notifyAboutInventoryChange();
 		} else {
 			if (hp > 1)
 				hp--;
@@ -505,6 +542,55 @@ void Brother::checkOngoingHarvest(I_Engine* _engine) {
 		harvestTarget = NULL;
 		activeOrder = OrderType::Follow;
 	}
+};
+
+I_Unit* Brother::determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode& _mode) {
+	I_Unit* attackTargetWithinAttackRange{NULL};
+	for (std::vector<Goblin*>::iterator it{engine->getGoblins()->begin()}; it != engine->getGoblins()->end() && attackTargetWithinAttackRange == NULL; it++) {
+		I_Unit* goblin{*it};
+		if (   goblin->hp > 0
+			&& std::abs(position - goblin->position) <= attackRange + attackRangeExtra + goblin->attackRange)
+		{
+			if (   mainHandWeaponOrTool == NULL
+				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
+				attackTargetWithinAttackRange = goblin;
+			else if (   (   _mode == AttackTargetDeterminationMode::ValidateForFreeLineOfFire
+				         && theLineOfFireIsClear(goblin)
+					 || _mode == AttackTargetDeterminationMode::AnyEnemyWithinAttackRange))
+				attackTargetWithinAttackRange = goblin;
+		}
+	}
+	for (std::vector<GoblinMage*>::iterator it{engine->getGoblinMages()->begin()}; it != engine->getGoblinMages()->end() && attackTargetWithinAttackRange == NULL; it++) {
+		I_Unit* goblinMage{*it};
+		if (   goblinMage->hp > 0
+			&& std::abs(position - goblinMage->position) <= attackRange + attackRangeExtra + goblinMage->attackRange)
+		{
+			if (   mainHandWeaponOrTool == NULL
+				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
+				attackTargetWithinAttackRange = goblinMage;
+			else if (   (   _mode == AttackTargetDeterminationMode::ValidateForFreeLineOfFire
+				         && theLineOfFireIsClear(goblinMage)
+					 || _mode == AttackTargetDeterminationMode::AnyEnemyWithinAttackRange))
+				attackTargetWithinAttackRange = goblinMage;
+		}
+	}
+	return attackTargetWithinAttackRange;
+};
+
+bool Brother::theLineOfFireIsClear(I_Unit* _target) {
+	for (unsigned int i{0}; i < engine->getBrothers()->size(); i++) {
+		if (theOtherBrotherIsInLineOfFire(_target, engine->getBrothers()->at(i)))
+			return false;
+	}
+	return true;
+};
+
+bool Brother::theOtherBrotherIsInLineOfFire(I_Unit* _target, Brother* _brother) {
+	return    _brother != this
+		   && (   (   _brother->position > position
+			       && _brother->position <= _target->position)
+			   || (   _brother->position < position
+				   && _brother->position >= _target->position));
 };
 
 int Brother::determineHarvestAmount() {
@@ -569,6 +655,7 @@ void Brother::getHurt(const int& _amount, const int& _attackerPosition) {
 					unequipShield();
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
+				engine->notifyAboutInventoryChange();
 			}
 		}
 		hp -= damage;
@@ -691,7 +778,11 @@ void Brother::unequipShield() {
 
 void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 	mainHandWeaponOrTool = _weaponOrTool;
-	if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+	if (mainHandWeaponOrTool->type == EquipmentType::Bow) {
+		Bow* bow{static_cast<Bow*>(mainHandWeaponOrTool)};
+		attackRangeExtra += bow->attackRangeExtra;
+		attackDamageExtra += bow->attackDamageExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra += spear->attackRangeExtra;
 		attackDamageExtra += spear->attackDamageExtra;
@@ -708,7 +799,11 @@ void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 };
 
 void Brother::unequipMainHandWeaponOrTool() {
-	if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+	if (mainHandWeaponOrTool->type == EquipmentType::Bow) {
+		Bow* bow{static_cast<Bow*>(mainHandWeaponOrTool)};
+		attackRangeExtra -= bow->attackRangeExtra;
+		attackDamageExtra -= bow->attackDamageExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra -= spear->attackRangeExtra;
 		attackDamageExtra -= spear->attackDamageExtra;
@@ -717,4 +812,14 @@ void Brother::unequipMainHandWeaponOrTool() {
 		attackDamageExtra -= sword->attackDamageExtra;
 	}
 	mainHandWeaponOrTool = NULL;
+};
+
+bool Brother::heCouldAttack() {
+	if (mainHandWeaponOrTool == NULL)
+		return true;
+	if (mainHandWeaponOrTool->type != EquipmentType::Bow)
+		return true;
+	if (engine->gotAnArrowForAnArcherToShoot(this))
+		return true;
+	return false;
 };

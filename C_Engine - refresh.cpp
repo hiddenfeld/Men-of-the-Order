@@ -324,6 +324,11 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
     _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
     switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
+        case EquipmentType::Bow:
+            _card->lines.push_back("- Two Hander");
+            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            break;
         case EquipmentType::Shield:
             _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
