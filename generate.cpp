@@ -2,6 +2,7 @@
 
 void C_Engine::clearLevel() {
 	backgroundTreePositions.clear();
+	backgroundDeadTreePositions.clear();
 	for (unsigned int i{0}; i < interactibleDoodads.size(); i++) {
 		delete(interactibleDoodads.at(i));
 	};
@@ -18,6 +19,10 @@ void C_Engine::clearLevel() {
 		delete(webbings.at(i));
 	};
 	webbings.clear();
+	for (unsigned int i{0}; i < webbingDevils.size(); i++) {
+		delete(webbingDevils.at(i));
+	};
+	webbingDevils.clear();
 	for (unsigned int i{0}; i < arrows.size(); i++) {
 		delete(arrows.at(i));
 	};
@@ -27,6 +32,7 @@ void C_Engine::clearLevel() {
 	};
 	spellOrbs.clear();
 	foregroundTreePositions.clear();
+	foregroundDeadTreePositions.clear();
 };
 
 void C_Engine::generateEasyForestLevel() {
@@ -161,14 +167,18 @@ void C_Engine::generateHarderForestLevel() {
 void C_Engine::generateWebbyForestLevel() {
 	leftEdgeOfTheMap  = -24000;
 	rightEdgeOfTheMap =  24000;
-	for (int i{0}; i <= 40; i++) {
-		backgroundTreePositions.push_back((i - 20) * 1100);
+	for (int i{0}; i <= 2; i++) {
+		backgroundTreePositions.push_back((i - 1) * 1100);
+	}
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 0)
+			backgroundDeadTreePositions.push_back(i * 1500);
 	}
 	int logs{0};
 	int herbs{0};
 	const int totalNumber{20};
 	for (int i{-6}; i <= 6; i++) {
-		if (std::abs(i) > 1) {
+		if (std::abs(i) > 0) {
 			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
 			if (   type == InteractibleDoodadType::Bush
 				&& herbs >= totalNumber / 2)
@@ -195,14 +205,12 @@ void C_Engine::generateWebbyForestLevel() {
 			interactibleDoodads.push_back(new InteractibleDoodad(i * 3620 - 300, type, std::abs(i) * 200));
 		}
 	}
-	for (int i{0}; i <= 40; i++) {
-		foregroundTreePositions.push_back((i - 20) * 2050);
+	foregroundTreePositions.push_back(750);
+	foregroundTreePositions.push_back(-1250);
+	for (int i{-17}; i <= 17; i++) {
+		if (std::abs(i) > 0)
+			foregroundDeadTreePositions.push_back(i * 2550);
 	}
-
-	webbings.push_back(new Webbing(this,NULL, 2000, 10));
-	webbings.push_back(new Webbing(this,NULL, -3000, 10));
-	webbings.push_back(new Webbing(this,NULL, 4000, 10));
-	webbings.push_back(new Webbing(this,NULL, -5000, 10));
 
 	int randomDirection{-1};
 	if (randomIntFromZeroTo(1) == 1)

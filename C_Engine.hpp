@@ -49,6 +49,7 @@
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
 #include "Webbing.hpp"
+#include "WebbingDevil.hpp"
 
 using namespace sf;
 
@@ -66,7 +67,9 @@ class C_Engine : public I_Engine {
     Sprite bushSprite;
     Sprite campsiteBackgroundSprite;
     Sprite cursorSprite;
+    Sprite deadTreeSprite;
     Sprite dirtRoadInTheWoodsSprite;
+    Sprite dirtRoadInTheDarkWoodsSprite;
     Sprite equipmentSprite;
     Sprite goblinSprite;
     Sprite goblinMageSprite;
@@ -79,6 +82,7 @@ class C_Engine : public I_Engine {
     Sprite squireSprite;
     Sprite treeSprite;
     Sprite webbingSprite;
+    Sprite webbingDevilSprite;
     Sprite woodenBowSprite;
     Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;
@@ -92,7 +96,9 @@ class C_Engine : public I_Engine {
 
     int xRenderBoundary;
     std::vector<int> backgroundTreePositions;
+    std::vector<int> backgroundDeadTreePositions;
     std::vector<int> foregroundTreePositions;
+    std::vector<int> foregroundDeadTreePositions;
     std::vector<InteractibleDoodad*> interactibleDoodads;
 
     bool playerFacingRight;
@@ -120,11 +126,13 @@ class C_Engine : public I_Engine {
     float inMissionSecondsClock{0.0f};
     int inMissionMinutesClock{0};
     int respawnTriggeredAt{0};
+    float spawnWebbingDevilCooldown{0.0f};
 
     int leftEdgeOfTheMap{0};
     int rightEdgeOfTheMap{0};
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
+    std::vector<WebbingDevil*> webbingDevils;
     std::vector<Webbing*> webbings;
     std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
@@ -190,6 +198,8 @@ class C_Engine : public I_Engine {
     Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
+    void alertWebbingDevil(Brother*);
+    void killAndPurgeWebbedBrothers();
 
     void input();
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;
@@ -270,8 +280,9 @@ class C_Engine : public I_Engine {
     void drawInteractibleDoodad(InteractibleDoodad*);
     void drawUnits();
     void drawGoblins();
-    void drawGoblinMage(GoblinMage*);
     void drawGoblin(Goblin*);
+    void drawGoblinMage(GoblinMage*);
+    void drawWebbingDevil(WebbingDevil*);
     void drawBrothers();
     void drawBrother(Brother*, const int&);
     void drawProtectorBrother(Brother*, const int&);
@@ -325,9 +336,10 @@ public:
     std::vector<Goblin*>* getGoblins();
     std::vector<GoblinMage*>* getGoblinMages();
     std::vector<Webbing*>* getWebbings();
+    std::vector<WebbingDevil*>* getWebbingDevils();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     std::map<ResourceType, int>* getStockpile();
-    void acknowledgeHarvest(InteractibleDoodad*, const int&);
+    void acknowledgeHarvest(Brother*, InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutBrotherChange(Brother*, Notification*);
     void notifyAboutInventoryChange();

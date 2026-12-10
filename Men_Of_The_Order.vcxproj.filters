@@ -255,6 +255,9 @@
     <ClCompile Include="Webbing.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
+    <ClCompile Include="WebbingDevil.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -459,6 +462,9 @@
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
     <ClInclude Include="Webbing.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="WebbingDevil.hpp">
       <Filter>Header Files\Units</Filter>
     </ClInclude>
   </ItemGroup>

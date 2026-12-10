@@ -23,6 +23,7 @@ void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
 	countDownBy(doubleTapAButtonTimeWindow, _seconds);
 	countDownBy(doubleTapDButtonTimeWindow, _seconds);
 	countDownBy(playerEMPCooldown, _seconds);
+	countDownBy(spawnWebbingDevilCooldown, _seconds);
 };
 
 void C_Engine::updateEMPs(const float& _elapsedSeconds) {
@@ -176,6 +177,10 @@ void C_Engine::updateGoblins(const float& _elapsedSeconds) {
     for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
 		GoblinMage* goblinMage{*it};
         goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
+		WebbingDevil* webbingDevil{*it};
+        webbingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
 };
 

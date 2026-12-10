@@ -8,7 +8,9 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::Bush					, {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground		, {0, 0, 3010, 1694}});
 	spriteBounds.insert({SpriteName::Cursor					, {0, 0,   26,   26}});
+	spriteBounds.insert({SpriteName::DeadTree				, {0, 0,  641,  667}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods		, {0, 0, 1175, 1689}});
+	spriteBounds.insert({SpriteName::DirtRoadInTheDarkWoods	, {0, 0, 1175, 1689}});
 	spriteBounds.insert({SpriteName::Goblin					, {0, 0,  160,  220}});
 	spriteBounds.insert({SpriteName::GoblinMage				, {0, 0,  160,  220}});
 	spriteBounds.insert({SpriteName::Harvester				, {0, 0,  260,  295}});
@@ -21,6 +23,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::Squire					, {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree					, {0, 0,  476,  449}});
 	spriteBounds.insert({SpriteName::Webbing				, {0, 0,  422,  165}});
+	spriteBounds.insert({SpriteName::WebbingDevil			, {0, 0,  160,  220}});
 	spriteBounds.insert({SpriteName::WoodenBow				, {0, 0,  111,  129}});
 	spriteBounds.insert({SpriteName::WoodenHammer			, {0, 0,   63,   87}});
 	spriteBounds.insert({SpriteName::WoodenHatchet			, {0, 0,   39,  114}});

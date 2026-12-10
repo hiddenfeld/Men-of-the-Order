@@ -51,7 +51,9 @@ Brother::Brother(
 
 void Brother::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool&) {
 	countDownCountdowns(_seconds);
-	if (hp > 0) {
+	if (   hp > 0
+		&& !webbed)
+	{
 		switch (activeOrder) {
 			case OrderType::None:
 				break;
@@ -545,7 +547,7 @@ void Brother::checkOngoingHarvest() {
 	if (   hp > 0
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
-		engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
+		engine->acknowledgeHarvest(this, harvestTarget, determineHarvestAmount());
 		if (mainHandWeaponOrTool != NULL) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {
@@ -567,6 +569,20 @@ void Brother::checkOngoingHarvest() {
 
 I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode& _mode) {
 	I_Attackable* attackTargetWithinAttackRange{NULL};
+	for (std::vector<WebbingDevil*>::iterator it{engine->getWebbingDevils()->begin()}; it != engine->getWebbingDevils()->end() && attackTargetWithinAttackRange == NULL; it++) {
+		I_Unit* webbingDevil{*it};
+		if (   webbingDevil->hp > 0
+			&& std::abs(position - webbingDevil->position) <= attackRange + attackRangeExtra + webbingDevil->attackRange)
+		{
+			if (   mainHandWeaponOrTool == NULL
+				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
+				attackTargetWithinAttackRange = webbingDevil;
+			else if (   (   _mode == AttackTargetDeterminationMode::ValidateForFreeLineOfFire
+				         && theLineOfFireIsClear(webbingDevil)
+					 || _mode == AttackTargetDeterminationMode::AnyEnemyWithinAttackRange))
+				attackTargetWithinAttackRange = webbingDevil;
+		}
+	}
 	for (std::vector<Goblin*>::iterator it{engine->getGoblins()->begin()}; it != engine->getGoblins()->end() && attackTargetWithinAttackRange == NULL; it++) {
 		I_Unit* goblin{*it};
 		if (   goblin->hp > 0

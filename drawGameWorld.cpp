@@ -19,8 +19,16 @@ void C_Engine::drawLevelBackground() {
     int xBounds{Atlas::spriteBounds.at(SpriteName::DirtRoadInTheWoods).width};
     for (int i {playerPosition / xBounds - 3}; i < playerPosition / xBounds + 3; i++) {
         int x{i * xBounds};
-        dirtRoadInTheWoodsSprite.setPosition((float)x, -310.0f);
-        window.draw(dirtRoadInTheWoodsSprite);
+        if (currentLocation == TravelLocation::Campsite
+            || currentLocation == TravelLocation::EasyWoods
+            || currentLocation == TravelLocation::HarderWoods)
+        {
+            dirtRoadInTheWoodsSprite.setPosition((float)x, -310.0f);
+            window.draw(dirtRoadInTheWoodsSprite);
+        } else if (currentLocation == TravelLocation::WebbyWoods) {
+            dirtRoadInTheDarkWoodsSprite.setPosition((float)x, -310.0f);
+            window.draw(dirtRoadInTheDarkWoodsSprite);
+        }
     }
     if (currentLocation == TravelLocation::Campsite)
         window.draw(campsiteBackgroundSprite);
@@ -28,6 +36,11 @@ void C_Engine::drawLevelBackground() {
         treeSprite.setPosition((float)(*it - Atlas::spriteBounds.at(SpriteName::Tree).width / 2), 0.0f);
         if (std::abs(gameWorldView.getCenter().x - *it) < xRenderBoundary)
             window.draw(treeSprite);
+    }
+    for (std::vector<int>::iterator it{backgroundDeadTreePositions.begin()}; it != backgroundDeadTreePositions.end(); it++) {
+        deadTreeSprite.setPosition((float)*it, 150.0f);
+        if (std::abs(gameWorldView.getCenter().x - *it) < xRenderBoundary)
+            window.draw(deadTreeSprite);
     }
 }
 
@@ -107,6 +120,9 @@ void C_Engine::drawGoblins() {
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
         drawGoblin(*it);
     }
+    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
+        drawWebbingDevil(*it);
+    }
 };
 
 void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
@@ -133,7 +149,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
         goblinMageSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
     else
         goblinMageSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
-    goblinMageSprite.setPosition((float)(_goblinMage->position - 80), 360.0f);
+    goblinMageSprite.setPosition((float)(_goblinMage->position), 470.0f);
     if (   _goblinMage->hp > 0
         && _goblinMage->hp < _goblinMage->maxHp)
         goblinMageSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 0.5f)),
@@ -174,7 +190,7 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         goblinSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
     else
         goblinSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
-    goblinSprite.setPosition((float)(_goblin->position - 80), 360.0f);
+    goblinSprite.setPosition((float)(_goblin->position), 470.0f);
     if (   _goblin->hp > 0
         && _goblin->hp < _goblin->maxHp)
         goblinSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblin->hp, _goblin->maxHp) * 0.5f)),
@@ -187,6 +203,47 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
     if (debugModeEnabled) {
         debugText.setString("(" + std::to_string(_goblin->position) + ")");
         debugText.setPosition((float)(_goblin->position - 50), 600.0f);
+        window.draw(debugText);
+    }
+};
+
+void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
+    int xOffset{0};
+    switch (_webbingDevil->activeOrder) {
+        case OrderType::Patrol:
+            xOffset =   0;
+            break;
+        case OrderType::Kite:
+            xOffset = 160;
+            break;
+        case OrderType::SwingWeapon:
+            xOffset = 320;
+            break;
+        case OrderType::None:
+            if (_webbingDevil->hp == 0)
+                xOffset = 480;
+            break;
+        default:
+            std::cout << "ERROR in drawGameWorld.cpp->C_Engine.cpp::drawWebbingDevil() on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
+            break;
+    }
+    if (_webbingDevil->facingRight)
+        webbingDevilSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::WebbingDevil).width, Atlas::spriteBounds.at(SpriteName::WebbingDevil).height});
+    else
+        webbingDevilSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::WebbingDevil).width, Atlas::spriteBounds.at(SpriteName::WebbingDevil).height});
+    webbingDevilSprite.setPosition((float)(_webbingDevil->position), 470.0f);
+    if (   _webbingDevil->hp > 0
+        && _webbingDevil->hp < _webbingDevil->maxHp)
+        webbingDevilSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_webbingDevil->hp, _webbingDevil->maxHp) * 0.5f)),
+                                     (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_webbingDevil->hp, _webbingDevil->maxHp) * 1.0f)),
+                                     (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_webbingDevil->hp, _webbingDevil->maxHp) * 1.0f)),
+                                                 255});
+    else
+        webbingDevilSprite.setColor(sf::Color::White);
+    window.draw(webbingDevilSprite);
+    if (debugModeEnabled) {
+        debugText.setString("(" + std::to_string(_webbingDevil->position) + ")");
+        debugText.setPosition((float)(_webbingDevil->position - 50), 600.0f);
         window.draw(debugText);
     }
 };
@@ -278,9 +335,21 @@ void C_Engine::drawLevelForeground() {
         if (std::abs(foregroundView.getCenter().x - *it) < xRenderBoundary)
             window.draw(treeSprite);
     }
-    window.draw(treeSprite);
     treeSprite.setScale(1.0f, 1.0f);
     treeSprite.setColor({255, 255, 255, 255});
+
+    deadTreeSprite.setScale(1.7f, 1.7f);
+    deadTreeSprite.setColor({255, 255, 255, 150});
+    for (std::vector<int>::iterator it{foregroundDeadTreePositions.begin()}; it != foregroundDeadTreePositions.end(); it++) {
+        if (   *it == 0
+            && currentLocation == TravelLocation::Campsite)
+            continue;
+        deadTreeSprite.setPosition((float)*it, 800.0f);
+        if (std::abs(foregroundView.getCenter().x - *it) < xRenderBoundary)
+            window.draw(deadTreeSprite);
+    }
+    deadTreeSprite.setScale(1.0f, 1.0f);
+    deadTreeSprite.setColor({255, 255, 255, 255});
 };
 
 int C_Engine::calculateMissingHealthPercentile(const int& _hp, const int& _maxHp) {

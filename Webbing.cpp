@@ -2,10 +2,10 @@
 
 Webbing::Webbing(
 	I_Engine* _engine,
-	Brother* _brother,
+	I_Attackable* _webbedVictim,
 	const int& _position,
 	const int& _maxHp)
-	:	webbedBrother(_brother)
+	:	webbedVictim(_webbedVictim)
 {
 	attackableType = AttackableType::Webbing;
 	attackRange = 150;
@@ -26,5 +26,11 @@ void Webbing::getHurt(const int& _amount, const int& _attackerPosition) {
 		else
 			SoundManager::playSound({SoundOrigin::Webbing, SoundReason::Hurt}, 500.0f);
 		*/
+		if (hp == 0) {
+			if (webbedVictim != NULL) {
+				webbedVictim->webbed = false;
+				webbedVictim = NULL;
+			}
+		}
 	}
 };

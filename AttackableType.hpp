@@ -4,5 +4,6 @@ enum class AttackableType {
 	Brother,
 	Goblin,
 	GoblinMage,
-	Webbing
+	Webbing,
+	WebbingDevil
 };

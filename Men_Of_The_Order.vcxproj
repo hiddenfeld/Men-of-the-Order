@@ -190,6 +190,7 @@
     <ClCompile Include="VectorMathUtility.cpp" />
     <ClCompile Include="CraftingBuildingMenu.cpp" />
     <ClCompile Include="Webbing.cpp" />
+    <ClCompile Include="WebbingDevil.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Arrow.hpp" />
@@ -260,6 +261,7 @@
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
     <ClInclude Include="CraftingBuildingMenu.hpp" />
+    <ClInclude Include="WebbingDevil.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Concept.txt" />

@@ -11,6 +11,7 @@ struct I_Attackable {
 	int attackRange;
 	int hp;
 	int maxHp;
+	bool webbed{false};
 
 	virtual void getHurt(const int&, const int&) = 0;
 };

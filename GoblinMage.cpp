@@ -242,27 +242,44 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 			|| attackTarget->attackableType == AttackableType::Goblin
 			|| attackTarget->attackableType == AttackableType::GoblinMage)
 			attackTargetUnit = static_cast<I_Unit*>(attackTarget);
-		if (   attackTargetUnit == NULL
-			|| (   (   attackTargetUnit->position < position
-			        && attackTargetUnit->facingRight)
-			    || (   attackTargetUnit->position > position
-				    && !attackTargetUnit->facingRight)))
-		{
-			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
-												 SpellOrbType::Damage,
-												 {(float)position, (float)engine->getWorldViewCenterY()},
-												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
-												 10.0f,
-												 attackDamage,
-												 attackTarget,
-												 true));
+		if (attackableType == AttackableType::GoblinMage) {
+			if (   attackTargetUnit == NULL
+				|| (   (   attackTargetUnit->position < position
+						&& attackTargetUnit->facingRight)
+					|| (   attackTargetUnit->position > position
+						&& !attackTargetUnit->facingRight)))
+			{
+				engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+													 SpellOrbType::Damage,
+													 {(float)position, (float)engine->getWorldViewCenterY()},
+													 lengthenVector(normalizeVector({(float)(attackTarget->position - position), -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+													 10.0f,
+													 attackDamage,
+													 attackTarget,
+													 true));
+			} else {
+				engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+													 SpellOrbType::Damage,
+													 {(float)position, (float)engine->getWorldViewCenterY()},
+													 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+													 10.0f,
+													 attackDamage));
+			}
 		} else {
 			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
-												 SpellOrbType::Damage,
-												 {(float)position, (float)engine->getWorldViewCenterY()},
-												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
-												 10.0f,
-												 attackDamage));
+												SpellOrbType::Damage,
+												{(float)position, (float)engine->getWorldViewCenterY()},
+												lengthenVector(normalizeVector({(float)(attackTarget->position - position), -550.0f + (60.0f * (float)randomIntFromZeroTo(10))}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												10.0f,
+												attackDamage,
+												attackTarget,
+												false));
+			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+												SpellOrbType::Damage,
+												{(float)position, (float)engine->getWorldViewCenterY()},
+												lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												10.0f,
+												attackDamage));
 		}
 		swingRecoveryCountdown = swingRecoverySpeed;
 		activeOrder = OrderType::Kite;

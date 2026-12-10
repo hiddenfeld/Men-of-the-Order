@@ -20,6 +20,7 @@
 #include "Spear.hpp"
 #include "Sword.hpp"
 #include "Webbing.hpp"
+#include "WebbingDevil.hpp"
 
 struct Goblin;
 
