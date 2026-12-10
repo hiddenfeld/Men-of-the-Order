@@ -530,6 +530,9 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChooseHarderWoodsForTravel:
             travelToHarderWoods();
             break;
+        case ButtonFunction::ChooseWebbyWoodsForTravel:
+            travelToWebbyWoods();
+            break;
         case ButtonFunction::Escape:
             if (   (   brotherMenu.open
                     && !gamePaused)
@@ -718,6 +721,7 @@ void C_Engine::escape() {
 
 void C_Engine::travelToEasyWoods() {
     clearLevel();
+    killAndPurgeWebbedBrothers();
     generateEasyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
@@ -730,6 +734,7 @@ void C_Engine::travelToEasyWoods() {
 
 void C_Engine::travelToHarderWoods() {
     clearLevel();
+    killAndPurgeWebbedBrothers();
     generateHarderForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
@@ -740,8 +745,22 @@ void C_Engine::travelToHarderWoods() {
     respawnTriggeredAt = 0;
 };
 
+void C_Engine::travelToWebbyWoods() {
+    clearLevel();
+    killAndPurgeWebbedBrothers();
+    generateWebbyForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::WebbyWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
 void C_Engine::travelToCampsite() {
     clearLevel();
+    killAndPurgeWebbedBrothers();
     generateCampsiteLevel();
     stockpilePartyResources();
     reviveTheFallen();

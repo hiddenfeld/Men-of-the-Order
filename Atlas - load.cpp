@@ -87,7 +87,7 @@ void Atlas::load() {
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::StrikeWithOneHander}]			= {  85,  28};
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::StabWithSpear}]				= {  35, 160};
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::ShootWithBow}]				= {-107, 102};
-	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::StrikeWithOneHanderFinish}]	= { -65, 150};
+	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::StrikeWithOneHanderFinish}]	= { -97, 127};
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::StabWithSpearFinish}]			= { -60, 160};
 
 	mainHandAttachmentRotations[{SpriteName::Protector, RenderPose::Unarmed}]						=    0.0f;
@@ -128,4 +128,6 @@ void Atlas::loadRenderPoseIntRects() {
 	renderPoseIntRects[SpriteName::Protector][RenderPose::ShootWithBow]					= {1040, 295, 260, 295};
 	renderPoseIntRects[SpriteName::Protector][RenderPose::StrikeWithOneHanderFinish]	= {   0, 590, 260, 295};
 	renderPoseIntRects[SpriteName::Protector][RenderPose::StabWithSpearFinish]			= { 520, 590, 260, 295};
+	renderPoseIntRects[SpriteName::Webbing][RenderPose::Idle]		= {   0,   0, 422, 165};
+	renderPoseIntRects[SpriteName::Webbing][RenderPose::LayDead]	= {   0, 165, 422, 165};
 };

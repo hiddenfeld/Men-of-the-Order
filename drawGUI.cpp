@@ -77,8 +77,8 @@ void C_Engine::drawGUI() {
                 cursorSprite.setColor(sf::Color::Blue);
             }
         }
-        bool goblinFound{false};
-        for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end() && !goblinFound; it++) {
+        bool enemyFound{false};
+        for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end() && !enemyFound; it++) {
 		    Goblin* goblin{*it};
             if (   std::abs(relativeMousePosition.x - goblin->position) < 80
                 && relativeMousePosition.y > 400
@@ -88,10 +88,10 @@ void C_Engine::drawGUI() {
                 if (altModeActive)
                     drawGoblinInfoWindow(goblin);
                 cursorSprite.setColor(sf::Color::Red);
-                goblinFound = true;
+                enemyFound = true;
             }
         }
-        for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end() && !goblinFound; it++) {
+        for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end() && !enemyFound; it++) {
 		    GoblinMage* goblinMage{*it};
             if (   std::abs(relativeMousePosition.x - goblinMage->position) < 80
                 && relativeMousePosition.y > 400
@@ -101,7 +101,20 @@ void C_Engine::drawGUI() {
                 if (altModeActive)
                     drawGoblinMageInfoWindow(goblinMage);
                 cursorSprite.setColor(sf::Color::Red);
-                goblinFound = true;
+                enemyFound = true;
+            }
+        }
+        for (std::vector<Webbing*>::iterator it{webbings.begin()}; it != webbings.end() && !enemyFound; it++) {
+		    Webbing* webbing{*it};
+            if (   std::abs(relativeMousePosition.x - webbing->position) < 200
+                && relativeMousePosition.y > 500
+                && relativeMousePosition.y < 700
+                && webbing->hp > 0)
+            {
+                if (altModeActive)
+                    drawWebbingInfoWindow(webbing);
+                cursorSprite.setColor(sf::Color::Red);
+                enemyFound = true;
             }
         }
         if (   brotherUnderMouse != NULL
@@ -230,6 +243,13 @@ void C_Engine::drawGoblinMageInfoWindow(GoblinMage* _goblinMage) {
     lines.push_back("Goblin mage");
     lines.push_back("HP: " + std::to_string(_goblinMage->hp) + " / " + std::to_string(_goblinMage->maxHp));
     lines.push_back("Dmg: " + std::to_string(_goblinMage->attackDamage));
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
+};
+
+void C_Engine::drawWebbingInfoWindow(Webbing* _webbing) {
+    std::vector<std::string> lines;
+    lines.push_back("Webbing");
+    lines.push_back("HP: " + std::to_string(_webbing->hp) + " / " + std::to_string(_webbing->maxHp));
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
 };
 

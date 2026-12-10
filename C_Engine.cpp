@@ -88,6 +88,14 @@ std::vector<GoblinMage*>* C_Engine::getGoblinMages() {
     return &goblinMages;
 };
 
+std::vector<Webbing*>* C_Engine::getWebbings() {
+    return &webbings;
+};
+
+std::vector<WebbingDevil*>* C_Engine::getWebbingDevils() {
+    return &webbingDevils;
+};
+
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
     return &interactibleDoodads;
 };
@@ -96,7 +104,7 @@ std::map<ResourceType, int>* C_Engine::getStockpile() {
     return &stockpileResources;
 };
 
-void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
+void C_Engine::acknowledgeHarvest(Brother* _brother, InteractibleDoodad* _interactibleDoodad, const int& _amount) {
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
             partyResources.at(ResourceType::Wood) += _amount;
@@ -110,6 +118,7 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
             std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
             break;
     };
+    alertWebbingDevil(_brother);
     _interactibleDoodad->remainingHarvestAmount -= 100;
 };
 
@@ -274,6 +283,39 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
         _brother->unequipShield();
     if (_equipment->brother == _brother)
         _equipment->brother = NULL;
+};
+
+void C_Engine::alertWebbingDevil(Brother* _brother) {
+    if (spawnWebbingDevilCooldown <= 0.0f) {
+        spawnWebbingDevilCooldown += 300.0f;
+        webbings.push_back(new Webbing(this, _brother, _brother->position, 10));
+        _brother->webbed = true;
+        int xSummandOrSubtrahend{0};
+        if (playerPosition < _brother->position)
+            xSummandOrSubtrahend = 300;
+        else 
+            xSummandOrSubtrahend = -300;
+        webbingDevils.push_back(new WebbingDevil(this,  _brother->position + xSummandOrSubtrahend, _brother->position - xSummandOrSubtrahend * 2, _brother->position + _brother->position + xSummandOrSubtrahend));
+    }
+};
+
+void C_Engine::killAndPurgeWebbedBrothers() {
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        if (brothers.at(i)->webbed) {
+            brothers.at(i)->webbed = false;
+            brothers.at(i)->hp = 0;
+            if (brothers.at(i)->shield != NULL) {
+                brothers.at(i)->shield->durability = 0;
+                notifyAboutBrokenEquipment(brothers.at(i)->shield);
+                divorce(brothers.at(i), brothers.at(i)->shield);
+            }
+            if (brothers.at(i)->mainHandWeaponOrTool != NULL) {
+                brothers.at(i)->mainHandWeaponOrTool->durability = 0;
+                notifyAboutBrokenEquipment(brothers.at(i)->mainHandWeaponOrTool);
+                divorce(brothers.at(i), brothers.at(i)->mainHandWeaponOrTool);
+            }
+        }
+    }
 };
 
 void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {

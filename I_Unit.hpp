@@ -1,25 +1,20 @@
 #pragma once
-#include "I_Engine.hpp"
+#include "I_Attackable.hpp"
 #include "CountDownByUtility.cpp"
 #include "OrderType.hpp"
 
 struct Building;
 
-struct I_Unit {
-	
-	I_Engine* engine;
-	int position;
+struct I_Unit : public I_Attackable {
+
 	int movementSpeed;
 	int movementSpeedExtra{0};
 	bool facingRight;
-	int hp;
-	int maxHp;
-	int attackRange;
 	int attackRangeExtra{0};
 	int castRange{600};
 	int aggroRange;
 	OrderType activeOrder;
-	I_Unit* attackTarget;
+	I_Attackable* attackTarget;
 	Building* constructionTarget{NULL};
 	float swingCountdown;
 	float swingSpeed;
@@ -40,11 +35,10 @@ struct I_Unit {
 	I_Unit(I_Engine*, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
 	virtual void update(const float&, const int&, const bool&, const bool&) = 0;
-	virtual void move(const float&, const int&, const bool&, I_Unit*) = 0;
+	virtual void move(const float&, const int&, const bool&, I_Attackable*) = 0;
 	virtual void checkAggro(const float&, const bool&) = 0;
 	virtual void checkCharge(const float&, const int&, const bool&) = 0;
 	virtual void checkWeaponSwing(const float&, const bool&) = 0;
 
-	virtual void getHurt(const int&, const int&) = 0;
 	virtual void getHealed(const int&) = 0;
 };

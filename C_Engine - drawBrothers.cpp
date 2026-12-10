@@ -12,7 +12,8 @@ void C_Engine::drawBrothers() {
 };
 
 void C_Engine::drawBrother(Brother* _brother, const int& _index) {
-    if (_brother == NULL)
+    if (   _brother == NULL
+        || _brother->webbed)
         return;
     if (   _brother->roles.at(BrotherRole::HerbHarvester)
         || _brother->roles.at(BrotherRole::WoodHarvester))

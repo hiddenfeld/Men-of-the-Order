@@ -189,6 +189,8 @@
     <ClCompile Include="updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />
     <ClCompile Include="CraftingBuildingMenu.cpp" />
+    <ClCompile Include="Webbing.cpp" />
+    <ClCompile Include="WebbingDevil.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Arrow.hpp" />
@@ -196,6 +198,7 @@
     <ClInclude Include="ArrowHeadAlignmentType.hpp" />
     <ClInclude Include="ArrowHeadVariant.hpp" />
     <ClInclude Include="Atlas.hpp" />
+    <ClInclude Include="AttackableType.hpp" />
     <ClInclude Include="AttackTargetDeterminationMode.hpp" />
     <ClInclude Include="Bow.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
@@ -217,6 +220,7 @@
     <ClInclude Include="CollisionType.hpp" />
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
+    <ClInclude Include="Webbing.hpp" />
     <ClInclude Include="HealConfigOrb.hpp" />
     <ClInclude Include="InteractibleDoodad.hpp" />
     <ClInclude Include="InteractibleDoodadType.hpp" />
@@ -224,6 +228,7 @@
     <ClInclude Include="InventoryCard.hpp" />
     <ClInclude Include="InventoryMenu.hpp" />
     <ClInclude Include="ItemName.hpp" />
+    <ClInclude Include="I_Attackable.hpp" />
     <ClInclude Include="I_Engine.hpp" />
     <ClInclude Include="I_Equipment.hpp" />
     <ClInclude Include="I_Menu.hpp" />
@@ -256,6 +261,7 @@
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
     <ClInclude Include="CraftingBuildingMenu.hpp" />
+    <ClInclude Include="WebbingDevil.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Concept.txt" />

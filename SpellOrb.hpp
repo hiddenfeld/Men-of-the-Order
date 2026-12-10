@@ -11,7 +11,7 @@ struct SpellOrb {
 	SpellOrbType type;
 	sf::Vector2f position;
 	sf::Vector2f movement;
-	I_Unit* target;
+	I_Attackable* target;
 	bool spent{false};
 	float timeAlive{0.0f};
 	float timeToLive;
@@ -20,7 +20,7 @@ struct SpellOrb {
 
 	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&);
 	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&);
-	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&, I_Unit*, const bool&);
+	SpellOrb(const Force&, const SpellOrbType&, const sf::Vector2f&, const sf::Vector2f&, const float&, const int&, I_Attackable*, const bool&);
 
 	void update(const float&);
 	void moveAlongMovementVector(const float&);

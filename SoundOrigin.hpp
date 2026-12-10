@@ -11,5 +11,6 @@ enum class SoundOrigin {
 	SpellOrb,
 	WoodenShield,
 	MetalShield,
-	Gui
+	Gui,
+	Webbing
 };

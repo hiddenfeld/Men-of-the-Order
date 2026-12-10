@@ -40,7 +40,7 @@ SpellOrb::SpellOrb(
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
 	const int& _strength,
-	I_Unit* _target,
+	I_Attackable* _target,
 	const bool& _mayOnlyHitTarget)
 	:	force(_force),
 		type(_type),

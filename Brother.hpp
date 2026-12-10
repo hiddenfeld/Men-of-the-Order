@@ -19,6 +19,8 @@
 #include "SoundManager.hpp"
 #include "Spear.hpp"
 #include "Sword.hpp"
+#include "Webbing.hpp"
+#include "WebbingDevil.hpp"
 
 struct Goblin;
 
@@ -49,7 +51,7 @@ struct Brother : public I_Unit {
 
 	void update(const float&, const int&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(const float&, const int&, const bool&, I_Unit*);
+	void move(const float&, const int&, const bool&, I_Attackable*);
 	CollisionType checkCollision();
 	void checkAggro(const float&, const bool&);
 	bool checkSwitchToBuild();
@@ -66,9 +68,9 @@ struct Brother : public I_Unit {
 	void checkOngoingCrafting(const float&, const bool&);
 	void checkOngoingSpellBeadCrafting(const float&, const bool&);
 	void checkOngoingHarvest();
-	I_Unit* determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode&);
-	bool theLineOfFireIsClear(I_Unit*);
-	bool theOtherBrotherIsInLineOfFire(I_Unit*, Brother*);
+	I_Attackable* determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode&);
+	bool theLineOfFireIsClear(I_Attackable*);
+	bool theOtherBrotherIsInLineOfFire(I_Attackable*, Brother*);
 	int determineHarvestAmount();
 	void getHurt(const int&, const int&);
 	void getHealed(const int&);

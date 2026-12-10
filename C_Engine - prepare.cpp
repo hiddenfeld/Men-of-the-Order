@@ -12,16 +12,30 @@ void C_Engine::prepareSprites() {
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
     cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
+    deadTreeSprite.setTexture(Atlas::textures.at(SpriteName::DeadTree));
+    deadTreeSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::DeadTree).width  / 2.0f,
+                             (float)Atlas::spriteBounds.at(SpriteName::DeadTree).height / 2.0f);
     dirtRoadInTheWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
+    dirtRoadInTheDarkWoodsSprite.setTexture(Atlas::textures.at(SpriteName::DirtRoadInTheDarkWoods));
     herbResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::HerbResourceIcon));
     goblinSprite.setTexture(Atlas::textures.at(SpriteName::Goblin));
+    goblinSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Goblin).width  / 2.0f,
+                           (float)Atlas::spriteBounds.at(SpriteName::Goblin).height / 2.0f);
     goblinMageSprite.setTexture(Atlas::textures.at(SpriteName::GoblinMage));
+    goblinMageSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::GoblinMage).width  / 2.0f,
+                               (float)Atlas::spriteBounds.at(SpriteName::GoblinMage).height / 2.0f);
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
     spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
     spellBeadResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadResourceIcon));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    webbingSprite.setTexture(Atlas::textures.at(SpriteName::Webbing));
+    webbingSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Webbing).width  / 2.0f,
+                            (float)Atlas::spriteBounds.at(SpriteName::Webbing).height / 2.0f);
+    webbingDevilSprite.setTexture(Atlas::textures.at(SpriteName::WebbingDevil));
+    webbingDevilSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).width  / 2.0f,
+                                 (float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).height / 2.0f);
     woodenBowSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBow));
     woodenBowSprite.setOrigin(2.0f, 70.0f);
     woodenHammerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHammer));
@@ -63,7 +77,7 @@ void C_Engine::prepareMenus() {
 };
 
 void C_Engine::prepareTravelMenu() {
-    travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
+    travelMenu.rectangle = sf::RectangleShape({400.0f, 700.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
     travelMenu.rectangle.setFillColor(sf::Color::Black);
     travelMenu.headline.setFillColor(sf::Color::Blue);
@@ -82,6 +96,10 @@ void C_Engine::prepareTravelMenu() {
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHarderWoodsForTravel,
                                             {0.0f, 0.0f},
                                             "Broken forest",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWebbyWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Haunted hallow",
                                             arialFont));
     travelMenu.buttons.push_back(createNewCloseButton());
 };

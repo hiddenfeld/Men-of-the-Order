@@ -79,6 +79,9 @@
     <Filter Include="Source Files\Building">
       <UniqueIdentifier>{52d076b7-a0a1-49da-803a-01785b8b3d04}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Atlas">
+      <UniqueIdentifier>{a3bec919-3a5c-461f-9f0e-cbbde069059d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -109,9 +112,6 @@
       <Filter>Source Files\C_Engine - Draw</Filter>
     </ClCompile>
     <ClCompile Include="generate.cpp">
-      <Filter>Source Files\C_Engine</Filter>
-    </ClCompile>
-    <ClCompile Include="Atlas.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
     <ClCompile Include="SoundManager.cpp">
@@ -213,23 +213,50 @@
     <ClCompile Include="GoblinMage.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
-    <ClCompile Include="WorkshopMenu.cpp">
-      <Filter>Source Files\GuiElements</Filter>
-    </ClCompile>
     <ClCompile Include="C_Engine - refresh.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceIcon.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Spear.cpp">
       <Filter>Source Files\Items</Filter>
     </ClCompile>
     <ClCompile Include="Arrow.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Projectiles</Filter>
     </ClCompile>
     <ClCompile Include="Bow.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Items</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas - loadTexturesAndTheirOverlays.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas - load.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas - loadAnimatedSpritePoses.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas - loadSounds.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas - loadSpriteBounds.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="CraftingBuildingMenu.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceIcon.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine - drawBrothers.cpp">
+      <Filter>Source Files\C_Engine - Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas.cpp">
+      <Filter>Source Files\Atlas</Filter>
+    </ClCompile>
+    <ClCompile Include="Webbing.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
+    <ClCompile Include="WebbingDevil.cpp">
+      <Filter>Source Files\Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -398,16 +425,10 @@
     <ClInclude Include="RespawnMode.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
-    <ClInclude Include="WorkshopMenu.hpp">
-      <Filter>Header Files\guiElements</Filter>
-    </ClInclude>
     <ClInclude Include="GoblinMage.hpp">
       <Filter>Header Files\Units</Filter>
     </ClInclude>
     <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ResourceIcon.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Spear.hpp">
@@ -416,14 +437,35 @@
     <ClInclude Include="FrameName.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
-    <ClInclude Include="Arrow.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Bow.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="AttackTargetDeterminationMode.hpp">
       <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Bow.hpp">
+      <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceIcon.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="CraftingBuildingMenu.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderPose.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Arrow.hpp">
+      <Filter>Header Files\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="I_Attackable.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="AttackableType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Webbing.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="WebbingDevil.hpp">
+      <Filter>Header Files\Units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
