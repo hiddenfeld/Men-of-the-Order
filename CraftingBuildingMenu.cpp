@@ -1,4 +1,4 @@
-#include "WorkshopMenu.hpp"
+#include "CraftingBuildingMenu.hpp"
 
 void CraftingBuildingMenu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
 	Menu::draw(_window, _buttonUnderMouse, _arrowHeadUnderMouse);
@@ -62,4 +62,21 @@ void CraftingBuildingMenu::realignAccordingToViewTop(const sf::View& _view) {
     topInventoryCardMargin = temp;
     inventoryCardGapWidth = temp2;
     leftInventoryCardMargin = temp3;
+};
+
+void CraftingBuildingMenu::refreshArrowHeadControls(const int& _buildingLevel, const BuildingType& _buildingType) {
+    if (_buildingLevel == 0) {
+        scrollFrom  = 0;
+        scrollUntil = 7;
+        scrollLimit = 7;
+    } else
+        scrollLimit = (unsigned int)(Atlas::recipes.at(_buildingType).size() > 0 ? Atlas::recipes.at(_buildingType).size() - 1: 0);
+    if (scrollFrom == 0)
+        arrowHeads.at(0)->enabled = false;
+    else if (scrollFrom > 0)
+        arrowHeads.at(0)->enabled = true;
+    if (scrollUntil == scrollLimit)
+        arrowHeads.at(1)->enabled = false;
+    else if (scrollUntil < scrollLimit)
+        arrowHeads.at(1)->enabled = true;
 };

@@ -272,16 +272,8 @@ void C_Engine::refreshWorkshopMenu() {
             workshopMenu.table.push_back({"Deposited " + convertResourceTypeToString(it->first), std::to_string(it->second)});
     }
 
-    if (workshop->level == 0) {
-        workshopMenu.scrollFrom  = 0;
-        workshopMenu.scrollUntil = 7;
-        workshopMenu.scrollLimit = 7;
-    } else
-        workshopMenu.scrollLimit = (unsigned int)Atlas::recipes.at(BuildingType::Workshop).size();
-    if (workshopMenu.scrollFrom == 0)
-        workshopMenu.arrowHeads.at(0)->enabled = false;
-    if (workshopMenu.scrollUntil == workshopMenu.scrollLimit)
-        workshopMenu.arrowHeads.at(1)->enabled = false;
+    workshopMenu.refreshArrowHeadControls(workshop->level, workshop->type);
+
     unsigned int j{0};
     for (unsigned int i{workshopMenu.scrollFrom}; i < workshopMenu.scrollFrom + 8; i++, j++) {
         if (   i < Atlas::recipes.at(BuildingType::Workshop).size()

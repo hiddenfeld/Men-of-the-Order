@@ -135,10 +135,16 @@
   <ItemGroup>
     <ClCompile Include="Arrow.cpp" />
     <ClCompile Include="ArrowHead.cpp" />
+    <ClCompile Include="Atlas - load.cpp" />
+    <ClCompile Include="Atlas - loadAnimatedSpritePoses.cpp" />
+    <ClCompile Include="Atlas - loadSounds.cpp" />
+    <ClCompile Include="Atlas - loadSpriteBounds.cpp" />
+    <ClCompile Include="Atlas - loadTexturesAndTheirOverlays.cpp" />
     <ClCompile Include="Atlas.cpp" />
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Building.cpp" />
     <ClCompile Include="CraftingProcess.cpp" />
+    <ClCompile Include="C_Engine - drawBrothers.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - refresh.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
@@ -182,7 +188,7 @@
     <ClCompile Include="updatePausedGame.cpp" />
     <ClCompile Include="updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />
-    <ClCompile Include="WorkshopMenu.cpp" />
+    <ClCompile Include="CraftingBuildingMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Arrow.hpp" />
@@ -226,6 +232,7 @@
     <ClInclude Include="Notification.hpp" />
     <ClInclude Include="OrderType.hpp" />
     <ClInclude Include="RecursiveMenuCloseMode.hpp" />
+    <ClInclude Include="RenderPose.hpp" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="ResourceIcon.hpp" />
     <ClInclude Include="ResourceType.hpp" />
@@ -248,7 +255,7 @@
     <ClInclude Include="ToolType.hpp" />
     <ClInclude Include="TravelLocation.hpp" />
     <ClInclude Include="WASDDirection.hpp" />
-    <ClInclude Include="WorkshopMenu.hpp" />
+    <ClInclude Include="CraftingBuildingMenu.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Concept.txt" />

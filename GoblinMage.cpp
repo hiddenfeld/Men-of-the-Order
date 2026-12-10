@@ -141,20 +141,20 @@ GoblinMage::GoblinMage(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void GoblinMage::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_engine, _seconds, _playerFacingRight);
+				checkAggro(_seconds, _playerFacingRight);
 				if (attackTarget == NULL)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
+					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
 			case OrderType::Kite:
-				checkKite(_engine, _seconds, _designatedPosition, _playerFacingRight);
+				checkKite(_seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::SwingWeapon:
-				checkSwing(_engine, _seconds);
+				checkWeaponSwing(_seconds);
 				break;
 			default:
 				std::cout << "ERROR in GoblinMage.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -167,21 +167,21 @@ void GoblinMage::update(I_Engine* _engine, const float& _seconds, const int& _de
 			&& deadTimer >= 150.0f) {
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 		} else if (   respawnMode == RespawnMode::Group
 				   && _groupedRespawnTriggered)
 		{
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 			activeOrder = OrderType::Patrol;
 			attackTarget = NULL;
 		}
 	}
 };
 
-void GoblinMage::checkAggro(I_Engine* _engine, const float&, const bool&) {
-	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+void GoblinMage::checkAggro(const float&, const bool&) {
+	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
 };
@@ -196,7 +196,6 @@ void GoblinMage::checkAggroForUnit(I_Unit* _unit) {
 };
 
 void GoblinMage::checkKite(
-	I_Engine* _engine,
 	const float& _seconds,
 	const int& _designatedPosition,
 	const bool& _playerFacingRight)
@@ -205,13 +204,13 @@ void GoblinMage::checkKite(
 		activeOrder = OrderType::Patrol;
 		return;
 	}
-	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (   closestValidAttackTarget != NULL
 		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
 	int distanceToTarget{std::abs(position - attackTarget->position)};
 	if (distanceToTarget > castRange + attackTarget->attackRange)
-		move(_engine, _seconds, attackTarget->position, _playerFacingRight, NULL);
+		move(_seconds, attackTarget->position, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate weapon swing
@@ -223,12 +222,12 @@ void GoblinMage::checkKite(
 				designatedFleeingPosition -= 100;
 			else
 				designatedFleeingPosition += 100;
-			move(_engine, _seconds, designatedFleeingPosition, _playerFacingRight, NULL);
+			move(_seconds, designatedFleeingPosition, _playerFacingRight, NULL);
 		}
 	}
 };
 
-void GoblinMage::checkSwing(I_Engine* _engine, const float& _seconds) {
+void GoblinMage::checkWeaponSwing(const float& _seconds) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -239,18 +238,18 @@ void GoblinMage::checkSwing(I_Engine* _engine, const float& _seconds) {
 			|| (   attackTarget->position > position
 				&& !attackTarget->facingRight))
 		{
-			_engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 												 SpellOrbType::Damage,
-												 {(float)position, (float)_engine->getWorldViewCenterY()},
+												 {(float)position, (float)engine->getWorldViewCenterY()},
 												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 												 10.0f,
 												 attackDamage,
 												 attackTarget,
 												 true));
 		} else {
-			_engine->launchSpellOrb(new SpellOrb(Force::Monsters,
+			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 												 SpellOrbType::Damage,
-												 {(float)position, (float)_engine->getWorldViewCenterY()},
+												 {(float)position, (float)engine->getWorldViewCenterY()},
 												 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 												 10.0f,
 												 attackDamage));

@@ -48,53 +48,56 @@ Brother::Brother(
 };
 
 
-void Brother::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool&) {
+void Brother::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool&) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::None:
 				break;
 			case OrderType::Rest:
-				if (   !checkSwitchToBuild(_engine)
-					&& !checkSwitchToWoodCraft(_engine)
-					&& !checkSwitchToSpellBeadCraft(_engine))
-					move(_engine, _seconds, restingPosition, position < 0, NULL);
+				if (   !checkSwitchToBuild()
+					&& !checkSwitchToWoodCraft()
+					&& !checkSwitchToSpellBeadCraft())
+					move(_seconds, restingPosition, position < 0, NULL);
 				break;
 			case OrderType::SwingWeapon:
-				checkSwing(_engine, _seconds, _playerFacingRight);
+				checkWeaponSwing(_seconds, _playerFacingRight);
+				break;
+			case OrderType::SwingWeaponFinish:
+				checkWeaponSwingFinish(_seconds, _playerFacingRight);
 				break;
 			case OrderType::WaitForWeaponCooldownToWearOff:
-				checkAggro(_engine, _seconds, _playerFacingRight);
+				checkAggro(_seconds, _playerFacingRight);
 				break;
 			case OrderType::Follow:
-				checkAggro(_engine, _seconds, _playerFacingRight);
+				checkAggro(_seconds, _playerFacingRight);
 				if (activeOrder == OrderType::Follow) {
-					checkInitiateHarvest(_engine, _designatedPosition);
+					checkInitiateHarvest(_designatedPosition);
 					if (   activeOrder == OrderType::Follow
 						&& position != _designatedPosition)
-						move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
+						move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				}
 				break;
 			case OrderType::Harvest:
 				checkOngoingHarvest();
 				break;
 			case OrderType::ConstructBuilding:
-				checkOngoingConstruction(_engine, _seconds, _playerFacingRight);
+				checkOngoingConstruction(_seconds, _playerFacingRight);
 				break;
 			case OrderType::CraftItem:
-				checkOngoingCrafting(_engine, _seconds, _playerFacingRight);
+				checkOngoingCrafting(_seconds, _playerFacingRight);
 				break;
 			case OrderType::CraftSpellBeads:
-				checkOngoingSpellBeadCrafting(_engine, _seconds, _playerFacingRight);
+				checkOngoingSpellBeadCrafting(_seconds, _playerFacingRight);
 				break;
 			case OrderType::SwingBuildingHammer:
-				checkBuildingHammerSwing(_engine, _seconds);
+				checkBuildingHammerSwing(_seconds);
 				break;
 			case OrderType::SwingCraftingHammer:
-				checkCraftingHammerSwing(_engine, _seconds);
+				checkCraftingHammerSwing(_seconds);
 				break;
 			case OrderType::SwingSpellBeadCrafter:
-				checkSwingSpellBeadCrafter(_engine, _seconds);
+				checkSwingSpellBeadCrafter(_seconds);
 				break;
 			case OrderType::Patrol:
 			case OrderType::Charge:
@@ -116,7 +119,7 @@ void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(spellBeadCraftingRecoveryCountdown, _seconds);
 };
 
-void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
+void Brother::move( const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
 	int distanceTraveled{(int)(_seconds * (float)(movementSpeed + movementSpeedExtra))};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -130,7 +133,7 @@ void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designa
 				distanceTraveled /= 2;	// Move half as fast while kiting = back paddling
 			} else
 				facingRight = false;
-			CollisionType collision{checkCollision(_engine)};
+			CollisionType collision{checkCollision()};
 			if (collision != CollisionType::ToTheLeft)
 				position = _designatedPosition;
 		} else {
@@ -141,7 +144,7 @@ void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designa
 				distanceTraveled /= 2;
 			} else
 				facingRight = true;
-			CollisionType collision{checkCollision(_engine)};
+			CollisionType collision{checkCollision()};
 			if (collision != CollisionType::ToTheRight)
 				position = _designatedPosition;
 		}
@@ -154,7 +157,7 @@ void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designa
 			distanceTraveled /= 2;
 		} else
 			facingRight = false;
-		CollisionType collision{checkCollision(_engine)};
+		CollisionType collision{checkCollision()};
 		if (collision != CollisionType::ToTheLeft)
 			position -= distanceTraveled;
 	} else {
@@ -165,14 +168,14 @@ void Brother::move(I_Engine* _engine, const float& _seconds, const int& _designa
 			distanceTraveled /= 2;
 		} else
 			facingRight = true;
-		CollisionType collision{checkCollision(_engine)};
+		CollisionType collision{checkCollision()};
 		if (collision != CollisionType::ToTheRight)
 			position += distanceTraveled;
 	}
 };
 
-CollisionType Brother::checkCollision(I_Engine* _engine) {
-	for (std::vector<Goblin*>::iterator it{_engine->getGoblins()->begin()}; it != _engine->getGoblins()->end(); it++) {
+CollisionType Brother::checkCollision() {
+	for (std::vector<Goblin*>::iterator it{engine->getGoblins()->begin()}; it != engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
 			int distanceBetweenThisAndTarget{std::abs(position - goblin->position)};
@@ -183,7 +186,7 @@ CollisionType Brother::checkCollision(I_Engine* _engine) {
 					return CollisionType::ToTheRight;
 		}
 	}
-	for (std::vector<GoblinMage*>::iterator it{_engine->getGoblinMages()->begin()}; it != _engine->getGoblinMages()->end(); it++) {
+	for (std::vector<GoblinMage*>::iterator it{engine->getGoblinMages()->begin()}; it != engine->getGoblinMages()->end(); it++) {
 		I_Unit* goblinMage{*it};
 		if (goblinMage->hp > 0) {
 			int distanceBetweenThisAndTarget{std::abs(position - goblinMage->position)};
@@ -197,7 +200,7 @@ CollisionType Brother::checkCollision(I_Engine* _engine) {
 	return CollisionType::None;
 };
 
-void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const bool& _playerFacingRight) {
+void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacingRight) {
 	I_Unit* attackTargetWithinAttackRange{determineAttackTargetWithinAttackRange(AttackTargetDeterminationMode::ValidateForFreeLineOfFire)};
 	if (   attackTargetWithinAttackRange != NULL
 		&& heCouldAttack())
@@ -211,10 +214,6 @@ void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const 
 			if (mainHandWeaponOrTool != NULL) {
 				if (mainHandWeaponOrTool->type == EquipmentType::Bow)
 					SoundManager::playSound({SoundOrigin::Brother, SoundReason::DrawBow}, 1500.0f);
-				else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
-					SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
-				else
-					SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
 			}
 		} else {
 			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
@@ -222,9 +221,9 @@ void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const 
 			int sufficientAttackRangeDistance{attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange};
 			if (distanceToTarget < sufficientAttackRangeDistance) {
 				if (position - attackTargetWithinAttackRange->position > 0) {
-					move(_engine, _elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
+					move(_elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
 				} else {
-					move(_engine, _elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
+					move(_elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
 				}
 			}
 		}
@@ -240,9 +239,9 @@ void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const 
 				if (distanceToTarget < halfOfSufficientAttackRangeDistance) {
 					distancingFromThreatWithNoClearLineOfFire = true;
 					if (position - nearbyThreat->position > 0) {
-						move(_engine, _elapsedSeconds, position + (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+						move(_elapsedSeconds, position + (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
 					} else {
-						move(_engine, _elapsedSeconds, position - (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+						move(_elapsedSeconds, position - (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
 					}
 				}
 			}
@@ -252,27 +251,27 @@ void Brother::checkAggro(I_Engine* _engine, const float& _elapsedSeconds, const 
 	}
 };
 
-bool Brother::checkSwitchToBuild(I_Engine* _engine) {
+bool Brother::checkSwitchToBuild() {
 	if (   !inParty
 		&& roles.at(BrotherRole::Builder)
-		&& (   _engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction
-			|| _engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction))
+		&& (   engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction
+			|| engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction))
 	{
 		activeOrder = OrderType::ConstructBuilding;
-		if (_engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
-			constructionTarget = _engine->getWorkshop();
-		else if (_engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
-			constructionTarget = _engine->getSpellBeadOrb();
+		if (engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+			constructionTarget = engine->getWorkshop();
+		else if (engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
+			constructionTarget = engine->getSpellBeadOrb();
 		return true;
 	}
 	return false;
 };
 
-bool Brother::checkSwitchToWoodCraft(I_Engine* _engine) {
+bool Brother::checkSwitchToWoodCraft() {
 	if (   !inParty
 		&& roles.at(BrotherRole::WoodCrafter)
-		&& _engine->getWorkshop()->craftingDeque.size() > 0
-		&& _engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
+		&& engine->getWorkshop()->craftingDeque.size() > 0
+		&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
 		activeOrder = OrderType::CraftItem;
 		return true;
@@ -280,11 +279,11 @@ bool Brother::checkSwitchToWoodCraft(I_Engine* _engine) {
 	return false;
 };
 
-bool Brother::checkSwitchToSpellBeadCraft(I_Engine* _engine) {
+bool Brother::checkSwitchToSpellBeadCraft() {
 	if (   !inParty
 		&& roles.at(BrotherRole::SpellBeadCrafter)
-		&& _engine->getSpellBeadOrb()->craftingDeque.size() > 0
-		&& _engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
+		&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
+		&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
 		activeOrder = OrderType::CraftSpellBeads;
 		return true;
@@ -292,11 +291,32 @@ bool Brother::checkSwitchToSpellBeadCraft(I_Engine* _engine) {
 	return false;
 };
 
-void Brother::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::checkCharge(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 
 };
 
-void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+void Brother::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
+	if (attackTarget->position > position)
+		facingRight = true;
+	else
+		facingRight = false;
+	if (swingCountdown <= (swingSpeed + swingSpeedExtra) / 3.0f) {
+		activeOrder = OrderType::SwingWeaponFinish;
+		if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
+		else if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
+			     || mainHandWeaponOrTool->type == EquipmentType::Tool)
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
+	}
+	if (attackTarget != NULL) {
+		// chase the attack target while swinging
+		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
+		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
+			move(_seconds, attackTarget->position, _playerFacingRight, NULL);
+	}
+};
+
+void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerFacingRight) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -327,8 +347,8 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 					effectiveAttackDamage /= 2;
 				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Archer)))
 					improveSkill(SkillName::Archer, 1);
-				_engine->launchArrow(new Arrow(	this,
-												{(float)position, (float)_engine->getWorldViewCenterY()},
+				engine->launchArrow(new Arrow(	this,
+												{(float)position, (float)engine->getWorldViewCenterY()},
 												lengthenVector(normalizeVector({(float)(attackTarget->position - position),
 													50.0f + (30.0f * (float)randomIntFromZeroTo(2))}),
 												2750.0f),
@@ -358,11 +378,11 @@ void Brother::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _
 	} else if (attackTarget != NULL) {
 		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
 		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
-			move(_engine, _seconds, attackTarget->position, _playerFacingRight, NULL);
+			move(_seconds, attackTarget->position, _playerFacingRight, NULL);
 	}
 };
 
-void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds) {
+void Brother::checkBuildingHammerSwing(const float& _seconds) {
 	if (hammerSwingCountdown <= 0.0f) {
 		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed + hammerSwingRecoverySpeedExtra;
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
@@ -390,14 +410,14 @@ void Brother::checkBuildingHammerSwing(I_Engine* _engine, const float& _seconds)
 	}
 };
 
-void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds) {
+void Brother::checkCraftingHammerSwing(const float& _seconds) {
 	if (hammerSwingCountdown <= 0.0f) {
 		hammerSwingRecoveryCountdown = hammerSwingRecoverySpeed + hammerSwingRecoverySpeedExtra;
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
-		if (_engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()) {
-			bool finished{_engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
+		if (engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()) {
+			bool finished{engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
 			if (   finished
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::WoodCrafting)))
 			{
@@ -418,11 +438,11 @@ void Brother::checkCraftingHammerSwing(I_Engine* _engine, const float& _seconds)
 	}
 };
 
-void Brother::checkSwingSpellBeadCrafter(I_Engine* _engine, const float& _seconds) {
+void Brother::checkSwingSpellBeadCrafter(const float& _seconds) {
 	if (spellBeadCraftingCountdown <= 0.0f) {
 		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed + spellBeadCraftingRecoverySpeedExtra;
-		if (_engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
-			bool finished{_engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
+		if (engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
+			bool finished{engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
 			if (   finished
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::SpellBeadCrafting)))
 			{
@@ -433,9 +453,9 @@ void Brother::checkSwingSpellBeadCrafter(I_Engine* _engine, const float& _second
 	}
 };
 
-void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosition) {
-	for (unsigned int i{0}; i < _engine->getInteractibleDoodads()->size(); i++) {
-		InteractibleDoodad* doodad{_engine->getInteractibleDoodads()->at(i)};
+void Brother::checkInitiateHarvest(const int& _designatedPosition) {
+	for (unsigned int i{0}; i < engine->getInteractibleDoodads()->size(); i++) {
+		InteractibleDoodad* doodad{engine->getInteractibleDoodads()->at(i)};
 		if (   std::abs(doodad->position - position) < 100
 			&& doodad->remainingHarvestAmount > 0
 			&& position == _designatedPosition
@@ -458,12 +478,12 @@ void Brother::checkInitiateHarvest(I_Engine* _engine, const int& _designatedPosi
 	}
 };
 
-void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+void Brother::checkOngoingConstruction(const float& _seconds, const bool& _playerFacingRight) {
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
 		if (position != constructionTarget->position)
-			move(_engine, _seconds, constructionTarget->position, _playerFacingRight, NULL);
+			move(_seconds, constructionTarget->position, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
@@ -479,17 +499,17 @@ void Brother::checkOngoingConstruction(I_Engine* _engine, const float& _seconds,
 	}
 };
 
-void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+void Brother::checkOngoingCrafting(const float& _seconds, const bool& _playerFacingRight) {
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position != _engine->getWorkshop()->position)
-			move(_engine, _seconds, _engine->getWorkshop()->position, _playerFacingRight, NULL);
+		if (position != engine->getWorkshop()->position)
+			move(_seconds, engine->getWorkshop()->position, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::WoodCrafter)
-				&& _engine->getWorkshop()->craftingDeque.size() > 0
-				&& _engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
+				&& engine->getWorkshop()->craftingDeque.size() > 0
+				&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
 				activeOrder = OrderType::SwingCraftingHammer;
 				hammerSwingCountdown = hammerSwingSpeed + hammerSwingSpeedExtra;
@@ -500,17 +520,17 @@ void Brother::checkOngoingCrafting(I_Engine* _engine, const float& _seconds, con
 	}
 };
 
-void Brother::checkOngoingSpellBeadCrafting(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+void Brother::checkOngoingSpellBeadCrafting(const float& _seconds, const bool& _playerFacingRight) {
 	if (   hp > 0
 		&& spellBeadCraftingRecoveryCountdown <= 0.0f)
 	{
-		if (position != _engine->getSpellBeadOrb()->position)
-			move(_engine, _seconds, _engine->getSpellBeadOrb()->position, _playerFacingRight, NULL);
+		if (position != engine->getSpellBeadOrb()->position)
+			move(_seconds, engine->getSpellBeadOrb()->position, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::SpellBeadCrafter)
-				&& _engine->getSpellBeadOrb()->craftingDeque.size() > 0
-				&& _engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
+				&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
+				&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
 				activeOrder = OrderType::SwingSpellBeadCrafter;
 				spellBeadCraftingCountdown = spellBeadCraftingSpeed + spellBeadCraftingSpeedExtra;

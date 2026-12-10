@@ -130,20 +130,20 @@ Goblin::Goblin(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void Goblin::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_engine, _seconds, _playerFacingRight);
+				checkAggro(_seconds, _playerFacingRight);
 				if (attackTarget == NULL)
-					move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
+					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
 			case OrderType::Charge:
-				checkCharge(_engine, _seconds, _designatedPosition, _playerFacingRight);
+				checkCharge(_seconds, _designatedPosition, _playerFacingRight);
 				break;
 			case OrderType::SwingWeapon:
-				checkSwing(_engine, _seconds, _playerFacingRight);
+				checkWeaponSwing(_seconds, _playerFacingRight);
 				break;
 			default:
 				std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -156,13 +156,13 @@ void Goblin::update(I_Engine* _engine, const float& _seconds, const int& _design
 			&& deadTimer >= 150.0f) {
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 		} else if (   respawnMode == RespawnMode::Group
 				   && _groupedRespawnTriggered)
 		{
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? _engine->getRightEdgeOfTheMap() : _engine->getLeftEdgeOfTheMap();
+			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 			activeOrder = OrderType::Patrol;
 			attackTarget = NULL;
 		}
@@ -175,8 +175,8 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 	countDownBy(hammerSwingCountdown, _seconds);
 };
 
-void Goblin::checkAggro(I_Engine* _engine, const float&, const bool&) {
-	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+void Goblin::checkAggro(const float&, const bool&) {
+	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
 };
@@ -189,18 +189,18 @@ void Goblin::checkAggroForUnit(I_Unit* _unit) {
 	}
 };
 
-void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Goblin::checkCharge(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
 	}
-	I_Unit* closestValidAttackTarget{_engine->ascertainClosestValidAttackTargetForMonster(this)};
+	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (   closestValidAttackTarget != NULL
 		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
 	int distanceToTarget{std::abs(position - attackTarget->position)};
 	if (distanceToTarget > attackRange + attackTarget->attackRange)
-		move(_engine, _seconds, _designatedPosition, _playerFacingRight, NULL);
+		move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
@@ -210,7 +210,7 @@ void Goblin::checkCharge(I_Engine* _engine, const float& _seconds, const int& _d
 	}
 };
 
-void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _playerFacingRight) {
+void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
 	if (attackTarget->position > position)
 		facingRight = true;
 	else
@@ -222,13 +222,13 @@ void Goblin::checkSwing(I_Engine* _engine, const float& _seconds, const bool& _p
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_engine, _seconds, _playerFacingRight);
+			checkAggro(_seconds, _playerFacingRight);
 		} else
 			activeOrder = OrderType::Charge;
 	}
 };
 
-void Goblin::move(I_Engine* _engine, const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
+void Goblin::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
