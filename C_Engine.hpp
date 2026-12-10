@@ -77,6 +77,7 @@ class C_Engine : public I_Engine {
     Sprite spellBeadResourceIconSprite;
     Sprite squireSprite;
     Sprite treeSprite;
+    Sprite webbingSprite;
     Sprite woodenBowSprite;
     Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;

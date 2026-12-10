@@ -114,9 +114,6 @@
     <ClCompile Include="generate.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
-    <ClCompile Include="Atlas.cpp">
-      <Filter>Source Files\C_Engine</Filter>
-    </ClCompile>
     <ClCompile Include="SoundManager.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
@@ -251,6 +248,9 @@
     </ClCompile>
     <ClCompile Include="C_Engine - drawBrothers.cpp">
       <Filter>Source Files\C_Engine - Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="Atlas.cpp">
+      <Filter>Source Files\Atlas</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

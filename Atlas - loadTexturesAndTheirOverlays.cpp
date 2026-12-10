@@ -20,6 +20,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::SpellBeadResourceIcon	, newTexture("spritesheets/spell bead resource icon.png")});
 	textures.insert({SpriteName::Squire					, newTexture("spritesheets/squire.png"					)});
 	textures.insert({SpriteName::Tree					, newTexture("spritesheets/tree.png"					)});
+	textures.insert({SpriteName::Webbing				, newTexture("spritesheets/webbing.png"					)});
 	textures.insert({SpriteName::WoodenBow				, newTexture("spritesheets/wooden bow.png"				)});
 	textures.insert({SpriteName::WoodenHammer			, newTexture("spritesheets/wooden hammer.png"			)});
 	textures.insert({SpriteName::WoodenHatchet			, newTexture("spritesheets/wooden hatchet.png"			)});

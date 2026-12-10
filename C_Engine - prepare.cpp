@@ -22,6 +22,9 @@ void C_Engine::prepareSprites() {
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    webbingSprite.setTexture(Atlas::textures.at(SpriteName::Webbing));
+    webbingSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Webbing).width  / 2.0f,
+                            (float)Atlas::spriteBounds.at(SpriteName::Webbing).height / 2.0f);
     woodenBowSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBow));
     woodenBowSprite.setOrigin(2.0f, 70.0f);
     woodenHammerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHammer));

@@ -20,6 +20,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::SpellBeadResourceIcon	, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Squire					, {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree					, {0, 0,  476,  449}});
+	spriteBounds.insert({SpriteName::Webbing				, {0, 0,  422,  165}});
 	spriteBounds.insert({SpriteName::WoodenBow				, {0, 0,  111,  129}});
 	spriteBounds.insert({SpriteName::WoodenHammer			, {0, 0,   63,   87}});
 	spriteBounds.insert({SpriteName::WoodenHatchet			, {0, 0,   39,  114}});
