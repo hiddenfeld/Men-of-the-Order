@@ -109,6 +109,37 @@ void C_Engine::updateArrows(const float& _elapsedSeconds) {
 					arrow->spent = true;
 				}
 			}
+			for (unsigned int i{0}; i < webbingDevils.size() && !arrow->spent; i++) {
+				if (   webbingDevils.at(i) != NULL
+					&& calculateDistance(arrow->position, sf::Vector2i{webbingDevils.at(i)->position, 435}) < 140.0f
+					&& webbingDevils.at(i)->hp > 0
+					&& arrow->shooter != webbingDevils.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& webbingDevils.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					webbingDevils.at(i)->getHurt(arrow->strength, (int)arrow->position.x);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
+			for (unsigned int i{0}; i < webbings.size() && !arrow->spent; i++) {
+				if (   webbings.at(i) != NULL
+					&& calculateDistance(arrow->position, sf::Vector2i{webbings.at(i)->position, 535}) < 120.0f
+					&& webbings.at(i)->hp > 0
+					&& (   (   arrow->mayOnlyHitTarget
+							&& webbings.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					webbings.at(i)->getHurt(arrow->strength, (int)arrow->position.x);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
 		}
 		if (arrow->position.y > 600.0f) {
 			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);

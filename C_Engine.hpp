@@ -306,6 +306,7 @@ class C_Engine : public I_Engine {
     void drawGoblinInfoWindow(Goblin*);
     void drawGoblinMageInfoWindow(GoblinMage*);
     void drawWebbingInfoWindow(Webbing*);
+    void drawWebbingDevilInfoWindow(WebbingDevil*);
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
     int calculateMissingHealthPercentile(const int&, const int&);

@@ -32,7 +32,8 @@ C_Engine::C_Engine()
     currentLocation = TravelLocation::EasyWoods;
     generateEasyForestLevel();
   //spawnNewPlayer();
-    spawnNewTestingPlayer();
+  //spawnNewTestingPlayer();
+    spawnNewPlayerRockBottomBlankSlate();
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
     spellBeadOrb->position = 400;
@@ -286,7 +287,9 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
 };
 
 void C_Engine::alertWebbingDevil(Brother* _brother) {
-    if (spawnWebbingDevilCooldown <= 0.0f) {
+    if (   currentLocation == TravelLocation::WebbyWoods
+        && spawnWebbingDevilCooldown <= 0.0f)
+    {
         spawnWebbingDevilCooldown += 300.0f;
         webbings.push_back(new Webbing(this, _brother, _brother->position, 10));
         _brother->webbed = true;
@@ -296,6 +299,10 @@ void C_Engine::alertWebbingDevil(Brother* _brother) {
         else 
             xSummandOrSubtrahend = -300;
         webbingDevils.push_back(new WebbingDevil(this,  _brother->position + xSummandOrSubtrahend, _brother->position - xSummandOrSubtrahend * 2, _brother->position + _brother->position + xSummandOrSubtrahend));
+    } else {
+         spawnWebbingDevilCooldown -= 5.0f;
+         if (spawnWebbingDevilCooldown < 0.0f)
+             spawnWebbingDevilCooldown = 0.0f;
     }
 };
 

@@ -213,10 +213,11 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 			activeOrder = OrderType::SwingWeapon;
 			attackTarget = attackTargetWithinAttackRange;
 			swingCountdown = swingSpeed + swingSpeedExtra;
-			engine->consumeResources(this, ResourceType::Arrows, 1);
 			if (mainHandWeaponOrTool != NULL) {
-				if (mainHandWeaponOrTool->type == EquipmentType::Bow)
+				if (mainHandWeaponOrTool->type == EquipmentType::Bow) {
+					engine->consumeResources(this, ResourceType::Arrows, 1);
 					SoundManager::playSound({SoundOrigin::Brother, SoundReason::DrawBow}, 1500.0f);
+				}
 			}
 		} else {
 			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
@@ -305,11 +306,13 @@ void Brother::checkWeaponSwing(const float& _seconds, const bool& _playerFacingR
 		facingRight = false;
 	if (swingCountdown <= (swingSpeed + swingSpeedExtra) / 3.0f) {
 		activeOrder = OrderType::SwingWeaponFinish;
-		if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
-			SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
-		else if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
-			     || mainHandWeaponOrTool->type == EquipmentType::Tool)
-			SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
+		if (mainHandWeaponOrTool != NULL) {
+			if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
+				SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
+			else if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
+					 || mainHandWeaponOrTool->type == EquipmentType::Tool)
+				SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
+		}
 	}
 	if (attackTarget != NULL) {
 		// chase the attack target while swinging
@@ -369,7 +372,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 					if (mainHandWeaponOrTool->durability == 0) {
 						engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
 						mainHandWeaponOrTool->brother = NULL;
-						mainHandWeaponOrTool = NULL;
+						unequipMainHandWeaponOrTool();
 					}
 					engine->notifyAboutBrotherChange(this, NULL);
 					engine->notifyAboutInventoryChange();
@@ -638,6 +641,8 @@ bool Brother::theLineOfFireIsClear(I_Attackable* _target) {
 
 bool Brother::theOtherBrotherIsInLineOfFire(I_Attackable* _target, Brother* _brother) {
 	return    _brother != this
+		   && !_brother->webbed
+		   && _brother->hp > 0
 		   && (   (   _brother->position > position
 			       && _brother->position <= _target->position)
 			   || (   _brother->position < position
