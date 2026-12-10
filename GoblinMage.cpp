@@ -23,6 +23,7 @@ GoblinMage::GoblinMage(
 			2,
 			95)
 {
+	attackableType = AttackableType::GoblinMage;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -53,6 +54,7 @@ GoblinMage::GoblinMage(
 			95)
 
 {
+	attackableType = AttackableType::GoblinMage;
 	spawnPosition = _spawnPosition;
 	patrolPosition1 = _patrolPosition1;
 	patrolPosition2 = _patrolPosition2;
@@ -86,6 +88,7 @@ GoblinMage::GoblinMage(
 			2,
 			95)
 {
+	attackableType = AttackableType::GoblinMage;
 	spawnPosition = _spawnPosition;
 	patrolPosition1 = _patrolPosition1;
 	patrolPosition2 = _patrolPosition2;
@@ -133,6 +136,7 @@ GoblinMage::GoblinMage(
 			_chanceToHit)
 
 {
+	attackableType = AttackableType::GoblinMage;
 	spawnPosition = _spawnPosition;
 	patrolPosition1 = _patrolPosition1;
 	patrolPosition2 = _patrolPosition2;
@@ -233,10 +237,16 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 	else
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
-		if (   (   attackTarget->position < position
-			    && attackTarget->facingRight)
-			|| (   attackTarget->position > position
-				&& !attackTarget->facingRight))
+		I_Unit* attackTargetUnit{NULL};
+		if (attackTarget->attackableType == AttackableType::Brother
+			|| attackTarget->attackableType == AttackableType::Goblin
+			|| attackTarget->attackableType == AttackableType::GoblinMage)
+			attackTargetUnit = static_cast<I_Unit*>(attackTarget);
+		if (   attackTargetUnit == NULL
+			|| (   (   attackTargetUnit->position < position
+			        && attackTargetUnit->facingRight)
+			    || (   attackTargetUnit->position > position
+				    && !attackTargetUnit->facingRight)))
 		{
 			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 												 SpellOrbType::Damage,

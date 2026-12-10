@@ -30,7 +30,7 @@ Arrow::Arrow(
 	const sf::Vector2f& _position,
 	const sf::Vector2f& _movement,
 	const int& _strength,
-	I_Unit* _target,
+	I_Attackable* _target,
 	const bool& _mayOnlyHitTarget)
 	:	shooter(_shooter),
 		position(_position),

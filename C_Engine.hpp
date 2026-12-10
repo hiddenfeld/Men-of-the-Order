@@ -48,6 +48,7 @@
 #include "Sword.hpp"
 #include "TravelLocation.hpp"
 #include "VectorMathUtility.cpp"
+#include "Webbing.hpp"
 
 using namespace sf;
 
@@ -124,6 +125,7 @@ class C_Engine : public I_Engine {
     int rightEdgeOfTheMap{0};
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
+    std::vector<Webbing*> webbings;
     std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
 
@@ -229,6 +231,7 @@ class C_Engine : public I_Engine {
     void travelToCampsite();
     void travelToEasyWoods();
     void travelToHarderWoods();
+    void travelToWebbyWoods();
     void stockpilePartyResources();
     void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
@@ -278,6 +281,8 @@ class C_Engine : public I_Engine {
     sf::Sprite* determineSpriteByEquipmentAndOrderType(I_Equipment*, const OrderType&);
     void drawHarvesterBrother(Brother*, const int&);
     void drawSquire();
+    void drawWebbings();
+    void drawWebbing(Webbing*);
     void drawArrows();
     void drawArrow(Arrow*);
     void drawSpellOrbs();
@@ -289,6 +294,7 @@ class C_Engine : public I_Engine {
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
     void drawGoblinMageInfoWindow(GoblinMage*);
+    void drawWebbingInfoWindow(Webbing*);
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
     int calculateMissingHealthPercentile(const int&, const int&);
@@ -301,6 +307,7 @@ class C_Engine : public I_Engine {
     void clearLevel();
     void generateEasyForestLevel();
     void generateHarderForestLevel();
+    void generateWebbyForestLevel();
     void generateCampsiteLevel();
     void spawnNewPlayer();
     void spawnNewTestingPlayer();
@@ -317,6 +324,7 @@ public:
     std::vector<Brother*>* getBrothers();
     std::vector<Goblin*>* getGoblins();
     std::vector<GoblinMage*>* getGoblinMages();
+    std::vector<Webbing*>* getWebbings();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     std::map<ResourceType, int>* getStockpile();
     void acknowledgeHarvest(InteractibleDoodad*, const int&);

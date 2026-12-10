@@ -13,6 +13,7 @@ enum class ButtonFunction {
 	ChoosePositionBack3,
 	ChooseEasyWoodsForTravel,
 	ChooseHarderWoodsForTravel,
+	ChooseWebbyWoodsForTravel,
 	CommitResourcesToConstruction,
 	OpenInventoryMenuForBrotherEquipmentSubMenu,
 	EnqueueItemRecipeIntoCraftingDeque,

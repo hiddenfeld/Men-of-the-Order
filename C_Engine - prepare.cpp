@@ -66,7 +66,7 @@ void C_Engine::prepareMenus() {
 };
 
 void C_Engine::prepareTravelMenu() {
-    travelMenu.rectangle = sf::RectangleShape({400.0f, 600.0f});
+    travelMenu.rectangle = sf::RectangleShape({400.0f, 700.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
     travelMenu.rectangle.setFillColor(sf::Color::Black);
     travelMenu.headline.setFillColor(sf::Color::Blue);
@@ -85,6 +85,10 @@ void C_Engine::prepareTravelMenu() {
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHarderWoodsForTravel,
                                             {0.0f, 0.0f},
                                             "Broken forest",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWebbyWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Haunted hallow",
                                             arialFont));
     travelMenu.buttons.push_back(createNewCloseButton());
 };

@@ -128,4 +128,6 @@ void Atlas::loadRenderPoseIntRects() {
 	renderPoseIntRects[SpriteName::Protector][RenderPose::ShootWithBow]					= {1040, 295, 260, 295};
 	renderPoseIntRects[SpriteName::Protector][RenderPose::StrikeWithOneHanderFinish]	= {   0, 590, 260, 295};
 	renderPoseIntRects[SpriteName::Protector][RenderPose::StabWithSpearFinish]			= { 520, 590, 260, 295};
+	renderPoseIntRects[SpriteName::Webbing][RenderPose::Idle]		= {   0,   0, 422, 165};
+	renderPoseIntRects[SpriteName::Webbing][RenderPose::LayDead]	= {   0, 165, 422, 165};
 };

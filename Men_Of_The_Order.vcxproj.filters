@@ -252,6 +252,9 @@
     <ClCompile Include="Atlas.cpp">
       <Filter>Source Files\Atlas</Filter>
     </ClCompile>
+    <ClCompile Include="Webbing.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -448,6 +451,15 @@
     </ClInclude>
     <ClInclude Include="Arrow.hpp">
       <Filter>Header Files\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="I_Attackable.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="AttackableType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Webbing.hpp">
+      <Filter>Header Files\Units</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

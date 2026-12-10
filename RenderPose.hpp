@@ -9,5 +9,7 @@ enum class RenderPose {
 	StrikeWithOneHanderFinish,
 	StabWithSpear,
 	StabWithSpearFinish,
-	ShootWithBow
+	ShootWithBow,
+	Idle,
+	LayDead
 };

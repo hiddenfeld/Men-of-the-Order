@@ -97,6 +97,7 @@ void C_Engine::drawUnits() {
     drawGoblins();
     drawBrothers();
     drawSquire();
+    drawWebbings();
 };
 
 void C_Engine::drawGoblins() {
@@ -188,6 +189,20 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         debugText.setPosition((float)(_goblin->position - 50), 600.0f);
         window.draw(debugText);
     }
+};
+
+void C_Engine::drawWebbings() {
+    for (unsigned int i{0}; i < webbings.size(); i++)
+        drawWebbing(webbings.at(i));
+};
+
+void C_Engine::drawWebbing(Webbing* _webbing) {
+    webbingSprite.setPosition((float)_webbing->position, 630.0f);
+    if (_webbing->hp > 0)
+        webbingSprite.setTextureRect(Atlas::renderPoseIntRects.at(SpriteName::Webbing).at(RenderPose::Idle));
+    else 
+        webbingSprite.setTextureRect(Atlas::renderPoseIntRects.at(SpriteName::Webbing).at(RenderPose::LayDead));
+    window.draw(webbingSprite);
 };
 
 void C_Engine::drawArrows() {

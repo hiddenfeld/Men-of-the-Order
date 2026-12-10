@@ -530,6 +530,9 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChooseHarderWoodsForTravel:
             travelToHarderWoods();
             break;
+        case ButtonFunction::ChooseWebbyWoodsForTravel:
+            travelToWebbyWoods();
+            break;
         case ButtonFunction::Escape:
             if (   (   brotherMenu.open
                     && !gamePaused)
@@ -735,6 +738,18 @@ void C_Engine::travelToHarderWoods() {
     spawnPlayerIntoLevel();
     travelMenu.open = false;
     currentLocation = TravelLocation::HarderWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
+void C_Engine::travelToWebbyWoods() {
+    clearLevel();
+    generateWebbyForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::WebbyWoods;
     inMissionSecondsClock = 0.0f;
     inMissionMinutesClock = 0;
     respawnTriggeredAt = 0;

@@ -21,6 +21,7 @@ Goblin::Goblin(
 			95),
 		spawnPosition(_spawnPosition)
 {
+	attackableType = AttackableType::Goblin;
 	patrolPosition1 = _spawnPosition - _patrolRange;
 	patrolPosition2 = _spawnPosition + _patrolRange;
 	patrolingToPoint1 = false;
@@ -52,6 +53,7 @@ Goblin::Goblin(
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2)
 {
+	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -83,6 +85,7 @@ Goblin::Goblin(
 		patrolPosition2(_patrolPosition2),
 		respawnMode(_respawnMode)
 {
+	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -125,6 +128,7 @@ Goblin::Goblin(
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2)
 {
+	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -228,7 +232,7 @@ void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRi
 	}
 };
 
-void Goblin::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Unit* _kitable) {
+void Goblin::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
 	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
 	if (distanceTraveled == 0)
 		distanceTraveled++;
@@ -281,7 +285,6 @@ void Goblin::getHurt(const int& _amount, const int& _attackerPosition) {
 			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, 500.0f);
 		}
 	}
-	
 };
 
 void Goblin::getHealed(const int& _amount) {

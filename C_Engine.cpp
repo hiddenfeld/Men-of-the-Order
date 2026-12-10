@@ -88,6 +88,10 @@ std::vector<GoblinMage*>* C_Engine::getGoblinMages() {
     return &goblinMages;
 };
 
+std::vector<Webbing*>* C_Engine::getWebbings() {
+    return &webbings;
+};
+
 std::vector<InteractibleDoodad*>* C_Engine::getInteractibleDoodads() {
     return &interactibleDoodads;
 };

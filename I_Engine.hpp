@@ -14,6 +14,7 @@ struct GoblinMage;
 struct InteractibleDoodad;
 struct Notification;
 struct SpellOrb;
+struct Webbing;
 
 struct I_Engine {
 	virtual void notifyAboutBrokenEquipment(I_Equipment*) = 0;
@@ -23,6 +24,7 @@ struct I_Engine {
 	virtual std::map<ResourceType, int>* getStockpile() = 0;
 	virtual std::vector<Goblin*>* getGoblins() = 0;
 	virtual std::vector<GoblinMage*>* getGoblinMages() = 0;
+	virtual std::vector<Webbing*>* getWebbings() = 0;
 	virtual std::vector<Brother*>* getBrothers() = 0;
 	virtual std::vector<InteractibleDoodad*>* getInteractibleDoodads() = 0;
 	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;

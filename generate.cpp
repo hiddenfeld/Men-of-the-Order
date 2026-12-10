@@ -14,6 +14,14 @@ void C_Engine::clearLevel() {
 		delete(goblinMages.at(i));
 	};
 	goblinMages.clear();
+	for (unsigned int i{0}; i < webbings.size(); i++) {
+		delete(webbings.at(i));
+	};
+	webbings.clear();
+	for (unsigned int i{0}; i < arrows.size(); i++) {
+		delete(arrows.at(i));
+	};
+	arrows.clear();
 	for (unsigned int i{0}; i < spellOrbs.size(); i++) {
 		delete(spellOrbs.at(i));
 	};
@@ -148,6 +156,91 @@ void C_Engine::generateHarderForestLevel() {
     goblinMages.push_back(new GoblinMage(this,  20100, 570));
     goblinMages.push_back(new GoblinMage(this, -20200, 615));
     goblinMages.push_back(new GoblinMage(this,  20250, 615));
+};
+
+void C_Engine::generateWebbyForestLevel() {
+	leftEdgeOfTheMap  = -24000;
+	rightEdgeOfTheMap =  24000;
+	for (int i{0}; i <= 40; i++) {
+		backgroundTreePositions.push_back((i - 20) * 1100);
+	}
+	int logs{0};
+	int herbs{0};
+	const int totalNumber{20};
+	for (int i{-6}; i <= 6; i++) {
+		if (std::abs(i) > 1) {
+			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+				&& logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad(i * 3620 + 300, type, std::abs(i) * 200));
+			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+					 && logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad(i * 3620 - 300, type, std::abs(i) * 200));
+		}
+	}
+	for (int i{0}; i <= 40; i++) {
+		foregroundTreePositions.push_back((i - 20) * 2050);
+	}
+
+	webbings.push_back(new Webbing(this,NULL, 2000, 10));
+	webbings.push_back(new Webbing(this,NULL, -3000, 10));
+	webbings.push_back(new Webbing(this,NULL, 4000, 10));
+	webbings.push_back(new Webbing(this,NULL, -5000, 10));
+
+	int randomDirection{-1};
+	if (randomIntFromZeroTo(1) == 1)
+		randomDirection = 1;
+	goblins.push_back(new Goblin(this, -21900 * randomDirection, -22000, 22000, RespawnMode::Group));
+	goblins.push_back(new Goblin(this, -21950 * randomDirection, -22000, 22000, RespawnMode::Group));
+    goblinMages.push_back(new GoblinMage(this, -22000 * randomDirection, -22000, 22000, RespawnMode::Group));
+
+	goblins.push_back(new Goblin(this, -4200, 900));
+    goblins.push_back(new Goblin(this,  4300, 850));
+	goblinMages.push_back(new GoblinMage(this, -4300, 750));
+    goblinMages.push_back(new GoblinMage(this,  4400, 700));
+
+	goblins.push_back(new Goblin(this, -8200, 900));
+    goblins.push_back(new Goblin(this,  8200, 900));
+
+    goblins.push_back(new Goblin(this, -12200, 820));
+    goblins.push_back(new Goblin(this,  12250, 820));
+	goblins.push_back(new Goblin(this, -12600, 850));
+    goblins.push_back(new Goblin(this,  12700, 850));
+    goblinMages.push_back(new GoblinMage(this, -12750, 840));
+    goblinMages.push_back(new GoblinMage(this,  12750, 845));
+
+    goblins.push_back(new Goblin(this, -16000, 500));
+    goblins.push_back(new Goblin(this,  16500, 500));
+    goblins.push_back(new Goblin(this, -16100, 550));
+    goblins.push_back(new Goblin(this,  16200, 600));
+    goblinMages.push_back(new GoblinMage(this, -16300, 550));
+    goblinMages.push_back(new GoblinMage(this,  16400, 600));
+
+	goblins.push_back(new Goblin(this, -20000, 500));
+    goblins.push_back(new Goblin(this,  20500, 500));
+    goblins.push_back(new Goblin(this, -20100, 550));
+    goblins.push_back(new Goblin(this,  20200, 600));
+    goblinMages.push_back(new GoblinMage(this, -20300, 550));
+    goblinMages.push_back(new GoblinMage(this,  20400, 600));
+    goblinMages.push_back(new GoblinMage(this, -20100, 570));
+    goblinMages.push_back(new GoblinMage(this,  20100, 570));
 };
 
 void C_Engine::generateCampsiteLevel() {

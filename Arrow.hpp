@@ -10,7 +10,7 @@ struct Arrow {
 	sf::Vector2f position;
 	sf::Vector2f movement;
 	I_Unit* shooter;
-	I_Unit* target;
+	I_Attackable* target;
 	bool spent{false};
 	float timeToLive{30.0f};
 	int strength{1};
@@ -18,7 +18,7 @@ struct Arrow {
 
 	Arrow(I_Unit*, const sf::Vector2f&, const sf::Vector2f&);
 	Arrow(I_Unit*, const sf::Vector2f&, const sf::Vector2f&, const int&);
-	Arrow(I_Unit*, const sf::Vector2f&, const sf::Vector2f&, const int&, I_Unit*, const bool&);
+	Arrow(I_Unit*, const sf::Vector2f&, const sf::Vector2f&, const int&, I_Attackable*, const bool&);
 
 	void update(const float&);
 	void moveAlongMovementVector(const float&);
