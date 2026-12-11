@@ -905,6 +905,7 @@ bool Brother::heCouldAttack() {
 };
 
 void Brother::die() {
+	hp = 0;
 	reduceSkill(SkillName::Archer, 2);
 	reduceSkill(SkillName::Blocking, 2);
 	reduceSkill(SkillName::Building, 2);

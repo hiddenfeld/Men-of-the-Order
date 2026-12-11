@@ -315,7 +315,7 @@ void C_Engine::killAndDisarmWebbedBrothers() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (brothers.at(i)->webbed) {
             brothers.at(i)->webbed = false;
-            brothers.at(i)->hp = 0;
+            brothers.at(i)->die();
             if (brothers.at(i)->shield != NULL) {
                 brothers.at(i)->shield->durability = 0;
                 notifyAboutBrokenEquipment(brothers.at(i)->shield);
