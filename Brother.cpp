@@ -775,6 +775,9 @@ void Brother::improveSkillLevel(const SkillName& _skillName, const int& _level) 
 		}
 	} else
 		skills.insert({_skillName, {0, _level}});
+	if (   _skillName == SkillName::Toughness
+		&& skills.at(SkillName::Toughness).second % 10 == 0)
+		maxHp++;
 	engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " improved in " + convertSkillNameToString(_skillName) + " to " + std::to_string(skills.at(_skillName).second), &Atlas::pleasentNotificationTextFillColor));
 };
 
@@ -917,12 +920,8 @@ void Brother::die() {
 void Brother::attemptToLearn(const SkillName& _skillName) {
 	switch (engine->getLearningSetting()) {
 		case LearningSetting::Random:
-			if (Atlas::rollChanceToImprove(getSkillLevel(_skillName))) {
+			if (Atlas::rollChanceToImprove(getSkillLevel(_skillName)))
 				improveSkillLevel(_skillName, 1);
-				if (   _skillName == SkillName::Toughness
-					&& skills.at(SkillName::Toughness).second % 10 == 0)
-					maxHp++;
-			}
 			break;
 		case LearningSetting::Incremental:
 			improveSkillExperience(_skillName, Atlas::calculateExperiencePointGainForSkill(getSkillLevel(_skillName)));
