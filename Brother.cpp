@@ -662,12 +662,10 @@ int Brother::determineHarvestAmount() {
 			harvestAmount = 20;
 	}
 	if (harvestSkillLevel < 100)
-		if (Atlas::rollChanceToImprove(harvestSkillLevel)) {
-			if (harvestTarget->resourceType == ResourceType::Wood)
-				attemptToLearn(SkillName::HarvestWood);
-			else
-				attemptToLearn(SkillName::HarvestHerbs);
-		}
+		if (harvestTarget->resourceType == ResourceType::Wood)
+			attemptToLearn(SkillName::HarvestWood);
+		else
+			attemptToLearn(SkillName::HarvestHerbs);
 	return harvestAmount;
 };
 
