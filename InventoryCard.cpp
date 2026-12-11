@@ -54,7 +54,7 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 		_window->draw(progressBarBackground);
 		progressBarForeground.setPosition(progressBarBackground.getPosition().x + 4.0f, progressBarBackground.getPosition().y + 4.0f);
 		progressBarForeground.setSize({progressBarBackground.getSize().x - 8.0f, progressBarBackground.getSize().y - 8.0f});
-		progressBarForeground.setSize({progressBarForeground.getSize().x * ((float)craftingProcess->craftingStepProgress / 5.0f), progressBarForeground.getSize().y});
+		progressBarForeground.setSize({progressBarForeground.getSize().x * ((float)craftingProcess->craftingStepProgress / 6.0f), progressBarForeground.getSize().y});
 		progressBarForeground.setFillColor({100, 100, 255, 255});
 		_window->draw(progressBarForeground);
 	}

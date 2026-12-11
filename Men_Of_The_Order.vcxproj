@@ -200,6 +200,7 @@
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="AttackableType.hpp" />
     <ClInclude Include="AttackTargetDeterminationMode.hpp" />
+    <ClInclude Include="BookOfTheFlame.hpp" />
     <ClInclude Include="Bow.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
     <ClInclude Include="Building.hpp" />
