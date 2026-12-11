@@ -258,7 +258,7 @@ void C_Engine::deleteBrokenEquipment() {
 	}
 	auto it{remove_if(inventory.begin(), inventory.end(), [&](I_Equipment* _eq){return _eq == NULL;})};
     if (it != inventory.end()) {
-        inventory.erase(it);
+        inventory.erase(it, inventory.end());
 		itemDeleted = true;
 	}
 	if (itemDeleted)

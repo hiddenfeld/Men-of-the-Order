@@ -17,7 +17,7 @@ struct Building {
 	int level{0};
 	int constructionPoints{0};
 	int constructionPointsAccu{0};
-	int requiredConstructionPointsForLevelUp{100};
+	int requiredConstructionPointsForLevelUp{25};
 	std::map<ResourceType, int> depositedResourcesForConstruction;
 	std::map<ResourceType, int> depositedResourcesForCrafting;
 	std::deque<CraftingProcess> craftingDeque;

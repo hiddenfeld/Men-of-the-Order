@@ -184,14 +184,36 @@
 	Only items unequipped and equipped by brothers not in the party should be off limits.
 	Items unequipped during the adventure should be stored in the donkey.
 
-	Fix bug: WoodCrafters are only updated while the player is at the campsite.
-	They should always be updated and craft while the player is on the adventure.
-	
-	Fix bug:
-	When a brothers changes position, a busy wood crafter is teleported back to y = 0 and runs up to the workshop again.
-	Why?
-
 	Play a sound when an item is created (and the player is at the campsite)
 	
 	Fix bug: The item attached to the cursor disappears are switches to a different item if an item is destroyed or created.
+
+	Learning should be not random but by increment via xp point accumulation.
+	It could be a setting that enables both styles, random and linear.
+
+	There should be a face 3D feature, where goblins that spawn close to each other spawn at different y levels
+	so they look more like they are fighting next to each other, should to shoulder so to speark.
+
+	The wood crafter and builder should be in different spots near the workshop, so they don't overlap and one can easyly select both of them seperately and give them hammers freely seperately.
+	Right now you click on the position where both are and u can only select 1 of them and can only give one of them a hammer.
+	You have to tell him to stop his job by removing his role (wood crafter or builder) to make him stop and get to click on the guy behind him.
+
+	There could be toggle buttons in the inventory menu, allowing the player to configure filter settings, only displaying tools, shields, weaponry
+	
+	There could be a sound when a tool is broken.
+
+	The archer shouldnt go back and forth near a friend, trying to go past him to get away from the enemy, then proceeding again, because he cant shoot anymore.
+	Over and over again.
+
+	When the player leaves the hauntedHallow aka the webbyWoods, the cooldown for spawning a webbindDevil should be reset to 0.0s so the player cant just exit quickly and enjoy a level without that enemy.
+	A higher level spell bead orb and workshop should increase the crafting speed of working brothers.
+
+	Fix bug:
+	After a brother was abandoned in the webbyWoods and his shield and sickle were broken, the inventory seemed broken.
+	Two inventory cards both referenced the same hammer item.
+
+	After I took the item that was doubled and gave it to a harvester and repeated the abandoning, destroying his items and the one from the
+	buggy slots, the game crashed. Trying to render the inventory in the top left corner in the gui, referencing the inventory slot that was now empty and uninitialized junk data.
+
+	Arrows shouldn't be able to hit and injure a webbed brother.
 */
