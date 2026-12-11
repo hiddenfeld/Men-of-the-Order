@@ -395,8 +395,8 @@ void Brother::checkBuildingHammerSwing(const float& _seconds) {
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
 		if (constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-			bool finished{constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
-			if (   finished
+			bool learn{constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
+			if (   learn
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::Building)))
 			{
 				improveSkill(SkillName::Building, 1);
@@ -423,8 +423,8 @@ void Brother::checkCraftingHammerSwing(const float& _seconds) {
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
 		if (engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()) {
-			bool finished{engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
-			if (   finished
+			bool learn{engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
+			if (   learn
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::WoodCrafting)))
 			{
 				improveSkill(SkillName::WoodCrafting, 1);
@@ -448,8 +448,8 @@ void Brother::checkSwingSpellBeadCrafter(const float& _seconds) {
 	if (spellBeadCraftingCountdown <= 0.0f) {
 		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed + spellBeadCraftingRecoverySpeedExtra;
 		if (engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
-			bool finished{engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
-			if (   finished
+			bool learn{engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
+			if (   learn
 				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::SpellBeadCrafting)))
 			{
 				improveSkill(SkillName::SpellBeadCrafting, 1);
@@ -669,8 +669,8 @@ int Brother::determineHarvestAmount() {
 		}
 	if (unfittingTool) {
 		harvestAmount = harvestAmount / 2;
-		if (harvestAmount > 10)
-			harvestAmount = 10;
+		if (harvestAmount > 20)
+			harvestAmount = 20;
 	}
 	if (harvestSkillLevel < 100)
 		if (Atlas::rollChanceToImprove(harvestSkillLevel)) {

@@ -11,14 +11,12 @@ Building::Building(I_Engine* _engine, const BuildingType& _type)
 };
 
 bool Building::registerConstructionProgress(const int& _qualityPoints) {
-	bool finished{false};
 	Notification* notification{NULL};
 	progress++;
 	constructionPointsAccu += _qualityPoints;
-	if (progress >= 5) {
-		finished = true;
+	if (progress >= 6) {
 		progress = 0;
-		constructionPoints += constructionPointsAccu / 5;
+		constructionPoints += constructionPointsAccu / 6;
 		constructionPointsAccu = 0;
 		depositedResourcesForConstruction.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
 		if (constructionPoints >= requiredConstructionPointsForLevelUp) {
@@ -31,20 +29,18 @@ bool Building::registerConstructionProgress(const int& _qualityPoints) {
 		}
 	}
 	engine->notifyAboutConstructionProgress(this, notification);
-	return finished;
+	return progress % 2 == 0;
 };
 
 bool Building::registerCraftingProgress(const int& _durabilityPoints) {
-	bool finished{false};
 	Notification* notification{NULL};
 	CraftingProcess& cp{craftingDeque.front()};
 	cp.craftingStepProgress++;
 	cp.craftingStepAccumulatedDurability += _durabilityPoints;
-	if (cp.craftingStepProgress >= 5) {
-		finished = true;
+	if (cp.craftingStepProgress >= 6) {
 		cp.craftingStepProgress = 0;
 		cp.overAllProgress++;
-		cp.overAllAccumulatedDurability += cp.craftingStepAccumulatedDurability / 5;
+		cp.overAllAccumulatedDurability += cp.craftingStepAccumulatedDurability / 6;
 		cp.craftingStepAccumulatedDurability = 0;
 		if (cp.overAllProgress >= level) {
 			// item is finished
@@ -63,7 +59,7 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 		engine->notifyAboutWorkshopCraftingProgress(notification);
 	if (type == BuildingType::SpellBeadOrb)
 		engine->notifyAboutSpellBeadOrbCraftingProgress(notification);
-	return finished;
+	return cp.craftingStepProgress % 2 == 0;
 };
 
 bool Building::hasEnoughResourcesForCraftingDequeTopOrItsEmpty() {
