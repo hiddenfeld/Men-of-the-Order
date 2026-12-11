@@ -37,7 +37,7 @@ struct Brother : public I_Unit {
 	std::map<BrotherRole, bool> roles;
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
-	std::map<SkillName, int> skills;
+	std::map<SkillName, std::pair<int, int>> skills;	// XP and skill level, XP is only used by incremental learning
 	int restingPosition{0};
 	I_Unit* kitingTarget{NULL};
 	float spellBeadCraftingCountdown{0.0f};
@@ -75,7 +75,9 @@ struct Brother : public I_Unit {
 	void getHurt(const int&, const int&);
 	void getHealed(const int&);
 	bool containsMouseAt(const sf::Vector2i&);
-	void improveSkill(const SkillName&, const int&);
+	void improveSkillExperience(const SkillName&, const int&);
+	void improveSkillLevel(const SkillName&, const int&);
+	void reduceSkill(const SkillName&, const int&);
 	int getSkillLevel(const SkillName&);
 	bool checkIfRoleForResourceIsActive(InteractibleDoodad*);
 	void toggleRole(const BrotherRole&);
@@ -84,4 +86,6 @@ struct Brother : public I_Unit {
 	void equipMainHandWeaponOrTool(I_Equipment*);
 	void unequipMainHandWeaponOrTool();
 	bool heCouldAttack();
+	void die();
+	void attemptToLearn(const SkillName&);
 };

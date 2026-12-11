@@ -71,6 +71,7 @@ struct Atlas {
 	static bool rollChanceToSucceed(const int&);
 	static bool rollChanceToImprove(const int&);
 	static int calculateChanceToImprove(const int&);
+	static int calculateExperiencePointGainForSkill(const int&);
 	static sf::Texture newTexture(const std::string&);
 	static bool toolTypeMatchesResourceType(const ToolType&, const ResourceType&);
 };

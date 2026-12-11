@@ -3,12 +3,8 @@
 /*
 
 	IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------------
-	The player should be able to cast healing orbs that heal more hp and he should be able to cast quicker.
-	Doing so will cost spellbeads however.
-	Spellbeads are crafted from herbs by brothers at the campsite at a building with this purpose.
 
 	TO BE IMPLEMENTED: -----------------------------------------------------------------------------------------------------------------------
-	Boomerang-kind-of-backstabbing-magic-attacks shooting goblins need to be added to the game.
 
 	TO BE CONSIDERED FOR IMPLEMENTATION: -----------------------------------------------------------------------------------------------------
 	The player has a pack mule following him around
@@ -116,13 +112,6 @@
 	-> this should cost something or come with a penalty like -50% to all skills for 10 minutes or something
 	-> alternative: cost x amount of herbs but that comes with the problem of what happens when the player has 0 herbs left
 
-	There could be an archer recruit in the party that shoots and goblins or burrowing worms that burrow through the earth upwards behind the party when a recruit starts harvesting something,
-	The worm could spit acid at the harvesting recruit before he gets shot by the archer.
-
-	The enemy could also have (protector kiting) archers.
-
-	The players recruits should become harvesters or protectors as a temporary role, that can be configured and changed at the campsite, but not during a mission
-
 	Party setup : P-L-M-A-S-H-D
 	-> Protector, Lancer, Mage, Archer, Squire, Harvester, Donkey
 	and maybe a fairy or witch flying in the air or walking where the mage is and the mage goes between the squire and the harvester
@@ -169,16 +158,11 @@
 	Blocking speed, movement speed, harvest speed, build speed, crafting speed, weapon swing speed, attack recovery speed
 
 	ToDo after thursday evening:
-	Crafting queue rendering in a new menu or in the bottom of the workshop menu.
-	Progress visualization via progress bars in the workshop menu.
 	Inventory cards with pretty item sprites in the brotherMenu->equipmentMenu.
-	Workshop constructionSite and Building graphics.
 	New Shield and Armor items. -> heavy shield and armor slow the brother down.
-	Ranged combat introduction so the rest of the party doesn't feel so useless.
 	Rework inventory menu to show more than 4 items per screen and not render the text udner the card, but in an info window instead.
 	Clicking on the card let's you do the same as clicking on the equip button.
 	Then there can be multiple rows of inventory cards under one another.
-
 
 	While the party is adventuring in the woods, party members should be able to share items.
 	Only items unequipped and equipped by brothers not in the party should be off limits.
@@ -205,15 +189,18 @@
 	The archer shouldnt go back and forth near a friend, trying to go past him to get away from the enemy, then proceeding again, because he cant shoot anymore.
 	Over and over again.
 
-	When the player leaves the hauntedHallow aka the webbyWoods, the cooldown for spawning a webbindDevil should be reset to 0.0s so the player cant just exit quickly and enjoy a level without that enemy.
 	A higher level spell bead orb and workshop should increase the crafting speed of working brothers.
 
-	Fix bug:
-	After a brother was abandoned in the webbyWoods and his shield and sickle were broken, the inventory seemed broken.
-	Two inventory cards both referenced the same hammer item.
+	What if there was a level without melee goblin kind of enemies?
+	Where all enemies are kiters, quick, shooting enemies?
+	How will the player react? How will I as the developer allow to counter this?
+	What hero classes aka brother weapons and roles will I give him to be able to handle this situation and thrive?
 
-	After I took the item that was doubled and gave it to a harvester and repeated the abandoning, destroying his items and the one from the
-	buggy slots, the game crashed. Trying to render the inventory in the top left corner in the gui, referencing the inventory slot that was now empty and uninitialized junk data.
+	Idea: The player could have two or three different party setup configurations
+	that he can switch back and forth between while out on an adventure.
 
-	Arrows shouldn't be able to hit and injure a webbed brother.
+	Brother and monster positions should also have a y coordinate to allow for future 2d features.
+
+	Like with the archer, there could be fighting skills for the other weapons.
+	If a brother fails at swordfighting, the damage of the sword could not be added or he could only do half damage, like the archer skill too.
 */

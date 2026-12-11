@@ -34,6 +34,7 @@ C_Engine::C_Engine()
   //spawnNewPlayer();
   //spawnNewTestingPlayer();
     spawnNewPlayerRockBottomBlankSlate();
+    learningSetting = LearningSetting::Incremental;
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
     spellBeadOrb->position = 400;
@@ -251,6 +252,10 @@ void C_Engine::consumeResources(
     }
 };
 
+LearningSetting C_Engine::getLearningSetting() {
+    return learningSetting;
+};
+
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
         case EquipmentType::Bow:
@@ -310,7 +315,7 @@ void C_Engine::killAndDisarmWebbedBrothers() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (brothers.at(i)->webbed) {
             brothers.at(i)->webbed = false;
-            brothers.at(i)->hp = 0;
+            brothers.at(i)->die();
             if (brothers.at(i)->shield != NULL) {
                 brothers.at(i)->shield->durability = 0;
                 notifyAboutBrokenEquipment(brothers.at(i)->shield);
@@ -323,6 +328,10 @@ void C_Engine::killAndDisarmWebbedBrothers() {
             }
         }
     }
+};
+
+void C_Engine::resetLevelCooldowns() {
+    spawnWebbingDevilCooldown = 0.0f;
 };
 
 void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {

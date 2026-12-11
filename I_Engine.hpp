@@ -2,6 +2,7 @@
 #include <vector>
 #include <map>
 #include "ResourceType.hpp"
+#include "LearningSetting.hpp"
 
 struct I_Equipment;
 struct I_Unit;
@@ -44,4 +45,5 @@ struct I_Engine {
 	virtual int getRightEdgeOfTheMap() = 0;
 	virtual bool gotAnArrowForAnArcherToShoot(Brother*) = 0;
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
+	virtual LearningSetting getLearningSetting() = 0;
 };
