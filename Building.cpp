@@ -25,7 +25,7 @@ bool Building::registerConstructionProgress(const int& _qualityPoints) {
 				notification = new Notification(convertBuildingTypeToString(type) + " construction finished", &Atlas::pleasentNotificationTextFillColor);
 			else
 				notification = new Notification(convertBuildingTypeToString(type) + " upgrade finished", &Atlas::pleasentNotificationTextFillColor);
-			requiredConstructionPointsForLevelUp += 100 * (int)pow(2, level);
+			requiredConstructionPointsForLevelUp += 25 * (int)pow(4, level);
 		}
 	}
 	engine->notifyAboutConstructionProgress(this, notification);

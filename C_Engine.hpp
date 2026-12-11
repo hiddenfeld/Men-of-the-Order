@@ -199,7 +199,7 @@ class C_Engine : public I_Engine {
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
     void alertWebbingDevil(Brother*);
-    void killAndPurgeWebbedBrothers();
+    void killAndDisarmWebbedBrothers();
 
     void input();
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;

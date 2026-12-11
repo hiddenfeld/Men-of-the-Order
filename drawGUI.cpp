@@ -117,6 +117,19 @@ void C_Engine::drawGUI() {
                 enemyFound = true;
             }
         }
+        for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end() && !enemyFound; it++) {
+		    WebbingDevil* webbingDevil{*it};
+            if (   std::abs(relativeMousePosition.x - webbingDevil->position) < 200
+                && relativeMousePosition.y > 400
+                && relativeMousePosition.y < 600
+                && webbingDevil->hp > 0)
+            {
+                if (altModeActive)
+                    drawWebbingDevilInfoWindow(webbingDevil);
+                cursorSprite.setColor(sf::Color::Red);
+                enemyFound = true;
+            }
+        }
         if (   brotherUnderMouse != NULL
             && menuUnderMouse    == NULL)
         {
@@ -250,6 +263,14 @@ void C_Engine::drawWebbingInfoWindow(Webbing* _webbing) {
     std::vector<std::string> lines;
     lines.push_back("Webbing");
     lines.push_back("HP: " + std::to_string(_webbing->hp) + " / " + std::to_string(_webbing->maxHp));
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
+};
+
+void C_Engine::drawWebbingDevilInfoWindow(WebbingDevil* _webbingDevil) {
+    std::vector<std::string> lines;
+    lines.push_back("WebbingDevil");
+    lines.push_back("HP: " + std::to_string(_webbingDevil->hp) + " / " + std::to_string(_webbingDevil->maxHp));
+    lines.push_back("Dmg: " + std::to_string(_webbingDevil->attackDamage));
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
 };
 

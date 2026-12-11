@@ -721,7 +721,7 @@ void C_Engine::escape() {
 
 void C_Engine::travelToEasyWoods() {
     clearLevel();
-    killAndPurgeWebbedBrothers();
+    killAndDisarmWebbedBrothers();
     generateEasyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
@@ -734,7 +734,7 @@ void C_Engine::travelToEasyWoods() {
 
 void C_Engine::travelToHarderWoods() {
     clearLevel();
-    killAndPurgeWebbedBrothers();
+    killAndDisarmWebbedBrothers();
     generateHarderForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
@@ -747,7 +747,7 @@ void C_Engine::travelToHarderWoods() {
 
 void C_Engine::travelToWebbyWoods() {
     clearLevel();
-    killAndPurgeWebbedBrothers();
+    killAndDisarmWebbedBrothers();
     generateWebbyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
@@ -760,7 +760,7 @@ void C_Engine::travelToWebbyWoods() {
 
 void C_Engine::travelToCampsite() {
     clearLevel();
-    killAndPurgeWebbedBrothers();
+    killAndDisarmWebbedBrothers();
     generateCampsiteLevel();
     stockpilePartyResources();
     reviveTheFallen();

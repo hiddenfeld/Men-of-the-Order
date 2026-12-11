@@ -306,7 +306,7 @@ void C_Engine::alertWebbingDevil(Brother* _brother) {
     }
 };
 
-void C_Engine::killAndPurgeWebbedBrothers() {
+void C_Engine::killAndDisarmWebbedBrothers() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (brothers.at(i)->webbed) {
             brothers.at(i)->webbed = false;
