@@ -340,8 +340,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 			else {
 				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
 					swingSuccess = true;
-				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Hitting)))
-					improveSkill(SkillName::Hitting, 1);
+				attemptToLearn(SkillName::Hitting);
 			}
 		}
 		if (swingSuccess) {
@@ -351,8 +350,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 				int effectiveAttackDamage{attackDamage + attackDamageExtra};
 				if (!Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Archer)))
 					effectiveAttackDamage /= 2;
-				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Archer)))
-					improveSkill(SkillName::Archer, 1);
+				attemptToLearn(SkillName::Archer);
 				engine->launchArrow(new Arrow(	this,
 												{(float)position, (float)engine->getWorldViewCenterY()},
 												lengthenVector(normalizeVector({(float)(attackTarget->position - position),
@@ -396,11 +394,8 @@ void Brother::checkBuildingHammerSwing(const float& _seconds) {
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
 		if (constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
 			bool learn{constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
-			if (   learn
-				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::Building)))
-			{
-				improveSkill(SkillName::Building, 1);
-			}
+			if (learn)
+				attemptToLearn(SkillName::Building);
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
@@ -424,11 +419,8 @@ void Brother::checkCraftingHammerSwing(const float& _seconds) {
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
 		if (engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()) {
 			bool learn{engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
-			if (   learn
-				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::WoodCrafting)))
-			{
-				improveSkill(SkillName::WoodCrafting, 1);
-			}
+			if (learn)
+				attemptToLearn(SkillName::WoodCrafting);
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
@@ -449,11 +441,8 @@ void Brother::checkSwingSpellBeadCrafter(const float& _seconds) {
 		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed + spellBeadCraftingRecoverySpeedExtra;
 		if (engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
 			bool learn{engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
-			if (   learn
-				&& Atlas::rollChanceToImprove(getSkillLevel(SkillName::SpellBeadCrafting)))
-			{
-				improveSkill(SkillName::SpellBeadCrafting, 1);
-			}
+			if (learn)
+				attemptToLearn(SkillName::SpellBeadCrafting);
 		}
 		activeOrder = OrderType::CraftSpellBeads;
 	}
@@ -675,9 +664,9 @@ int Brother::determineHarvestAmount() {
 	if (harvestSkillLevel < 100)
 		if (Atlas::rollChanceToImprove(harvestSkillLevel)) {
 			if (harvestTarget->resourceType == ResourceType::Wood)
-				improveSkill(SkillName::HarvestWood, 1);
+				attemptToLearn(SkillName::HarvestWood);
 			else
-				improveSkill(SkillName::HarvestHerbs, 1);
+				attemptToLearn(SkillName::HarvestHerbs);
 		}
 	return harvestAmount;
 };
@@ -699,8 +688,7 @@ void Brother::getHurt(const int& _amount, const int& _attackerPosition) {
 			else {
 				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Blocking)))
 					attackBlocked = true;
-				if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Blocking)))
-					improveSkill(SkillName::Blocking, 1);
+				attemptToLearn(SkillName::Blocking);
 			}
 			blockCooldown = blockSpeed + blockSpeedExtra;
 			if (attackBlocked) {
@@ -726,12 +714,10 @@ void Brother::getHurt(const int& _amount, const int& _attackerPosition) {
 			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, 50.0f);
 		if (   hp     > 0
 			&& damage > 0) {
-			if (Atlas::rollChanceToImprove(getSkillLevel(SkillName::Toughness))) {
-				improveSkill(SkillName::Toughness, 1);
-				if (skills.at(SkillName::Toughness) % 10 == 0)
-					maxHp++;
-			}
+			attemptToLearn(SkillName::Toughness);
 		}
+		if (hp == 0)
+			die();
 	}
 };
 
@@ -768,23 +754,56 @@ bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
 	return calculateDistance({(float)position, 450.0f + yOffset}, _mousePosition) < 145.0f;
 };
 
-void Brother::improveSkill(const SkillName& _skillName, const int& _level) {
+void Brother::improveSkillExperience(const SkillName& _skillName, const int& _experience) {
 	auto it = skills.find(_skillName);
 	if (it != skills.end()) {
-		if (it->second < 100) {
-			it->second += _level;
-			if (it->second > 100)
-				it->second = 100;
+		if (it->second.second < 100)
+			it->second.first += _experience;
+	} else
+		skills.insert({_skillName, {_experience, 0}});
+	if (skills.at(_skillName).first >= 10000) {
+		skills.at(_skillName).first -= 10000;
+		improveSkillLevel(_skillName, 1);
+	}
+};
+
+void Brother::improveSkillLevel(const SkillName& _skillName, const int& _level) {
+	auto it = skills.find(_skillName);
+	if (it != skills.end()) {
+		if (it->second.second < 100) {
+			it->second.second += _level;
+			if (it->second.second > 100)
+				it->second.second = 100;
 		}
 	} else
-		skills.insert({_skillName, _level});
-	engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " improved in " + convertSkillNameToString(_skillName) + " to " + std::to_string(skills.at(_skillName)), &Atlas::pleasentNotificationTextFillColor));
+		skills.insert({_skillName, {0, _level}});
+	engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " improved in " + convertSkillNameToString(_skillName) + " to " + std::to_string(skills.at(_skillName).second), &Atlas::pleasentNotificationTextFillColor));
+};
+
+void Brother::reduceSkill(const SkillName& _skillName, const int& _level) {
+	auto it = skills.find(_skillName);
+	if (it != skills.end()) {
+		int oldSkillLevel{it->second.second};
+		it->second.second -= _level;
+		if (it->second.second < 0)
+			it->second.second = 0;
+		int newSkillLevel{it->second.second};
+		int deltaInSkillLevel{std::abs(oldSkillLevel - newSkillLevel)};
+		if (deltaInSkillLevel > 0) {
+			engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + "'s skill " + convertSkillNameToString(_skillName) + " reduced from " + std::to_string(oldSkillLevel) + " to " + std::to_string(newSkillLevel), &Atlas::unpleasentNotificationTextFillColor));
+		}
+		if (   _skillName == SkillName::Toughness
+			&& oldSkillLevel / 10 > newSkillLevel / 10)
+		{
+			maxHp--;
+		}
+	}
 };
 
 int Brother::getSkillLevel(const SkillName& _skillName) {
 	auto it = skills.find(_skillName);
 	if (it != skills.end()) {
-		return it->second;
+		return it->second.second;
 	}
 	return 0;
 };
@@ -882,4 +901,36 @@ bool Brother::heCouldAttack() {
 	if (engine->gotAnArrowForAnArcherToShoot(this))
 		return true;
 	return false;
+};
+
+void Brother::die() {
+	reduceSkill(SkillName::Archer, 2);
+	reduceSkill(SkillName::Blocking, 2);
+	reduceSkill(SkillName::Building, 2);
+	reduceSkill(SkillName::HarvestHerbs, 2);
+	reduceSkill(SkillName::HarvestWood, 2);
+	reduceSkill(SkillName::Hitting, 2);
+	reduceSkill(SkillName::SpellBeadCrafting, 2);
+	reduceSkill(SkillName::Toughness, 2);
+	reduceSkill(SkillName::WoodCrafting, 2);
+	engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " was incapacitated.", &Atlas::unpleasentNotificationTextFillColor));
+};
+
+void Brother::attemptToLearn(const SkillName& _skillName) {
+	switch (engine->getLearningSetting()) {
+		case LearningSetting::Random:
+			if (Atlas::rollChanceToImprove(getSkillLevel(_skillName))) {
+				improveSkillLevel(_skillName, 1);
+				if (   _skillName == SkillName::Toughness
+					&& skills.at(SkillName::Toughness).second % 10 == 0)
+					maxHp++;
+			}
+			break;
+		case LearningSetting::Incremental:
+			improveSkillExperience(_skillName, Atlas::calculateExperiencePointGainForSkill(getSkillLevel(_skillName)));
+			break;
+		default:
+			std::cout << "ERROR in Brother.cpp->Brother::attemptToLearn on line #" << __LINE__ << ". Unknown learningType." << std::endl;
+			break;
+	}
 };

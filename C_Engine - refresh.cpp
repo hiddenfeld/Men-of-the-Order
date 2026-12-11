@@ -126,9 +126,9 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(3).table.push_back({"Hammer swing recovery speed", hammerSwingRecoverySpeed});
 
     brotherMenu.subMenus.at(4).table.clear();
-    for (std::map<SkillName, int>::iterator it{_brother->skills.begin()}; it != _brother->skills.end(); it++) {
-        std::pair<SkillName, int> skill{*it};
-        brotherMenu.subMenus.at(4).table.push_back({convertSkillNameToString(skill.first), std::to_string(skill.second)});
+    for (std::map<SkillName, std::pair<int, int>>::iterator it{_brother->skills.begin()}; it != _brother->skills.end(); it++) {
+        std::pair<SkillName, std::pair<int, int>> skill{*it};
+        brotherMenu.subMenus.at(4).table.push_back({convertSkillNameToString(skill.first), std::to_string(skill.second.second)});
     }
     brotherMenu.realignAccordingToView(guiView);
 };

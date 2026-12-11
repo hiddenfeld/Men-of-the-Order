@@ -70,6 +70,14 @@ bool Atlas::rollChanceToImprove(const int& _skillLevel) {
 	return calculateChanceToImprove(_skillLevel) >= 1 + randomIntFromZeroTo(9999);
 };
 
+int Atlas::calculateExperiencePointGainForSkill(const int& _skillLevel) {
+	if (_skillLevel >= 100)
+		return 0;
+	if (_skillLevel <=   0)
+		return 10000;
+	return calculateChanceToImprove(_skillLevel);
+};
+
 /*
  Returns the chance to improve at a skill.
  

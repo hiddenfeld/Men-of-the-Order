@@ -59,12 +59,13 @@ void C_Engine::updateArrows(const float& _elapsedSeconds) {
 		if (!arrow->spent) {
 			for (unsigned int i{0}; i < party.size() && !arrow->spent; i++) {
 				if (   party.at(i) != NULL
+					&& party.at(i)->hp > 0
+					&& !party.at(i)->webbed
 					&& calculateDistance(arrow->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
 					&& (   (   arrow->movement.x > 0.0f
 							&& party.at(i)->position > arrow->position.x)
 					    || (   arrow->movement.x < 0.0f
 							&& party.at(i)->position < arrow->position.x))
-					&& party.at(i)->hp > 0
 					&& arrow->shooter != party.at(i)
 					&& (   (   arrow->mayOnlyHitTarget
 							&& party.at(i) == arrow->target)

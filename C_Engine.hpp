@@ -54,6 +54,8 @@
 using namespace sf;
 
 class C_Engine : public I_Engine {
+    LearningSetting learningSetting;
+
     RenderWindow window;
     View gameWorldView;
     View foregroundView;
@@ -200,6 +202,7 @@ class C_Engine : public I_Engine {
     void divorce(Brother*, I_Equipment*);
     void alertWebbingDevil(Brother*);
     void killAndDisarmWebbedBrothers();
+    void resetLevelCooldowns();
 
     void input();
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;
@@ -355,4 +358,5 @@ public:
 	int getRightEdgeOfTheMap();
     bool gotAnArrowForAnArcherToShoot(Brother*);
     void consumeResources(Brother*, const ResourceType&, const int&);
+    LearningSetting getLearningSetting();
 };
