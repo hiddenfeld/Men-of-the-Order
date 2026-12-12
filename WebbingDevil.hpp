@@ -32,5 +32,4 @@ struct WebbingDevil : public I_Unit {
 	void checkWeaponSwing(const float&, const bool&);
 	void getHurt(const int&, const int&);
 	void getHealed(const int&);
-	void getWebbed();
 };

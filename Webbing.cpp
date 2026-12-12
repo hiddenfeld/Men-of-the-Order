@@ -34,7 +34,3 @@ void Webbing::getHurt(const int& _amount, const int& _attackerPosition) {
 		}
 	}
 };
-
-void Webbing::getWebbed() {
-	webbed = true;
-};

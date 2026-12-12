@@ -324,7 +324,3 @@ void WebbingDevil::getHealed(const int& _amount) {
 			hp = maxHp;
 	}
 };
-
-void WebbingDevil::getWebbed() {
-	webbed = true;
-};
