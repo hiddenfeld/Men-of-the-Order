@@ -12,5 +12,6 @@ enum class SoundOrigin {
 	WoodenShield,
 	MetalShield,
 	Gui,
-	Webbing
+	Webbing,
+	WebbingDevil
 };

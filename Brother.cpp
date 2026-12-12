@@ -463,6 +463,7 @@ void Brother::checkInitiateHarvest(const int& _designatedPosition) {
 				facingRight = true;
 			harvestTarget = doodad;
 			activeOrder = OrderType::Harvest;
+			engine->acknowledgeHarvestInitiation(this);
 			if (   mainHandWeaponOrTool != NULL
 				&& mainHandWeaponOrTool->type == EquipmentType::Tool
 				&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, doodad->resourceType))
@@ -539,7 +540,7 @@ void Brother::checkOngoingHarvest() {
 	if (   hp > 0
 		&& harvestCountdown <= 0.0f) {
 		// harvest complete
-		engine->acknowledgeHarvest(this, harvestTarget, determineHarvestAmount());
+		engine->acknowledgeHarvest(harvestTarget, determineHarvestAmount());
 		if (mainHandWeaponOrTool != NULL) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {

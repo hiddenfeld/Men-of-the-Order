@@ -105,7 +105,7 @@
     <ClCompile Include="save.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
     </ClCompile>
-    <ClCompile Include="drawGameWorld.cpp">
+    <ClCompile Include="C_Engine - drawGameWorld.cpp">
       <Filter>Source Files\C_Engine - Draw</Filter>
     </ClCompile>
     <ClCompile Include="drawGUI.cpp">
@@ -469,6 +469,9 @@
     </ClInclude>
     <ClInclude Include="BookOfTheFlame.hpp">
       <Filter>Header Files\Items</Filter>
+    </ClInclude>
+    <ClInclude Include="LearningSetting.hpp">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

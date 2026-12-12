@@ -30,7 +30,8 @@ struct I_Engine {
 	virtual std::vector<WebbingDevil*>* getWebbingDevils() = 0;
 	virtual std::vector<Brother*>* getBrothers() = 0;
 	virtual std::vector<InteractibleDoodad*>* getInteractibleDoodads() = 0;
-	virtual void acknowledgeHarvest(Brother*, InteractibleDoodad*, const int&) = 0;
+	virtual void acknowledgeHarvestInitiation(Brother*) = 0;
+	virtual void acknowledgeHarvest(InteractibleDoodad*, const int&) = 0;
 	virtual I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*) = 0;
 	virtual void notifyAboutBrotherChange(Brother*, Notification*) = 0;
 	virtual void notifyAboutInventoryChange() = 0;
@@ -46,4 +47,5 @@ struct I_Engine {
 	virtual bool gotAnArrowForAnArcherToShoot(Brother*) = 0;
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 	virtual LearningSetting getLearningSetting() = 0;
+	virtual void receiveNewWebbing(Webbing*) = 0;
 };
