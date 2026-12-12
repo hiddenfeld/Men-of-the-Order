@@ -933,3 +933,8 @@ void Brother::attemptToLearn(const SkillName& _skillName) {
 			break;
 	}
 };
+
+void Brother::getWebbed() {
+	activeOrder = OrderType::Follow;
+	webbed = true;
+};

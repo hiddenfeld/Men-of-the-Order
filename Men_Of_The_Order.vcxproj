@@ -167,6 +167,7 @@
     <ClCompile Include="input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
     <ClCompile Include="InventoryCard.cpp" />
+    <ClCompile Include="I_Attackable.cpp" />
     <ClCompile Include="I_Equipment.cpp" />
     <ClCompile Include="I_Tool.cpp" />
     <ClCompile Include="I_Unit.cpp" />

@@ -14,4 +14,5 @@ struct I_Attackable {
 	bool webbed{false};
 
 	virtual void getHurt(const int&, const int&) = 0;
+	virtual void getWebbed();
 };

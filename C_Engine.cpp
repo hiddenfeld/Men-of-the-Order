@@ -32,8 +32,8 @@ C_Engine::C_Engine()
     currentLocation = TravelLocation::EasyWoods;
     generateEasyForestLevel();
   //spawnNewPlayer();
-  //spawnNewTestingPlayer();
-    spawnNewPlayerRockBottomBlankSlate();
+    spawnNewTestingPlayer();
+  //spawnNewPlayerRockBottomBlankSlate();
     learningSetting = LearningSetting::Incremental;
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
