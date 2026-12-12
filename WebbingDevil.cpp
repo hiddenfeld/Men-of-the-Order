@@ -163,7 +163,7 @@ void WebbingDevil::update(const float& _seconds, const int& _designatedPosition,
 						&& webbingTarget->hp > 0
 						&& !webbingTarget->webbed)
 					{
-						webbingTarget->webbed = true;
+						webbingTarget->getWebbed();
 						engine->receiveNewWebbing(new Webbing(engine, webbingTarget, webbingTarget->position, 10));
 						SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Webbed}, 500.0f);
 						SoundManager::playSound({SoundOrigin::Brother, SoundReason::Webbed}, 500.0f);
@@ -323,4 +323,8 @@ void WebbingDevil::getHealed(const int& _amount) {
 		if (hp > maxHp)
 			hp = maxHp;
 	}
+};
+
+void WebbingDevil::getWebbed() {
+	webbed = true;
 };

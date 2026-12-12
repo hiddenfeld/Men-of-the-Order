@@ -17,4 +17,5 @@ struct GoblinMage : public Goblin {
 	void checkAggroForUnit(I_Unit*);
 	void checkKite(const float&, const int&, const bool&);
 	void checkWeaponSwing(const float&);
+	void getWebbed();
 };

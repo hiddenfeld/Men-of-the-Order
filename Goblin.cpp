@@ -294,3 +294,7 @@ void Goblin::getHealed(const int& _amount) {
 			hp = maxHp;
 	}
 };
+
+void Goblin::getWebbed() {
+	webbed = true;
+};

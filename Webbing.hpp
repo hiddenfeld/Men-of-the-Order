@@ -8,4 +8,5 @@ struct Webbing : public I_Attackable {
 	Webbing(I_Engine*, I_Attackable*, const int&, const int&);
 
 	void getHurt(const int&, const int&);
+	void getWebbed();
 };

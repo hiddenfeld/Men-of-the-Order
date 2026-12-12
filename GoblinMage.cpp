@@ -285,3 +285,7 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 		activeOrder = OrderType::Kite;
 	}
 };
+
+void GoblinMage::getWebbed() {
+	webbed = true;
+};
