@@ -21,5 +21,6 @@ enum class SoundReason {
 	SpearThrust,
 	SpellBeadCrafterHit,
 	TweakSetting,
-	WeaponSwing
+	WeaponSwing,
+	Webbed
 };

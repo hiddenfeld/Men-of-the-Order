@@ -267,7 +267,7 @@ class C_Engine : public I_Engine {
     void updateArrows(const float&);
     void updateEMPs(const float&);
     void updateSpellOrbs(const float&);
-    void updateGoblins(const float&);
+    void updateMonsters(const float&);
     void updateBrothers(const float&);
     void updateParty(const float&);
     void updateInventory();
@@ -285,7 +285,6 @@ class C_Engine : public I_Engine {
     void drawGoblins();
     void drawGoblin(Goblin*);
     void drawGoblinMage(GoblinMage*);
-    void drawWebbingDevil(WebbingDevil*);
     void drawBrothers();
     void drawBrother(Brother*, const int&);
     void drawProtectorBrother(Brother*, const int&);
@@ -295,6 +294,8 @@ class C_Engine : public I_Engine {
     sf::Sprite* determineSpriteByEquipmentAndOrderType(I_Equipment*, const OrderType&);
     void drawHarvesterBrother(Brother*, const int&);
     void drawSquire();
+    void drawSpiders();
+    void drawWebbingDevil(WebbingDevil*);
     void drawWebbings();
     void drawWebbing(Webbing*);
     void drawArrows();
@@ -343,7 +344,8 @@ public:
     std::vector<WebbingDevil*>* getWebbingDevils();
     std::vector<InteractibleDoodad*>* getInteractibleDoodads();
     std::map<ResourceType, int>* getStockpile();
-    void acknowledgeHarvest(Brother*, InteractibleDoodad*, const int&);
+    void acknowledgeHarvestInitiation(Brother*);
+    void acknowledgeHarvest(InteractibleDoodad*, const int&);
     I_Unit* ascertainClosestValidAttackTargetForMonster(I_Unit*);
     void notifyAboutBrotherChange(Brother*, Notification*);
     void notifyAboutInventoryChange();
@@ -359,4 +361,5 @@ public:
     bool gotAnArrowForAnArcherToShoot(Brother*);
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();
+    void receiveNewWebbing(Webbing*);
 };

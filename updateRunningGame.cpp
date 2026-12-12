@@ -13,7 +13,7 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	updateArrows(_elapsedSeconds);
 	updateEMPs(_elapsedSeconds);
 	updateSpellOrbs(_elapsedSeconds);
-	updateGoblins(_elapsedSeconds);
+	updateMonsters(_elapsedSeconds);
 	updateBrothers(_elapsedSeconds);
 	updateInventory();
 };
@@ -164,6 +164,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 			if (   party.at(i) != NULL
 				&& calculateDistance(spellOrb->position, sf::Vector2i{party.at(i)->position, 435}) < 140.0f
 				&& party.at(i)->hp > 0
+				&& !party.at(i)->webbed
 				&& (   (   spellOrb->mayOnlyHitTarget
 					    && party.at(i) == spellOrb->target)
 					|| !spellOrb->mayOnlyHitTarget))
@@ -196,7 +197,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
         spellOrbs.erase(it, spellOrbs.end());
 };
 
-void C_Engine::updateGoblins(const float& _elapsedSeconds) {
+void C_Engine::updateMonsters(const float& _elapsedSeconds) {
 	bool respawnGrouped{false};
 	if (respawnTriggeredAt < inMissionMinutesClock - 3) {
  		respawnGrouped = true;

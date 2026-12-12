@@ -106,7 +106,11 @@ std::map<ResourceType, int>* C_Engine::getStockpile() {
     return &stockpileResources;
 };
 
-void C_Engine::acknowledgeHarvest(Brother* _brother, InteractibleDoodad* _interactibleDoodad, const int& _amount) {
+void C_Engine::acknowledgeHarvestInitiation(Brother* _brother) {
+    alertWebbingDevil(_brother);
+};
+
+void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
             partyResources.at(ResourceType::Wood) += _amount;
@@ -120,7 +124,6 @@ void C_Engine::acknowledgeHarvest(Brother* _brother, InteractibleDoodad* _intera
             std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
             break;
     };
-    alertWebbingDevil(_brother);
     _interactibleDoodad->remainingHarvestAmount -= 100;
 };
 
@@ -130,7 +133,9 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
     if (currentLocation == TravelLocation::Campsite) {
         for (unsigned int i{0}; i < brothers.size(); i++)
             if (   brothers.at(i) != NULL
-                && brothers.at(i)->hp > 0) {
+                && brothers.at(i)->hp > 0
+                && !brothers.at(i)->webbed)
+            {
                 int distanceToBrother{std::abs(_monster->position - brothers.at(i)->position)};
                 if (distanceToBrother < shortestDistance) {
                     shortestDistance = distanceToBrother;
@@ -140,7 +145,9 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
     } else
         for (unsigned int i{0}; i < party.size(); i++)
             if (   party.at(i) != NULL
-                && party.at(i)->hp > 0) {
+                && party.at(i)->hp > 0
+                && !party.at(i)->webbed)
+            {
                 int distanceToPartyMember{std::abs(_monster->position - party.at(i)->position)};
                 if (distanceToPartyMember < shortestDistance) {
                     shortestDistance = distanceToPartyMember;
@@ -255,6 +262,9 @@ void C_Engine::consumeResources(
 LearningSetting C_Engine::getLearningSetting() {
     return learningSetting;
 };
+void C_Engine::receiveNewWebbing(Webbing* _newWebbing) {
+    webbings.push_back(_newWebbing);
+};
 
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
@@ -296,14 +306,13 @@ void C_Engine::alertWebbingDevil(Brother* _brother) {
         && spawnWebbingDevilCooldown <= 0.0f)
     {
         spawnWebbingDevilCooldown += 300.0f;
-        webbings.push_back(new Webbing(this, _brother, _brother->position, 10));
-        _brother->webbed = true;
         int xSummandOrSubtrahend{0};
         if (playerPosition < _brother->position)
-            xSummandOrSubtrahend = 300;
+            xSummandOrSubtrahend = 200;
         else 
-            xSummandOrSubtrahend = -300;
-        webbingDevils.push_back(new WebbingDevil(this,  _brother->position + xSummandOrSubtrahend, _brother->position - xSummandOrSubtrahend * 2, _brother->position + _brother->position + xSummandOrSubtrahend));
+            xSummandOrSubtrahend = -200;
+        webbingDevils.push_back(new WebbingDevil(this, _brother, _brother->position + xSummandOrSubtrahend, _brother->position - xSummandOrSubtrahend * 2, _brother->position + _brother->position + xSummandOrSubtrahend, xSummandOrSubtrahend < 0));
+        SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Spawn}, (float)std::abs(_brother->position - playerPosition));
     } else {
          spawnWebbingDevilCooldown -= 5.0f;
          if (spawnWebbingDevilCooldown < 0.0f)
