@@ -39,6 +39,11 @@ void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead*
 				buttons.at(i)->draw(_window);
 		}
 	}
+	for (unsigned int i{0}; i < checkboxes.size(); i++) {
+		if (checkboxes.at(i) != NULL) {
+			checkboxes.at(i)->draw(_window);
+		}
+	}
 	_window->draw(headline);
 };
 

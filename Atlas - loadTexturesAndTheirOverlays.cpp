@@ -7,6 +7,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::ArrowHead				, newTexture("spritesheets/arrow head.png"					)});
 	textures.insert({SpriteName::Bush					, newTexture("spritesheets/bush.png"						)});
 	textures.insert({SpriteName::CampsiteBackground		, newTexture("spritesheets/campsite.jpg"					)});
+	textures.insert({SpriteName::Checkbox				, newTexture("spritesheets/checkbox.png"					)});
 	textures.insert({SpriteName::Cursor					, newTexture("spritesheets/cursor.png"						)});
 	textures.insert({SpriteName::DeadTree				, newTexture("spritesheets/dead tree.png"					)});
 	textures.insert({SpriteName::DirtRoadInTheWoods		, newTexture("spritesheets/dirtRoadInTheWoods.jpg"			)});

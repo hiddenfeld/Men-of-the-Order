@@ -4,6 +4,7 @@
 #include "I_Menu.hpp"
 #include "ArrowHead.hpp"
 #include "Button.hpp"
+#include "Checkbox.hpp"
 #include "InventoryCard.hpp"
 #include "MenuAlignmentType.hpp"
 #include "ScrollMode.hpp"
@@ -13,14 +14,15 @@ struct Menu : public I_Menu {
 	MenuAlignmentType alignmentType{MenuAlignmentType::Central};
 	sf::RectangleShape rectangle;
 	sf::Text headline;
+	std::vector<ArrowHead*> arrowHeads;
 	std::vector<Button*> buttons;
+	std::vector<Checkbox*> checkboxes;
+	std::vector<InventoryCard*> inventoryCards;
 	std::vector<std::string> lines;
 	std::vector<std::pair<std::string, std::string>> table;
 	sf::Text linesTempText;
 	Menu* parentMenu{NULL};
 	std::vector<Menu> subMenus;
-	std::vector<ArrowHead*> arrowHeads;
-	std::vector<InventoryCard*> inventoryCards;
 	unsigned int scrollFrom{0};
 	unsigned int scrollUntil{9999};
 	unsigned int scrollLimit{9999};

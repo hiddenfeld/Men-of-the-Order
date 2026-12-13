@@ -11,6 +11,7 @@ void C_Engine::prepareSprites() {
     campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
+    checkboxSprite.setTexture(Atlas::textures.at(SpriteName::Checkbox));
     cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
     deadTreeSprite.setTexture(Atlas::textures.at(SpriteName::DeadTree));
     deadTreeSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::DeadTree).width  / 2.0f,
