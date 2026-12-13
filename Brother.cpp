@@ -266,7 +266,7 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 
 bool Brother::checkSwitchToBuild() {
 	if (   !inParty
-		&& roles.at(BrotherRole::Builder).first
+		&& validateRoleExecution(BrotherRole::Builder)
 		&& (   engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction
 			|| engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction))
 	{
@@ -282,7 +282,7 @@ bool Brother::checkSwitchToBuild() {
 
 bool Brother::checkSwitchToWoodCraft() {
 	if (   !inParty
-		&& roles.at(BrotherRole::WoodCrafter).first
+		&& validateRoleExecution(BrotherRole::WoodCrafter)
 		&& engine->getWorkshop()->craftingDeque.size() > 0
 		&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
@@ -294,7 +294,7 @@ bool Brother::checkSwitchToWoodCraft() {
 
 bool Brother::checkSwitchToSpellBeadCraft() {
 	if (   !inParty
-		&& roles.at(BrotherRole::SpellBeadCrafter).first
+		&& validateRoleExecution(BrotherRole::SpellBeadCrafter)
 		&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
 		&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
@@ -475,7 +475,7 @@ void Brother::checkInitiateHarvest(const float& _designatedPosition) {
 			engine->acknowledgeHarvestInitiation(this);
 			if (   mainHandWeaponOrTool != NULL
 				&& mainHandWeaponOrTool->type == EquipmentType::Tool
-				&& Atlas::toolTypeMatchesResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, doodad->resourceType))
+				&& Atlas::toolTypeFitsResourceType(static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType, doodad->resourceType))
 				harvestCountdown = (harvestSpeed + harvestSpeedExtra) / 2.0f;
 			else
 				harvestCountdown = harvestSpeed + harvestSpeedExtra;
@@ -491,7 +491,7 @@ void Brother::checkOngoingConstruction(const float& _seconds, const bool& _playe
 			move(_seconds, constructionTarget->position.x + 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::Builder).first
+				&& validateRoleExecution(BrotherRole::Builder)
 				&& constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 			{
 				activeOrder = OrderType::SwingBuildingHammer;
@@ -512,7 +512,7 @@ void Brother::checkOngoingCrafting(const float& _seconds, const bool& _playerFac
 			move(_seconds, engine->getWorkshop()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::WoodCrafter).first
+				&& validateRoleExecution(BrotherRole::WoodCrafter)
 				&& engine->getWorkshop()->craftingDeque.size() > 0
 				&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
@@ -533,7 +533,7 @@ void Brother::checkOngoingSpellBeadCrafting(const float& _seconds, const bool& _
 			move(_seconds, engine->getSpellBeadOrb()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::SpellBeadCrafter).first
+				&& validateRoleExecution(BrotherRole::SpellBeadCrafter)
 				&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
 				&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
@@ -663,7 +663,7 @@ int Brother::determineHarvestAmount() {
 	if (mainHandWeaponOrTool != NULL)
 		if (mainHandWeaponOrTool->type == EquipmentType::Tool) {
 			I_Tool* tool{static_cast<I_Tool*>(mainHandWeaponOrTool)};
-			if (Atlas::toolTypeMatchesResourceType(tool->toolType, harvestTarget->resourceType))
+			if (Atlas::toolTypeFitsResourceType(tool->toolType, harvestTarget->resourceType))
 				unfittingTool = false;
 		}
 	if (unfittingTool) {
@@ -820,9 +820,9 @@ int Brother::getSkillLevel(const SkillName& _skillName) {
 bool Brother::checkIfRoleForResourceIsActive(InteractibleDoodad* _doodad) {
 	switch (_doodad->resourceType) {
 		case ResourceType::Herbs:
-			return roles.at(BrotherRole::HerbHarvester).first;
+			return validateRoleExecution(BrotherRole::HerbHarvester);
 		case ResourceType::Wood:
-			return roles.at(BrotherRole::WoodHarvester).first;
+			return validateRoleExecution(BrotherRole::WoodHarvester);
 		default:
 			std::cout << "ERROR in Brother.cpp -> Brother::checkIfRoleForResourceIsActive on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
 			break;
@@ -940,4 +940,10 @@ void Brother::attemptToLearn(const SkillName& _skillName) {
 void Brother::getWebbed() {
 	activeOrder = OrderType::Follow;
 	webbed = true;
+};
+
+bool Brother::validateRoleExecution(const BrotherRole& _role) {
+	return roles.at(_role).first
+		&& (   roles.at(_role).second
+			|| Atlas::equipmentFitsBrotherRole(mainHandWeaponOrTool, _role));
 };

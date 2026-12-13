@@ -88,4 +88,5 @@ struct Brother : public I_Unit {
 	void die();
 	void attemptToLearn(const SkillName&);
 	void getWebbed();
+	bool validateRoleExecution(const BrotherRole&);
 };

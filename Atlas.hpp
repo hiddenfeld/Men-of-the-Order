@@ -1,7 +1,11 @@
 #pragma once
+#include <iostream>
 #include <map>
 #include "SFML/Audio.hpp"
 #include "SFML/Graphics.hpp"
+#include "I_Equipment.hpp"
+#include "I_Tool.hpp"
+#include "BrotherRole.hpp"
 #include "BuildingType.hpp"
 #include "EquipmentType.hpp"
 #include "Force.hpp"
@@ -73,5 +77,6 @@ struct Atlas {
 	static int calculateChanceToImprove(const int&);
 	static int calculateExperiencePointGainForSkill(const int&);
 	static sf::Texture newTexture(const std::string&);
-	static bool toolTypeMatchesResourceType(const ToolType&, const ResourceType&);
+	static bool toolTypeFitsResourceType(const ToolType&, const ResourceType&);
+	static bool equipmentFitsBrotherRole(I_Equipment*, const BrotherRole&);
 };
