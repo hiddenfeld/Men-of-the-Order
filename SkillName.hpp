@@ -8,7 +8,9 @@ enum class SkillName {
 	Archer,
 	Building,
 	WoodCrafting,
+	Lancer,
 	SpellBeadCrafting,
+	Swordsman,
 	Toughness,
 	HarvestHerbs,
 	HarvestWood

@@ -335,7 +335,7 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(statsMenu);
 
     Menu skillsMenu{};
-    skillsMenu.rectangle.setSize({450.0f, 580.0f});
+    skillsMenu.rectangle.setSize({450.0f, 680.0f});
     skillsMenu.rectangle.setFillColor(sf::Color::Black);
 	skillsMenu.headline.setFont(arialFont);
     skillsMenu.headline.setCharacterSize(30);
