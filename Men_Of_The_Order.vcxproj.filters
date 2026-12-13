@@ -264,8 +264,11 @@
     <ClCompile Include="I_Attackable.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
+    <ClCompile Include="C_Engine _ collision.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Pythagoras.cpp">
-      <Filter>Source Files\Units</Filter>
+      <Filter>Source Files\Pathing &amp; Geometry</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
