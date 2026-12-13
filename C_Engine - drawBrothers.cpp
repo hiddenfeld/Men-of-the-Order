@@ -217,7 +217,7 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
 
     if (_brother->mainHandWeaponOrTool != NULL) {
         bool spriteFound{false};
-        sf::Vector2i coords{Atlas::mainHandAttachmentCoordinatesOLD.at({_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? SpriteName::Spearman : spriteName, _brother->activeOrder})};
+        sf::Vector2i coords{Atlas::mainHandAttachmentCoordinatesOLD.at({_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? SpriteName::Harvester : spriteName, _brother->activeOrder})};
         SpriteName selectedSpriteName{SpriteName::WoodenSword};
         sf::Sprite* selectedSprite{&woodenSwordSprite};
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
