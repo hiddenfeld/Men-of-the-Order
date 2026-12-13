@@ -19,7 +19,7 @@ void C_Engine::drawLevelBackground() {
     int xBounds{Atlas::spriteBounds.at(SpriteName::DirtRoadInTheWoods).width};
     for (int i {(int)playerPosition.x / xBounds - 3}; i < (int)playerPosition.x / xBounds + 3; i++) {
         int x{i * xBounds};
-        if (currentLocation == TravelLocation::Campsite
+        if (   currentLocation == TravelLocation::Campsite
             || currentLocation == TravelLocation::EasyWoods
             || currentLocation == TravelLocation::HarderWoods)
         {

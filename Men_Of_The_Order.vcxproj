@@ -150,6 +150,7 @@
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - refresh.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
+    <ClCompile Include="C_Engine _ collision.cpp" />
     <ClCompile Include="EarieMagicPulse.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
     <ClCompile Include="Hammer.cpp" />

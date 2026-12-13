@@ -261,8 +261,6 @@ class C_Engine : public I_Engine {
     bool thereAreNoBrothersCurrentlyWithThisOrder(const OrderType&);
     void movePlayerToTheLeft();
     void movePlayerToTheRight();
-    bool collisionToTheLeftDetected(const Vector2f&);
-    bool collisionToTheRightDetected(const Vector2f&);
     bool collisionToTheLeftDetectedForAttackable(const Vector2f&, I_Attackable*);
     bool collisionToTheRightDetectedForAttackable(const Vector2f&, I_Attackable*);
 
@@ -370,4 +368,6 @@ public:
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();
     void receiveNewWebbing(Webbing*);
+    bool collisionToTheLeftDetected(const Vector2f&);
+    bool collisionToTheRightDetected(const Vector2f&);
 };
