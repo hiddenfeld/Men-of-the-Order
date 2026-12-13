@@ -50,30 +50,30 @@ void C_Engine::generateEasyForestLevel() {
 	for (int i{0}; i <= 40; i++) {
 		foregroundTreePositions.push_back((i - 20) * 2050);
 	}
-	goblins.push_back(new Goblin(this, {-4200.0f, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 4200.0f, 470.0f}, 900));
+	goblins.push_back(new Goblin(this, {-4200.0f, 470.0f}, 900, 0.0f));
+    goblins.push_back(new Goblin(this, { 4200.0f, 470.0f}, 900, 0.0f));
 
-	goblins.push_back(new Goblin(this, {-8200.0f, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 8200.0f, 470.0f}, 900));
+	goblins.push_back(new Goblin(this, {-8200.0f, 470.0f}, 900, 0.0f));
+    goblins.push_back(new Goblin(this, { 8200.0f, 470.0f}, 900, 0.0f));
 
-    goblins.push_back(new Goblin(this, {-12200.0f, 470.0f}, 820));
-    goblins.push_back(new Goblin(this, { 12250.0f, 470.0f}, 820));
-	goblins.push_back(new Goblin(this, {-12600.0f, 470.0f}, 850));
-    goblins.push_back(new Goblin(this, { 12700.0f, 470.0f}, 850));
+    goblins.push_back(new Goblin(this, {-12200.0f, 470.0f}, 820, -1.0f));
+    goblins.push_back(new Goblin(this, { 12250.0f, 470.0f}, 820, -1.0f));
+	goblins.push_back(new Goblin(this, {-12600.0f, 470.0f}, 850, 1.0f));
+    goblins.push_back(new Goblin(this, { 12700.0f, 470.0f}, 850, 1.0f));
 
-    goblins.push_back(new Goblin(this, {-16000.0f, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 16500.0f, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-16100.0f, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 16200.0f, 470.0f}, 600));
+    goblins.push_back(new Goblin(this, {-16000.0f, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 16500.0f, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-16100.0f, 470.0f}, 550, 2.0f));
+    goblins.push_back(new Goblin(this, { 16200.0f, 470.0f}, 600, 2.0f));
 
-	goblins.push_back(new Goblin(this, {-20000.0f, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 20500.0f, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-20100.0f, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 20200.0f, 470.0f}, 600));
-    goblins.push_back(new Goblin(this, {-19900.0f, 470.0f}, 530));
-    goblins.push_back(new Goblin(this, { 19900.0f, 470.0f}, 530));
-    goblinMages.push_back(new GoblinMage(this, {-20200.0f, 470.0f}, 615));
-    goblinMages.push_back(new GoblinMage(this, { 20250.0f, 470.0f}, 615));
+	goblins.push_back(new Goblin(this, {-20000.0f, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 20500.0f, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-20100.0f, 470.0f}, 550,  0.0f));
+    goblins.push_back(new Goblin(this, { 20200.0f, 470.0f}, 600,  0.0f));
+    goblins.push_back(new Goblin(this, {-19900.0f, 470.0f}, 530, 2.0f));
+    goblins.push_back(new Goblin(this, { 19900.0f, 470.0f}, 530, 2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20200.0f, 470.0f}, 615, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20250.0f, 470.0f}, 615, -1.0f));
 };
 
 void C_Engine::generateHarderForestLevel() {
@@ -120,48 +120,48 @@ void C_Engine::generateHarderForestLevel() {
 	float randomDirection{-1.0f};
 	if (randomIntFromZeroTo(1) == 1)
 		randomDirection = 1.0f;
-	goblins.push_back(new Goblin(this, {-21900.0f * randomDirection, 470.0f}, {-21900.0f, 470.0f}, {21900.0f, 470.0f}, RespawnMode::Group));
-	goblins.push_back(new Goblin(this, {-21950.0f * randomDirection, 470.0f}, {-21950.0f, 470.0f}, {21950.0f, 470.0f}, RespawnMode::Group));
-    goblinMages.push_back(new GoblinMage(this, {-22000.0f * randomDirection, 470.0f}, {-22000.0f, 470.0f}, {22000.0f, 470.0f}, RespawnMode::Group));
+	goblins.push_back(new Goblin(this, {-21900.0f * randomDirection, 470.0f}, {-21900.0f, 470.0f}, {21900.0f, 470.0f}, RespawnMode::Group, -2.0f));
+	goblins.push_back(new Goblin(this, {-21950.0f * randomDirection, 470.0f}, {-21950.0f, 470.0f}, {21950.0f, 470.0f}, RespawnMode::Group, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, {-22000.0f * randomDirection, 470.0f}, {-22000.0f, 470.0f}, {22000.0f, 470.0f}, RespawnMode::Group, 2.0f));
 
-	goblins.push_back(new Goblin(this, {-4200, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 4300, 470.0f}, 850));
-	goblinMages.push_back(new GoblinMage(this, {-4300, 470.0f}, 750));
-    goblinMages.push_back(new GoblinMage(this, { 4400, 470.0f}, 700));
+	goblins.push_back(new Goblin(this, {-4200, 470.0f}, 900, -2.0f));
+    goblins.push_back(new Goblin(this, { 4300, 470.0f}, 850, -2.0f));
+	goblinMages.push_back(new GoblinMage(this, {-4300, 470.0f}, 750, 2.0f));
+    goblinMages.push_back(new GoblinMage(this, { 4400, 470.0f}, 700, 2.0f));
 
-	goblins.push_back(new Goblin(this, {-8200, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 8200, 470.0f}, 900));
+	goblins.push_back(new Goblin(this, {-8200, 470.0f}, 900, -1.0f));
+    goblins.push_back(new Goblin(this, { 8200, 470.0f}, 900, -1.0f));
 
-    goblins.push_back(new Goblin(this, {-12200, 470.0f}, 820));
-    goblins.push_back(new Goblin(this, { 12250, 470.0f}, 820));
-	goblins.push_back(new Goblin(this, {-12600, 470.0f}, 850));
-    goblins.push_back(new Goblin(this, { 12700, 470.0f}, 850));
-    goblinMages.push_back(new GoblinMage(this, {-12750, 470.0f}, 840));
-    goblinMages.push_back(new GoblinMage(this, { 12750, 470.0f}, 845));
+    goblins.push_back(new Goblin(this, {-12200, 470.0f}, 820, -2.0f));
+    goblins.push_back(new Goblin(this, { 12250, 470.0f}, 820, -2.0f));
+	goblins.push_back(new Goblin(this, {-12600, 470.0f}, 850,  2.0f));
+    goblins.push_back(new Goblin(this, { 12700, 470.0f}, 850,  2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-12750, 470.0f}, 840, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, { 12750, 470.0f}, 845, 0.0f));
 
-    goblins.push_back(new Goblin(this, {-16000, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 16500, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-16100, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 16200, 470.0f}, 600));
-    goblins.push_back(new Goblin(this, {-15900, 470.0f}, 530));
-    goblins.push_back(new Goblin(this, { 15900, 470.0f}, 530));
-    goblinMages.push_back(new GoblinMage(this, {-16300, 470.0f}, 550));
-    goblinMages.push_back(new GoblinMage(this, { 16400, 470.0f}, 600));
-    goblinMages.push_back(new GoblinMage(this, {-16100, 470.0f}, 530));
-    goblinMages.push_back(new GoblinMage(this, { 16100, 470.0f}, 530));
+    goblins.push_back(new Goblin(this, {-16000, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 16500, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-16100, 470.0f}, 550,  0.0f));
+    goblins.push_back(new Goblin(this, { 16200, 470.0f}, 600,  0.0f));
+    goblins.push_back(new Goblin(this, {-15900, 470.0f}, 530,  2.0f));
+    goblins.push_back(new Goblin(this, { 15900, 470.0f}, 530,  2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-16300, 470.0f}, 550, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 16400, 470.0f}, 600, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, {-16100, 470.0f}, 530, 1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 16100, 470.0f}, 530, 1.0f));
 
-	goblins.push_back(new Goblin(this, {-20000, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 20500, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-20100, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 20200, 470.0f}, 600));
-    goblins.push_back(new Goblin(this, {-19900, 470.0f}, 530));
-    goblins.push_back(new Goblin(this, { 19900, 470.0f}, 530));
-    goblinMages.push_back(new GoblinMage(this, {-20300, 470.0f}, 550));
-    goblinMages.push_back(new GoblinMage(this, { 20400, 470.0f}, 600));
-    goblinMages.push_back(new GoblinMage(this, {-20100, 470.0f}, 570));
-    goblinMages.push_back(new GoblinMage(this, { 20100, 470.0f}, 570));
-    goblinMages.push_back(new GoblinMage(this, {-20200, 470.0f}, 615));
-    goblinMages.push_back(new GoblinMage(this, { 20250, 470.0f}, 615));
+	goblins.push_back(new Goblin(this, {-20000, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 20500, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-20100, 470.0f}, 550,  2.0f));
+    goblins.push_back(new Goblin(this, { 20200, 470.0f}, 600,  2.0f));
+    goblins.push_back(new Goblin(this, {-19900, 470.0f}, 530,  3.0f));
+    goblins.push_back(new Goblin(this, { 19900, 470.0f}, 530,  3.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20300, 470.0f}, 550, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20400, 470.0f}, 600, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20100, 470.0f}, 570, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20100, 470.0f}, 570, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20200, 470.0f}, 615, 1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20250, 470.0f}, 615, 1.0f));
 };
 
 void C_Engine::generateWebbyForestLevel() {
@@ -215,40 +215,40 @@ void C_Engine::generateWebbyForestLevel() {
 	float randomDirection{-1.0f};
 	if (randomIntFromZeroTo(1) == 1)
 		randomDirection = 1.0f;
-	goblins.push_back(new Goblin(this, {-21900.0f * randomDirection, 470.0f}, {-21900.0f, 470.0f}, {21900.0f, 470.0f}, RespawnMode::Group));
-	goblins.push_back(new Goblin(this, {-21950.0f * randomDirection, 470.0f}, {-21950.0f, 470.0f}, {21950.0f, 470.0f}, RespawnMode::Group));
-    goblinMages.push_back(new GoblinMage(this, {-22000.0f * randomDirection, 470.0f}, {-22000.0f, 470.0f}, {22000.0f, 470.0f}, RespawnMode::Group));
+	goblins.push_back(new Goblin(this, {-21900.0f * randomDirection, 470.0f}, {-21900.0f, 470.0f}, {21900.0f, 470.0f}, RespawnMode::Group, -2.0f));
+	goblins.push_back(new Goblin(this, {-21950.0f * randomDirection, 470.0f}, {-21950.0f, 470.0f}, {21950.0f, 470.0f}, RespawnMode::Group, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, {-22000.0f * randomDirection, 470.0f}, {-22000.0f, 470.0f}, {22000.0f, 470.0f}, RespawnMode::Group, 2.0f));
 
-	goblins.push_back(new Goblin(this, {-4200, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 4300, 470.0f}, 850));
-	goblinMages.push_back(new GoblinMage(this, {-4300, 470.0f}, 750));
-    goblinMages.push_back(new GoblinMage(this, { 4400, 470.0f}, 700));
+	goblins.push_back(new Goblin(this, {-4200, 470.0f}, 900, -2.0f));
+    goblins.push_back(new Goblin(this, { 4300, 470.0f}, 850, -2.0f));
+	goblinMages.push_back(new GoblinMage(this, {-4300, 470.0f}, 750, 2.0f));
+    goblinMages.push_back(new GoblinMage(this, { 4400, 470.0f}, 700, 2.0f));
 
-	goblins.push_back(new Goblin(this, {-8200, 470.0f}, 900));
-    goblins.push_back(new Goblin(this, { 8200, 470.0f}, 900));
+	goblins.push_back(new Goblin(this, {-8200, 470.0f}, 900, -1.0f));
+    goblins.push_back(new Goblin(this, { 8200, 470.0f}, 900, -1.0f));
 
-    goblins.push_back(new Goblin(this, {-12200, 470.0f}, 820));
-    goblins.push_back(new Goblin(this, { 12250, 470.0f}, 820));
-	goblins.push_back(new Goblin(this, {-12600, 470.0f}, 850));
-    goblins.push_back(new Goblin(this, { 12700, 470.0f}, 850));
-    goblinMages.push_back(new GoblinMage(this, {-12750, 470.0f}, 840));
-    goblinMages.push_back(new GoblinMage(this, { 12750, 470.0f}, 845));
+    goblins.push_back(new Goblin(this, {-12200, 470.0f}, 820, -2.0f));
+    goblins.push_back(new Goblin(this, { 12250, 470.0f}, 820, -2.0f));
+	goblins.push_back(new Goblin(this, {-12600, 470.0f}, 850,  2.0f));
+    goblins.push_back(new Goblin(this, { 12700, 470.0f}, 850,  2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-12750, 470.0f}, 840, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, { 12750, 470.0f}, 845, 0.0f));
 
-    goblins.push_back(new Goblin(this, {-16000, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 16500, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-16100, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 16200, 470.0f}, 600));
-    goblinMages.push_back(new GoblinMage(this, {-16300, 470.0f}, 550));
-    goblinMages.push_back(new GoblinMage(this, { 16400, 470.0f}, 600));
+    goblins.push_back(new Goblin(this, {-16000, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 16500, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-16100, 470.0f}, 550,  2.0f));
+    goblins.push_back(new Goblin(this, { 16200, 470.0f}, 600,  2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-16300, 470.0f}, 550, 0.0f));
+    goblinMages.push_back(new GoblinMage(this, { 16400, 470.0f}, 600, 0.0f));
 
-	goblins.push_back(new Goblin(this, {-20000, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, { 20500, 470.0f}, 500));
-    goblins.push_back(new Goblin(this, {-20100, 470.0f}, 550));
-    goblins.push_back(new Goblin(this, { 20200, 470.0f}, 600));
-    goblinMages.push_back(new GoblinMage(this, {-20300, 470.0f}, 550));
-    goblinMages.push_back(new GoblinMage(this, { 20400, 470.0f}, 600));
-    goblinMages.push_back(new GoblinMage(this, {-20100, 470.0f}, 570));
-    goblinMages.push_back(new GoblinMage(this, { 20100, 470.0f}, 570));
+	goblins.push_back(new Goblin(this, {-20000, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, { 20500, 470.0f}, 500, -2.0f));
+    goblins.push_back(new Goblin(this, {-20100, 470.0f}, 550,  2.0f));
+    goblins.push_back(new Goblin(this, { 20200, 470.0f}, 600,  2.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20300, 470.0f}, 550, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20400, 470.0f}, 600, -1.0f));
+    goblinMages.push_back(new GoblinMage(this, {-20100, 470.0f}, 570, 1.0f));
+    goblinMages.push_back(new GoblinMage(this, { 20100, 470.0f}, 570, 1.0f));
 };
 
 void C_Engine::generateCampsiteLevel() {

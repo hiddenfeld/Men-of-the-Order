@@ -147,7 +147,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
         goblinMageSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
     else
         goblinMageSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
-    goblinMageSprite.setPosition(_goblinMage->position.x, 470.0f);
+    goblinMageSprite.setPosition(_goblinMage->position.x + _goblinMage->groupIndex * 4.0f, 470.0f + _goblinMage->groupIndex * 12.0f);
     if (   _goblinMage->hp > 0
         && _goblinMage->hp < _goblinMage->maxHp)
         goblinMageSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 0.5f)),
@@ -185,7 +185,7 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         goblinSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
     else
         goblinSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
-    goblinSprite.setPosition(_goblin->position.x, 470.0f);
+    goblinSprite.setPosition(_goblin->position.x + _goblin->groupIndex * 4.0f, 470.0f + _goblin->groupIndex * 12.0f);
     if (   _goblin->hp > 0
         && _goblin->hp < _goblin->maxHp)
         goblinSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblin->hp, _goblin->maxHp) * 0.5f)),

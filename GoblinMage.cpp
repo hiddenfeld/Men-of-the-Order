@@ -3,7 +3,8 @@
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
 	const sf::Vector2f& _spawnPosition,
-	const float& _patrolRange)
+	const float& _patrolRange,
+	const float& _groupIndex)
 	:	Goblin(
 			_engine,
 			_spawnPosition,
@@ -21,7 +22,8 @@ GoblinMage::GoblinMage(
 			0.8f,
 			2.7f,
 			2,
-			95)
+			95,
+			_groupIndex)
 {
 	attackableType = AttackableType::GoblinMage;
 	patrolingToPoint1 = false;
@@ -33,7 +35,8 @@ GoblinMage::GoblinMage(
 	I_Engine* _engine,
 	const sf::Vector2f& _spawnPosition,
 	const sf::Vector2f& _patrolPosition1,
-	const sf::Vector2f& _patrolPosition2)
+	const sf::Vector2f& _patrolPosition2,
+	const float& _groupIndex)
 	:	Goblin(
 			_engine,
 			_spawnPosition,
@@ -51,7 +54,8 @@ GoblinMage::GoblinMage(
 			0.8f,
 			2.7f,
 			2,
-			95)
+			95,
+			_groupIndex)
 
 {
 	attackableType = AttackableType::GoblinMage;
@@ -68,7 +72,8 @@ GoblinMage::GoblinMage(
 	const sf::Vector2f& _spawnPosition,
 	const sf::Vector2f& _patrolPosition1,
 	const sf::Vector2f& _patrolPosition2,
-	const RespawnMode& _respawnMode)
+	const RespawnMode& _respawnMode,
+	const float& _groupIndex)
 	:	Goblin(
 			_engine,
 			_spawnPosition,
@@ -86,7 +91,8 @@ GoblinMage::GoblinMage(
 			0.8f,
 			2.7f,
 			2,
-			95)
+			95,
+			_groupIndex)
 {
 	attackableType = AttackableType::GoblinMage;
 	spawnPosition = _spawnPosition;
@@ -96,53 +102,6 @@ GoblinMage::GoblinMage(
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
 	respawnMode = _respawnMode;
-};
-
-GoblinMage::GoblinMage(
-	I_Engine* _engine,
-	const sf::Vector2f& _position,
-	const sf::Vector2f& _spawnPosition,
-	const sf::Vector2f& _patrolPosition1,
-	const sf::Vector2f& _patrolPosition2,
-	const int& _movementSpeed,
-	const bool& _facingRight,
-	const int& _hp,
-	const int& _maxHp,
-	const OrderType& _activeOrder,
-	const int& _attackRange,
-	const int& _aggroRange,
-	I_Unit* _attackTarget,
-	const float& _swingSpeed,
-	const float& _strikeRecoverySpeed,
-	const int& _attackDamage,
-	const int& _chanceToHit)
-	:	Goblin(
-			_engine,
-			_position,
-			_spawnPosition,
-			_patrolPosition1,
-			_patrolPosition2,
-			_movementSpeed,
-			_facingRight,
-			_hp,
-			_maxHp,
-			_activeOrder,
-			_attackRange,
-			_aggroRange,
-			_attackTarget,
-			_swingSpeed,
-			_strikeRecoverySpeed,
-			_attackDamage,
-			_chanceToHit)
-
-{
-	attackableType = AttackableType::GoblinMage;
-	spawnPosition = _spawnPosition;
-	patrolPosition1 = _patrolPosition1;
-	patrolPosition2 = _patrolPosition2;
-	patrolingToPoint1 = false;
-	swingCountdown = 0.0f;
-	swingRecoveryCountdown = 0.0f;
 };
 
 void GoblinMage::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
