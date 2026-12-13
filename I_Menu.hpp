@@ -14,6 +14,7 @@ struct I_Menu {
 	virtual float getButtonRowHeight() = 0;
 	virtual float getButtonColumnWidth() = 0;
 	virtual float getInventoryCardGapWidth() = 0;
+	virtual float getCheckboxRowHeight() = 0;
 	virtual I_Menu* getOpenMenu() = 0;
 	virtual void scrollLeft() = 0;
 	virtual void scrollRight() = 0;

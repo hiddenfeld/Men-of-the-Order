@@ -47,12 +47,11 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(1).table.clear();
     brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
 
-    brotherMenu.subMenus.at(2).table.clear();
-    brotherMenu.subMenus.at(2).table.push_back({"Herb harvester:"       , _brother->roles.at(BrotherRole::HerbHarvester)    ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Wood harvester:"       , _brother->roles.at(BrotherRole::WoodHarvester)    ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Builder:"              , _brother->roles.at(BrotherRole::Builder)          ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Wood crafter:"         , _brother->roles.at(BrotherRole::WoodCrafter)      ? "Yes" : "No"});
-    brotherMenu.subMenus.at(2).table.push_back({"Spell bead crafter:"   , _brother->roles.at(BrotherRole::SpellBeadCrafter) ? "Yes" : "No"});
+    brotherMenu.subMenus.at(2).checkboxes.at(0)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester);
+    brotherMenu.subMenus.at(2).checkboxes.at(1)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester);
+    brotherMenu.subMenus.at(2).checkboxes.at(2)->referenceBool = &_brother->roles.at(BrotherRole::Builder);
+    brotherMenu.subMenus.at(2).checkboxes.at(3)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter);
+    brotherMenu.subMenus.at(2).checkboxes.at(4)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter);
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});

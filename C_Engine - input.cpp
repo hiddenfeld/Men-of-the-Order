@@ -101,6 +101,7 @@ void C_Engine::input() {
         }
         determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
+        determineCheckboxUnderMouse();
         determineBrotherUnderMouse();
         determineInventoryCardUnderMouse();
         determineMenuUnderMouse();
@@ -386,7 +387,7 @@ void C_Engine::leftClick() {
         return;
     }
     if (checkboxUnderMouse != NULL) {
-        *checkboxUnderMouse->referenceBool = !checkboxUnderMouse->referenceBool;
+        *checkboxUnderMouse->referenceBool = !*checkboxUnderMouse->referenceBool;
         return;
     }
     if (   brotherUnderMouse != NULL

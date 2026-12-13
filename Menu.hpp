@@ -38,6 +38,7 @@ struct Menu : public I_Menu {
 	float tableColumnWidth{300.0f};
 	float buttonRowHeight{100.0f};
 	float buttonColumnWidth{100.0f};
+	float checkboxRowHeight{60.0f};
 
 	void draw(sf::RenderWindow*, Button*, ArrowHead*);
 	void realignAccordingToView(const sf::View&);
@@ -55,6 +56,7 @@ struct Menu : public I_Menu {
 	float getButtonRowHeight();
 	float getButtonColumnWidth();
 	float getInventoryCardGapWidth();
+	float getCheckboxRowHeight();
 
 	I_Menu* getOpenMenu();
 	void scrollLeft();

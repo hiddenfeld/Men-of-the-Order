@@ -62,6 +62,8 @@ void Menu::realignAccordingToViewCenter(const sf::View& _view) {
         arrowHeads.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
     for (unsigned int i{0}; i < buttons.size(); i++)
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
+    for (unsigned int i{0}; i < checkboxes.size(); i++)
+        checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
 	for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
@@ -75,6 +77,8 @@ void Menu::realignAccordingToViewTop(const sf::View& _view) {
         arrowHeads.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
     for (unsigned int i{0}; i < buttons.size(); i++)
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
+    for (unsigned int i{0}; i < checkboxes.size(); i++)
+        checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
 	for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
@@ -125,6 +129,10 @@ float Menu::getButtonColumnWidth() {
 
 float Menu::getInventoryCardGapWidth() {
 	return inventoryCardGapWidth;
+};
+
+float Menu::getCheckboxRowHeight() {
+	return checkboxRowHeight;
 };
 
 I_Menu* Menu::getOpenMenu() {
