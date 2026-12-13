@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <map>
+#include "SFML/Graphics.hpp"
 #include "ResourceType.hpp"
 #include "LearningSetting.hpp"
 
@@ -48,6 +49,6 @@ struct I_Engine {
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 	virtual LearningSetting getLearningSetting() = 0;
 	virtual void receiveNewWebbing(Webbing*) = 0;
-	virtual bool collisionToTheLeftDetected(const Vector2f&) = 0;
-	virtual bool collisionToTheRightDetected(const Vector2f&) = 0;
+	virtual bool collisionToTheLeftDetected(const sf::Vector2f&) = 0;
+	virtual bool collisionToTheRightDetected(const sf::Vector2f&) = 0;
 };
