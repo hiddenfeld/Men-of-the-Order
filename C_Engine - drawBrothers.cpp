@@ -15,8 +15,8 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (   _brother == NULL
         || _brother->webbed)
         return;
-    if (   _brother->roles.at(BrotherRole::HerbHarvester).first
-        || _brother->roles.at(BrotherRole::WoodHarvester).first)
+    if (   _brother->validateRoleExecution(BrotherRole::HerbHarvester)
+        || _brother->validateRoleExecution(BrotherRole::WoodHarvester))
         drawHarvesterBrother(_brother, _index);
     else
         drawProtectorBrother(_brother, _index);
