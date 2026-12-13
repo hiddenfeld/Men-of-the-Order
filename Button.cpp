@@ -27,6 +27,31 @@ Button::Button(
 	const sf::Vector2f& _position,
 	std::string _text,
 	const sf::Font& _font,
+	const float& _rowIndex,
+	const float& _columnIndex)
+	:	function(_function),
+		rowIndex(_rowIndex),
+		columnIndex(_columnIndex)
+{
+	rectangle.setPosition(_position);
+	rectangle.setSize({300.0f, 70.0f});
+	text.setString(_text);
+	text.setPosition(_position.x + 15.0f, _position.y + 10.0f);
+	text.setFont(_font);
+	text.setCharacterSize(28);
+	disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
+	rectangleColor = &Atlas::buttonRectangleColor;
+	highlightedRectangleColor = &Atlas::highlightedButtonRectangleColor;
+	disabledTextColor = &Atlas::disabledButtonTextColor;
+	textColor = &Atlas::buttonTextColor;
+	highlightedTextColor = &Atlas::highlightedButtonTextColor;
+};
+
+Button::Button(
+	const ButtonFunction& _function,
+	const sf::Vector2f& _position,
+	std::string _text,
+	const sf::Font& _font,
 	sf::Color* _disabledButtonColor,
 	sf::Color* _buttonColor,
 	sf::Color* _highlightedButtonColor,
@@ -76,7 +101,7 @@ void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, con
 	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
 		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::HorizontalList)
-		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getLeftButtonMargin() + _menu->getButtonColumnWidth() * (float)_rowFactor, _rectangle->getPosition().y + _rectangle->getSize().y - 250.0f });
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getLeftButtonMargin() + _menu->getButtonColumnWidth() * columnIndex, _rectangle->getPosition().y + _menu->getButtonRowHeight() * rowIndex + _rectangle->getSize().y - 340.0f });
 	else if (alignmentType == ButtonAlignmentType::LowerLeftCorner)
 		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _rectangle->getSize().y - _menu->getLeftContentMargin() - rectangle.getSize().y});
 	text.setPosition({rectangle.getPosition().x +  leftTextMargin,

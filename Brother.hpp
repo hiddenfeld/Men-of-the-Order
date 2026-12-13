@@ -46,6 +46,8 @@ struct Brother : public I_Unit {
 	float spellBeadCraftingRecoveryCountdown{0.0f};
 	float spellBeadCraftingRecoverySpeed{0.5f};
 	float spellBeadCraftingRecoverySpeedExtra{0.0f};
+	EquipmentType autoEquipMainHand{EquipmentType::None};
+	EquipmentType autoEquipShield{EquipmentType::None};
 
 	Brother(I_Engine*, const std::string&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
@@ -89,4 +91,5 @@ struct Brother : public I_Unit {
 	void attemptToLearn(const SkillName&);
 	void getWebbed();
 	bool validateRoleExecution(const BrotherRole&);
+	void executeAutoEquip();
 };

@@ -398,7 +398,7 @@ void C_Engine::leftClick() {
         I_Equipment* equipment{inventory.at(inventorySlotAttachedToCursor)};
         if (   brotherUnderMouse->mainHandWeaponOrTool == NULL
             || brotherUnderMouse->mainHandWeaponOrTool->twoHander == false
-            || equipment->type != EquipmentType::Shield)
+            || equipment->type != EquipmentType::Buckler)
         {
             if (equipment->brother != brotherUnderMouse) {
                 if (equipment->brother != NULL)

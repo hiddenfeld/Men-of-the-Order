@@ -18,7 +18,7 @@ void C_Engine::update(const float& _elapsedSeconds) {
 		updateRunningGame(_elapsedSeconds);
 	for (unsigned int i{0}; i < notifications.size(); i++) {
 		notifications.at(i)->update(_elapsedSeconds);
-		if (notifications.at(i)->age > 5.0f) {
+		if (notifications.at(i)->age > 8.0f) {
 			delete(notifications.at(i));
 			notifications.at(i) = NULL;
 		}

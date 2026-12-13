@@ -54,6 +54,7 @@ void Brother::update(const float& _seconds, const float& _designatedPosition, co
 	if (   hp > 0
 		&& !webbed)
 	{
+		executeAutoEquip();
 		switch (activeOrder) {
 			case OrderType::None:
 				break;
@@ -946,4 +947,43 @@ bool Brother::validateRoleExecution(const BrotherRole& _role) {
 	return roles.at(_role).first
 		&& (   roles.at(_role).second
 			|| Atlas::equipmentFitsBrotherRole(mainHandWeaponOrTool, _role));
+};
+
+void Brother::executeAutoEquip() {
+	if (   engine->getCurrentLocation() == TravelLocation::Campsite
+		|| !inParty)
+	{
+		if (   mainHandWeaponOrTool == NULL
+			&& autoEquipMainHand != EquipmentType::None) {
+			for (unsigned int i{0}; i < engine->getInventory()->size() && mainHandWeaponOrTool == NULL; i++) {
+				I_Equipment* equipment{engine->getInventory()->at(i)};
+				if (   equipment->brother == NULL
+					&& equipment->type == autoEquipMainHand)
+				{
+					equipMainHandWeaponOrTool(equipment);
+					equipment->brother = this;
+					engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " autoequipped a " + convertEquipmentTypeToString(equipment->type), &Atlas::buttonTextColor));
+					engine->notifyAboutInventoryChange();
+				}
+			}
+		}
+		if (   shield == NULL
+			&& (   mainHandWeaponOrTool == NULL
+				|| !mainHandWeaponOrTool->twoHander)
+			&& autoEquipShield != EquipmentType::None) {
+			for (unsigned int i{0}; i < engine->getInventory()->size() && shield == NULL; i++) {
+				I_Equipment* equipment{engine->getInventory()->at(i)};
+				if (   equipment->brother == NULL
+					&& equipment->type == autoEquipShield
+					&& (   equipment->type == EquipmentType::Buckler
+						|| equipment->type == EquipmentType::TowerShield))
+				{
+					equipShield(static_cast<Shield*>(equipment));
+					equipment->brother = this;
+					engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " autoequipped a " + convertEquipmentTypeToString(equipment->type), &Atlas::buttonTextColor));
+					engine->notifyAboutInventoryChange();
+				}
+			}
+		}
+	}
 };

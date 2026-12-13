@@ -39,11 +39,11 @@ void Atlas::load() {
 	itemNameEquipmentTypes.insert({ItemName::WoodenBow			, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
-	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Shield					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Buckler				});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSickle		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSpear		, EquipmentType::LongRangeMeleeWeapon	});
 	itemNameEquipmentTypes.insert({ItemName::WoodenSword		, EquipmentType::ShortRangeMeleeWeapon	});
-	itemNameEquipmentTypes.insert({ItemName::WoodenTowerShield	, EquipmentType::Shield					});
+	itemNameEquipmentTypes.insert({ItemName::WoodenTowerShield	, EquipmentType::TowerShield			});
 
 	itemNameResourceTypes.insert({ItemName::Arrows				, ResourceType::Arrows					});
 	itemNameResourceTypes.insert({ItemName::SpellBeads			, ResourceType::SpellBeads				});

@@ -42,6 +42,16 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
         brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
     }
+    brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + convertEquipmentTypeToString(_brother->autoEquipMainHand));
+    if (_brother->autoEquipMainHand != EquipmentType::None)
+        brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::pleasentNotificationTextFillColor;
+    else
+        brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::buttonTextColor;
+    brotherMenu.subMenus.at(0).buttons.at(4)->text.setString("Autoequip: " + convertEquipmentTypeToString(_brother->autoEquipShield));
+    if (_brother->autoEquipShield != EquipmentType::None)
+        brotherMenu.subMenus.at(0).buttons.at(4)->textColor = &Atlas::pleasentNotificationTextFillColor;
+    else
+        brotherMenu.subMenus.at(0).buttons.at(4)->textColor = &Atlas::buttonTextColor;
 
     int partyPosition{ascertainPartyPosition(_brother)};
     brotherMenu.subMenus.at(1).table.clear();
@@ -186,7 +196,7 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
         _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
         _card->lines.push_back(convertItemNameToString(_equipment->itemName));
         _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
-        if (_equipment->type == EquipmentType::Shield) {
+        if (_equipment->type == EquipmentType::Buckler) {
             Shield* shield{static_cast<Shield*>(_equipment)};
             _card->lines.push_back("- Block value: " + std::to_string(shield->blockValue));
             if (shield->blockingAcceleration != 0.0f)
@@ -325,7 +335,7 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
             _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
             break;
-        case EquipmentType::Shield:
+        case EquipmentType::Buckler:
             _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
                 _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");

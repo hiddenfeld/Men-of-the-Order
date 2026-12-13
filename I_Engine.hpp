@@ -4,7 +4,7 @@
 #include "SFML/Graphics.hpp"
 #include "ResourceType.hpp"
 #include "LearningSetting.hpp"
-
+#include "TravelLocation.hpp"
 struct I_Equipment;
 struct I_Unit;
 struct Arrow;
@@ -45,6 +45,8 @@ struct I_Engine {
 	virtual int getWorldViewCenterY() = 0;
 	virtual float getLeftEdgeOfTheMap() = 0;
 	virtual float getRightEdgeOfTheMap() = 0;
+	virtual std::vector<I_Equipment*>* getInventory() = 0;
+	virtual TravelLocation getCurrentLocation() = 0;
 	virtual bool gotAnArrowForAnArcherToShoot(Brother*) = 0;
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 	virtual LearningSetting getLearningSetting() = 0;

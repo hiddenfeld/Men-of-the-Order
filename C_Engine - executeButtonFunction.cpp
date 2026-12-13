@@ -112,12 +112,20 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::UnequipShield:
             if (brotherMenu.brother->shield != NULL) {
+                if (brotherMenu.brother->shield->type == brotherMenu.brother->autoEquipShield) {
+                    brotherMenu.brother->autoEquipShield = EquipmentType::None;
+                    notifications.push_back(new Notification("Automatic equipping of shields deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
+                }
                 divorce(brotherMenu.brother, brotherMenu.brother->shield);
                 refreshBrotherMenu(brotherMenu.brother);
             }
             break;
         case ButtonFunction::UnequipWeaponOrTool:
             if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
+                if (brotherMenu.brother->mainHandWeaponOrTool->type == brotherMenu.brother->autoEquipMainHand) {
+                    brotherMenu.brother->autoEquipMainHand = EquipmentType::None;
+                    notifications.push_back(new Notification("Automatic equipping of weapon or tool deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
+                }
                 divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
                 refreshBrotherMenu(brotherMenu.brother);
             }
@@ -140,7 +148,7 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
         if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
             || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
-            || equipment->type != EquipmentType::Shield)
+            || equipment->type != EquipmentType::Buckler)
         {
             if (equipment->brother != brotherMenu.brother) {
                 if (equipment->brother != NULL)
