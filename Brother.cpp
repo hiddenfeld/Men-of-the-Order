@@ -487,8 +487,8 @@ void Brother::checkOngoingConstruction(const float& _seconds, const bool& _playe
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position.x != constructionTarget->position.x)
-			move(_seconds, constructionTarget->position.x, _playerFacingRight, NULL);
+		if (position.x != constructionTarget->position.x + 50.0f)
+			move(_seconds, constructionTarget->position.x + 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
@@ -508,8 +508,8 @@ void Brother::checkOngoingCrafting(const float& _seconds, const bool& _playerFac
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position.x != engine->getWorkshop()->position.x)
-			move(_seconds, engine->getWorkshop()->position.x, _playerFacingRight, NULL);
+		if (position.x != engine->getWorkshop()->position.x - 50.0f)
+			move(_seconds, engine->getWorkshop()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::WoodCrafter)
@@ -529,8 +529,8 @@ void Brother::checkOngoingSpellBeadCrafting(const float& _seconds, const bool& _
 	if (   hp > 0
 		&& spellBeadCraftingRecoveryCountdown <= 0.0f)
 	{
-		if (position.x != engine->getSpellBeadOrb()->position.x)
-			move(_seconds, engine->getSpellBeadOrb()->position.x, _playerFacingRight, NULL);
+		if (position.x != engine->getSpellBeadOrb()->position.x - 50.0f)
+			move(_seconds, engine->getSpellBeadOrb()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::SpellBeadCrafter)

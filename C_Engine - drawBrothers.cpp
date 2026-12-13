@@ -41,15 +41,15 @@ void C_Engine::drawProtectorBrother(Brother* _brother, const int& _index) {
             || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
             yOffset = -550.0f;
         else if (_brother->activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{std::abs(_brother->constructionTarget->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs(_brother->constructionTarget->position.x + 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{std::abs(workshop->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs(workshop->position.x - 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{std::abs(spellBeadOrb->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs(spellBeadOrb->position.x - 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
@@ -199,15 +199,15 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
             || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
             yOffset = -550.0f;
         else if (_brother->activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{std::abs((float)_brother->constructionTarget->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs((float)_brother->constructionTarget->position.x + 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{std::abs((float)workshop->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs((float)workshop->position.x - 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{std::abs((float)spellBeadOrb->position.x - _brother->position.x)};
+            float brothersDistanceToBuilding{std::abs((float)spellBeadOrb->position.x - 50.0f - _brother->position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
