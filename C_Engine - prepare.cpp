@@ -207,17 +207,24 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.subMenus.push_back(positionMenu);
 
     Menu roleMenu{};
-    roleMenu.rectangle.setSize({480.0f, 610.0f});
+    roleMenu.rectangle.setSize({650.0f, 680.0f});
     roleMenu.rectangle.setFillColor(sf::Color::Black);
 	roleMenu.headline.setFont(arialFont);
     roleMenu.headline.setCharacterSize(30);
     roleMenu.headline.setFillColor(sf::Color::Blue);
-    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite));
-    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite));
-    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite));
-    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite));
-    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 0.0f, 0.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 1.0f, 0.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 2.0f, 0.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 3.0f, 0.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 4.0f, 0.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 0.0f, 1.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 1.0f, 1.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 2.0f, 1.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 3.0f, 1.0f));
+    roleMenu.checkboxes.push_back(new Checkbox(&checkboxSprite, 4.0f, 1.0f));
     roleMenu.buttons.push_back(createNewCloseButton());
+    roleMenu.table.push_back({"", "Allowed"});
+    roleMenu.table.push_back({"Active", "w/o Tool"});
     roleMenu.lines.push_back("Herb harvester");
     roleMenu.lines.push_back("Wood harvester");
     roleMenu.lines.push_back("Builder");
@@ -226,7 +233,13 @@ void C_Engine::prepareBrotherMenu() {
 	roleMenu.linesTempText.setFont(arialFont);
 	roleMenu.linesTempText.setCharacterSize(26);
 	roleMenu.linesTempText.setFillColor(sf::Color::Blue);
-    roleMenu.lineHeight = 60.0f;
+    roleMenu.linesLineHeight = 60.0f;
+    roleMenu.topContentMargin = 180.0f;
+    roleMenu.topCheckboxMargin = -10.0f;
+    roleMenu.topTableMargin = -100.0f;
+    roleMenu.leftTableMargin = 320.0f;
+    roleMenu.tableColumnWidth = 130.0f;
+    roleMenu.rightContentMargin += 20.0f;
     roleMenu.parentMenu = &brotherMenu;
     brotherMenu.subMenus.push_back(roleMenu);
 

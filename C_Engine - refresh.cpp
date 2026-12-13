@@ -47,11 +47,16 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(1).table.clear();
     brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
 
-    brotherMenu.subMenus.at(2).checkboxes.at(0)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester).first;
-    brotherMenu.subMenus.at(2).checkboxes.at(1)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester).first;
-    brotherMenu.subMenus.at(2).checkboxes.at(2)->referenceBool = &_brother->roles.at(BrotherRole::Builder).first;
-    brotherMenu.subMenus.at(2).checkboxes.at(3)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter).first;
-    brotherMenu.subMenus.at(2).checkboxes.at(4)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(0)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester).second;
+    brotherMenu.subMenus.at(2).checkboxes.at(1)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester).second;
+    brotherMenu.subMenus.at(2).checkboxes.at(2)->referenceBool = &_brother->roles.at(BrotherRole::Builder).second;
+    brotherMenu.subMenus.at(2).checkboxes.at(3)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter).second;
+    brotherMenu.subMenus.at(2).checkboxes.at(4)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter).second;
+    brotherMenu.subMenus.at(2).checkboxes.at(5)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(6)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(7)->referenceBool = &_brother->roles.at(BrotherRole::Builder).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(8)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(9)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter).first;
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});

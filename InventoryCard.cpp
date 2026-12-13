@@ -30,7 +30,7 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 	if (textRenderMode == TextRenderMode::UnderRectangle)
 		for (unsigned int i{0}; i < lines.size(); i++) {
 			_linesText->setPosition(rectangle.getPosition().x + 10.0f,
-									rectangle.getPosition().y + 15.0f + rectangle.getSize().y + i * _menu->getLineHeight());
+									rectangle.getPosition().y + 15.0f + rectangle.getSize().y + i * _menu->getLinesLineHeight());
 			_linesText->setString(lines.at(i));
 			_window->draw(*_linesText);
 		}

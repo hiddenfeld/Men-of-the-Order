@@ -6,11 +6,12 @@ struct Checkbox {
 	sf::Sprite* sprite;
 	sf::Vector2f position{0.0f, 0.0f};
 	bool* referenceBool{NULL};
+	float rowIndex;
+	float columnIndex;
 
-	Checkbox(sf::Sprite*);
-	Checkbox(sf::Sprite*, const sf::Vector2f&, bool*);
+	Checkbox(sf::Sprite*, const float&, const float&);
 
 	void draw(sf::RenderWindow*);
-	void realignAccordingToMenuRectangle(sf::RectangleShape*, const unsigned int&, I_Menu*);
+	void realignAccordingToMenuRectangle(sf::RectangleShape*, I_Menu*);
 	bool containsMouseAt(const sf::Vector2i&);
 };

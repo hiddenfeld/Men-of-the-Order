@@ -1,19 +1,12 @@
 #include "Checkbox.hpp"
 
 Checkbox::Checkbox(
-	sf::Sprite* _sprite)
-	:	sprite(_sprite)
-{
-
-};
-
-Checkbox::Checkbox(
 	sf::Sprite* _sprite,
-	const sf::Vector2f& _position,
-	bool* _referenceBool)
+	const float& _rowIndex,
+	const float& _columnIndex)
 	:	sprite(_sprite),
-		position(_position),
-		referenceBool(_referenceBool)
+		rowIndex(_rowIndex),
+		columnIndex(_columnIndex)
 {
 
 };
@@ -27,8 +20,8 @@ void Checkbox::draw(sf::RenderWindow* _window) {
 	_window->draw(*sprite);
 };
 
-void Checkbox::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
-	position = {_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - 55.0f, _rectangle->getPosition().y +  75.0f + _menu->getCheckboxRowHeight() * (float)_rowFactor};
+void Checkbox::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, I_Menu* _menu) {
+	position = {_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - 55.0f - 140.0f * columnIndex, _rectangle->getPosition().y + _menu->getTopContentMargin() + _menu->getTopCheckboxMargin() + _menu->getCheckboxRowHeight() * rowIndex};
 };
 
 bool Checkbox::containsMouseAt(const sf::Vector2i& _mousePosition) {

@@ -27,13 +27,18 @@ struct Menu : public I_Menu {
 	unsigned int scrollUntil{9999};
 	unsigned int scrollLimit{9999};
 	ScrollMode scrollMode{ScrollMode::Items};
-	float lineHeight{40.0f};
+	float linesLineHeight{40.0f};
+	float tableLineHeight{40.0f};
+	float topContentMargin{80.0f};
 	float topButtonMargin{90.0f};
 	float topInventoryCardMargin{100.0f};
+	float topCheckboxMargin{0.0f};
+	float topTableMargin{0.0f};
 	float inventoryCardGapWidth{50.0f};
 	float leftContentMargin{50.0f};
 	float leftInventoryCardMargin{180.0f};
 	float leftButtonMargin{0.0f};
+	float leftTableMargin{0.0f};
 	float rightContentMargin{50.0f};
 	float tableColumnWidth{300.0f};
 	float buttonRowHeight{100.0f};
@@ -46,12 +51,16 @@ struct Menu : public I_Menu {
 	void realignAccordingToViewTop(const sf::View&);
 
 	void close();
-	float getLineHeight();
+	float getLinesLineHeight();
+	float getTableLineHeight();
+	float getTopContentMargin();
 	float getTopButtonMargin();
 	float getTopInventoryCardMargin();
+	float getTopCheckboxMargin();
 	float getLeftButtonMargin();
 	float getLeftInventoryCardMargin();
 	float getLeftContentMargin();
+	float getLeftTableMargin();
 	float getRightContentMargin();
 	float getButtonRowHeight();
 	float getButtonColumnWidth();
