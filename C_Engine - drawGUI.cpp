@@ -165,11 +165,13 @@ void C_Engine::drawGUI() {
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
-                    if (inventory.at(i)->type == EquipmentType::Buckler)
+                    if (   inventory.at(i)->type == EquipmentType::Buckler
+                        || inventory.at(i)->type == EquipmentType::TowerShield)
                         suffix = ", " + std::to_string(static_cast<Shield*>(inventory.at(i))->blockValue);
                     if (inventory.at(i)->brother != NULL)
                         suffix = suffix + ", " + inventory.at(i)->brother->name;
-                    if (inventory.at(i)->type == EquipmentType::Buckler)
+                    if (   inventory.at(i)->type == EquipmentType::Buckler
+                        || inventory.at(i)->type == EquipmentType::TowerShield)
                         lines.push_back(convertEquipmentTypeToString(inventory.at(i)->type) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                     else if (inventory.at(i)->type == EquipmentType::Tool)
                         lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(inventory.at(i))->toolType) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
