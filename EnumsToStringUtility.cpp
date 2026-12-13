@@ -87,6 +87,29 @@ inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	return "<NULL>";
 };
 
+inline std::string convertEquipmentTypeToShortString(const EquipmentType& _et) {
+	switch (_et) {
+		case EquipmentType::None:
+			return "None";
+		case EquipmentType::Bow:
+			return "Bow";
+		case EquipmentType::Buckler:
+			return "Buckler";
+		case EquipmentType::LongRangeMeleeWeapon:
+			return "Spear";
+		case EquipmentType::ShortRangeMeleeWeapon:
+			return "Sword";
+		case EquipmentType::Tool:
+			return "Tool";
+		case EquipmentType::TowerShield:
+			return "Tower shield";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertEquipmentTypeToShortString on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
 inline std::string convertToolTypeToString(const ToolType& _tt) {
 	switch (_tt) {
 		case ToolType::Hammer:
