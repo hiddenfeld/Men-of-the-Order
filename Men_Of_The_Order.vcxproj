@@ -228,6 +228,7 @@
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
     <ClInclude Include="LearningSetting.hpp" />
+    <ClInclude Include="RectangleRenderMode.hpp" />
     <ClInclude Include="Webbing.hpp" />
     <ClInclude Include="HealConfigOrb.hpp" />
     <ClInclude Include="InteractibleDoodad.hpp" />

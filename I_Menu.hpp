@@ -18,10 +18,13 @@ struct I_Menu {
 	virtual float getButtonRowHeight() = 0;
 	virtual float getButtonColumnWidth() = 0;
 	virtual float getInventoryCardGapWidth() = 0;
+	virtual float getInventoryCardGapHeight() = 0;
 	virtual float getCheckboxRowHeight() = 0;
 	virtual I_Menu* getOpenMenu() = 0;
 	virtual void scrollLeft() = 0;
+	virtual void scrollUp() = 0;
 	virtual void scrollRight() = 0;
+	virtual void scrollDown() = 0;
 	virtual bool containsMouseAt(const sf::Vector2i&) = 0;
 	virtual void recursiveClose(const RecursiveMenuCloseMode&) = 0;
 };

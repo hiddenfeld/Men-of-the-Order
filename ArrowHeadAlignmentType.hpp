@@ -2,5 +2,7 @@
 
 enum class ArrowHeadAlignmentType {
 	LeftBound,
-	RightBound
+	TopBound,
+	RightBound,
+	BottomBound
 };

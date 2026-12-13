@@ -9,9 +9,25 @@ InventoryCard::InventoryCard(sf::Sprite* _sprite)
 	rectangle.setSize({220.0f, 300.0f});
 };
 
+InventoryCard::InventoryCard(
+	sf::Sprite* _sprite,
+	const ButtonFunction& _buttonFunction)
+	:	sprite(_sprite),
+	buttonFunction(_buttonFunction)
+{
+	rectangle.setFillColor(Atlas::inventoryCardRectangleFillColor);
+	rectangle.setOutlineColor(Atlas::inventoryCardRectangleOutlineColor);
+	rectangle.setOutlineThickness(5);
+	rectangle.setSize({220.0f, 300.0f});
+};
+
 void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu* _menu) {
-	if (spriteName != SpriteName::None) {
+	if (   spriteName != SpriteName::None
+		|| rectangleRenderMode == RectangleRenderMode::Always)
+	{
 		_window->draw(rectangle);
+	}
+	if (spriteName != SpriteName::None) {
 		sprite->setTexture(Atlas::textures.at(spriteName));
 		sprite->setTextureRect(Atlas::spriteBounds.at(spriteName));
 		sprite->setOrigin(sprite->getTextureRect().width / 2.0f, sprite->getTextureRect().height / 2.0f);
@@ -32,6 +48,8 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 			_linesText->setPosition(rectangle.getPosition().x + 10.0f,
 									rectangle.getPosition().y + 15.0f + rectangle.getSize().y + i * _menu->getLinesLineHeight());
 			_linesText->setString(lines.at(i));
+			if (i < lineColors.size())
+				_linesText->setFillColor(lineColors.at(i));
 			_window->draw(*_linesText);
 		}
 	else if (   buttonFunction == ButtonFunction::UnqueueItemRecipeFromCraftingDeque
@@ -61,7 +79,8 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 };
 
 void InventoryCard::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, const unsigned int& _rowFactor, I_Menu* _menu) {
-	rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftInventoryCardMargin() + (rectangle.getSize().x + _menu->getInventoryCardGapWidth()) * (float)_rowFactor, _rectangle->getPosition().y + _menu->getTopInventoryCardMargin() });
+	rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftInventoryCardMargin() + (rectangle.getSize().x + _menu->getInventoryCardGapWidth()) * (float)(_rowFactor % 8),
+						   _rectangle->getPosition().y + _menu->getTopInventoryCardMargin() + (rectangle.getSize().y + _menu->getInventoryCardGapHeight()) * (float)(_rowFactor / 8)});
 };
 
 bool InventoryCard::containsMouseAt(const sf::Vector2i& _mousePosition) {

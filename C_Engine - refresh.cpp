@@ -11,39 +11,16 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Statistics");
     brotherMenu.subMenus.at(4).headline.setString("Brother " + _brother->name + " - Skills");
 
-    brotherMenu.subMenus.at(0).table.clear();
-    brotherMenu.subMenus.at(0).table.push_back({"Main hand - - - - - - - - - - - - -", ""});
-    if (_brother->mainHandWeaponOrTool != NULL) {
-        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->mainHandWeaponOrTool->type) + " - " + convertItemNameToString(_brother->mainHandWeaponOrTool->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->mainHandWeaponOrTool->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->mainHandWeaponOrTool->durability)});
-        if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon)
-            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra)});
-        if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
-            brotherMenu.subMenus.at(0).table.push_back({"- Damage", std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra)});
-            brotherMenu.subMenus.at(0).table.push_back({"- +Range", std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra)});
-        }
+    refreshInventoryCardOntoInventorySlot(brotherMenu.subMenus.at(0).inventoryCards.at(0), brotherMenu.brother->mainHandWeaponOrTool, false);
+    refreshInventoryCardOntoInventorySlot(brotherMenu.subMenus.at(0).inventoryCards.at(1), brotherMenu.brother->shield, false);
+    if (_brother->mainHandWeaponOrTool != NULL)
         brotherMenu.subMenus.at(0).buttons.at(0)->enabled = true;
-    } else {
-        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
+    else
         brotherMenu.subMenus.at(0).buttons.at(0)->enabled = false;
-    }
-    brotherMenu.subMenus.at(0).table.push_back({"", ""});
-    brotherMenu.subMenus.at(0).table.push_back({"Shield hand - - - - - - - - - - - - -", ""});
-    if (_brother->shield != NULL) {
-        brotherMenu.subMenus.at(0).table.push_back({"- " + convertEquipmentTypeToString(_brother->shield->type) + " - " + convertItemNameToString(_brother->shield->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- " + Atlas::itemDescriptions.at(_brother->shield->itemName), ""});
-        brotherMenu.subMenus.at(0).table.push_back({"- Durability", std::to_string(_brother->shield->durability)});
-        brotherMenu.subMenus.at(0).table.push_back({"- Block value", std::to_string(_brother->shield->blockValue)});
-        if (_brother->shield->blockingAcceleration != 0.0f)
-            brotherMenu.subMenus.at(0).table.push_back({"- Block cooldown", std::to_string((int)(100.0f - 100.0f * _brother->shield->blockingAcceleration)) + "%"});
-        if (_brother->shield->slowDown != 0.0f)
-            brotherMenu.subMenus.at(0).table.push_back({"- Slow down", std::to_string((int)(_brother->shield->slowDown * 100.0f)) + "%"});
+    if (_brother->shield != NULL)
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = true;
-    } else {
-        brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
+    else
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
-    }
     std::string autoEquipMainHandInformation{""};
     if (   _brother->autoEquipMainHand == EquipmentType::None
         || _brother->autoEquipMainHand == EquipmentType::Bow
@@ -52,16 +29,16 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
         autoEquipMainHandInformation = convertEquipmentTypeToShortString(_brother->autoEquipMainHand);
     else if (   _brother->autoEquipMainHand == EquipmentType::Tool)
         autoEquipMainHandInformation = convertToolTypeToString(_brother->autoEquipToolType);
-    brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + autoEquipMainHandInformation + "...");
+    brotherMenu.subMenus.at(0).buttons.at(2)->text.setString("Autoequip: " + autoEquipMainHandInformation + "...");
     if (_brother->autoEquipMainHand != EquipmentType::None)
+        brotherMenu.subMenus.at(0).buttons.at(2)->textColor = &Atlas::pleasentNotificationTextFillColor;
+    else
+        brotherMenu.subMenus.at(0).buttons.at(2)->textColor = &Atlas::buttonTextColor;
+    brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + convertEquipmentTypeToShortString(_brother->autoEquipShield) + "...");
+    if (_brother->autoEquipShield != EquipmentType::None)
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::pleasentNotificationTextFillColor;
     else
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::buttonTextColor;
-    brotherMenu.subMenus.at(0).buttons.at(4)->text.setString("Autoequip: " + convertEquipmentTypeToShortString(_brother->autoEquipShield) + "...");
-    if (_brother->autoEquipShield != EquipmentType::None)
-        brotherMenu.subMenus.at(0).buttons.at(4)->textColor = &Atlas::pleasentNotificationTextFillColor;
-    else
-        brotherMenu.subMenus.at(0).buttons.at(4)->textColor = &Atlas::buttonTextColor;
 
     int partyPosition{ascertainPartyPosition(_brother)};
     brotherMenu.subMenus.at(1).table.clear();
@@ -174,67 +151,79 @@ void C_Engine::refreshInventoryMenu() {
     // Was an item created and the inventory must be expanded?
     if (inventoryMenu.scrollLimit + 1 < inventory.size()) {
         inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
-        if (inventoryMenu.scrollUntil < 3)
+        if (inventoryMenu.scrollUntil < 23)
             inventoryMenu.scrollUntil++;
         if (inventoryMenu.scrollUntil < inventoryMenu.scrollLimit)
             inventoryMenu.arrowHeads.at(1)->enabled = true;
     }
     unsigned int j{0};
-    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 4; i++, j++) {
-        if (i < inventory.size()) {
-            if (currentLocation != TravelLocation::Campsite) {
-                inventoryMenu.buttons.at(j)->enabled = false;
-                inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
-                inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::disabledButtonTextColor;
-            } else
-                inventoryMenu.buttons.at(j)->enabled = true;
-            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i));
-        } else {
-            inventoryMenu.buttons.at(j)->enabled = false;
-            inventoryMenu.buttons.at(j)->disabledRectangleColor = &Atlas::invisibleColor;
-            inventoryMenu.buttons.at(j)->disabledTextColor = &Atlas::invisibleColor;
-            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), NULL);
-        }
+    for (unsigned int i{inventoryMenu.scrollFrom}; i < inventoryMenu.scrollFrom + 24; i++, j++) {
+        if (i < inventory.size())
+            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), inventory.at(i), true);
+        else
+            refreshInventoryCardOntoInventorySlot(inventoryMenu.inventoryCards.at(j), NULL, true);
     };
 };
 
-void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equipment* _equipment) {
+void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equipment* _equipment, const bool& _calledFromInventoryMenu) {
     _card->lines.clear();
+    _card->lineColors.clear();
     if (_equipment == NULL) {
         _card->spriteName = SpriteName::None;
+        _card->rectangle.setOutlineColor(Atlas::inventoryCardRectangleOutlineColor);
     } else {
         _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
         _card->lines.push_back(convertItemNameToString(_equipment->itemName));
+        _card->lineColors.push_back(sf::Color::Yellow);
         _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
+        _card->lineColors.push_back(sf::Color::Yellow);
         if (   _equipment->type == EquipmentType::Buckler
             || _equipment->type == EquipmentType::TowerShield)
         {
             Shield* shield{static_cast<Shield*>(_equipment)};
             _card->lines.push_back("- Block value: " + std::to_string(shield->blockValue));
-            if (shield->blockingAcceleration != 0.0f)
+            _card->lineColors.push_back(sf::Color::Yellow);
+            if (shield->blockingAcceleration != 0.0f) {
                 _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - shield->blockingAcceleration * 100.0f)) + "%");
-            if (shield->slowDown != 0.0f)
+                _card->lineColors.push_back(sf::Color::Yellow);
+            }
+            if (shield->slowDown != 0.0f) {
                 _card->lines.push_back("- Slow: " + std::to_string((int)(shield->slowDown * 100.0f)) + "%");
+                _card->lineColors.push_back(sf::Color::Yellow);
+            }
         } else if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon) {
-            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Sword*>(_equipment))->attackDamageExtra));
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Sword*>(_equipment))->attackDamageExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
         } else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon) {
-            _card->lines.push_back("- Damage: " + std::to_string((static_cast<Spear*>(_equipment))->attackDamageExtra));
-            _card->lines.push_back("- +Range: " + std::to_string((static_cast<Spear*>(_equipment))->attackRangeExtra));
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Spear*>(_equipment))->attackDamageExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<Spear*>(_equipment))->attackRangeExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+        } else if (_equipment->type == EquipmentType::Bow) {
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Bow*>(_equipment))->attackDamageExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<Bow*>(_equipment))->attackRangeExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
         } else if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
-            _card->lines.push_back("- Enables efficient");
             if (tool->toolType == ToolType::Hammer) {
-                _card->lines.push_back("  building");
-                _card->lines.push_back("& crafting");
+                _card->lines.push_back("- Enables efficient building & crafting");
+                _card->lineColors.push_back(sf::Color::Yellow);
+            } else if (tool->toolType == ToolType::Hatchet) {
+                _card->lines.push_back("- Enables efficient wood harvest");
+                _card->lineColors.push_back(sf::Color::Yellow);
+            } else if (tool->toolType == ToolType::Sickle) {
+                _card->lines.push_back("- Enables efficient herb harvest");
+                _card->lineColors.push_back(sf::Color::Yellow);
             }
-            if (tool->toolType == ToolType::Hatchet)
-                _card->lines.push_back("  wood harvest");
-            if (tool->toolType == ToolType::Sickle)
-                _card->lines.push_back("  herb harvest");
         }
-        if (_equipment->brother != NULL) {
-            _card->lines.push_back("Equipped by");
-            _card->lines.push_back("> " + _equipment->brother->name);
+        if (   _equipment->brother != NULL
+            && _calledFromInventoryMenu) {
+            _card->lines.push_back("Equipped by " + _equipment->brother->name);
+            _card->lineColors.push_back(sf::Color::Blue);
+            _card->rectangle.setOutlineColor(sf::Color::Blue);
+        } else {
+            _card->rectangle.setOutlineColor(Atlas::inventoryCardRectangleOutlineColor);
         }
     }
 };

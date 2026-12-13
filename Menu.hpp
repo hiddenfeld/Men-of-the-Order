@@ -35,6 +35,7 @@ struct Menu : public I_Menu {
 	float topCheckboxMargin{0.0f};
 	float topTableMargin{0.0f};
 	float inventoryCardGapWidth{50.0f};
+	float inventoryCardGapHeight{50.0f};
 	float leftContentMargin{50.0f};
 	float leftInventoryCardMargin{180.0f};
 	float leftButtonMargin{0.0f};
@@ -65,15 +66,22 @@ struct Menu : public I_Menu {
 	float getButtonRowHeight();
 	float getButtonColumnWidth();
 	float getInventoryCardGapWidth();
+	float getInventoryCardGapHeight();
 	float getCheckboxRowHeight();
 
 	I_Menu* getOpenMenu();
 	void scrollLeft();
+	void scrollUp();
 	void scrollRight();
+	void scrollDown();
 	void disableLeftScrollers();
+	void disableUpScrollers();
 	void disableRightScrollers();
+	void disableDownScrollers();
 	void enableLeftScrollers();
+	void enableUpScrollers();
 	void enableRightScrollers();
+	void enableDownScrollers();
 	bool containsMouseAt(const sf::Vector2i&);
 	void recursiveClose(const RecursiveMenuCloseMode&);
 };

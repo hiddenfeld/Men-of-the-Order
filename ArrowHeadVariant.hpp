@@ -2,5 +2,7 @@
 
 enum class ArrowHeadVariant {
 	PointToTheLeft,
-	PointToTheRight
+	PointToTheTop,
+	PointToTheRight,
+	PointToTheBottom
 };

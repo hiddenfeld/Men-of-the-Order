@@ -26,6 +26,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::Webbing				, newTexture("spritesheets/webbing.png"						)});
 	textures.insert({SpriteName::WebbingDevil			, newTexture("spritesheets/webbing devil.png"				)});
 	textures.insert({SpriteName::WoodenBow				, newTexture("spritesheets/wooden bow.png"					)});
+	textures.insert({SpriteName::WoodenBowInventoryIcon , newTexture("spritesheets/wooden bow inventory icon.png"	)});
 	textures.insert({SpriteName::WoodenHammer			, newTexture("spritesheets/wooden hammer.png"				)});
 	textures.insert({SpriteName::WoodenHatchet			, newTexture("spritesheets/wooden hatchet.png"				)});
 	textures.insert({SpriteName::WoodenBuckler			, newTexture("spritesheets/wooden buckler.png"				)});

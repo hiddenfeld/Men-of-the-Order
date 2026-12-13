@@ -26,6 +26,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::Webbing				, {0, 0,  422,  165}});
 	spriteBounds.insert({SpriteName::WebbingDevil			, {0, 0,  270,  294}});
 	spriteBounds.insert({SpriteName::WoodenBow				, {0, 0,  111,  129}});
+	spriteBounds.insert({SpriteName::WoodenBowInventoryIcon , {0, 0,   84,  114}});
 	spriteBounds.insert({SpriteName::WoodenHammer			, {0, 0,   63,   87}});
 	spriteBounds.insert({SpriteName::WoodenHatchet			, {0, 0,   39,  114}});
 	spriteBounds.insert({SpriteName::WoodenBuckler			, {0, 0,   93,  121}});

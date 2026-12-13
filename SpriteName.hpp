@@ -27,6 +27,7 @@ enum class SpriteName{
 	Webbing,
 	WebbingDevil,
 	WoodenBow,
+	WoodenBowInventoryIcon,
 	WoodenHammer,
 	WoodenHatchet,
 	WoodenBuckler,

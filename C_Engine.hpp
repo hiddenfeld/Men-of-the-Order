@@ -87,6 +87,7 @@ class C_Engine : public I_Engine {
     Sprite webbingSprite;
     Sprite webbingDevilSprite;
     Sprite woodenBowSprite;
+    Sprite woodenBowInventoryIconSprite;
     Sprite woodenHammerSprite;
     Sprite woodenHatchetSprite;
     Sprite woodenBucklerSprite;
@@ -228,7 +229,7 @@ class C_Engine : public I_Engine {
     void openBrotherMenu(Brother*);
     void refreshBrotherMenu(Brother*);
     void refreshInventoryMenu();
-    void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*);
+    void refreshInventoryCardOntoInventorySlot(InventoryCard*, I_Equipment*, const bool&);
     void refreshSpellBeadOrbMenu();
     void refreshSpellBeadOrbCardWithoutRecipe(InventoryCard*);
     void refreshSpellBeadOrbCardOntoRecipe(InventoryCard*,
@@ -257,7 +258,9 @@ class C_Engine : public I_Engine {
     void reviveFallenBrother(Brother*);
     void choosePositionForBrotherInMenu(const int&);
     void scrollLeft();
+    void scrollUp();
     void scrollRight();
+    void scrollDown();
     I_Menu* determineDominantMenu();
     void enqueueItemRecipeIntoCraftingQueue();
     void unqueueItemRecipeFromCraftingQueue();
@@ -320,6 +323,7 @@ class C_Engine : public I_Engine {
     void drawWebbingDevilInfoWindow(WebbingDevil*);
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
+    void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const std::vector<sf::Color>&, const float&);
     int calculateMissingHealthPercentile(const int&, const int&);
     void drawNotifications();
     void drawEquipmentAttachedToCursor();
