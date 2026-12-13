@@ -226,7 +226,8 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
         if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
             || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
-            || equipment->type != EquipmentType::Buckler)
+            || (   equipment->type != EquipmentType::Buckler
+                && equipment->type != EquipmentType::TowerShield))
         {
             if (equipment->brother != brotherMenu.brother) {
                 if (equipment->brother != NULL)
