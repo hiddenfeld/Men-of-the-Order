@@ -104,26 +104,6 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::EquipItem4:
             executeButtonFunctionEquipItem(3);
             break;
-        case ButtonFunction::ToggleRoleBuilder:
-            brotherMenu.brother->toggleRole(BrotherRole::Builder);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleHerbHarvester:
-            brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleWoodCrafter:
-            brotherMenu.brother->toggleRole(BrotherRole::WoodCrafter);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleWoodHarvester:
-            brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleSpellBeadCrafter:
-            brotherMenu.brother->toggleRole(BrotherRole::SpellBeadCrafter);
-            openBrotherMenu(brotherMenu.brother);
-            break;
         case ButtonFunction::ScrollLeft:
             scrollLeft();
             break;

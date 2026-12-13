@@ -15,8 +15,8 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
     if (   _brother == NULL
         || _brother->webbed)
         return;
-    if (   _brother->roles.at(BrotherRole::HerbHarvester)
-        || _brother->roles.at(BrotherRole::WoodHarvester))
+    if (   _brother->roles.at(BrotherRole::HerbHarvester).first
+        || _brother->roles.at(BrotherRole::WoodHarvester).first)
         drawHarvesterBrother(_brother, _index);
     else
         drawProtectorBrother(_brother, _index);
@@ -170,7 +170,7 @@ sf::Sprite* C_Engine::determineSpriteByEquipmentAndOrderType(I_Equipment* _equip
 };
 
 void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
-    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester) || _brother->roles.at(BrotherRole::WoodHarvester) ? BrotherRole::WoodHarvester : BrotherRole::None)};
+    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester).first || _brother->roles.at(BrotherRole::WoodHarvester).first ? BrotherRole::WoodHarvester : BrotherRole::None)};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int textureRectXOffset{spriteName == SpriteName::Protector && _brother->mainHandWeaponOrTool != NULL && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? Atlas::spriteBounds.at(spriteName).width * 2 : 0};
     int textureRectYOffset{0};

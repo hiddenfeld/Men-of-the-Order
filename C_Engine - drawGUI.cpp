@@ -291,20 +291,20 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
     if (_brother->shield != NULL)
         lines.push_back("- Chance to block: " + std::to_string(_brother->getSkillLevel(SkillName::Blocking)) + "%");
-    if (_brother->roles.at(BrotherRole::WoodHarvester))
+    if (_brother->roles.at(BrotherRole::WoodHarvester).first)
         lines.push_back("- Harvest wood: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestWood)));
-    if (_brother->roles.at(BrotherRole::HerbHarvester))
+    if (_brother->roles.at(BrotherRole::HerbHarvester).first)
         lines.push_back("- Harvest herbs: " + std::to_string(_brother->getSkillLevel(SkillName::HarvestHerbs)));
     if (_brother->getSkillLevel(SkillName::Toughness) > 0)
         lines.push_back("- Toughness: " + std::to_string(_brother->getSkillLevel(SkillName::Toughness)));
     if (   _brother->getSkillLevel(SkillName::Building) > 0
-        && _brother->roles.at(BrotherRole::Builder))
+        && _brother->roles.at(BrotherRole::Builder).first)
         lines.push_back("- Building: " + std::to_string(_brother->getSkillLevel(SkillName::Building)));
     if (   _brother->getSkillLevel(SkillName::WoodCrafting) > 0
-        && _brother->roles.at(BrotherRole::WoodCrafter))
+        && _brother->roles.at(BrotherRole::WoodCrafter).first)
         lines.push_back("- Wood craft: " + std::to_string(_brother->getSkillLevel(SkillName::WoodCrafting)));
     if (   _brother->getSkillLevel(SkillName::SpellBeadCrafting) > 0
-        && _brother->roles.at(BrotherRole::SpellBeadCrafter))
+        && _brother->roles.at(BrotherRole::SpellBeadCrafter).first)
         lines.push_back("- Spell bead crafting: " + std::to_string(_brother->getSkillLevel(SkillName::SpellBeadCrafting)));
     if (_brother->mainHandWeaponOrTool != NULL) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {

@@ -41,11 +41,11 @@ Brother::Brother(
 	blockCooldown = 0.0f;
 	shield = NULL;
 	harvestCountdown = 0.0f;
-	roles.insert({BrotherRole::Builder			, false});
-	roles.insert({BrotherRole::HerbHarvester	, false});
-	roles.insert({BrotherRole::WoodHarvester	, false});
-	roles.insert({BrotherRole::WoodCrafter		, false});
-	roles.insert({BrotherRole::SpellBeadCrafter	, false});
+	roles.insert({BrotherRole::Builder			, {false, true}});
+	roles.insert({BrotherRole::HerbHarvester	, {false, true}});
+	roles.insert({BrotherRole::WoodHarvester	, {false, true}});
+	roles.insert({BrotherRole::WoodCrafter		, {false, true}});
+	roles.insert({BrotherRole::SpellBeadCrafter	, {false, true}});
 };
 
 
@@ -266,7 +266,7 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 
 bool Brother::checkSwitchToBuild() {
 	if (   !inParty
-		&& roles.at(BrotherRole::Builder)
+		&& roles.at(BrotherRole::Builder).first
 		&& (   engine->getWorkshop()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction
 			|| engine->getSpellBeadOrb()->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction))
 	{
@@ -282,7 +282,7 @@ bool Brother::checkSwitchToBuild() {
 
 bool Brother::checkSwitchToWoodCraft() {
 	if (   !inParty
-		&& roles.at(BrotherRole::WoodCrafter)
+		&& roles.at(BrotherRole::WoodCrafter).first
 		&& engine->getWorkshop()->craftingDeque.size() > 0
 		&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
@@ -294,7 +294,7 @@ bool Brother::checkSwitchToWoodCraft() {
 
 bool Brother::checkSwitchToSpellBeadCraft() {
 	if (   !inParty
-		&& roles.at(BrotherRole::SpellBeadCrafter)
+		&& roles.at(BrotherRole::SpellBeadCrafter).first
 		&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
 		&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 	{
@@ -491,7 +491,7 @@ void Brother::checkOngoingConstruction(const float& _seconds, const bool& _playe
 			move(_seconds, constructionTarget->position.x + 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::Builder)
+				&& roles.at(BrotherRole::Builder).first
 				&& constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction)
 			{
 				activeOrder = OrderType::SwingBuildingHammer;
@@ -512,7 +512,7 @@ void Brother::checkOngoingCrafting(const float& _seconds, const bool& _playerFac
 			move(_seconds, engine->getWorkshop()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::WoodCrafter)
+				&& roles.at(BrotherRole::WoodCrafter).first
 				&& engine->getWorkshop()->craftingDeque.size() > 0
 				&& engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
@@ -533,7 +533,7 @@ void Brother::checkOngoingSpellBeadCrafting(const float& _seconds, const bool& _
 			move(_seconds, engine->getSpellBeadOrb()->position.x - 50.0f, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
-				&& roles.at(BrotherRole::SpellBeadCrafter)
+				&& roles.at(BrotherRole::SpellBeadCrafter).first
 				&& engine->getSpellBeadOrb()->craftingDeque.size() > 0
 				&& engine->getSpellBeadOrb()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty())
 			{
@@ -820,18 +820,14 @@ int Brother::getSkillLevel(const SkillName& _skillName) {
 bool Brother::checkIfRoleForResourceIsActive(InteractibleDoodad* _doodad) {
 	switch (_doodad->resourceType) {
 		case ResourceType::Herbs:
-			return roles.at(BrotherRole::HerbHarvester);
+			return roles.at(BrotherRole::HerbHarvester).first;
 		case ResourceType::Wood:
-			return roles.at(BrotherRole::WoodHarvester);
+			return roles.at(BrotherRole::WoodHarvester).first;
 		default:
 			std::cout << "ERROR in Brother.cpp -> Brother::checkIfRoleForResourceIsActive on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
 			break;
 	};
 	return false;
-};
-
-void Brother::toggleRole(const BrotherRole& _role) {
-	roles.at(_role) = !roles.at(_role);
 };
 
 void Brother::equipShield(Shield* _shield) {

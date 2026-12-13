@@ -47,11 +47,11 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.subMenus.at(1).table.clear();
     brotherMenu.subMenus.at(1).table.push_back({"Current position:"     , convertPartyPositionToString(partyPosition)});
 
-    brotherMenu.subMenus.at(2).checkboxes.at(0)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester);
-    brotherMenu.subMenus.at(2).checkboxes.at(1)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester);
-    brotherMenu.subMenus.at(2).checkboxes.at(2)->referenceBool = &_brother->roles.at(BrotherRole::Builder);
-    brotherMenu.subMenus.at(2).checkboxes.at(3)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter);
-    brotherMenu.subMenus.at(2).checkboxes.at(4)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter);
+    brotherMenu.subMenus.at(2).checkboxes.at(0)->referenceBool = &_brother->roles.at(BrotherRole::HerbHarvester).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(1)->referenceBool = &_brother->roles.at(BrotherRole::WoodHarvester).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(2)->referenceBool = &_brother->roles.at(BrotherRole::Builder).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(3)->referenceBool = &_brother->roles.at(BrotherRole::WoodCrafter).first;
+    brotherMenu.subMenus.at(2).checkboxes.at(4)->referenceBool = &_brother->roles.at(BrotherRole::SpellBeadCrafter).first;
 
     brotherMenu.subMenus.at(3).table.clear();
     brotherMenu.subMenus.at(3).table.push_back({"Hit points"            , std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp)});

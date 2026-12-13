@@ -29,11 +29,6 @@ enum class ButtonFunction {
 	OpenSubMenu5,
 	ScrollLeft,
 	ScrollRight,
-	ToggleRoleBuilder,
-	ToggleRoleHerbHarvester,
-	ToggleRoleWoodHarvester,
-	ToggleRoleWoodCrafter,
-	ToggleRoleSpellBeadCrafter,
 	UnequipShield,
 	UnequipWeaponOrTool,
 	UnqueueItemRecipeFromCraftingDeque
