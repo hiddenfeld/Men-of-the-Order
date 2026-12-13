@@ -323,9 +323,11 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
             lines.push_back("- Bonus damage: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
             lines.push_back("- Bonus range: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
+            lines.push_back("- Swordsman: " + std::to_string(_brother->getSkillLevel(SkillName::Swordsman)));
             lines.push_back("Sword:");
             lines.push_back("- Bonus damage: " + std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
+            lines.push_back("- Lancer: " + std::to_string(_brother->getSkillLevel(SkillName::Lancer)));
             lines.push_back("Spear:");
             lines.push_back("- Bonus damage: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
             lines.push_back("- Bonus range: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));

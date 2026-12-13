@@ -346,26 +346,38 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 	if (swingCountdown <= 0.0f) {
 		activeOrder = OrderType::Follow;
 		bool swingSuccess{false};
-		if (   mainHandWeaponOrTool != NULL
+		if (getSkillLevel(SkillName::Hitting) >= 100)
+			swingSuccess = true;
+		else {
+			if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
+				swingSuccess = true;
+			attemptToLearn(SkillName::Hitting);
+		}
+		if (   !swingSuccess
+			&& mainHandWeaponOrTool != NULL
 			&& mainHandWeaponOrTool->type == EquipmentType::Bow)
 		{
-			swingSuccess = true;
-		} else {
-			if (getSkillLevel(SkillName::Hitting) >= 100)
-				swingSuccess = true;
-			else {
-				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
-					swingSuccess = true;
-				attemptToLearn(SkillName::Hitting);
-			}
+			engine->launchArrow(new Arrow(	this,
+											position,
+											lengthenVector(normalizeVector({attackTarget->position.x - position.x,
+												-200.0f + (150.0f * (float)randomIntFromZeroTo(4))}),
+											2750.0f),
+											0,
+											attackTarget,
+											false));
+			attemptToLearn(SkillName::Hitting);	// as a reward for wasting an arrow for nothing, the brother learns faster while training with the bow
 		}
 		if (swingSuccess) {
+			int effectiveAttackDamage{attackDamage};
+			bool weaponSkillSuccess{false};
 			if (   mainHandWeaponOrTool != NULL
 				&& mainHandWeaponOrTool->type == EquipmentType::Bow)
 			{
-				int effectiveAttackDamage{attackDamage + attackDamageExtra};
-				if (!Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Archer)))
-					effectiveAttackDamage /= 2;
+				int effectiveAttackDamage{attackDamage};
+				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Archer))) {
+					effectiveAttackDamage += attackDamageExtra;
+					weaponSkillSuccess = true;
+				}
 				attemptToLearn(SkillName::Archer);
 				engine->launchArrow(new Arrow(	this,
 												position,
@@ -375,22 +387,37 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 												effectiveAttackDamage,
 												attackTarget,
 												false));
-			} else
-				attackTarget->getHurt(attackDamage + attackDamageExtra, position);
-			if (mainHandWeaponOrTool != NULL) {
-				if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
-					|| mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon
-					|| mainHandWeaponOrTool->type == EquipmentType::Bow)
+			} else {
+				if (   mainHandWeaponOrTool != NULL
+					&& mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon)
 				{
-					mainHandWeaponOrTool->decreaseDurability();
-					if (mainHandWeaponOrTool->durability == 0) {
-						engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
-						mainHandWeaponOrTool->brother = NULL;
-						unequipMainHandWeaponOrTool();
+					if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Swordsman))) {
+						effectiveAttackDamage += attackDamageExtra;
+						weaponSkillSuccess = true;
 					}
-					engine->notifyAboutBrotherChange(this, NULL);
-					engine->notifyAboutInventoryChange();
+					attemptToLearn(SkillName::Swordsman);
+				} else if (   mainHandWeaponOrTool != NULL
+					       && mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
+				{
+					if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Lancer))) {
+						effectiveAttackDamage += attackDamageExtra;
+						weaponSkillSuccess = true;
+					}
+					attemptToLearn(SkillName::Lancer);
 				}
+				attackTarget->getHurt(effectiveAttackDamage, position);
+			}
+			if (   mainHandWeaponOrTool != NULL
+				&& weaponSkillSuccess)
+			{
+				mainHandWeaponOrTool->decreaseDurability();
+				if (mainHandWeaponOrTool->durability == 0) {
+					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+					mainHandWeaponOrTool->brother = NULL;
+					unequipMainHandWeaponOrTool();
+				}
+				engine->notifyAboutBrotherChange(this, NULL);
+				engine->notifyAboutInventoryChange();
 			}
 		}
 		swingRecoveryCountdown = swingRecoverySpeed + swingRecoverySpeedExtra;
