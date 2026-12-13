@@ -2,14 +2,14 @@
 
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolRange)
+	const sf::Vector2f& _spawnPosition,
+	const float& _patrolRange)
 	:	Goblin(
 			_engine,
 			_spawnPosition,
 			_spawnPosition,
-			_spawnPosition - _patrolRange,
-			_spawnPosition + _patrolRange,
+			{_spawnPosition.x - _patrolRange, _spawnPosition.y},
+			{_spawnPosition.x + _patrolRange, _spawnPosition.y},
 			300,
 			false,
 			5,
@@ -31,9 +31,9 @@ GoblinMage::GoblinMage(
 
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2)
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2)
 	:	Goblin(
 			_engine,
 			_spawnPosition,
@@ -65,9 +65,9 @@ GoblinMage::GoblinMage(
 
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const RespawnMode& _respawnMode)
 	:	Goblin(
 			_engine,
@@ -100,10 +100,10 @@ GoblinMage::GoblinMage(
 
 GoblinMage::GoblinMage(
 	I_Engine* _engine,
-	const int& _position,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _position,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const int& _movementSpeed,
 	const bool& _facingRight,
 	const int& _hp,
@@ -145,7 +145,7 @@ GoblinMage::GoblinMage(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void GoblinMage::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void GoblinMage::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -171,13 +171,13 @@ void GoblinMage::update(const float& _seconds, const int& _designatedPosition, c
 			&& deadTimer >= 150.0f) {
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 		} else if (   respawnMode == RespawnMode::Group
 				   && _groupedRespawnTriggered)
 		{
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 			activeOrder = OrderType::Patrol;
 			attackTarget = NULL;
 		}
@@ -191,7 +191,7 @@ void GoblinMage::checkAggro(const float&, const bool&) {
 };
 
 void GoblinMage::checkAggroForUnit(I_Unit* _unit) {
-	if (   std::abs(position - _unit->position) < aggroRange
+	if (   std::abs(position.x - _unit->position.x) < aggroRange
 		&& _unit->hp > 0)
 	{
 		activeOrder = OrderType::Kite;
@@ -201,7 +201,7 @@ void GoblinMage::checkAggroForUnit(I_Unit* _unit) {
 
 void GoblinMage::checkKite(
 	const float& _seconds,
-	const int& _designatedPosition,
+	const float& _designatedPosition,
 	const bool& _playerFacingRight)
 {
 	if (attackTarget == NULL) {
@@ -212,27 +212,27 @@ void GoblinMage::checkKite(
 	if (   closestValidAttackTarget != NULL
 		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
-	int distanceToTarget{std::abs(position - attackTarget->position)};
-	if (distanceToTarget > castRange + attackTarget->attackRange)
-		move(_seconds, attackTarget->position, _playerFacingRight, NULL);
+	float distanceToTarget{std::abs(position.x - attackTarget->position.x)};
+	if (distanceToTarget > (float)(castRange + attackTarget->attackRange))
+		move(_seconds, attackTarget->position.x, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate weapon swing
 			activeOrder = OrderType::SwingWeapon;
 			swingCountdown = swingSpeed;
 		} else if (distanceToTarget < 400.0f) {
-			int designatedFleeingPosition{position};
-			if (position < attackTarget->position)
-				designatedFleeingPosition -= 100;
+			float designatedFleeingPosition{position.x};
+			if (position.x < attackTarget->position.x)
+				designatedFleeingPosition -= 100.0f;
 			else
-				designatedFleeingPosition += 100;
+				designatedFleeingPosition += 100.0f;
 			move(_seconds, designatedFleeingPosition, _playerFacingRight, NULL);
 		}
 	}
 };
 
 void GoblinMage::checkWeaponSwing(const float& _seconds) {
-	if (attackTarget->position > position)
+	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
 		facingRight = false;
@@ -244,15 +244,15 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 			attackTargetUnit = static_cast<I_Unit*>(attackTarget);
 		if (attackableType == AttackableType::GoblinMage) {
 			if (   attackTargetUnit == NULL
-				|| (   (   attackTargetUnit->position < position
+				|| (   (   attackTargetUnit->position.x < position.x
 						&& attackTargetUnit->facingRight)
-					|| (   attackTargetUnit->position > position
+					|| (   attackTargetUnit->position.x > position.x
 						&& !attackTargetUnit->facingRight)))
 			{
 				engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 													 SpellOrbType::Damage,
-													 {(float)position, (float)engine->getWorldViewCenterY()},
-													 lengthenVector(normalizeVector({(float)(attackTarget->position - position), -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+													 position,
+													 lengthenVector(normalizeVector({attackTarget->position.x - position.x, -650.0f + (30.0f * (float)randomIntFromZeroTo(18))}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 													 10.0f,
 													 attackDamage,
 													 attackTarget,
@@ -260,24 +260,24 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 			} else {
 				engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 													 SpellOrbType::Damage,
-													 {(float)position, (float)engine->getWorldViewCenterY()},
-													 lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+													 position,
+													 lengthenVector(normalizeVector({attackTarget->position.x - position.x, 0.0f}), 750.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 													 10.0f,
 													 attackDamage));
 			}
 		} else {
 			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 												SpellOrbType::Damage,
-												{(float)position, (float)engine->getWorldViewCenterY()},
-												lengthenVector(normalizeVector({(float)(attackTarget->position - position), -550.0f + (60.0f * (float)randomIntFromZeroTo(10))}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												position,
+												lengthenVector(normalizeVector({attackTarget->position.x - position.x, -550.0f + (60.0f * (float)randomIntFromZeroTo(10))}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 												10.0f,
 												attackDamage,
 												attackTarget,
 												false));
 			engine->launchSpellOrb(new SpellOrb(Force::Monsters,
 												SpellOrbType::Damage,
-												{(float)position, (float)engine->getWorldViewCenterY()},
-												lengthenVector(normalizeVector({(float)(attackTarget->position - position), 0.0f}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
+												position,
+												lengthenVector(normalizeVector({attackTarget->position.x - position.x, 0.0f}), 550.0f + (30.0f * (float)randomIntFromZeroTo(18))),
 												10.0f,
 												attackDamage));
 		}

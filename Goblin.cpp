@@ -2,8 +2,8 @@
 
 Goblin::Goblin(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolRange)
+	const sf::Vector2f& _spawnPosition,
+	const float& _patrolRange)
 	:	I_Unit(
 			_engine,
 			_spawnPosition,
@@ -22,8 +22,8 @@ Goblin::Goblin(
 		spawnPosition(_spawnPosition)
 {
 	attackableType = AttackableType::Goblin;
-	patrolPosition1 = _spawnPosition - _patrolRange;
-	patrolPosition2 = _spawnPosition + _patrolRange;
+	patrolPosition1 = {_spawnPosition.x - _patrolRange, _spawnPosition.y};
+	patrolPosition2 = {_spawnPosition.x + _patrolRange, _spawnPosition.y};
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -31,9 +31,9 @@ Goblin::Goblin(
 
 Goblin::Goblin(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2)
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2)
 	:	I_Unit(
 			_engine,
 			_spawnPosition,
@@ -61,9 +61,9 @@ Goblin::Goblin(
 
 Goblin::Goblin(
 	I_Engine* _engine,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const RespawnMode& _respawnMode)
 	:	I_Unit(
 			_engine,
@@ -93,10 +93,10 @@ Goblin::Goblin(
 
 Goblin::Goblin(
 	I_Engine* _engine,
-	const int& _position,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _position,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const int& _movementSpeed,
 	const bool& _facingRight,
 	const int& _hp,
@@ -134,7 +134,7 @@ Goblin::Goblin(
 	swingRecoveryCountdown = 0.0f;
 };
 
-void Goblin::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void Goblin::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -160,13 +160,13 @@ void Goblin::update(const float& _seconds, const int& _designatedPosition, const
 			&& deadTimer >= 150.0f) {
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 		} else if (   respawnMode == RespawnMode::Group
 				   && _groupedRespawnTriggered)
 		{
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 			activeOrder = OrderType::Patrol;
 			attackTarget = NULL;
 		}
@@ -186,14 +186,14 @@ void Goblin::checkAggro(const float&, const bool&) {
 };
 
 void Goblin::checkAggroForUnit(I_Unit* _unit) {
-	if (   std::abs(position - _unit->position) < aggroRange
+	if (   std::abs(position.x - _unit->position.x) < aggroRange
 		&& _unit->hp > 0) {
 		activeOrder = OrderType::Charge;
 		attackTarget = _unit;
 	}
 };
 
-void Goblin::checkCharge(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Goblin::checkCharge(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
@@ -202,8 +202,8 @@ void Goblin::checkCharge(const float& _seconds, const int& _designatedPosition, 
 	if (   closestValidAttackTarget != NULL
 		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
-	int distanceToTarget{std::abs(position - attackTarget->position)};
-	if (distanceToTarget > attackRange + attackTarget->attackRange)
+	float distanceToTarget{std::abs(position.x - attackTarget->position.x)};
+	if (distanceToTarget > (float)(attackRange + attackTarget->attackRange))
 		move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
@@ -215,7 +215,7 @@ void Goblin::checkCharge(const float& _seconds, const int& _designatedPosition, 
 };
 
 void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
-	if (attackTarget->position > position)
+	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
 		facingRight = false;
@@ -232,48 +232,46 @@ void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRi
 	}
 };
 
-void Goblin::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
-	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
-	if (distanceTraveled == 0)
-		distanceTraveled++;
+void Goblin::move(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
+	float distanceTraveled{_seconds * (float)movementSpeed};
 	// determine destination
-	int designatedPosition{0};
+	float designatedPosition{0.0f};
 	switch (activeOrder) {
 		case OrderType::Patrol:
 			if (patrolingToPoint1)
-				designatedPosition = patrolPosition1;
+				designatedPosition = patrolPosition1.x;
 			else
-				designatedPosition = patrolPosition2;
+				designatedPosition = patrolPosition2.x;
 			break;
 		case OrderType::Charge:
-			designatedPosition = attackTarget->position;
+			designatedPosition = attackTarget->position.x;
 			break;
 		case OrderType::Kite:
-			designatedPosition = _designatedPosition;
+			designatedPosition = (float)_designatedPosition;
 			break;
 		default:
 			std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
 			break;
 	}
-	int distanceBetweenPositionAndDestination{std::abs(designatedPosition - position)};
+	float distanceBetweenPositionAndDestination{std::abs(designatedPosition - position.x)};
 	if (distanceBetweenPositionAndDestination <= distanceTraveled) {
-		position = designatedPosition;
+		position.x = designatedPosition;
 		if (activeOrder == OrderType::Patrol)
 			if (patrolingToPoint1)
 				patrolingToPoint1 = false;
 			else
 				patrolingToPoint1 = true;
 	}
-	else if (designatedPosition < position) {
+	else if (designatedPosition < position.x) {
 		facingRight = false;
-		position -= distanceTraveled;
+		position.x -= distanceTraveled;
 	} else {
 		facingRight = true;
-		position += distanceTraveled;
+		position.x += distanceTraveled;
 	}
 };
 
-void Goblin::getHurt(const int& _amount, const int& _attackerPosition) {
+void Goblin::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition) {
 	if (hp > 0) {
 		hp -= _amount;
 		if (hp < 0)

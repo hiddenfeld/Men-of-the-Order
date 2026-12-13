@@ -74,7 +74,7 @@ void SpellOrb::accelerateTowardsTarget(const float& _seconds) {
 	// accelerate less if the target is close
 	float originX{position.x};
 	float originY{position.y};
-	float targetX{(float)(target->position)};
+	float targetX{(float)(target->position.x)};
 	float targetY{300.0f};
 	float xCorrector{targetX - originX};
 	float yCorrector{targetY - originY};

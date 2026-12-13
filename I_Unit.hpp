@@ -34,12 +34,12 @@ struct I_Unit : public I_Attackable {
 	float spawnCountdown{0.0f};
 	float spawnSpeed{0.0f};
 
-	I_Unit(I_Engine*, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
+	I_Unit(I_Engine*, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
-	virtual void update(const float&, const int&, const bool&, const bool&) = 0;
-	virtual void move(const float&, const int&, const bool&, I_Attackable*) = 0;
+	virtual void update(const float&, const float&, const bool&, const bool&) = 0;
+	virtual void move(const float&, const float&, const bool&, I_Attackable*) = 0;
 	virtual void checkAggro(const float&, const bool&) = 0;
-	virtual void checkCharge(const float&, const int&, const bool&) = 0;
+	virtual void checkCharge(const float&, const float&, const bool&) = 0;
 	virtual void checkWeaponSwing(const float&, const bool&) = 0;
 
 	virtual void getHealed(const int&) = 0;

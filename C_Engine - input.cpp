@@ -71,26 +71,26 @@ void C_Engine::input() {
                 for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		            I_Unit* goblin{*it};
 		            if (goblin->hp > 0) {
-			            int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
-			            if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
-                            && goblin->position > playerPosition)
+			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
+			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
+                            && goblin->position.x > playerPosition.x)
 				            collisionToTheRightDetected = true;
 		            }
 	            }
                 if (   !collisionToTheRightDetected
-                    && playerPosition > rightEdgeOfTheMap)
+                    && playerPosition.x > rightEdgeOfTheMap)
                     collisionToTheRightDetected = true;
 	            if (!collisionToTheRightDetected) {
                     if (leftShiftButtonDown) {
                         if (playerFacingRight)
-                            playerPosition += 12;
+                            playerPosition.x += 12.0f;
                         else 
-                            playerPosition += 6;
+                            playerPosition.x += 6.0f;
                     } else {
                         if (playerFacingRight)
-                            playerPosition += 6;
+                            playerPosition.x += 6.0f;
                         else 
-                            playerPosition += 3;
+                            playerPosition.x += 3.0f;
                     }
                 }
             } else {
@@ -107,26 +107,26 @@ void C_Engine::input() {
                 for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		            I_Unit* goblin{*it};
 		            if (goblin->hp > 0) {
-			            int distanceBetweenThisAndTarget{std::abs(playerPosition - goblin->position)};
-			            if (   distanceBetweenThisAndTarget <= 100 + goblin->attackRange - 50
-                            && goblin->position < playerPosition)
+			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
+			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
+                            && goblin->position.x < playerPosition.x)
 				            collisionToTheLeftDetected = true;
 		            }
 	            }
                 if (   !collisionToTheLeftDetected
-                    && playerPosition < leftEdgeOfTheMap)
+                    && playerPosition.x < leftEdgeOfTheMap)
                     collisionToTheLeftDetected = true;
 	            if (!collisionToTheLeftDetected)
                     if (leftShiftButtonDown)
                         if (playerFacingRight)
-                            playerPosition -= 6;
+                            playerPosition.x -= 6.0f;
                         else
-                            playerPosition -= 12;
+                            playerPosition.x -= 12.0f;
                     else
                         if (playerFacingRight)
-                            playerPosition -= 3;
+                            playerPosition.x -= 3.0f;
                         else
-                            playerPosition -= 6;
+                            playerPosition.x -= 6.0f;
             } else {
                 aButtonPressed = false;
             }
@@ -210,11 +210,11 @@ void C_Engine::inputTriggersSpellOrbShot() {
             effectiveSpellOrbLaunchSpellBeadCost = 0;
         }
         // do the launch with the determined values
-        sf::Vector2f spellOrbMovement{(float)(relativeMousePosition.x) - (float)playerPosition,
-                                      (float)(relativeMousePosition.y) - 400.0f};
+        sf::Vector2f spellOrbMovement{(float)relativeMousePosition.x - playerPosition.x,
+                                      (float)relativeMousePosition.y - playerPosition.y};
         spellOrbs.push_back(new SpellOrb(Force::MenOfTheOrder,
                                          SpellOrbType::Heal,
-                                         {(float)playerPosition, gameWorldView.getCenter().y},
+                                         playerPosition,
                                          lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
                                          5.0f,
                                          effectiveHealingStrength));
@@ -237,7 +237,7 @@ void C_Engine::triggerEMP() {
             pricePaid = true;
         }
         if (pricePaid) {
-            emps.push_back(new EarieMagicPulse(Force::MenOfTheOrder, {(float)playerPosition, 400.0f}));
+            emps.push_back(new EarieMagicPulse(Force::MenOfTheOrder, playerPosition));
             playerEMPCooldown = playerEMPSpeed;
             SoundManager::playSound({SoundOrigin::EMP, SoundReason::Spawn}, 500.0f);
         }
@@ -516,199 +516,6 @@ void C_Engine::rightClick() {
     }
 };
 
-void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
-    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
-    switch (_function) {
-        case ButtonFunction::None:
-            break;
-        case ButtonFunction::ChooseCampsiteForTravel:
-            travelToCampsite();
-            break;
-        case ButtonFunction::ChooseEasyWoodsForTravel:
-            travelToEasyWoods();
-            break;
-        case ButtonFunction::ChooseHarderWoodsForTravel:
-            travelToHarderWoods();
-            break;
-        case ButtonFunction::ChooseWebbyWoodsForTravel:
-            travelToWebbyWoods();
-            break;
-        case ButtonFunction::Escape:
-            if (   (   brotherMenu.open
-                    && !gamePaused)
-                || !brotherMenu.open)
-            escape();
-            break;
-        case ButtonFunction::OpenSubMenu1:
-            if (   brotherMenu.open
-                && !gamePaused)
-                brotherMenu.subMenus.at(0).open = true;
-            break;
-        case ButtonFunction::OpenSubMenu2:
-            if (   brotherMenu.open
-                && !gamePaused)
-                brotherMenu.subMenus.at(1).open = true;
-            break;
-        case ButtonFunction::OpenSubMenu3:
-            if (   brotherMenu.open
-                && !gamePaused)
-                brotherMenu.subMenus.at(2).open = true;
-            break;
-        case ButtonFunction::OpenSubMenu4:
-            if (   brotherMenu.open
-                && !gamePaused)
-                brotherMenu.subMenus.at(3).open = true;
-            break;
-        case ButtonFunction::OpenSubMenu5:
-            if (   brotherMenu.open
-                && !gamePaused)
-                brotherMenu.subMenus.at(4).open = true;
-            break;
-        case ButtonFunction::ChooseNoPosition:
-            choosePositionForBrotherInMenu(-99);
-            break;
-        case ButtonFunction::ChoosePositionFront1:
-            choosePositionForBrotherInMenu(0);
-            break;
-        case ButtonFunction::ChoosePositionFront2:
-            choosePositionForBrotherInMenu(1);
-            break;
-        case ButtonFunction::ChoosePositionFront3:
-            choosePositionForBrotherInMenu(2);
-            break;
-        case ButtonFunction::ChoosePositionFront4:
-            choosePositionForBrotherInMenu(3);
-            break;
-        case ButtonFunction::ChoosePositionBack1:
-            choosePositionForBrotherInMenu(4);
-            break;
-        case ButtonFunction::ChoosePositionBack2:
-            choosePositionForBrotherInMenu(5);
-            break;
-        case ButtonFunction::ChoosePositionBack3:
-            choosePositionForBrotherInMenu(6);
-            break;
-        case ButtonFunction::CommitResourcesToConstruction:
-            if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-                if (workshopMenu.open) {
-                    workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
-                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
-                    refreshWorkshopMenu();
-                } else if (spellBeadOrbMenu.open) {
-                    spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
-                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
-                    refreshSpellBeadOrbMenu();
-                }
-            }
-            break;
-        case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
-            inventoryMenu.open = true;
-            refreshInventoryMenu();
-            break;
-        case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
-            enqueueItemRecipeIntoCraftingQueue();
-            break;
-        case ButtonFunction::EquipItem1:
-            executeButtonFunctionEquipItem(0);
-            break;
-        case ButtonFunction::EquipItem2:
-            executeButtonFunctionEquipItem(1);
-            break;
-        case ButtonFunction::EquipItem3:
-            executeButtonFunctionEquipItem(2);
-            break;
-        case ButtonFunction::EquipItem4:
-            executeButtonFunctionEquipItem(3);
-            break;
-        case ButtonFunction::ToggleRoleBuilder:
-            brotherMenu.brother->toggleRole(BrotherRole::Builder);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleHerbHarvester:
-            brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleWoodCrafter:
-            brotherMenu.brother->toggleRole(BrotherRole::WoodCrafter);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleWoodHarvester:
-            brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ToggleRoleSpellBeadCrafter:
-            brotherMenu.brother->toggleRole(BrotherRole::SpellBeadCrafter);
-            openBrotherMenu(brotherMenu.brother);
-            break;
-        case ButtonFunction::ScrollLeft:
-            scrollLeft();
-            break;
-        case ButtonFunction::ScrollRight:
-            scrollRight();
-            break;
-        case ButtonFunction::UnequipShield:
-            if (brotherMenu.brother->shield != NULL) {
-                divorce(brotherMenu.brother, brotherMenu.brother->shield);
-                refreshBrotherMenu(brotherMenu.brother);
-            }
-            break;
-        case ButtonFunction::UnequipWeaponOrTool:
-            if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
-                divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
-                refreshBrotherMenu(brotherMenu.brother);
-            }
-            break;
-        case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
-            unqueueItemRecipeFromCraftingQueue();
-            break;
-        default:
-            std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
-            break;
-    }
-};
-
-void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
-    if (   brotherMenu.open
-        && brotherMenu.subMenus.at(0).open
-        && inventoryMenu.open
-        && brotherMenu.brother != NULL)
-    {
-        I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
-        if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
-            || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
-            || equipment->type != EquipmentType::Shield)
-        {
-            if (equipment->brother != brotherMenu.brother) {
-                if (equipment->brother != NULL)
-                    divorce(equipment->brother, equipment);
-                marry(brotherMenu.brother, equipment);
-                refreshBrotherMenu(brotherMenu.brother);
-                inventoryMenu.close();
-            } else {
-                Notification* notification{new Notification(
-                    {0.0f, 0.0f},
-                    "Brother " + brotherMenu.brother->name +  " is already equipped with that.",
-                    &Atlas::warningNotificationTextFillColor)};
-                notification->age = 1.0f;
-                notifications.push_back(notification);
-            }
-        } else {
-            Notification* notification{new Notification(
-                {0.0f, 0.0f},
-                "Brother " + brotherMenu.brother->name +  " is wielding a two hander.",
-                &Atlas::warningNotificationTextFillColor)};
-            notification->age = 1.0f;
-            notifications.push_back(notification);
-        }
-    }
-    if (   !brotherMenu.open
-        && inventoryMenu.open) {
-        inventoryMenu.close();
-        inventorySlotAttachedToCursor = inventoryMenu.scrollFrom + _indexOffset;
-        SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
-    }
-};
-
 void C_Engine::escape() {
     if (gamePaused) {
         gamePaused = false;
@@ -717,63 +524,6 @@ void C_Engine::escape() {
     I_Menu* menu{determineDominantMenu()};
     if (menu != NULL)
         menu->close();
-};
-
-void C_Engine::travelToEasyWoods() {
-    clearLevel();
-    resetLevelCooldowns();
-    killAndDisarmWebbedBrothers();
-    generateEasyForestLevel();
-    takeResourcesOntoAdventure();
-    spawnPlayerIntoLevel();
-    travelMenu.open = false;
-    currentLocation = TravelLocation::EasyWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
-};
-
-void C_Engine::travelToHarderWoods() {
-    clearLevel();
-    resetLevelCooldowns();
-    killAndDisarmWebbedBrothers();
-    generateHarderForestLevel();
-    takeResourcesOntoAdventure();
-    spawnPlayerIntoLevel();
-    travelMenu.open = false;
-    currentLocation = TravelLocation::HarderWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
-};
-
-void C_Engine::travelToWebbyWoods() {
-    clearLevel();
-    resetLevelCooldowns();
-    killAndDisarmWebbedBrothers();
-    generateWebbyForestLevel();
-    takeResourcesOntoAdventure();
-    spawnPlayerIntoLevel();
-    travelMenu.open = false;
-    currentLocation = TravelLocation::WebbyWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
-};
-
-void C_Engine::travelToCampsite() {
-    clearLevel();
-    resetLevelCooldowns();
-    killAndDisarmWebbedBrothers();
-    generateCampsiteLevel();
-    stockpilePartyResources();
-    reviveTheFallen();
-    spawnPlayerIntoLevel();
-    removeIncapacitatedBrothersFromParty();
-    rePositionInactiveBrothersAtCampsite();
-    rePositionPartyAtCampsite();
-    travelMenu.open = false;
-    currentLocation = TravelLocation::Campsite;
 };
 
 void C_Engine::stockpilePartyResources() {
@@ -819,7 +569,7 @@ void C_Engine::rePositionInactiveBrothersAtCampsite() {
         {
             brothers.at(i)->activeOrder = OrderType::Rest;
             brothers.at(i)->position = brothers.at(i)->restingPosition;
-            if (brothers.at(i)->position < 0)
+            if (brothers.at(i)->position.x < 0.0f)
                 brothers.at(i)->facingRight = true;
             else
                 brothers.at(i)->facingRight = false;
@@ -831,8 +581,9 @@ void C_Engine::rePositionPartyAtCampsite() {
     for (unsigned int i{0}; i <= 3; i++) {
         if (party.at(i) != NULL) {
             party.at(i)->activeOrder = OrderType::None;
-            party.at(i)->position = ((-4 + (int)i) * Atlas::distanceBetweenPositions);
-            if (party.at(i)->position < 0)
+            party.at(i)->position.x = ((-4.0f + (float)i) * (float)Atlas::distanceBetweenPositions);
+            party.at(i)->position.y = 445.0f;
+            if (party.at(i)->position.x < 0.0f)
                 party.at(i)->facingRight = true;
             else
                 party.at(i)->facingRight = false;
@@ -841,8 +592,9 @@ void C_Engine::rePositionPartyAtCampsite() {
     for (unsigned int i{4}; i < party.size(); i++) {
         if (party.at(i) != NULL) {
             party.at(i)->activeOrder = OrderType::None;
-            party.at(i)->position = ((-3 + (int)i) * Atlas::distanceBetweenPositions);
-            if (party.at(i)->position < 0)
+            party.at(i)->position.x = ((-3.0f + (float)i) * (float)Atlas::distanceBetweenPositions);
+            party.at(i)->position.y = 445.0f;
+            if (party.at(i)->position.x < 0.0f)
                 party.at(i)->facingRight = true;
             else
                 party.at(i)->facingRight = false;
@@ -864,24 +616,6 @@ void C_Engine::reviveFallenBrother(Brother* _brother) {
         stockpileResources.at(ResourceType::Herbs) -= revivalCost;
         notifications.push_back(new Notification({0.0f, 0.0f}, "Brother " + _brother->name +  " was revived for " + std::to_string(revivalCost) + " herbs.", &Atlas::pleasentNotificationTextFillColor));
     }
-};
-
-void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
-    int partyPos{ascertainPartyPosition(brotherMenu.brother)};
-    if (partyPos != -99)
-        party.at(partyPos) = NULL;
-    if (_posNum == -99) {
-        brotherMenu.brother->inParty = false;
-        brotherMenu.brother->activeOrder = OrderType::Rest;
-    } else {
-        if (party.at(_posNum) != NULL)
-            party.at(_posNum)->inParty = false;
-        party.at(_posNum) = brotherMenu.brother;
-        brotherMenu.brother->inParty = true;
-    }
-    rePositionInactiveBrothersAtCampsite();
-    rePositionPartyAtCampsite();
-    openBrotherMenu(brotherMenu.brother);
 };
 
 void C_Engine::openBrotherMenu(Brother* _brother) {
@@ -922,28 +656,6 @@ String C_Engine::convertPartyPositionToString(const int& _position) {
     return "<Unknown>";
 };
 
-void C_Engine::scrollLeft() {
-    I_Menu* openMenu{determineDominantMenu()};
-    if (openMenu != NULL) {
-        openMenu->scrollLeft();
-        if (openMenu == &inventoryMenu)
-            refreshInventoryMenu();
-        else if (openMenu == &workshopMenu)
-            refreshWorkshopMenu();
-    }
-};
-
-void C_Engine::scrollRight() {
-    I_Menu* openMenu{determineDominantMenu()};
-    if (openMenu != NULL) {
-        openMenu->scrollRight();
-        if (openMenu == &inventoryMenu)
-            refreshInventoryMenu();
-        else if (openMenu == &workshopMenu)
-            refreshWorkshopMenu();
-    }
-};
-
 I_Menu* C_Engine::determineDominantMenu() {
     I_Menu* openMenu{travelMenu.getOpenMenu()};
     if (openMenu != NULL)
@@ -958,91 +670,6 @@ I_Menu* C_Engine::determineDominantMenu() {
     if (openMenu != NULL)
         return openMenu;
     return workshopMenu.getOpenMenu();
-};
-
-void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
-    if (   inventoryCardUnderMouse != NULL
-        && inventoryCardUnderMouse->buildingType != BuildingType::None
-        && inventoryCardUnderMouse->itemName != ItemName::None)
-    {
-        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
-                                                           .at(inventoryCardUnderMouse->itemName)};
-        for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-            if (stockpileResources.at(it->first) < it->second) {
-                notifications.push_back(new Notification({0.0f, 0.0f}, "Insufficient " + convertResourceTypeToString(it->first), &Atlas::warningNotificationTextFillColor));
-                return;
-            }
-        }
-        if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
-            workshop->craftingDeque.push_back({workshop, inventoryCardUnderMouse->itemName});
-            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-                stockpileResources.at(it->first) -= it->second;
-                workshop->depositedResourcesForCrafting.at(it->first) += it->second;
-            }
-            refreshWorkshopMenu();
-        } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
-            spellBeadOrb->craftingDeque.push_back({spellBeadOrb, inventoryCardUnderMouse->itemName});
-            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-                stockpileResources.at(it->first) -= it->second;
-                spellBeadOrb->depositedResourcesForCrafting.at(it->first) += it->second;
-            }
-            refreshSpellBeadOrbMenu();
-        }
-    }
-};
-
-void C_Engine::unqueueItemRecipeFromCraftingQueue() {
-    if (   inventoryCardUnderMouse != NULL
-        && inventoryCardUnderMouse->buildingType != BuildingType::None
-        && inventoryCardUnderMouse->itemName != ItemName::None)
-    {
-        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
-                                                           .at(inventoryCardUnderMouse->itemName)};
-        bool unqueued{false};
-        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
-            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
-            && workshop->craftingDeque.front().craftingStepProgress == 0
-            && workshop->craftingDeque.front().overAllProgress == 0
-            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingCraftingHammer)) {
-            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
-            unqueued = true;
-        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
-            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
-            && spellBeadOrb->craftingDeque.front().craftingStepProgress == 0
-            && spellBeadOrb->craftingDeque.front().overAllProgress == 0
-            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingSpellBeadCrafter)) {
-            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
-            unqueued = true;
-        }
-        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
-            && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
-            && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size())
-        {
-            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
-            unqueued = true;
-        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
-                   && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
-                   && inventoryCardUnderMouse->auxiliaryReferenceIndex < spellBeadOrb->craftingDeque.size())
-        {
-            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
-            unqueued = true;
-        }
-        if (unqueued) {
-            if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
-                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-                    stockpileResources.at(it->first) += it->second;
-                    workshop->depositedResourcesForCrafting.at(it->first) -= it->second;
-                }
-                refreshWorkshopMenu();
-            } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
-                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
-                    stockpileResources.at(it->first) += it->second;
-                    spellBeadOrb->depositedResourcesForCrafting.at(it->first) -= it->second;
-                }
-                refreshSpellBeadOrbMenu();
-            }
-        }
-    }
 };
 
 bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderType) {

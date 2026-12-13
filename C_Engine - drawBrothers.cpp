@@ -36,23 +36,21 @@ void C_Engine::drawProtectorBrother(Brother* _brother, const int& _index) {
         brotherSprite.setTextureRect({                 intRect->left, intRect->top, intRect->width, intRect->height});
     float yOffset{0.0f};
     if (!_brother->inParty) {
-        if (_brother->activeOrder == OrderType::Rest)
-            yOffset = 400.0f;
-        else if (   _brother->activeOrder == OrderType::SwingBuildingHammer
-                 || _brother->activeOrder == OrderType::SwingCraftingHammer
-                 || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
-            yOffset = -150.0f;
+        if (   _brother->activeOrder == OrderType::SwingBuildingHammer
+            || _brother->activeOrder == OrderType::SwingCraftingHammer
+            || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
+            yOffset = -550.0f;
         else if (_brother->activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{(float)std::abs(_brother->constructionTarget->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(_brother->constructionTarget->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{(float)std::abs(workshop->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(workshop->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{(float)std::abs(spellBeadOrb->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(spellBeadOrb->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
 
@@ -63,18 +61,12 @@ void C_Engine::drawProtectorBrother(Brother* _brother, const int& _index) {
     brotherSprite.setTexture(Atlas::textureOverlays.at(SpriteName::Protector));
     window.draw(brotherSprite);
 
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(_brother->position) + ")");
-        debugText.setPosition((float)(_brother->position - 50), 600.0f);
-        window.draw(debugText);
-        debugText.setString("activeOrder: " + convertOrderTypeToString(_brother->activeOrder));
-        debugText.setPosition((float)(_brother->position - 50), 630.0f);
-        window.draw(debugText);
-    }
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_brother);
 };
 
 void C_Engine::drawBrotherBody(Brother* _brother, const float& _yOffset) {
-    brotherSprite.setPosition((float)_brother->position, 445.0f + _yOffset);
+    brotherSprite.setPosition(_brother->position.x, _brother->position.y + _yOffset);
     if (   (   brotherMenu.open
             && _brother == brotherMenu.brother)
         || (   !gamePaused
@@ -95,11 +87,11 @@ void C_Engine::drawBrotherShield(Brother* _brother, const SpriteName& _spriteNam
     if (_brother->shield->itemName == ItemName::WoodenBuckler) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(_spriteName)};
         if (_brother->facingRight) {
-            woodenBucklerSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenBucklerSprite.setPosition(_brother->position.x - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
             woodenBucklerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, 0,
                                                 Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
         } else {
-            woodenBucklerSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenBucklerSprite.setPosition(_brother->position.x + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
             woodenBucklerSprite.setTextureRect({0, 0,
                                                 Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
         }
@@ -108,11 +100,11 @@ void C_Engine::drawBrotherShield(Brother* _brother, const SpriteName& _spriteNam
     if (_brother->shield->itemName == ItemName::WoodenTowerShield) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(_spriteName)};
         if (_brother->facingRight) {
-            woodenTowerShieldSprite.setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenTowerShieldSprite.setPosition(_brother->position.x - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
             woodenTowerShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, 0,
                                                     Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
         } else {
-            woodenTowerShieldSprite.setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenTowerShieldSprite.setPosition(_brother->position.x + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
             woodenTowerShieldSprite.setTextureRect({0, 0,
                                                     Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
         }
@@ -128,10 +120,10 @@ void C_Engine::drawBrotherMainHandWeaponOrTool(Brother* _brother, const SpriteNa
     if (selectedSprite != NULL) {
         if (_brother->facingRight) {
             selectedSprite->setScale(-1.2f, 1.2f);
-            selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            selectedSprite->setPosition(_brother->position.x - (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
         } else {
             selectedSprite->setScale(1.2f, 1.2f);
-            selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            selectedSprite->setPosition(_brother->position.x + (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
         }
         selectedSprite->setRotation((_brother->facingRight ? -1.0f : 1.0f) * Atlas::mainHandAttachmentRotations.at({SpriteName::Protector, _renderPose}));
         window.draw(*selectedSprite);
@@ -202,23 +194,21 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
         brotherSprite.setTextureRect({                                           textureRectXOffset, textureRectYOffset, Atlas::spriteBounds.at(spriteName).width, Atlas::spriteBounds.at(spriteName).height});
     float yOffset{0.0f};
     if (!_brother->inParty) {
-        if (_brother->activeOrder == OrderType::Rest)
-            yOffset = 400.0f;
-        else if (   _brother->activeOrder == OrderType::SwingBuildingHammer
-                 || _brother->activeOrder == OrderType::SwingCraftingHammer
-                 || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
-            yOffset = -150.0f;
+        if (   _brother->activeOrder == OrderType::SwingBuildingHammer
+            || _brother->activeOrder == OrderType::SwingCraftingHammer
+            || _brother->activeOrder == OrderType::SwingSpellBeadCrafter)
+            yOffset = -550.0f;
         else if (_brother->activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{(float)std::abs(_brother->constructionTarget->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs((float)_brother->constructionTarget->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{(float)std::abs(workshop->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs((float)workshop->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
         else if (_brother->activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{(float)std::abs(spellBeadOrb->position - _brother->position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs((float)spellBeadOrb->position.x - _brother->position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
 
@@ -270,10 +260,10 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
         if (spriteFound) {
             if (_brother->facingRight) {
                 selectedSprite->setScale(-1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position - (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                selectedSprite->setPosition(_brother->position.x - (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + yOffset);
             } else {
                 selectedSprite->setScale(1.2f, 1.2f);
-                selectedSprite->setPosition((float)_brother->position + (float)coords.x, 300.0f + (float)coords.y + yOffset);
+                selectedSprite->setPosition(_brother->position.x + (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + yOffset);
             }
             if (spriteName == SpriteName::Protector) {
                 if (   _brother->activeOrder == OrderType::SwingWeapon
@@ -339,14 +329,8 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
         window.draw(brotherSprite);
     }
 
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(_brother->position) + ")");
-        debugText.setPosition((float)(_brother->position - 50), 600.0f);
-        window.draw(debugText);
-        debugText.setString("activeOrder: " + convertOrderTypeToString(_brother->activeOrder));
-        debugText.setPosition((float)(_brother->position - 50), 630.0f);
-        window.draw(debugText);
-    }
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_brother);
 };
 
 void C_Engine::drawSquire() {
@@ -354,11 +338,11 @@ void C_Engine::drawSquire() {
         squireSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Squire).width, 0, Atlas::spriteBounds.at(SpriteName::Squire).width, Atlas::spriteBounds.at(SpriteName::Squire).height});
     else
         squireSprite.setTextureRect({                                               0, 0, Atlas::spriteBounds.at(SpriteName::Squire).width, Atlas::spriteBounds.at(SpriteName::Squire).height});
-    squireSprite.setPosition((float)(playerPosition - 130), 300.0f);
+    squireSprite.setPosition(playerPosition.x - 130.0f, 300.0f);
     window.draw(squireSprite);
     if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(playerPosition) + ")");
-        debugText.setPosition((float)(playerPosition - 50), 600.0f);
+        debugText.setString("(" + std::to_string(playerPosition.x) + ")");
+        debugText.setPosition(playerPosition.x - 50.0f, 600.0f);
         window.draw(debugText);
     }
 };

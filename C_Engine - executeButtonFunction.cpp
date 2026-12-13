@@ -1,0 +1,376 @@
+#include "C_Engine.hpp"
+
+void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
+    SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
+    switch (_function) {
+        case ButtonFunction::None:
+            break;
+        case ButtonFunction::ChooseCampsiteForTravel:
+            travelToCampsite();
+            break;
+        case ButtonFunction::ChooseEasyWoodsForTravel:
+            travelToEasyWoods();
+            break;
+        case ButtonFunction::ChooseHarderWoodsForTravel:
+            travelToHarderWoods();
+            break;
+        case ButtonFunction::ChooseWebbyWoodsForTravel:
+            travelToWebbyWoods();
+            break;
+        case ButtonFunction::Escape:
+            if (   (   brotherMenu.open
+                    && !gamePaused)
+                || !brotherMenu.open)
+            escape();
+            break;
+        case ButtonFunction::OpenSubMenu1:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(0).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu2:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(1).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu3:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(2).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu4:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(3).open = true;
+            break;
+        case ButtonFunction::OpenSubMenu5:
+            if (   brotherMenu.open
+                && !gamePaused)
+                brotherMenu.subMenus.at(4).open = true;
+            break;
+        case ButtonFunction::ChooseNoPosition:
+            choosePositionForBrotherInMenu(-99);
+            break;
+        case ButtonFunction::ChoosePositionFront1:
+            choosePositionForBrotherInMenu(0);
+            break;
+        case ButtonFunction::ChoosePositionFront2:
+            choosePositionForBrotherInMenu(1);
+            break;
+        case ButtonFunction::ChoosePositionFront3:
+            choosePositionForBrotherInMenu(2);
+            break;
+        case ButtonFunction::ChoosePositionFront4:
+            choosePositionForBrotherInMenu(3);
+            break;
+        case ButtonFunction::ChoosePositionBack1:
+            choosePositionForBrotherInMenu(4);
+            break;
+        case ButtonFunction::ChoosePositionBack2:
+            choosePositionForBrotherInMenu(5);
+            break;
+        case ButtonFunction::ChoosePositionBack3:
+            choosePositionForBrotherInMenu(6);
+            break;
+        case ButtonFunction::CommitResourcesToConstruction:
+            if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
+                if (workshopMenu.open) {
+                    workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
+                    refreshWorkshopMenu();
+                } else if (spellBeadOrbMenu.open) {
+                    spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
+                    stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
+                    refreshSpellBeadOrbMenu();
+                }
+            }
+            break;
+        case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
+            inventoryMenu.open = true;
+            refreshInventoryMenu();
+            break;
+        case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
+            enqueueItemRecipeIntoCraftingQueue();
+            break;
+        case ButtonFunction::EquipItem1:
+            executeButtonFunctionEquipItem(0);
+            break;
+        case ButtonFunction::EquipItem2:
+            executeButtonFunctionEquipItem(1);
+            break;
+        case ButtonFunction::EquipItem3:
+            executeButtonFunctionEquipItem(2);
+            break;
+        case ButtonFunction::EquipItem4:
+            executeButtonFunctionEquipItem(3);
+            break;
+        case ButtonFunction::ToggleRoleBuilder:
+            brotherMenu.brother->toggleRole(BrotherRole::Builder);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleHerbHarvester:
+            brotherMenu.brother->toggleRole(BrotherRole::HerbHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleWoodCrafter:
+            brotherMenu.brother->toggleRole(BrotherRole::WoodCrafter);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleWoodHarvester:
+            brotherMenu.brother->toggleRole(BrotherRole::WoodHarvester);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ToggleRoleSpellBeadCrafter:
+            brotherMenu.brother->toggleRole(BrotherRole::SpellBeadCrafter);
+            openBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ScrollLeft:
+            scrollLeft();
+            break;
+        case ButtonFunction::ScrollRight:
+            scrollRight();
+            break;
+        case ButtonFunction::UnequipShield:
+            if (brotherMenu.brother->shield != NULL) {
+                divorce(brotherMenu.brother, brotherMenu.brother->shield);
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::UnequipWeaponOrTool:
+            if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
+                divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
+            unqueueItemRecipeFromCraftingQueue();
+            break;
+        default:
+            std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
+            break;
+    }
+};
+
+void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
+    if (   brotherMenu.open
+        && brotherMenu.subMenus.at(0).open
+        && inventoryMenu.open
+        && brotherMenu.brother != NULL)
+    {
+        I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
+        if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
+            || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
+            || equipment->type != EquipmentType::Shield)
+        {
+            if (equipment->brother != brotherMenu.brother) {
+                if (equipment->brother != NULL)
+                    divorce(equipment->brother, equipment);
+                marry(brotherMenu.brother, equipment);
+                refreshBrotherMenu(brotherMenu.brother);
+                inventoryMenu.close();
+            } else {
+                Notification* notification{new Notification(
+                    {0.0f, 0.0f},
+                    "Brother " + brotherMenu.brother->name +  " is already equipped with that.",
+                    &Atlas::warningNotificationTextFillColor)};
+                notification->age = 1.0f;
+                notifications.push_back(notification);
+            }
+        } else {
+            Notification* notification{new Notification(
+                {0.0f, 0.0f},
+                "Brother " + brotherMenu.brother->name +  " is wielding a two hander.",
+                &Atlas::warningNotificationTextFillColor)};
+            notification->age = 1.0f;
+            notifications.push_back(notification);
+        }
+    }
+    if (   !brotherMenu.open
+        && inventoryMenu.open) {
+        inventoryMenu.close();
+        inventorySlotAttachedToCursor = inventoryMenu.scrollFrom + _indexOffset;
+        SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
+    }
+};
+
+void C_Engine::travelToCampsite() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateCampsiteLevel();
+    stockpilePartyResources();
+    reviveTheFallen();
+    spawnPlayerIntoLevel();
+    removeIncapacitatedBrothersFromParty();
+    rePositionInactiveBrothersAtCampsite();
+    rePositionPartyAtCampsite();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::Campsite;
+};
+
+void C_Engine::travelToEasyWoods() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateEasyForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::EasyWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
+void C_Engine::travelToHarderWoods() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateHarderForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::HarderWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
+void C_Engine::travelToWebbyWoods() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateWebbyForestLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu.open = false;
+    currentLocation = TravelLocation::WebbyWoods;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
+};
+
+void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
+    int partyPos{ascertainPartyPosition(brotherMenu.brother)};
+    if (partyPos != -99)
+        party.at(partyPos) = NULL;
+    if (_posNum == -99) {
+        brotherMenu.brother->inParty = false;
+        brotherMenu.brother->activeOrder = OrderType::Rest;
+    } else {
+        if (party.at(_posNum) != NULL)
+            party.at(_posNum)->inParty = false;
+        party.at(_posNum) = brotherMenu.brother;
+        brotherMenu.brother->inParty = true;
+    }
+    rePositionInactiveBrothersAtCampsite();
+    rePositionPartyAtCampsite();
+    openBrotherMenu(brotherMenu.brother);
+};
+
+void C_Engine::scrollLeft() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        openMenu->scrollLeft();
+        if (openMenu == &inventoryMenu)
+            refreshInventoryMenu();
+        else if (openMenu == &workshopMenu)
+            refreshWorkshopMenu();
+    }
+};
+
+void C_Engine::scrollRight() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        openMenu->scrollRight();
+        if (openMenu == &inventoryMenu)
+            refreshInventoryMenu();
+        else if (openMenu == &workshopMenu)
+            refreshWorkshopMenu();
+    }
+};
+
+void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
+    if (   inventoryCardUnderMouse != NULL
+        && inventoryCardUnderMouse->buildingType != BuildingType::None
+        && inventoryCardUnderMouse->itemName != ItemName::None)
+    {
+        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
+                                                           .at(inventoryCardUnderMouse->itemName)};
+        for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+            if (stockpileResources.at(it->first) < it->second) {
+                notifications.push_back(new Notification({0.0f, 0.0f}, "Insufficient " + convertResourceTypeToString(it->first), &Atlas::warningNotificationTextFillColor));
+                return;
+            }
+        }
+        if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
+            workshop->craftingDeque.push_back({workshop, inventoryCardUnderMouse->itemName});
+            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                stockpileResources.at(it->first) -= it->second;
+                workshop->depositedResourcesForCrafting.at(it->first) += it->second;
+            }
+            refreshWorkshopMenu();
+        } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
+            spellBeadOrb->craftingDeque.push_back({spellBeadOrb, inventoryCardUnderMouse->itemName});
+            for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                stockpileResources.at(it->first) -= it->second;
+                spellBeadOrb->depositedResourcesForCrafting.at(it->first) += it->second;
+            }
+            refreshSpellBeadOrbMenu();
+        }
+    }
+};
+
+void C_Engine::unqueueItemRecipeFromCraftingQueue() {
+    if (   inventoryCardUnderMouse != NULL
+        && inventoryCardUnderMouse->buildingType != BuildingType::None
+        && inventoryCardUnderMouse->itemName != ItemName::None)
+    {
+        std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
+                                                           .at(inventoryCardUnderMouse->itemName)};
+        bool unqueued{false};
+        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+            && workshop->craftingDeque.front().craftingStepProgress == 0
+            && workshop->craftingDeque.front().overAllProgress == 0
+            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingCraftingHammer)) {
+            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex == 0
+            && spellBeadOrb->craftingDeque.front().craftingStepProgress == 0
+            && spellBeadOrb->craftingDeque.front().overAllProgress == 0
+            && thereAreNoBrothersCurrentlyWithThisOrder(OrderType::SwingSpellBeadCrafter)) {
+            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        }
+        if (   inventoryCardUnderMouse->buildingType == BuildingType::Workshop
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
+            && inventoryCardUnderMouse->auxiliaryReferenceIndex < workshop->craftingDeque.size())
+        {
+            workshop->craftingDeque.erase(workshop->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        } else if (   inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb
+                   && inventoryCardUnderMouse->auxiliaryReferenceIndex > 0
+                   && inventoryCardUnderMouse->auxiliaryReferenceIndex < spellBeadOrb->craftingDeque.size())
+        {
+            spellBeadOrb->craftingDeque.erase(spellBeadOrb->craftingDeque.begin() + inventoryCardUnderMouse->auxiliaryReferenceIndex);
+            unqueued = true;
+        }
+        if (unqueued) {
+            if (inventoryCardUnderMouse->buildingType == BuildingType::Workshop) {
+                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                    stockpileResources.at(it->first) += it->second;
+                    workshop->depositedResourcesForCrafting.at(it->first) -= it->second;
+                }
+                refreshWorkshopMenu();
+            } else if (inventoryCardUnderMouse->buildingType == BuildingType::SpellBeadOrb) {
+                for (std::map<ResourceType, int>::iterator it{recipe->begin()}; it != recipe->end(); it++) {
+                    stockpileResources.at(it->first) += it->second;
+                    spellBeadOrb->depositedResourcesForCrafting.at(it->first) -= it->second;
+                }
+                refreshSpellBeadOrbMenu();
+            }
+        }
+    }
+};

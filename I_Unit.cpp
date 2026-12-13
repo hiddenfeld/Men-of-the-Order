@@ -3,7 +3,7 @@
 
 I_Unit::I_Unit(
 	I_Engine* _engine,
-	const int& _position,
+	const sf::Vector2f& _position,
 	const int& _movementSpeed,
 	const bool& _facingRight,
 	const int& _hp,

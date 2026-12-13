@@ -38,7 +38,7 @@ struct Brother : public I_Unit {
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
 	std::map<SkillName, std::pair<int, int>> skills;	// XP and skill level, XP is only used by incremental learning
-	int restingPosition{0};
+	sf::Vector2f restingPosition{0.0f, 0.0f};
 	I_Unit* kitingTarget{NULL};
 	float spellBeadCraftingCountdown{0.0f};
 	float spellBeadCraftingSpeed{2.0f};
@@ -47,23 +47,23 @@ struct Brother : public I_Unit {
 	float spellBeadCraftingRecoverySpeed{0.5f};
 	float spellBeadCraftingRecoverySpeedExtra{0.0f};
 
-	Brother(I_Engine*, const std::string&, const int&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
+	Brother(I_Engine*, const std::string&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
-	void update(const float&, const int&, const bool&, const bool&);
+	void update(const float&, const float&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(const float&, const int&, const bool&, I_Attackable*);
+	void move(const float&, const float&, const bool&, I_Attackable*);
 	CollisionType checkCollision();
 	void checkAggro(const float&, const bool&);
 	bool checkSwitchToBuild();
 	bool checkSwitchToWoodCraft();
 	bool checkSwitchToSpellBeadCraft();
-	void checkCharge(const float&, const int&, const bool&);
+	void checkCharge(const float&, const float&, const bool&);
 	void checkWeaponSwing(const float&, const bool&);
 	void checkWeaponSwingFinish(const float&, const bool&);
 	void checkBuildingHammerSwing(const float&);
 	void checkCraftingHammerSwing(const float&);
 	void checkSwingSpellBeadCrafter(const float&);
-	void checkInitiateHarvest(const int&);
+	void checkInitiateHarvest(const float&);
 	void checkOngoingConstruction(const float&, const bool&);
 	void checkOngoingCrafting(const float&, const bool&);
 	void checkOngoingSpellBeadCrafting(const float&, const bool&);
@@ -72,7 +72,7 @@ struct Brother : public I_Unit {
 	bool theLineOfFireIsClear(I_Attackable*);
 	bool theOtherBrotherIsInLineOfFire(I_Attackable*, Brother*);
 	int determineHarvestAmount();
-	void getHurt(const int&, const int&);
+	void getHurt(const int&, const sf::Vector2f&);
 	void getHealed(const int&);
 	bool containsMouseAt(const sf::Vector2i&);
 	void improveSkillExperience(const SkillName&, const int&);

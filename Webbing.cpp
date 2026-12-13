@@ -3,7 +3,7 @@
 Webbing::Webbing(
 	I_Engine* _engine,
 	I_Attackable* _webbedVictim,
-	const int& _position,
+	const sf::Vector2f& _position,
 	const int& _maxHp)
 	:	webbedVictim(_webbedVictim)
 {
@@ -15,7 +15,7 @@ Webbing::Webbing(
 	position = _position;
 };
 
-void Webbing::getHurt(const int& _amount, const int& _attackerPosition) {
+void Webbing::getHurt(const int& _amount, const sf::Vector2f&) {
 	if (hp > 0) {
 		hp -= _amount;
 		if (hp < 0)

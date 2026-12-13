@@ -145,6 +145,8 @@
     <ClCompile Include="Building.cpp" />
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - drawBrothers.cpp" />
+    <ClCompile Include="C_Engine - drawDebugMode.cpp" />
+    <ClCompile Include="C_Engine - executeButtonFunction.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - refresh.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
@@ -157,14 +159,14 @@
     <ClCompile Include="CountDownByUtility.cpp" />
     <ClCompile Include="C_Engine.cpp" />
     <ClCompile Include="DetermineSpriteNameByBrotherRole.cpp" />
-    <ClCompile Include="draw.cpp" />
+    <ClCompile Include="C_Engine - draw.cpp" />
     <ClCompile Include="C_Engine - drawGameWorld.cpp" />
-    <ClCompile Include="drawGUI.cpp" />
+    <ClCompile Include="C_Engine - drawGUI.cpp" />
     <ClCompile Include="EnumsToStringUtility.cpp" />
-    <ClCompile Include="generate.cpp" />
+    <ClCompile Include="C_Engine - generate.cpp" />
     <ClCompile Include="Goblin.cpp" />
     <ClCompile Include="HealConfigOrb.cpp" />
-    <ClCompile Include="input.cpp" />
+    <ClCompile Include="C_Engine - input.cpp" />
     <ClCompile Include="InteractibleDoodad.cpp" />
     <ClCompile Include="InventoryCard.cpp" />
     <ClCompile Include="I_Attackable.cpp" />
@@ -178,7 +180,7 @@
     <ClCompile Include="Pythagoras.cpp" />
     <ClCompile Include="RandomIntFromZeroTo.cpp" />
     <ClCompile Include="ResourceIcon.cpp" />
-    <ClCompile Include="save.cpp" />
+    <ClCompile Include="C_Engine - save.cpp" />
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Sickle.cpp" />
     <ClCompile Include="SoundManager.cpp" />

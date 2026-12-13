@@ -8,7 +8,7 @@ void C_Engine::spawnNewPlayer() {
     stockpileResources.at(ResourceType::SpellBeads) = 2000;
 
     playerFacingRight = false;
-    playerPosition = 0;
+    playerPosition.x = 0.0f;
     Shield* shield1{new Shield(ItemName::WoodenBuckler, 32, 1)};
     inventory.push_back(shield1);
     Shield* shield2{new Shield(ItemName::WoodenTowerShield, 28, 2, 0.5f, 0.2f)};
@@ -23,7 +23,7 @@ void C_Engine::spawnNewPlayer() {
     inventory.push_back(sickle);
     Hammer* hammer{new Hammer(ItemName::WoodenHammer, 50)};
     inventory.push_back(hammer);
-    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkillLevel(SkillName::Blocking, 40);
     hugo->improveSkillLevel(SkillName::HarvestHerbs, 10);
     hugo->improveSkillLevel(SkillName::HarvestWood, 10);
@@ -31,13 +31,13 @@ void C_Engine::spawnNewPlayer() {
     marry(hugo, sword);
     marry(hugo, shield1);
     party.at(0) = hugo;
-    hugo->restingPosition = -800;
+    hugo->restingPosition = {-800.0f, 845.0f};
     brothers.push_back(hugo);
-    Brother* krill = new Brother(this, "Krill", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* krill = new Brother(this, "Krill", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(1) = krill;
-    krill->restingPosition = -575;
+    krill->restingPosition = {-575.0f, 845.0f};
     brothers.push_back(krill);
-    Brother* dante = new Brother(this, "Dante", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* dante = new Brother(this, "Dante", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     dante->improveSkillLevel(SkillName::Blocking, 5);
     dante->improveSkillLevel(SkillName::HarvestWood, 18);
     dante->roles.at(BrotherRole::HerbHarvester) = false;
@@ -46,9 +46,9 @@ void C_Engine::spawnNewPlayer() {
     marry(dante, hatchet);
     marry(dante, shield2);
     party.at(3) = dante;
-    dante->restingPosition = -350;
+    dante->restingPosition = {-350.0f, 845.0f};
     brothers.push_back(dante);
-    Brother* fiono = new Brother(this, "Fiono", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* fiono = new Brother(this, "Fiono", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     fiono->improveSkillLevel(SkillName::Building, 35);
     fiono->improveSkillLevel(SkillName::HarvestWood, 10);
     fiono->roles.at(BrotherRole::HerbHarvester) = false;
@@ -56,9 +56,9 @@ void C_Engine::spawnNewPlayer() {
     fiono->roles.at(BrotherRole::Builder) = true;
     marry(fiono, hammer);
     party.at(5) = fiono;
-    fiono->restingPosition = -125;
+    fiono->restingPosition = {-125.0f, 845.0f};
     brothers.push_back(fiono);
-    Brother* gallo = new Brother(this, "Gallo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* gallo = new Brother(this, "Gallo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     gallo->improveSkillLevel(SkillName::Building, 5);
     gallo->improveSkillLevel(SkillName::HarvestHerbs, 12);
     gallo->roles.at(BrotherRole::HerbHarvester) = true;
@@ -66,7 +66,7 @@ void C_Engine::spawnNewPlayer() {
     gallo->roles.at(BrotherRole::Builder) = false;
     marry(gallo, sickle);
     party.at(6) = gallo;
-    gallo->restingPosition = 100;
+    gallo->restingPosition = {100.0f, 845.0f};
     brothers.push_back(gallo);
 };
 
@@ -78,7 +78,7 @@ void C_Engine::spawnNewTestingPlayer() {
     stockpileResources.at(ResourceType::SpellBeads) = 2000;
 
     playerFacingRight = false;
-    playerPosition = 0;
+    playerPosition.x = 0.0f;
     Shield* shield1{new Shield(ItemName::WoodenTowerShield, 228, 2, 0.5f, 0.2f)};
     inventory.push_back(shield1);
     Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
@@ -89,7 +89,7 @@ void C_Engine::spawnNewTestingPlayer() {
     inventory.push_back(sickle);
     Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
     inventory.push_back(hammer);
-    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8000, 8000, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 8000, 8000, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     hugo->improveSkillLevel(SkillName::Blocking, 100);
     hugo->improveSkillLevel(SkillName::HarvestHerbs, 100);
     hugo->improveSkillLevel(SkillName::HarvestWood, 100);
@@ -103,9 +103,9 @@ void C_Engine::spawnNewTestingPlayer() {
     marry(hugo, sword);
     marry(hugo, shield1);
     party.at(0) = hugo;
-    hugo->restingPosition = -800;
+    hugo->restingPosition = {-800.0f, 845.0f};
     brothers.push_back(hugo);
-    Brother* grand = new Brother(this, "Grand", 0, 400, false, 8000, 8000, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* grand = new Brother(this, "Grand", {0.0f, 445.0f}, 400, false, 8000, 8000, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     grand->improveSkillLevel(SkillName::Blocking, 100);
     grand->improveSkillLevel(SkillName::HarvestHerbs, 100);
     grand->improveSkillLevel(SkillName::HarvestWood, 100);
@@ -119,7 +119,7 @@ void C_Engine::spawnNewTestingPlayer() {
     grand->roles.at(BrotherRole::WoodCrafter) = true;
     grand->inParty = false;
     marry(grand, hammer);
-    grand->restingPosition = -350;
+    grand->restingPosition = {-350.0f, 845.0f};
     brothers.push_back(grand);
     grand->hammerSwingSpeedExtra = -2.4f;
     grand->hammerSwingRecoverySpeedExtra = -0.45f;
@@ -127,62 +127,62 @@ void C_Engine::spawnNewTestingPlayer() {
 
 void C_Engine::spawnNewPlayerRockBottomBlankSlate() {
     playerFacingRight = false;
-    playerPosition = 0;
-    Brother* hugo = new Brother(this, "Hugo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    playerPosition.x = 0.0f;
+    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(0) = hugo;
-    hugo->restingPosition = -800;
+    hugo->restingPosition = {-800.0f, 845.0f};
     brothers.push_back(hugo);
-    Brother* krill = new Brother(this, "Krill", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* krill = new Brother(this, "Krill", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(1) = krill;
-    krill->restingPosition = -575;
+    krill->restingPosition = {-575.0f, 845.0f};
     brothers.push_back(krill);
-    Brother* zing = new Brother(this, "Zing", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* zing = new Brother(this, "Zing", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(2) = zing;
-    zing->restingPosition = -350;
+    zing->restingPosition = {-350.0f, 845.0f};
     brothers.push_back(zing);
-    Brother* dante = new Brother(this, "Dante", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* dante = new Brother(this, "Dante", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(3) = dante;
-    dante->restingPosition = -125;
+    dante->restingPosition = {-125.0f, 845.0f};
     brothers.push_back(dante);
-    Brother* fiono = new Brother(this, "Fiono", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* fiono = new Brother(this, "Fiono", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(4) = fiono;
-    fiono->restingPosition = 100;
+    fiono->restingPosition = {100.0f, 845.0f};
     brothers.push_back(fiono);
-    Brother* gallo = new Brother(this, "Gallo", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* gallo = new Brother(this, "Gallo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(5) = gallo;
-    gallo->restingPosition = 325;
+    gallo->restingPosition = {325.0f, 845.0f};
     brothers.push_back(gallo);
-    Brother* joggle = new Brother(this, "Joggle", 0, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    Brother* joggle = new Brother(this, "Joggle", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(6) = joggle;
-    joggle->restingPosition = 550;
+    joggle->restingPosition = {550.0f, 845.0f};
     brothers.push_back(joggle);
-    Brother* glee = new Brother(this, "Glee", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    glee->restingPosition = 775;
+    Brother* glee = new Brother(this, "Glee", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    glee->restingPosition = {775.0f, 845.0f};
     glee->inParty = false;
     brothers.push_back(glee);
-    Brother* randal = new Brother(this, "Randal", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    randal->restingPosition = 1000;
+    Brother* randal = new Brother(this, "Randal", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    randal->restingPosition = {1000.0f, 845.0f};
     randal->inParty = false;
     brothers.push_back(randal);
-    Brother* tuc = new Brother(this, "Tuc", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    tuc->restingPosition = 1225;
+    Brother* tuc = new Brother(this, "Tuc", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    tuc->restingPosition = {1225.0f, 845.0f};
     tuc->inParty = false;
     brothers.push_back(tuc);
-    Brother* ray = new Brother(this, "Ray", 0, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    ray->restingPosition = 1450;
+    Brother* ray = new Brother(this, "Ray", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    ray->restingPosition = {1450.0f, 845.0f};
     ray->inParty = false;
     brothers.push_back(ray);
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
     playerFacingRight = false;
-    playerPosition = 0;
+    playerPosition.x = 0.0f;
     for (unsigned int i{0}; i < party.size(); i++) {
         if (party.at(i) != NULL) {
             party.at(i)->activeOrder = OrderType::Follow;
             party.at(i)->attackTarget = NULL;
             party.at(i)->harvestTarget = NULL;
-            party.at(i)->position = 0;
+            party.at(i)->position = {0.0f, 445.0f};
         }
     }
 };

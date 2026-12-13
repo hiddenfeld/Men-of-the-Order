@@ -13,7 +13,7 @@
 struct Building {
 	I_Engine* engine;
 	BuildingType type;
-	int position{0};
+	sf::Vector2f position{0.0f, 0.0f};
 	int level{0};
 	int constructionPoints{0};
 	int constructionPointsAccu{0};

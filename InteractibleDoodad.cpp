@@ -2,7 +2,7 @@
 #include "InteractibleDoodad.hpp"
 
 InteractibleDoodad::InteractibleDoodad(
-	const int& _position,
+	const sf::Vector2f& _position,
 	const InteractibleDoodadType& _interactibleDoodadType,
 	const int& _remainingHarvestAmount)
 	:	position(_position),
@@ -21,7 +21,7 @@ InteractibleDoodad::InteractibleDoodad(
 };
 
 InteractibleDoodad::InteractibleDoodad(
-	const int& _position,
+	const sf::Vector2f& _position,
 	const InteractibleDoodadType& _interactibleDoodadType,
 	const ResourceType& _resourceType,
 	const int& _remainingHarvestAmount)

@@ -2,7 +2,7 @@
 
 void C_Engine::drawGameWorld() {
     window.setView(gameWorldView);
-    gameWorldView.setCenter((float)playerPosition, (float)400);
+    gameWorldView.setCenter(playerPosition);
     drawLevelBackground();
     drawBuildings();
     drawInteractibleDoodads();
@@ -11,13 +11,13 @@ void C_Engine::drawGameWorld() {
     drawSpellOrbs();
     drawEMPs();
     window.setView(foregroundView);
-    foregroundView.setCenter((float)(playerPosition * 2), (float)400);
+    foregroundView.setCenter(playerPosition.x * 2.0f, playerPosition.y);
     drawLevelForeground();
 };
 
 void C_Engine::drawLevelBackground() {
     int xBounds{Atlas::spriteBounds.at(SpriteName::DirtRoadInTheWoods).width};
-    for (int i {playerPosition / xBounds - 3}; i < playerPosition / xBounds + 3; i++) {
+    for (int i {(int)playerPosition.x / xBounds - 3}; i < (int)playerPosition.x / xBounds + 3; i++) {
         int x{i * xBounds};
         if (currentLocation == TravelLocation::Campsite
             || currentLocation == TravelLocation::EasyWoods
@@ -49,25 +49,25 @@ void C_Engine::drawBuildings() {
         if (workshop->level > 0) {
             workshopSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::Workshop).width, 0, 
                                            Atlas::spriteBounds.at(SpriteName::Workshop).width, Atlas::spriteBounds.at(SpriteName::Workshop).height});
-            workshopSprite.setPosition(workshop->position - 100.0f, 220.0f);
+            workshopSprite.setPosition(workshop->position);
             window.draw(workshopSprite);
         } else if (   workshop->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
             || workshop->constructionPoints > 0)
         {
             workshopSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::Workshop));
-            workshopSprite.setPosition(workshop->position - 100.0f, 220.0f);
+            workshopSprite.setPosition(workshop->position);
             window.draw(workshopSprite);
         }
         if (spellBeadOrb->level > 0) {
             spellBeadOrbSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width, 0, 
                                                Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width, Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).height});
-            spellBeadOrbSprite.setPosition(180.0f, 40.0f);
+            spellBeadOrbSprite.setPosition(spellBeadOrb->position);
             window.draw(spellBeadOrbSprite);
         } else if (   spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) > 0
             || spellBeadOrb->constructionPoints > 0)
         {
             spellBeadOrbSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::SpellBeadOrb));
-            spellBeadOrbSprite.setPosition(180.0f, 40.0f);
+            spellBeadOrbSprite.setPosition(spellBeadOrb->position);
             window.draw(spellBeadOrbSprite);
         }
     }
@@ -86,7 +86,7 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
                 xOffset = Atlas::spriteBounds.at(SpriteName::Bush).width * 2;
             else if (_id->remainingHarvestAmount < 300)
                 xOffset = Atlas::spriteBounds.at(SpriteName::Bush).width;
-            bushSprite.setPosition((float)(_id->position - Atlas::spriteBounds.at(SpriteName::Bush).width / 2), 280);
+            bushSprite.setPosition((float)(_id->position.x - Atlas::spriteBounds.at(SpriteName::Bush).width / 2), 280);
             bushSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Bush).width, Atlas::spriteBounds.at(SpriteName::Bush).height});
             window.draw(bushSprite);
             break;}
@@ -96,7 +96,7 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
                 xOffset = Atlas::spriteBounds.at(SpriteName::Log).width * 2;
             else if (_id->remainingHarvestAmount < 300)
                 xOffset = Atlas::spriteBounds.at(SpriteName::Log).width;
-            logSprite.setPosition((float)(_id->position - Atlas::spriteBounds.at(SpriteName::Log).width / 2), 390);
+            logSprite.setPosition((float)(_id->position.x - Atlas::spriteBounds.at(SpriteName::Log).width / 2), 390);
             logSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Log).width, Atlas::spriteBounds.at(SpriteName::Log).height});
             window.draw(logSprite);
             break;}
@@ -147,7 +147,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
         goblinMageSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
     else
         goblinMageSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::GoblinMage).width, Atlas::spriteBounds.at(SpriteName::GoblinMage).height});
-    goblinMageSprite.setPosition((float)(_goblinMage->position), 470.0f);
+    goblinMageSprite.setPosition(_goblinMage->position.x, 470.0f);
     if (   _goblinMage->hp > 0
         && _goblinMage->hp < _goblinMage->maxHp)
         goblinMageSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblinMage->hp, _goblinMage->maxHp) * 0.5f)),
@@ -157,11 +157,8 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
     else
         goblinMageSprite.setColor(sf::Color::White);
     window.draw(goblinMageSprite);
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(_goblinMage->position) + ")");
-        debugText.setPosition((float)(_goblinMage->position - 50), 600.0f);
-        window.draw(debugText);
-    }
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_goblinMage);
 };
 
 void C_Engine::drawGoblin(Goblin* _goblin) {
@@ -188,7 +185,7 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         goblinSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
     else
         goblinSprite.setTextureRect({xOffset, 220, Atlas::spriteBounds.at(SpriteName::Goblin).width, Atlas::spriteBounds.at(SpriteName::Goblin).height});
-    goblinSprite.setPosition((float)(_goblin->position), 470.0f);
+    goblinSprite.setPosition(_goblin->position.x, 470.0f);
     if (   _goblin->hp > 0
         && _goblin->hp < _goblin->maxHp)
         goblinSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_goblin->hp, _goblin->maxHp) * 0.5f)),
@@ -198,11 +195,8 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
     else
         goblinSprite.setColor(sf::Color::White);
     window.draw(goblinSprite);
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(_goblin->position) + ")");
-        debugText.setPosition((float)(_goblin->position - 50), 600.0f);
-        window.draw(debugText);
-    }
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_goblin);
 };
 
 void C_Engine::drawSpiders() {
@@ -239,7 +233,7 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
                         * (_webbingDevil->spawnCountdown / _webbingDevil->spawnSpeed);
         sf::RectangleShape rectangle;
         rectangle.setFillColor(sf::Color::White);
-        rectangle.setPosition(_webbingDevil->position - 2.0f, -700.0f);
+        rectangle.setPosition(_webbingDevil->position.x - 2.0f, -700.0f);
         rectangle.setSize({3.0f, 700.0f + yCoordinate});
         window.draw(rectangle);
     }
@@ -248,7 +242,7 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
     else 
         webbingDevilSprite.setScale(1.2f, 1.2f);
     webbingDevilSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::WebbingDevil).width, Atlas::spriteBounds.at(SpriteName::WebbingDevil).height});
-    webbingDevilSprite.setPosition((float)(_webbingDevil->position), yCoordinate);
+    webbingDevilSprite.setPosition(_webbingDevil->position.x, yCoordinate);
     if (   _webbingDevil->hp > 0
         && _webbingDevil->hp < _webbingDevil->maxHp)
         webbingDevilSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_webbingDevil->hp, _webbingDevil->maxHp) * 0.5f)),
@@ -258,11 +252,8 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
     else
         webbingDevilSprite.setColor(sf::Color::White);
     window.draw(webbingDevilSprite);
-    if (debugModeEnabled) {
-        debugText.setString("(" + std::to_string(_webbingDevil->position) + ")");
-        debugText.setPosition((float)(_webbingDevil->position - 50), 600.0f);
-        window.draw(debugText);
-    }
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_webbingDevil);
 };
 
 void C_Engine::drawWebbings() {
@@ -271,7 +262,7 @@ void C_Engine::drawWebbings() {
 };
 
 void C_Engine::drawWebbing(Webbing* _webbing) {
-    webbingSprite.setPosition((float)_webbing->position, 630.0f);
+    webbingSprite.setPosition((float)_webbing->position.x, 630.0f);
     if (_webbing->hp > 0)
         webbingSprite.setTextureRect(Atlas::renderPoseIntRects.at(SpriteName::Webbing).at(RenderPose::Idle));
     else 

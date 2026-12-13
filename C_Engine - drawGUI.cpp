@@ -68,7 +68,7 @@ void C_Engine::drawGUI() {
         }
         for (std::vector<InteractibleDoodad*>::iterator it{interactibleDoodads.begin()}; it != interactibleDoodads.end(); it++) {
 		    InteractibleDoodad* id{*it};
-            if (   std::abs(relativeMousePosition.x - id->position) < 130
+            if (   std::abs(relativeMousePosition.x - (int)id->position.x) < 130
                 && relativeMousePosition.y > 300
                 && relativeMousePosition.y < 575)
             {
@@ -80,7 +80,7 @@ void C_Engine::drawGUI() {
         bool enemyFound{false};
         for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end() && !enemyFound; it++) {
 		    Goblin* goblin{*it};
-            if (   std::abs(relativeMousePosition.x - goblin->position) < 80
+            if (   std::abs(relativeMousePosition.x - (int)goblin->position.x) < 80
                 && relativeMousePosition.y > 400
                 && relativeMousePosition.y < 600
                 && goblin->hp > 0)
@@ -93,7 +93,7 @@ void C_Engine::drawGUI() {
         }
         for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end() && !enemyFound; it++) {
 		    GoblinMage* goblinMage{*it};
-            if (   std::abs(relativeMousePosition.x - goblinMage->position) < 80
+            if (   std::abs(relativeMousePosition.x - (int)goblinMage->position.x) < 80
                 && relativeMousePosition.y > 400
                 && relativeMousePosition.y < 600
                 && goblinMage->hp > 0)
@@ -106,7 +106,7 @@ void C_Engine::drawGUI() {
         }
         for (std::vector<Webbing*>::iterator it{webbings.begin()}; it != webbings.end() && !enemyFound; it++) {
 		    Webbing* webbing{*it};
-            if (   std::abs(relativeMousePosition.x - webbing->position) < 200
+            if (   std::abs(relativeMousePosition.x - (int)webbing->position.x) < 200
                 && relativeMousePosition.y > 500
                 && relativeMousePosition.y < 700
                 && webbing->hp > 0)
@@ -119,7 +119,7 @@ void C_Engine::drawGUI() {
         }
         for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end() && !enemyFound; it++) {
 		    WebbingDevil* webbingDevil{*it};
-            if (   std::abs(relativeMousePosition.x - webbingDevil->position) < 200
+            if (   std::abs(relativeMousePosition.x - (int)webbingDevil->position.x) < 200
                 && relativeMousePosition.y > 400
                 && relativeMousePosition.y < 600
                 && webbingDevil->hp > 0)

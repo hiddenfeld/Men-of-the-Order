@@ -37,7 +37,7 @@ struct Atlas {
 	static sf::Color inventoryCardRectangleFillColor;
 	static sf::Color inventoryCardRectangleOutlineColor;
 	static bool loaded;
-	static int distanceBetweenPositions;
+	static float distanceBetweenPositions;
 	static int woodNeededPerConstruction;
 	static std::map<SpriteName, sf::Texture> textures;
 	static std::map<SpriteName, sf::Texture> textureOverlays;

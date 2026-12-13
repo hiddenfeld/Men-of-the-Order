@@ -26,6 +26,8 @@ void C_Engine::prepareSprites() {
                                (float)Atlas::spriteBounds.at(SpriteName::GoblinMage).height / 2.0f);
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
     spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
+    spellBeadOrbSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width  / 2.0f,
+                                 (float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).height / 2.0f);
     spellBeadResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadResourceIcon));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
     squireSprite.setTextureRect({0, 0, 260, 295});
