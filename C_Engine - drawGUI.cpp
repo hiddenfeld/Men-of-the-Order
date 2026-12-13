@@ -6,9 +6,17 @@ void C_Engine::drawGUI() {
 
     if (brotherMenu.open) {
         bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size() && !openSubMenuFound; i++) {
             if (brotherMenu.subMenus.at(i).open) {
-                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
+                bool openSubSubMenuFound{false};
+                for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).subMenus.size() && !openSubSubMenuFound; j++) {
+                    if (brotherMenu.subMenus.at(i).subMenus.at(j).open) {
+                        brotherMenu.subMenus.at(i).subMenus.at(j).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
+                        openSubSubMenuFound = true;
+                    }
+                }
+                if (!openSubSubMenuFound)
+                    brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
                 openSubMenuFound = true;
             }
         }
@@ -157,11 +165,13 @@ void C_Engine::drawGUI() {
             for (unsigned int i{0}; i < inventory.size(); i++) {
                 if (inventory.at(i) != NULL) {
                     std::string suffix{};
-                    if (inventory.at(i)->type == EquipmentType::Shield)
+                    if (   inventory.at(i)->type == EquipmentType::Buckler
+                        || inventory.at(i)->type == EquipmentType::TowerShield)
                         suffix = ", " + std::to_string(static_cast<Shield*>(inventory.at(i))->blockValue);
                     if (inventory.at(i)->brother != NULL)
                         suffix = suffix + ", " + inventory.at(i)->brother->name;
-                    if (inventory.at(i)->type == EquipmentType::Shield)
+                    if (   inventory.at(i)->type == EquipmentType::Buckler
+                        || inventory.at(i)->type == EquipmentType::TowerShield)
                         lines.push_back(convertEquipmentTypeToString(inventory.at(i)->type) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");
                     else if (inventory.at(i)->type == EquipmentType::Tool)
                         lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(inventory.at(i))->toolType) + " (" + std::to_string(inventory.at(i)->durability) + suffix + ")");

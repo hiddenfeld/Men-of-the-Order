@@ -3,7 +3,8 @@
 enum class EquipmentType {
 	None,
 	Bow,
-	Shield,
+	Buckler,
+	TowerShield,
 	Tool,
 	ShortRangeMeleeWeapon,
 	LongRangeMeleeWeapon

@@ -222,6 +222,14 @@ float C_Engine::getRightEdgeOfTheMap() {
     return rightEdgeOfTheMap;
 };
 
+std::vector<I_Equipment*>* C_Engine::getInventory() {
+    return &inventory;
+};
+
+TravelLocation C_Engine::getCurrentLocation() {
+    return currentLocation;
+};
+
 bool C_Engine::gotAnArrowForAnArcherToShoot(Brother* _brother) {
     if (  !_brother->inParty
         && stockpileResources.at(ResourceType::Arrows) > 0)
@@ -262,6 +270,7 @@ void C_Engine::consumeResources(
 LearningSetting C_Engine::getLearningSetting() {
     return learningSetting;
 };
+
 void C_Engine::receiveNewWebbing(Webbing* _newWebbing) {
     webbings.push_back(_newWebbing);
 };
@@ -277,7 +286,8 @@ void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
             _brother->equipMainHandWeaponOrTool(_equipment);
             break;
         }
-        case EquipmentType::Shield: {
+        case EquipmentType::Buckler:
+        case EquipmentType::TowerShield: {
             if (_brother->shield != NULL)
                 divorce(_brother, _brother->shield);
             _brother->equipShield(static_cast<Shield*>(_equipment));

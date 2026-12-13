@@ -70,14 +70,16 @@ inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 			return "None";
 		case EquipmentType::Bow:
 			return "Bow";
+		case EquipmentType::Buckler:
+			return "Buckler";
+		case EquipmentType::LongRangeMeleeWeapon:
+			return "Long range melee weapon";
 		case EquipmentType::ShortRangeMeleeWeapon:
 			return "Short range melee weapon";
 		case EquipmentType::Tool:
 			return "Tool";
-		case EquipmentType::Shield:
-			return "Shield";
-		case EquipmentType::LongRangeMeleeWeapon:
-			return "Long range melee weapon";
+		case EquipmentType::TowerShield:
+			return "Tower shield";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertEquipmentTypeToString on line #" << __LINE__ << ". Unknown EquipmentType." << std::endl;
 			break;

@@ -198,7 +198,7 @@ class C_Engine : public I_Engine {
     void prepareInventoryMenu();
     void prepareSpellBeadOrbMenu();
     void prepareWorkshopMenu();
-    Button* createNewEquipButton(const ButtonFunction&);
+    Button* createNewEquipButton(const ButtonFunction&, const float&, const float&);
     Button* createNewCloseButton();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
@@ -367,6 +367,8 @@ public:
     int getWorldViewCenterY();
     float getLeftEdgeOfTheMap();
 	float getRightEdgeOfTheMap();
+    std::vector<I_Equipment*>* getInventory();
+    TravelLocation getCurrentLocation();
     bool gotAnArrowForAnArcherToShoot(Brother*);
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();

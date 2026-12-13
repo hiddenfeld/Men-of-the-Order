@@ -1,5 +1,6 @@
 #pragma once
 #include "I_Equipment.hpp"
+#include "Atlas.hpp"
 
 struct Shield : public I_Equipment {
 	int blockValue;
