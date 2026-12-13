@@ -96,9 +96,6 @@
     <ClCompile Include="C_Engine - input.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
     </ClCompile>
-    <ClCompile Include="Pythagoras.cpp">
-      <Filter>Source Files\Pathing &amp; Geometry</Filter>
-    </ClCompile>
     <ClCompile Include="C_Engine.cpp">
       <Filter>Source Files\C_Engine</Filter>
     </ClCompile>
@@ -156,10 +153,10 @@
     <ClCompile Include="Shield.cpp">
       <Filter>Source Files\Items</Filter>
     </ClCompile>
-    <ClCompile Include="updateRunningGame.cpp">
+    <ClCompile Include="C_Engine - updateRunningGame.cpp">
       <Filter>Source Files\C_Engine - Update</Filter>
     </ClCompile>
-    <ClCompile Include="updatePausedGame.cpp">
+    <ClCompile Include="C_Engine - updatePausedGame.cpp">
       <Filter>Source Files\C_Engine - Update</Filter>
     </ClCompile>
     <ClCompile Include="DetermineSpriteNameByBrotherRole.cpp">
@@ -258,14 +255,20 @@
     <ClCompile Include="WebbingDevil.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
-    <ClCompile Include="I_Attackable.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="C_Engine - drawDebugMode.cpp">
       <Filter>Source Files\C_Engine - Draw</Filter>
     </ClCompile>
     <ClCompile Include="C_Engine - executeButtonFunction.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
+    </ClCompile>
+    <ClCompile Include="I_Attackable.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine _ collision.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Pythagoras.cpp">
+      <Filter>Source Files\Pathing &amp; Geometry</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -480,7 +483,7 @@
       <Filter>Header Files\Items</Filter>
     </ClInclude>
     <ClInclude Include="LearningSetting.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

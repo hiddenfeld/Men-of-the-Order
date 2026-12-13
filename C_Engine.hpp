@@ -259,6 +259,10 @@ class C_Engine : public I_Engine {
     void enqueueItemRecipeIntoCraftingQueue();
     void unqueueItemRecipeFromCraftingQueue();
     bool thereAreNoBrothersCurrentlyWithThisOrder(const OrderType&);
+    void movePlayerToTheLeft();
+    void movePlayerToTheRight();
+    bool collisionToTheLeftDetectedForAttackable(const Vector2f&, I_Attackable*);
+    bool collisionToTheRightDetectedForAttackable(const Vector2f&, I_Attackable*);
 
     void update(const float&);
     void updatePausedGame(const float&);
@@ -364,4 +368,6 @@ public:
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();
     void receiveNewWebbing(Webbing*);
+    bool collisionToTheLeftDetected(const Vector2f&);
+    bool collisionToTheRightDetected(const Vector2f&);
 };

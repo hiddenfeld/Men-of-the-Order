@@ -67,32 +67,7 @@ void C_Engine::input() {
                     doubleTapDButtonTimeWindow = 0.35f;
                 }
                 dButtonPressed = true;
-                bool collisionToTheRightDetected{false};
-                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		            I_Unit* goblin{*it};
-		            if (goblin->hp > 0) {
-			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
-			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
-                            && goblin->position.x > playerPosition.x)
-				            collisionToTheRightDetected = true;
-		            }
-	            }
-                if (   !collisionToTheRightDetected
-                    && playerPosition.x > rightEdgeOfTheMap)
-                    collisionToTheRightDetected = true;
-	            if (!collisionToTheRightDetected) {
-                    if (leftShiftButtonDown) {
-                        if (playerFacingRight)
-                            playerPosition.x += 12.0f;
-                        else 
-                            playerPosition.x += 6.0f;
-                    } else {
-                        if (playerFacingRight)
-                            playerPosition.x += 6.0f;
-                        else 
-                            playerPosition.x += 3.0f;
-                    }
-                }
+                movePlayerToTheRight();
             } else {
                 dButtonPressed = false;
             }
@@ -103,30 +78,7 @@ void C_Engine::input() {
                     doubleTapAButtonTimeWindow = 0.35f;
                 }
                 aButtonPressed = true;
-                bool collisionToTheLeftDetected{false};
-                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		            I_Unit* goblin{*it};
-		            if (goblin->hp > 0) {
-			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
-			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
-                            && goblin->position.x < playerPosition.x)
-				            collisionToTheLeftDetected = true;
-		            }
-	            }
-                if (   !collisionToTheLeftDetected
-                    && playerPosition.x < leftEdgeOfTheMap)
-                    collisionToTheLeftDetected = true;
-	            if (!collisionToTheLeftDetected)
-                    if (leftShiftButtonDown)
-                        if (playerFacingRight)
-                            playerPosition.x -= 6.0f;
-                        else
-                            playerPosition.x -= 12.0f;
-                    else
-                        if (playerFacingRight)
-                            playerPosition.x -= 3.0f;
-                        else
-                            playerPosition.x -= 6.0f;
+                movePlayerToTheLeft();
             } else {
                 aButtonPressed = false;
             }
@@ -678,4 +630,36 @@ bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderT
             return false;
     }
     return true;
+};
+
+void C_Engine::movePlayerToTheLeft() {
+	if (!collisionToTheLeftDetected(playerPosition)) {
+        if (leftShiftButtonDown) {
+            if (playerFacingRight)
+                playerPosition.x -= 6.0f;
+            else
+                playerPosition.x -= 12.0f;
+        } else {
+            if (playerFacingRight)
+                playerPosition.x -= 3.0f;
+            else
+                playerPosition.x -= 6.0f;
+        }
+    }
+};
+
+void C_Engine::movePlayerToTheRight() {
+	if (!collisionToTheRightDetected(playerPosition)) {
+        if (leftShiftButtonDown) {
+            if (playerFacingRight)
+                playerPosition.x += 12.0f;
+            else 
+                playerPosition.x += 6.0f;
+        } else {
+            if (playerFacingRight)
+                playerPosition.x += 6.0f;
+            else 
+                playerPosition.x += 3.0f;
+        }
+    }
 };

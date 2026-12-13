@@ -87,11 +87,11 @@ void C_Engine::drawBrotherShield(Brother* _brother, const SpriteName& _spriteNam
     if (_brother->shield->itemName == ItemName::WoodenBuckler) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(_spriteName)};
         if (_brother->facingRight) {
-            woodenBucklerSprite.setPosition(_brother->position.x - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenBucklerSprite.setPosition(_brother->position.x - (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
             woodenBucklerSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, 0,
                                                 Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
         } else {
-            woodenBucklerSprite.setPosition(_brother->position.x + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenBucklerSprite.setPosition(_brother->position.x + (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
             woodenBucklerSprite.setTextureRect({0, 0,
                                                 Atlas::spriteBounds.at(SpriteName::WoodenBuckler).width, Atlas::spriteBounds.at(SpriteName::WoodenBuckler).height});
         }
@@ -100,11 +100,11 @@ void C_Engine::drawBrotherShield(Brother* _brother, const SpriteName& _spriteNam
     if (_brother->shield->itemName == ItemName::WoodenTowerShield) {
         sf::Vector2i coords{Atlas::shieldAttachmentCoordinates.at(_spriteName)};
         if (_brother->facingRight) {
-            woodenTowerShieldSprite.setPosition(_brother->position.x - (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenTowerShieldSprite.setPosition(_brother->position.x - (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
             woodenTowerShieldSprite.setTextureRect({Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, 0,
                                                     Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
         } else {
-            woodenTowerShieldSprite.setPosition(_brother->position.x + (float)coords.x, 300.0f + (float)coords.y + _yOffset);
+            woodenTowerShieldSprite.setPosition(_brother->position.x + (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + _yOffset);
             woodenTowerShieldSprite.setTextureRect({0, 0,
                                                     Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).width, Atlas::spriteBounds.at(SpriteName::WoodenTowerShield).height});
         }
