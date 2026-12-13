@@ -172,15 +172,8 @@
 	
 	Fix bug: The item attached to the cursor disappears are switches to a different item if an item is destroyed or created.
 
-	Learning should be not random but by increment via xp point accumulation.
-	It could be a setting that enables both styles, random and linear.
-
-	There should be a face 3D feature, where goblins that spawn close to each other spawn at different y levels
+	There should be a fake 3D feature, where goblins that spawn close to each other spawn at different y levels
 	so they look more like they are fighting next to each other, should to shoulder so to speark.
-
-	The wood crafter and builder should be in different spots near the workshop, so they don't overlap and one can easyly select both of them seperately and give them hammers freely seperately.
-	Right now you click on the position where both are and u can only select 1 of them and can only give one of them a hammer.
-	You have to tell him to stop his job by removing his role (wood crafter or builder) to make him stop and get to click on the guy behind him.
 
 	There could be toggle buttons in the inventory menu, allowing the player to configure filter settings, only displaying tools, shields, weaponry
 	
