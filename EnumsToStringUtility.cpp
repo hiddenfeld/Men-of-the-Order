@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <string>
+#include "AttackableType.hpp"
 #include "BrotherRole.hpp"
 #include "BuildingType.hpp"
 #include "EquipmentType.hpp"
@@ -208,6 +209,25 @@ inline std::string convertOrderTypeToString(const OrderType& _ot) {
 			return "Wait for weapon cooldown to wear off";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertOrderTypeToString on line #" << __LINE__ << ". Unknown OrderType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertAttackableTypeToString(const AttackableType& _at) {
+	switch (_at) {
+		case AttackableType::Brother:
+			return "Brother";
+		case AttackableType::Goblin:
+			return "Goblin";
+		case AttackableType::GoblinMage:
+			return "Goblin mage";
+		case AttackableType::Webbing:
+			return "Webbing";
+		case AttackableType::WebbingDevil:
+			return "Webbing devil";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertAttackableTypeToString on line #" << __LINE__ << ". Unknown AttackableType." << std::endl;
 			break;
 	}
 	return "<NULL>";

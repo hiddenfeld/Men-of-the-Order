@@ -263,7 +263,13 @@ void C_Engine::drawWebbingInfoWindow(Webbing* _webbing) {
     std::vector<std::string> lines;
     lines.push_back("Webbing");
     lines.push_back("HP: " + std::to_string(_webbing->hp) + " / " + std::to_string(_webbing->maxHp));
-    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
+    if (_webbing->webbedVictim != NULL) {
+        std::string victimLine{"Webbed victim: " + convertAttackableTypeToString(_webbing->webbedVictim->attackableType)};
+        if (_webbing->webbedVictim->attackableType == AttackableType::Brother)
+            victimLine = victimLine + " " + static_cast<Brother*>(_webbing->webbedVictim)->name;
+        lines.push_back(victimLine);
+    }
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, 475.0f);
 };
 
 void C_Engine::drawWebbingDevilInfoWindow(WebbingDevil* _webbingDevil) {
@@ -275,6 +281,8 @@ void C_Engine::drawWebbingDevilInfoWindow(WebbingDevil* _webbingDevil) {
 };
 
 void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
+    if (_brother->webbed)
+        return;
     std::vector<std::string> lines;
     lines.push_back("Brother " + _brother->name);
     lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));

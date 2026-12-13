@@ -259,6 +259,12 @@ class C_Engine : public I_Engine {
     void enqueueItemRecipeIntoCraftingQueue();
     void unqueueItemRecipeFromCraftingQueue();
     bool thereAreNoBrothersCurrentlyWithThisOrder(const OrderType&);
+    void movePlayerToTheLeft();
+    void movePlayerToTheRight();
+    bool collisionToTheLeftDetected(const Vector2f&);
+    bool collisionToTheRightDetected(const Vector2f&);
+    bool collisionToTheLeftDetectedForAttackable(const Vector2f&, I_Attackable*);
+    bool collisionToTheRightDetectedForAttackable(const Vector2f&, I_Attackable*);
 
     void update(const float&);
     void updatePausedGame(const float&);

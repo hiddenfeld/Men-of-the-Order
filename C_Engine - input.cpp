@@ -67,32 +67,7 @@ void C_Engine::input() {
                     doubleTapDButtonTimeWindow = 0.35f;
                 }
                 dButtonPressed = true;
-                bool collisionToTheRightDetected{false};
-                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		            I_Unit* goblin{*it};
-		            if (goblin->hp > 0) {
-			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
-			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
-                            && goblin->position.x > playerPosition.x)
-				            collisionToTheRightDetected = true;
-		            }
-	            }
-                if (   !collisionToTheRightDetected
-                    && playerPosition.x > rightEdgeOfTheMap)
-                    collisionToTheRightDetected = true;
-	            if (!collisionToTheRightDetected) {
-                    if (leftShiftButtonDown) {
-                        if (playerFacingRight)
-                            playerPosition.x += 12.0f;
-                        else 
-                            playerPosition.x += 6.0f;
-                    } else {
-                        if (playerFacingRight)
-                            playerPosition.x += 6.0f;
-                        else 
-                            playerPosition.x += 3.0f;
-                    }
-                }
+                movePlayerToTheRight();
             } else {
                 dButtonPressed = false;
             }
@@ -103,30 +78,7 @@ void C_Engine::input() {
                     doubleTapAButtonTimeWindow = 0.35f;
                 }
                 aButtonPressed = true;
-                bool collisionToTheLeftDetected{false};
-                for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
-		            I_Unit* goblin{*it};
-		            if (goblin->hp > 0) {
-			            float distanceBetweenThisAndTarget{std::abs(playerPosition.x - goblin->position.x)};
-			            if (   distanceBetweenThisAndTarget <= 100.0f + (float)goblin->attackRange - 50.0f
-                            && goblin->position.x < playerPosition.x)
-				            collisionToTheLeftDetected = true;
-		            }
-	            }
-                if (   !collisionToTheLeftDetected
-                    && playerPosition.x < leftEdgeOfTheMap)
-                    collisionToTheLeftDetected = true;
-	            if (!collisionToTheLeftDetected)
-                    if (leftShiftButtonDown)
-                        if (playerFacingRight)
-                            playerPosition.x -= 6.0f;
-                        else
-                            playerPosition.x -= 12.0f;
-                    else
-                        if (playerFacingRight)
-                            playerPosition.x -= 3.0f;
-                        else
-                            playerPosition.x -= 6.0f;
+                movePlayerToTheLeft();
             } else {
                 aButtonPressed = false;
             }
@@ -678,4 +630,86 @@ bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderT
             return false;
     }
     return true;
+};
+
+void C_Engine::movePlayerToTheLeft() {
+	if (!collisionToTheLeftDetected(playerPosition)) {
+        if (leftShiftButtonDown) {
+            if (playerFacingRight)
+                playerPosition.x -= 6.0f;
+            else
+                playerPosition.x -= 12.0f;
+        } else {
+            if (playerFacingRight)
+                playerPosition.x -= 3.0f;
+            else
+                playerPosition.x -= 6.0f;
+        }
+    }
+};
+
+void C_Engine::movePlayerToTheRight() {
+	if (!collisionToTheRightDetected(playerPosition)) {
+        if (leftShiftButtonDown) {
+            if (playerFacingRight)
+                playerPosition.x += 12.0f;
+            else 
+                playerPosition.x += 6.0f;
+        } else {
+            if (playerFacingRight)
+                playerPosition.x += 6.0f;
+            else 
+                playerPosition.x += 3.0f;
+        }
+    }
+};
+
+bool C_Engine::collisionToTheLeftDetected(const Vector2f& _potentialCollidorPosition) {
+    for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++)
+		if (collisionToTheLeftDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++)
+		if (collisionToTheLeftDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++)
+		if (collisionToTheLeftDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    if (_potentialCollidorPosition.x < leftEdgeOfTheMap)
+        return true;
+    return false;
+};
+
+bool C_Engine::collisionToTheRightDetected(const Vector2f& _potentialCollidorPosition) {
+    for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++)
+		if (collisionToTheRightDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++)
+		if (collisionToTheRightDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++)
+		if (collisionToTheRightDetectedForAttackable(_potentialCollidorPosition, *it))
+            return true;
+    if (_potentialCollidorPosition.x > rightEdgeOfTheMap)
+        return true;
+    return false;
+};
+
+bool C_Engine::collisionToTheLeftDetectedForAttackable(const Vector2f& _potentialCollidorPosition, I_Attackable* _potentialObstacle) {
+	if (_potentialObstacle->hp > 0) {
+		float distanceBetweenThisAndTarget{std::abs(_potentialCollidorPosition.x - _potentialObstacle->position.x)};
+		if (   distanceBetweenThisAndTarget <= 100.0f + (float)_potentialObstacle->attackRange - 50.0f
+            && _potentialObstacle->position.x < _potentialCollidorPosition.x)
+			return true;
+	}
+    return false;
+};
+
+bool C_Engine::collisionToTheRightDetectedForAttackable(const Vector2f& _potentialCollidorPosition, I_Attackable* _potentialObstacle) {
+	if (_potentialObstacle->hp > 0) {
+		float distanceBetweenCollidorAndObstacle{std::abs(_potentialCollidorPosition.x - _potentialObstacle->position.x)};
+		if (   distanceBetweenCollidorAndObstacle <= 100.0f + (float)_potentialObstacle->attackRange - 50.0f
+            && _potentialObstacle->position.x > _potentialCollidorPosition.x)
+			return true;
+	}
+    return false;
 };
