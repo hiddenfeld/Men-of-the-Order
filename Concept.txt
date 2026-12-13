@@ -212,7 +212,4 @@
 	There shouldnt be a NO_DOODADS zone at the end of the level. (Which level? Identify the level where this is an issue)
 	
 	Maybe there could be a rock or something, blocking the way aswell. This definetly relates to all levels at the time.
-
-	Fix bug: Shields are rendered at default position on resting brothers.
-	and they are rendered way to high for crafting brothers.
 */
