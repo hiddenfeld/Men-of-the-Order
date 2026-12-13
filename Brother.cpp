@@ -958,11 +958,20 @@ void Brother::executeAutoEquip() {
 			for (unsigned int i{0}; i < engine->getInventory()->size() && mainHandWeaponOrTool == NULL; i++) {
 				I_Equipment* equipment{engine->getInventory()->at(i)};
 				if (   equipment->brother == NULL
-					&& equipment->type == autoEquipMainHand)
+					&& equipment->type == autoEquipMainHand
+					&& (   equipment->type != EquipmentType::Tool
+					    || static_cast<I_Tool*>(equipment)->toolType == autoEquipToolType))
 				{
 					equipMainHandWeaponOrTool(equipment);
 					equipment->brother = this;
-					engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " autoequipped a " + convertEquipmentTypeToString(equipment->type), &Atlas::buttonTextColor));
+					std::string notificationMainHandDescriptor{""};
+					if (   equipment->type == EquipmentType::Bow
+						|| equipment->type == EquipmentType::ShortRangeMeleeWeapon
+						|| equipment->type == EquipmentType::LongRangeMeleeWeapon)
+						notificationMainHandDescriptor = convertEquipmentTypeToString(equipment->type);
+					else if (equipment->type == EquipmentType::Tool)
+						notificationMainHandDescriptor = convertToolTypeToString(static_cast<I_Tool*>(equipment)->toolType);
+					engine->notifyAboutBrotherChange(this, new Notification("Brother " + name + " autoequipped a " + notificationMainHandDescriptor + ".", &Atlas::buttonTextColor));
 					engine->notifyAboutInventoryChange();
 				}
 			}

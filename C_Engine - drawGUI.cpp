@@ -6,9 +6,17 @@ void C_Engine::drawGUI() {
 
     if (brotherMenu.open) {
         bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size(); i++) {
+        for (unsigned int i{0}; i < brotherMenu.subMenus.size() && !openSubMenuFound; i++) {
             if (brotherMenu.subMenus.at(i).open) {
-                brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
+                bool openSubSubMenuFound{false};
+                for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).subMenus.size() && !openSubSubMenuFound; j++) {
+                    if (brotherMenu.subMenus.at(i).subMenus.at(j).open) {
+                        brotherMenu.subMenus.at(i).subMenus.at(j).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
+                        openSubSubMenuFound = true;
+                    }
+                }
+                if (!openSubSubMenuFound)
+                    brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
                 openSubMenuFound = true;
             }
         }

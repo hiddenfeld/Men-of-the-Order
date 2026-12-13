@@ -33,5 +33,14 @@ enum class ButtonFunction {
 	ScrollRight,
 	UnequipShield,
 	UnequipWeaponOrTool,
-	UnqueueItemRecipeFromCraftingDeque
+	UnqueueItemRecipeFromCraftingDeque,
+	ChooseEquipmentTypeNone,
+	ChooseEquipmentTypeBow,
+	ChooseEquipmentTypeShortRangeMeleeWeapon,
+	ChooseEquipmentTypeLongRangeMeleeWeapon,
+	ChooseEquipmentTypeHatchet,
+	ChooseEquipmentTypeHammer,
+	ChooseEquipmentTypeSickle,
+	ChooseEquipmentTypeBuckler,
+	ChooseEquipmentTypeTowerShield
 };

@@ -122,7 +122,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::UnequipWeaponOrTool:
             if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
-                if (brotherMenu.brother->mainHandWeaponOrTool->type == brotherMenu.brother->autoEquipMainHand) {
+                if (   brotherMenu.brother->mainHandWeaponOrTool->type == brotherMenu.brother->autoEquipMainHand
+                    && (   brotherMenu.brother->mainHandWeaponOrTool->type != EquipmentType::Tool
+                        || static_cast<I_Tool*>(brotherMenu.brother->mainHandWeaponOrTool)->toolType == brotherMenu.brother->autoEquipToolType))
+                {
                     brotherMenu.brother->autoEquipMainHand = EquipmentType::None;
                     notifications.push_back(new Notification("Automatic equipping of weapon or tool deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
                 }
@@ -132,6 +135,81 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
             unqueueItemRecipeFromCraftingQueue();
+            break;
+        case ButtonFunction::OpenSubMenuForChoosingMainHandEquipmentType:
+            brotherMenu.subMenus.at(0).subMenus.at(0).open = true;
+            break;
+        case ButtonFunction::OpenSubMenuForChoosingShieldHandEquipmentType:
+            brotherMenu.subMenus.at(0).subMenus.at(1).open = true;
+            break;
+        case ButtonFunction::ChooseEquipmentTypeNone:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::None;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+            } else if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu.brother->autoEquipShield = EquipmentType::None;
+                brotherMenu.subMenus.at(0).subMenus.at(1).close();
+            }
+            refreshBrotherMenu(brotherMenu.brother);
+            break;
+        case ButtonFunction::ChooseEquipmentTypeBow:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::Bow;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeShortRangeMeleeWeapon:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeLongRangeMeleeWeapon:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeHammer:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                brotherMenu.brother->autoEquipToolType = ToolType::Hammer;
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeHatchet:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                brotherMenu.brother->autoEquipToolType = ToolType::Hatchet;
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeSickle:
+            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu.subMenus.at(0).subMenus.at(0).close();
+                brotherMenu.brother->autoEquipToolType = ToolType::Sickle;
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeBuckler:
+            if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu.brother->autoEquipShield = EquipmentType::Buckler;
+                brotherMenu.subMenus.at(0).subMenus.at(1).close();
+                refreshBrotherMenu(brotherMenu.brother);
+            }
+            break;
+        case ButtonFunction::ChooseEquipmentTypeTowerShield:
+            if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu.brother->autoEquipShield = EquipmentType::TowerShield;
+                brotherMenu.subMenus.at(0).subMenus.at(1).close();
+                refreshBrotherMenu(brotherMenu.brother);
+            }
             break;
         default:
             std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;

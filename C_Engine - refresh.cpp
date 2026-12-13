@@ -4,6 +4,8 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     brotherMenu.brother = _brother;
     brotherMenu.headline.setString("Brother " + _brother->name);
     brotherMenu.subMenus.at(0).headline.setString("Brother " + _brother->name + " - Equipment");
+    brotherMenu.subMenus.at(0).subMenus.at(0).headline.setString("Brother " + _brother->name + " - Equipment - Autoequip main hand");
+    brotherMenu.subMenus.at(0).subMenus.at(1).headline.setString("Brother " + _brother->name + " - Equipment - Autoequip shield hand");
     brotherMenu.subMenus.at(1).headline.setString("Brother " + _brother->name + " - Position");
     brotherMenu.subMenus.at(2).headline.setString("Brother " + _brother->name + " - Role");
     brotherMenu.subMenus.at(3).headline.setString("Brother " + _brother->name + " - Statistics");
@@ -42,12 +44,20 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
         brotherMenu.subMenus.at(0).table.push_back({" - none - ", ""});
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
     }
-    brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + convertEquipmentTypeToString(_brother->autoEquipMainHand));
+    std::string autoEquipMainHandInformation{""};
+    if (   _brother->autoEquipMainHand == EquipmentType::None
+        || _brother->autoEquipMainHand == EquipmentType::Bow
+        || _brother->autoEquipMainHand == EquipmentType::ShortRangeMeleeWeapon
+        || _brother->autoEquipMainHand == EquipmentType::LongRangeMeleeWeapon)
+        autoEquipMainHandInformation = convertEquipmentTypeToString(_brother->autoEquipMainHand);
+    else if (   _brother->autoEquipMainHand == EquipmentType::Tool)
+        autoEquipMainHandInformation = convertToolTypeToString(_brother->autoEquipToolType);
+    brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + autoEquipMainHandInformation + "...");
     if (_brother->autoEquipMainHand != EquipmentType::None)
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::pleasentNotificationTextFillColor;
     else
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::buttonTextColor;
-    brotherMenu.subMenus.at(0).buttons.at(4)->text.setString("Autoequip: " + convertEquipmentTypeToString(_brother->autoEquipShield));
+    brotherMenu.subMenus.at(0).buttons.at(4)->text.setString("Autoequip: " + convertEquipmentTypeToString(_brother->autoEquipShield) + "...");
     if (_brother->autoEquipShield != EquipmentType::None)
         brotherMenu.subMenus.at(0).buttons.at(4)->textColor = &Atlas::pleasentNotificationTextFillColor;
     else
