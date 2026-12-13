@@ -19,7 +19,6 @@ enum class SpriteName{
 	HealConfigOrb,
 	HerbResourceIcon,
 	Log,
-	Spearman,
 	SpellBeadOrb,
 	SpellBeadResourceIcon,
 	Protector,

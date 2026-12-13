@@ -79,6 +79,8 @@ void Atlas::load() {
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::SwingCraftingHammer				}, {98, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::SwingSpellBeadCrafter			}, {98, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Charge							}, {98, 145}});
+	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Kite							}, {98, 145}});
+	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Spawn							}, {98, 145}});
 
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::Unarmed}]						= {   0,   0};
 	mainHandAttachmentCoordinates[{SpriteName::Protector, RenderPose::CarryingSpear}]				= {  13, 155};
