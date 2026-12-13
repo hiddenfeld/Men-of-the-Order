@@ -143,6 +143,7 @@
     <ClCompile Include="Atlas.cpp" />
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Building.cpp" />
+    <ClCompile Include="Checkbox.cpp" />
     <ClCompile Include="CraftingProcess.cpp" />
     <ClCompile Include="C_Engine - drawBrothers.cpp" />
     <ClCompile Include="C_Engine - drawDebugMode.cpp" />
@@ -211,6 +212,7 @@
     <ClInclude Include="BuildingType.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
     <ClInclude Include="CastingSpeedSetting.hpp" />
+    <ClInclude Include="Checkbox.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="EarieMagicPulse.hpp" />
     <ClInclude Include="Force.hpp" />

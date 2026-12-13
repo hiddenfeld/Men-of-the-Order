@@ -68,6 +68,7 @@ class C_Engine : public I_Engine {
     Sprite brotherSprite;
     Sprite bushSprite;
     Sprite campsiteBackgroundSprite;
+    Sprite checkboxSprite;
     Sprite cursorSprite;
     Sprite deadTreeSprite;
     Sprite dirtRoadInTheWoodsSprite;
@@ -180,6 +181,7 @@ class C_Engine : public I_Engine {
     bool gamePaused{false};
     ArrowHead* arrowHeadUnderMouse{NULL};
     Button* buttonUnderMouse{NULL};
+    Checkbox* checkboxUnderMouse{NULL};
     Brother* brotherUnderMouse{NULL};
     InventoryCard* inventoryCardUnderMouse{NULL};
     Menu* menuUnderMouse{NULL};
@@ -217,6 +219,7 @@ class C_Engine : public I_Engine {
     void toggleWorkshopMenu();
     void determineArrowHeadUnderMouse();
     void determineButtonUnderMouse();
+    void determineCheckboxUnderMouse();
     void determineBrotherUnderMouse();
     void determineInventoryCardUnderMouse();
     void determineMenuUnderMouse();

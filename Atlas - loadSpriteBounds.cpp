@@ -7,6 +7,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::ArrowHead				, {0, 0,   86,  127}});
 	spriteBounds.insert({SpriteName::Bush					, {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground		, {0, 0, 3010, 1694}});
+	spriteBounds.insert({SpriteName::Checkbox				, {0, 0,   55,   55}});
 	spriteBounds.insert({SpriteName::Cursor					, {0, 0,   26,   26}});
 	spriteBounds.insert({SpriteName::DeadTree				, {0, 0,  641,  667}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods		, {0, 0, 1175, 1689}});

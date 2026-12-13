@@ -34,7 +34,7 @@ struct Brother : public I_Unit {
 	float harvestSpeed;
 	float harvestSpeedExtra{0.0f};
 	InteractibleDoodad* harvestTarget{NULL};
-	std::map<BrotherRole, bool> roles;
+	std::map<BrotherRole, std::pair<bool, bool>> roles;	// First bool: Role active or not? Second bool: Allowed to execute role without tool?
 	I_Equipment* mainHandWeaponOrTool{NULL};
 	Shield* shield{NULL};
 	std::map<SkillName, std::pair<int, int>> skills;	// XP and skill level, XP is only used by incremental learning
@@ -80,7 +80,6 @@ struct Brother : public I_Unit {
 	void reduceSkill(const SkillName&, const int&);
 	int getSkillLevel(const SkillName&);
 	bool checkIfRoleForResourceIsActive(InteractibleDoodad*);
-	void toggleRole(const BrotherRole&);
 	void equipShield(Shield*);
 	void unequipShield();
 	void equipMainHandWeaponOrTool(I_Equipment*);
@@ -89,4 +88,5 @@ struct Brother : public I_Unit {
 	void die();
 	void attemptToLearn(const SkillName&);
 	void getWebbed();
+	bool validateRoleExecution(const BrotherRole&);
 };

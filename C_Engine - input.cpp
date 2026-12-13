@@ -101,6 +101,7 @@ void C_Engine::input() {
         }
         determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
+        determineCheckboxUnderMouse();
         determineBrotherUnderMouse();
         determineInventoryCardUnderMouse();
         determineMenuUnderMouse();
@@ -283,6 +284,20 @@ void C_Engine::determineButtonUnderMouse() {
     buttonUnderMouse = NULL;
 };
 
+void C_Engine::determineCheckboxUnderMouse() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (openMenu != NULL) {
+        Menu* menu{static_cast<Menu*>(openMenu)};
+        for (unsigned int i{0}; i < menu->checkboxes.size(); i++) {
+            if (menu->checkboxes.at(i)->containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow)) {
+                checkboxUnderMouse = menu->checkboxes.at(i);
+                return;
+            }
+        }
+    }
+    checkboxUnderMouse = NULL;
+};
+
 void C_Engine::determineBrotherUnderMouse() {
     for (unsigned int i{0}; i < brothers.size(); i++) {
         if (   brothers.at(i)->containsMouseAt(relativeMousePosition)
@@ -369,6 +384,10 @@ void C_Engine::leftClick() {
     if (   arrowHeadUnderMouse != NULL
         && arrowHeadUnderMouse->enabled) {
         executeButtonFunction(arrowHeadUnderMouse->function);
+        return;
+    }
+    if (checkboxUnderMouse != NULL) {
+        *checkboxUnderMouse->referenceBool = !*checkboxUnderMouse->referenceBool;
         return;
     }
     if (   brotherUnderMouse != NULL

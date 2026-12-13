@@ -96,7 +96,7 @@ sf::Texture Atlas::newTexture(const std::string& _path) {
 	return texture;
 };
 
-bool Atlas::toolTypeMatchesResourceType(
+bool Atlas::toolTypeFitsResourceType(
 	const ToolType&     _toolType,
 	const ResourceType& _resourceType)
 {
@@ -106,5 +106,30 @@ bool Atlas::toolTypeMatchesResourceType(
 	if (   _toolType     == ToolType::Sickle
 		&& _resourceType == ResourceType::Herbs)
 		return true;
+	return false;
+};
+
+bool Atlas::equipmentFitsBrotherRole(
+	I_Equipment* _equipment,
+	const BrotherRole& _brotherRole)
+{
+	if (_brotherRole == BrotherRole::SpellBeadCrafter)
+		return true;
+	if (_equipment == NULL)
+		return false;
+	if (_equipment->type != EquipmentType::Tool)
+		return false;
+	switch (static_cast<I_Tool*>(_equipment)->toolType) {
+		case ToolType::Hammer:
+			return _brotherRole == BrotherRole::WoodCrafter
+				|| _brotherRole == BrotherRole::Builder;
+		case ToolType::Hatchet:
+			return _brotherRole == BrotherRole::WoodHarvester;
+		case ToolType::Sickle:
+			return _brotherRole == BrotherRole::HerbHarvester;
+		default:
+			std::cout << "ERROR in Atlas.cpp->Atlas::toolTypeFitsBrotherRole in line #" << __LINE__ << ". Unknown toolType." << std::endl;
+			break;
+	};
 	return false;
 };
