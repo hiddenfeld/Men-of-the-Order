@@ -320,15 +320,15 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
             lines.push_back("- Archer: " + std::to_string(_brother->getSkillLevel(SkillName::Archer)));
             lines.push_back("Bow:");
-            lines.push_back("- Damage: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
-            lines.push_back("- +Range: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
+            lines.push_back("- Bonus damage: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
+            lines.push_back("- Bonus range: " + std::to_string(static_cast<Bow*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
             lines.push_back("Sword:");
-            lines.push_back("- Damage: " + std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
+            lines.push_back("- Bonus damage: " + std::to_string(static_cast<Sword*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
             lines.push_back("Spear:");
-            lines.push_back("- Damage: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
-            lines.push_back("- +Range: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
+            lines.push_back("- Bonus damage: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
+            lines.push_back("- Bonus range: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
         } else
             lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)->toolType) + ":");
         lines.push_back("- Durability: " + std::to_string(_brother->mainHandWeaponOrTool->durability));

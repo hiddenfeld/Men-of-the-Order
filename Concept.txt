@@ -171,9 +171,6 @@
 	
 	There could be a sound when a tool is broken.
 
-	The archer shouldnt go back and forth near a friend, trying to go past him to get away from the enemy, then proceeding again, because he cant shoot anymore.
-	Over and over again.
-
 	A higher level spell bead orb and workshop should increase the crafting speed of working brothers.
 
 	What if there was a level without melee goblin kind of enemies?

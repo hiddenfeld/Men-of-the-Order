@@ -659,7 +659,7 @@ bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderT
 };
 
 void C_Engine::movePlayerToTheLeft() {
-	if (!collisionToTheLeftDetected(playerPosition)) {
+	if (!collisionToTheLeftDetected(playerPosition, Force::Monsters)) {
         if (leftShiftButtonDown) {
             if (playerFacingRight)
                 playerPosition.x -= 6.0f;
@@ -675,7 +675,7 @@ void C_Engine::movePlayerToTheLeft() {
 };
 
 void C_Engine::movePlayerToTheRight() {
-	if (!collisionToTheRightDetected(playerPosition)) {
+	if (!collisionToTheRightDetected(playerPosition, Force::Monsters)) {
         if (leftShiftButtonDown) {
             if (playerFacingRight)
                 playerPosition.x += 12.0f;

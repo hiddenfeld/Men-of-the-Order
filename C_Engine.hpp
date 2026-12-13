@@ -377,6 +377,6 @@ public:
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();
     void receiveNewWebbing(Webbing*);
-    bool collisionToTheLeftDetected(const Vector2f&);
-    bool collisionToTheRightDetected(const Vector2f&);
+    bool collisionToTheLeftDetected(const Vector2f&, const Force&);
+    bool collisionToTheRightDetected(const Vector2f&, const Force&);
 };

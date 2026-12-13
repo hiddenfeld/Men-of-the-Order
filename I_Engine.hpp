@@ -2,9 +2,11 @@
 #include <vector>
 #include <map>
 #include "SFML/Graphics.hpp"
-#include "ResourceType.hpp"
+#include "Force.hpp"
 #include "LearningSetting.hpp"
+#include "ResourceType.hpp"
 #include "TravelLocation.hpp"
+
 struct I_Equipment;
 struct I_Unit;
 struct Arrow;
@@ -51,6 +53,6 @@ struct I_Engine {
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 	virtual LearningSetting getLearningSetting() = 0;
 	virtual void receiveNewWebbing(Webbing*) = 0;
-	virtual bool collisionToTheLeftDetected(const sf::Vector2f&) = 0;
-	virtual bool collisionToTheRightDetected(const sf::Vector2f&) = 0;
+	virtual bool collisionToTheLeftDetected(const sf::Vector2f&, const Force&) = 0;
+	virtual bool collisionToTheRightDetected(const sf::Vector2f&, const Force&) = 0;
 };
