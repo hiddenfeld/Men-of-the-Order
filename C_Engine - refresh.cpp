@@ -333,8 +333,8 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
     switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
         case EquipmentType::Bow:
             _card->lines.push_back("- Two Hander");
-            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-            _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- Bonus range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
             break;
         case EquipmentType::Buckler:
         case EquipmentType::TowerShield:
@@ -345,28 +345,26 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
                 _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
             break;
         case EquipmentType::ShortRangeMeleeWeapon:
-            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             break;
         case EquipmentType::LongRangeMeleeWeapon:
             _card->lines.push_back("- Two Hander");
-            _card->lines.push_back("- Damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-            _card->lines.push_back("- +Range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- Bonus range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
             break;
         case EquipmentType::Tool: {
             ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
-            _card->lines.push_back("- Enables efficient");
             if (type == ToolType::Hammer)
-                _card->lines.push_back("  building");
+                _card->lines.push_back("- Enables efficient building & crafting");
             else if (type == ToolType::Hatchet)
-                _card->lines.push_back("  wood harvest");
+                _card->lines.push_back("- Enables efficient wood harvest");
             else if (type == ToolType::Sickle)
-                _card->lines.push_back("  herb harvest");
+                _card->lines.push_back("- Enables efficient herb harvest");
             break; }
         case EquipmentType::None: {
             ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
             if (resourceType == ResourceType::Arrows) {
-                _card->lines.push_back("- serve archers");
-                _card->lines.push_back("  as ammunition");
+                _card->lines.push_back("- Serve archers as ammunition");
             }
             break; }
         default:

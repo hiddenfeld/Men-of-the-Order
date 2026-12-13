@@ -235,9 +235,15 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 			float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
 			if (distanceToTarget < sufficientAttackRangeDistance) {
 				if (position.x - attackTargetWithinAttackRange->position.x > 0) {
-					move(_elapsedSeconds, (position.x + (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
+					if (   mainHandWeaponOrTool == NULL
+						|| mainHandWeaponOrTool->type != EquipmentType::Bow
+						|| !engine->collisionToTheRightDetected(position, Force::MenOfTheOrder))
+						move(_elapsedSeconds, (position.x + (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
 				} else {
-					move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
+					if (   mainHandWeaponOrTool == NULL
+						|| mainHandWeaponOrTool->type != EquipmentType::Bow
+						|| !engine->collisionToTheLeftDetected(position, Force::MenOfTheOrder))
+						move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
 				}
 			}
 		}
