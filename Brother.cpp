@@ -747,13 +747,13 @@ bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
                  || activeOrder == OrderType::SwingSpellBeadCrafter)
             yOffset = -550.0f;
         else if (activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{std::abs(constructionTarget->position.x - position.x)};
+            float brothersDistanceToBuilding{std::abs(constructionTarget->position.x + 50.0f - position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         } else if (activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{std::abs(engine->getWorkshop()->position.x - position.x)};
+            float brothersDistanceToBuilding{std::abs(engine->getWorkshop()->position.x - 50.0f - position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         } else if (activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{std::abs(engine->getSpellBeadOrb()->position.x - position.x)};
+            float brothersDistanceToBuilding{std::abs(engine->getSpellBeadOrb()->position.x - 50.0f - position.x)};
             yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }

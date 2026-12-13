@@ -134,9 +134,8 @@ void C_Engine::drawGUI() {
             && menuUnderMouse    == NULL)
         {
             cursorSprite.setColor(sf::Color::Blue);
-            if (altModeActive) {
+            if (altModeActive)
                 drawBrotherInfoWindow(brotherUnderMouse);
-            }
         }
         if (   brotherUnderMouse == NULL
             && menuUnderMouse == NULL
