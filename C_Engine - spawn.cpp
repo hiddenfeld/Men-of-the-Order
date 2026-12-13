@@ -80,11 +80,9 @@ void C_Engine::spawnNewPlayer() {
 };
 
 void C_Engine::spawnNewTestingPlayer() {
-    stockpileResources.at(ResourceType::Wood) = 750;
-
-    stockpileResources.at(ResourceType::Wood) = 2000;
-    stockpileResources.at(ResourceType::Herbs) = 1000;
-    stockpileResources.at(ResourceType::SpellBeads) = 2000;
+    stockpileResources.at(ResourceType::Wood) = 10000;
+    stockpileResources.at(ResourceType::Herbs) = 10000;
+    stockpileResources.at(ResourceType::SpellBeads) = 10000;
 
     playerFacingRight = false;
     playerPosition.x = 0.0f;

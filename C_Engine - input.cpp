@@ -10,6 +10,12 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
+        if (event.type == sf::Event::MouseWheelScrolled) {
+            if (event.mouseWheelScroll.delta > 0.0f)
+                scrollUp();
+            else if (event.mouseWheelScroll.delta < 0.0f)
+                scrollDown();
+        }
         if (Keyboard::isKeyPressed(Keyboard::Space)) {
             triggerEMP();
             spaceButtonDown = true;

@@ -92,23 +92,20 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
             enqueueItemRecipeIntoCraftingQueue();
             break;
-        case ButtonFunction::EquipItem1:
-            executeButtonFunctionEquipItem(0);
-            break;
-        case ButtonFunction::EquipItem2:
-            executeButtonFunctionEquipItem(1);
-            break;
-        case ButtonFunction::EquipItem3:
-            executeButtonFunctionEquipItem(2);
-            break;
-        case ButtonFunction::EquipItem4:
-            executeButtonFunctionEquipItem(3);
+        case ButtonFunction::ChooseItemByInventoryCard:
+            executeButtonFunctionEquipItem(inventoryCardUnderMouse->auxiliaryReferenceIndex);
             break;
         case ButtonFunction::ScrollLeft:
             scrollLeft();
             break;
+        case ButtonFunction::ScrollUp:
+            scrollUp();
+            break;
         case ButtonFunction::ScrollRight:
             scrollRight();
+            break;
+        case ButtonFunction::ScrollDown:
+            scrollDown();
             break;
         case ButtonFunction::UnequipShield:
             if (brotherMenu.brother->shield != NULL) {
@@ -346,6 +343,16 @@ void C_Engine::scrollLeft() {
     }
 };
 
+void C_Engine::scrollUp() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (   openMenu != NULL
+        && openMenu == &inventoryMenu)
+    {
+        openMenu->scrollUp();
+        refreshInventoryMenu();
+    }
+};
+
 void C_Engine::scrollRight() {
     I_Menu* openMenu{determineDominantMenu()};
     if (openMenu != NULL) {
@@ -354,6 +361,16 @@ void C_Engine::scrollRight() {
             refreshInventoryMenu();
         else if (openMenu == &workshopMenu)
             refreshWorkshopMenu();
+    }
+};
+
+void C_Engine::scrollDown() {
+    I_Menu* openMenu{determineDominantMenu()};
+    if (   openMenu != NULL
+        && openMenu == &inventoryMenu)
+    {
+        openMenu->scrollDown();
+        refreshInventoryMenu();
     }
 };
 

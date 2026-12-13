@@ -6,6 +6,8 @@ void C_Engine::prepareSprites() {
     arrowsSprite.setTexture(Atlas::textures.at(SpriteName::Arrows));
     arrowsResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::ArrowsResourceIcon));
     arrowHeadSprite.setTexture(Atlas::textures.at(SpriteName::ArrowHead));
+    arrowHeadSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::ArrowHead).width  / 2.0f,
+                              (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2.0f);
     bushSprite.setTexture(Atlas::textures.at(SpriteName::Bush));
     brotherSprite.setOrigin(130.0f, 145.0f);
     campsiteBackgroundSprite.setTexture(Atlas::textures.at(SpriteName::CampsiteBackground));
@@ -41,6 +43,7 @@ void C_Engine::prepareSprites() {
                                  (float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).height / 2.0f);
     woodenBowSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBow));
     woodenBowSprite.setOrigin(2.0f, 70.0f);
+    woodenBowInventoryIconSprite.setTexture(Atlas::textures.at(SpriteName::WoodenBowInventoryIcon));
     woodenHammerSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHammer));
     woodenHammerSprite.setOrigin(54.0f, 73.f);
     woodenHatchetSprite.setTexture(Atlas::textures.at(SpriteName::WoodenHatchet));
@@ -131,36 +134,42 @@ void C_Engine::prepareBrotherMenu() {
     brotherMenu.buttons.push_back(createNewCloseButton());
 
     Menu equipMenu{};
-    equipMenu.rectangle.setSize({1080.0f, 980.0f});
+    equipMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite, ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu));
+    equipMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite, ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu));
+    equipMenu.inventoryCards.at(0)->rectangle.setSize({370.0f, 400.0f});
+    equipMenu.inventoryCards.at(0)->rectangle.setOutlineThickness(10.0f);
+    equipMenu.inventoryCards.at(0)->rectangleRenderMode = RectangleRenderMode::Always;
+    equipMenu.inventoryCards.at(1)->rectangle.setSize({370.0f, 400.0f});
+    equipMenu.inventoryCards.at(1)->rectangle.setOutlineThickness(10.0f);
+    equipMenu.inventoryCards.at(1)->rectangleRenderMode = RectangleRenderMode::Always;
+    equipMenu.inventoryCardGapWidth = 60.0f;
+    equipMenu.leftInventoryCardMargin = 60.0f;
+    equipMenu.rectangle.setSize({925.0f, 890.0f});
     equipMenu.rectangle.setFillColor(sf::Color::Black);
 	equipMenu.headline.setFont(arialFont);
     equipMenu.headline.setCharacterSize(30);
     equipMenu.headline.setFillColor(sf::Color::Blue);
     Button* unequipMainHandButton{new Button(ButtonFunction::UnequipWeaponOrTool, {0.0f, 0.0f}, "Unequip Main hand", arialFont, 1.0f, 0.0f)};
     unequipMainHandButton->alignmentType = ButtonAlignmentType::HorizontalList;
-    unequipMainHandButton->rectangle.setSize({380.0f, 70.0f});
+    unequipMainHandButton->rectangle.setSize({390.0f, 70.0f});
     equipMenu.buttons.push_back(unequipMainHandButton);
     Button* unequipShieldButton{new Button(ButtonFunction::UnequipShield, {0.0f, 0.0f}, "Unequip Shield", arialFont, 1.0f, 1.0f)};
     unequipShieldButton->alignmentType = ButtonAlignmentType::HorizontalList;
-    unequipShieldButton->rectangle.setSize({380.0f, 70.0f});
+    unequipShieldButton->rectangle.setSize({390.0f, 70.0f});
     equipMenu.buttons.push_back(unequipShieldButton);
-    Button* equipButton{new Button(ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu, {0.0f, 0.0f}, "Equip", arialFont, 1.0f, 2.0f)};
-    equipButton->alignmentType = ButtonAlignmentType::HorizontalList;
-    equipButton->rectangle.setSize({140.0f, 70.0f});
-    equipMenu.buttons.push_back(equipButton);
     Button* autoEquipWeaponButton{new Button(ButtonFunction::OpenSubMenuForChoosingMainHandEquipmentType, {0.0f, 0.0f}, "Autoequip: None", arialFont, 0.0f, 0.0f)};
     autoEquipWeaponButton->alignmentType = ButtonAlignmentType::HorizontalList;
-    autoEquipWeaponButton->rectangle.setSize({380.0f, 70.0f});
+    autoEquipWeaponButton->rectangle.setSize({390.0f, 70.0f});
     equipMenu.buttons.push_back(autoEquipWeaponButton);
     Button* autoEquipShieldButton{new Button(ButtonFunction::OpenSubMenuForChoosingShieldHandEquipmentType, {0.0f, 0.0f}, "Autoequip: None", arialFont, 0.0f, 1.0f)};
     autoEquipShieldButton->alignmentType = ButtonAlignmentType::HorizontalList;
-    autoEquipShieldButton->rectangle.setSize({380.0f, 70.0f});
+    autoEquipShieldButton->rectangle.setSize({390.0f, 70.0f});
     equipMenu.buttons.push_back(autoEquipShieldButton);
     equipMenu.buttons.push_back(createNewCloseButton());
 	equipMenu.linesTempText.setFont(arialFont);
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
-    equipMenu.buttonColumnWidth = 420.0f;
+    equipMenu.buttonColumnWidth = 430.0f;
     equipMenu.buttonRowHeight += 10.0f;
     equipMenu.parentMenu = &brotherMenu;
     Menu chooseMainHandWeaponOrToolAutoEquipTypeMenu{};
@@ -340,37 +349,39 @@ void C_Engine::prepareBrotherMenu() {
 };
 
 void C_Engine::prepareInventoryMenu() {
-    inventoryMenu.rectangle.setSize({1400.0f, 1000.0f});
+    inventoryMenu.rectangle.setSize({1190.0f, 1000.0f});
     inventoryMenu.rectangle.setFillColor(sf::Color::Black);
-    ArrowHead* arrowHeadLeft{new ArrowHead(ArrowHeadAlignmentType::LeftBound, ArrowHeadVariant::PointToTheLeft, ButtonFunction::ScrollLeft, {0.0f, 0.0f}, &arrowHeadSprite)};
-    arrowHeadLeft->enabled = false;
-    inventoryMenu.arrowHeads.push_back(arrowHeadLeft);
-    ArrowHead* arrowHeadRight{new ArrowHead(ArrowHeadAlignmentType::RightBound, ArrowHeadVariant::PointToTheRight, ButtonFunction::ScrollRight, {0.0f, 0.0f}, &arrowHeadSprite)};
-    inventoryMenu.arrowHeads.push_back(arrowHeadRight);
+    ArrowHead* arrowHeadUp{new ArrowHead(ArrowHeadAlignmentType::TopBound, ArrowHeadVariant::PointToTheTop, ButtonFunction::ScrollUp, {0.0f, 0.0f}, &arrowHeadSprite)};
+    arrowHeadUp->enabled = false;
+    inventoryMenu.arrowHeads.push_back(arrowHeadUp);
+    ArrowHead* arrowHeadDown{new ArrowHead(ArrowHeadAlignmentType::BottomBound, ArrowHeadVariant::PointToTheBottom, ButtonFunction::ScrollDown, {0.0f, 0.0f}, &arrowHeadSprite)};
+    inventoryMenu.arrowHeads.push_back(arrowHeadDown);
     inventoryMenu.headline.setFont(arialFont);
     inventoryMenu.headline.setCharacterSize(30);
     inventoryMenu.headline.setFillColor(sf::Color::Yellow);
     inventoryMenu.headline.setString("Inventory");
     inventoryMenu.scrollFrom = 0;
-    inventoryMenu.scrollUntil = 3;
+    inventoryMenu.scrollUntil = 23;
     inventoryMenu.scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
     if (inventoryMenu.scrollUntil >= inventoryMenu.scrollLimit) {
         inventoryMenu.scrollUntil = inventoryMenu.scrollLimit;
-        arrowHeadRight->enabled = false;
+        arrowHeadDown->enabled = false;
     }
-    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
-    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
-    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
-    inventoryMenu.inventoryCards.push_back(new InventoryCard(&inventoryCardSprite));
+    for (unsigned int i{0}; i < 24; i++) {
+        InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
+        inventoryCard->rectangle.setSize({120.0f, 190.0f});
+        inventoryCard->rectangle.setOutlineThickness(2.0f);
+        inventoryCard->buttonFunction = ButtonFunction::ChooseItemByInventoryCard;
+        inventoryCard->auxiliaryReferenceIndex = i;
+        inventoryMenu.inventoryCards.push_back(inventoryCard);
+    }
     inventoryMenu.linesTempText.setFont(arialFont);
 	inventoryMenu.linesTempText.setCharacterSize(26);
 	inventoryMenu.linesTempText.setFillColor(sf::Color::Yellow);
-    inventoryMenu.buttonColumnWidth = 275.0f;
-    inventoryMenu.leftButtonMargin = 140.0f;
-    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem1, 1.0f, 0.0f));
-    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem2, 1.0f, 1.0f));
-    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem3, 1.0f, 2.0f));
-    inventoryMenu.buttons.push_back(createNewEquipButton(ButtonFunction::EquipItem4, 1.0f, 3.0f));
+    inventoryMenu.topInventoryCardMargin = 190.0f;
+    inventoryMenu.inventoryCardGapWidth = 8.0f;
+    inventoryMenu.inventoryCardGapHeight = 8.0f;
+    inventoryMenu.leftInventoryCardMargin = 88.0f;
     inventoryMenu.buttons.push_back(createNewCloseButton());
 };
 
@@ -394,14 +405,12 @@ void C_Engine::prepareSpellBeadOrbMenu() {
     for (unsigned int i{0}; i < 8; i++) {
         InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
         inventoryCard->rectangle.setSize({110.0f, 150.0f});
-        inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
         inventoryCard->buildingType = BuildingType::SpellBeadOrb;
         inventoryCard->buttonFunction = ButtonFunction::EnqueueItemRecipeIntoCraftingDeque;
         spellBeadOrbMenu.inventoryCards.push_back(inventoryCard);
     }
     InventoryCard* inventoryCard1{new InventoryCard(&inventoryCardSprite)};
     inventoryCard1->rectangle.setSize({110.0f, 150.0f});
-    inventoryCard1->textRenderMode = TextRenderMode::ScrollOverRectangle;
     inventoryCard1->buildingType = BuildingType::SpellBeadOrb;
     inventoryCard1->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
     inventoryCard1->auxiliaryReferenceIndex = 0;
@@ -410,7 +419,6 @@ void C_Engine::prepareSpellBeadOrbMenu() {
     for (unsigned int i{1}; i < 8; i++) {
         InventoryCard* inventoryCard{new InventoryCard(&inventoryCardSprite)};
         inventoryCard->rectangle.setSize({88.0f, 120.0f});
-        inventoryCard->textRenderMode = TextRenderMode::ScrollOverRectangle;
         inventoryCard->buildingType = BuildingType::SpellBeadOrb;
         inventoryCard->buttonFunction = ButtonFunction::UnqueueItemRecipeFromCraftingDeque;
         inventoryCard->auxiliaryReferenceIndex = i;

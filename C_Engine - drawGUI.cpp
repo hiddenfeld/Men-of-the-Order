@@ -366,6 +366,31 @@ void C_Engine::drawInfoWindow(
     }
 };
 
+void C_Engine::drawInfoWindow(
+    const Vector2i& _pos,
+    const std::vector<std::string>& _lines,
+    const std::vector<sf::Color>& _lineColors,
+    const float& _width)
+{
+    float width{_width >= 0.0f ? _width : 330.0f};
+    rectangle.setFillColor(sf::Color::Black);
+    rectangle.setPosition({(float)(_pos.x + 15), (float)(_pos.y + 15)});
+    rectangle.setSize({width, 10.0f + (float)_lines.size() * 35.0f});
+    float distanceToLowerEdgeOfScreen{rectangle.getPosition().y + rectangle.getSize().y - guiView.getSize().y};
+    if (distanceToLowerEdgeOfScreen > 0.0f)
+        rectangle.setPosition(rectangle.getPosition().x, rectangle.getPosition().y - distanceToLowerEdgeOfScreen);
+    float distanceToRightEdgeOfScreen{rectangle.getPosition().x + rectangle.getSize().x - guiView.getSize().x};
+    if (distanceToRightEdgeOfScreen > 0.0f)
+        rectangle.setPosition(rectangle.getPosition().x - distanceToRightEdgeOfScreen, rectangle.getPosition().y);
+    window.draw(rectangle);
+    for (unsigned int i{0}; i < _lines.size(); i++) {
+        helpText.setString(_lines.at(i));
+        helpText.setFillColor(_lineColors.at(i));
+        helpText.setPosition({rectangle.getPosition().x + 10.0f, rectangle.getPosition().y + (float)(i * 35)});
+        window.draw(helpText);
+    }
+};
+
 void C_Engine::drawNotifications() {
     for (unsigned int i{0}; i < notifications.size(); i++) {
         Notification* notification{notifications.at(i)};
@@ -405,11 +430,12 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0) {
-        if (   _card->buildingType == BuildingType::Workshop
-            || _card->buildingType == BuildingType::None)
-            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, -1.0f);
+        if (_card->buildingType == BuildingType::None)
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, _card->lineColors, 510.0f);
+        else if (_card->buildingType == BuildingType::Workshop)
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, 510.0f);
         else if (_card->buildingType == BuildingType::SpellBeadOrb)
-            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Green, -1.0f);
+            drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Green, 510.0f);
     }
 };
 

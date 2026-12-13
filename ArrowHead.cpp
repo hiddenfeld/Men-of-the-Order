@@ -35,34 +35,45 @@ void ArrowHead::drawHighlighted(sf::RenderWindow* _window) {
 
 void ArrowHead::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, I_Menu* _menu) {
 	if (alignmentType == ArrowHeadAlignmentType::LeftBound)
-		position = {_rectangle->getPosition().x + _menu->getLeftContentMargin(),
-					_rectangle->getPosition().y + _rectangle->getSize().y / 2.0f - (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2.0f};
+		position = {_rectangle->getPosition().x + _menu->getLeftContentMargin() + (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).width / 2.0f,
+					_rectangle->getPosition().y + _rectangle->getSize().y / 2.0f};
+	else if (alignmentType == ArrowHeadAlignmentType::TopBound)
+		position = {_rectangle->getPosition().x + _rectangle->getSize().x / 2.0f,
+					_rectangle->getPosition().y + 60.0f + (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2.0f};
 	else if (alignmentType == ArrowHeadAlignmentType::RightBound)
-		position = {_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - Atlas::spriteBounds.at(SpriteName::ArrowHead).width,
-					_rectangle->getPosition().y + _rectangle->getSize().y / 2.0f - (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2.0f};
+		position = {_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - Atlas::spriteBounds.at(SpriteName::ArrowHead).width / 2.0f,
+					_rectangle->getPosition().y + _rectangle->getSize().y / 2.0f};
+	else if (alignmentType == ArrowHeadAlignmentType::BottomBound)
+		position = {_rectangle->getPosition().x + _rectangle->getSize().x / 2.0f,
+					_rectangle->getPosition().y + _rectangle->getSize().y - 60.0f - (float)Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2.0f};
 };
 
 bool ArrowHead::containsMouseAt(const sf::Vector2i& _mousePos) const {
-	if (_mousePos.x < position.x - 1)
+	if (_mousePos.x < position.x - Atlas::spriteBounds.at(SpriteName::ArrowHead).width  / 2)
 		return false;
-	if (_mousePos.y < position.y - 1)
+	if (_mousePos.y < position.y - Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2)
 		return false;
-	if (_mousePos.x > position.x + 87)
+	if (_mousePos.x > position.x + Atlas::spriteBounds.at(SpriteName::ArrowHead).width  / 2)
 		return false;
-	if (_mousePos.y > position.y + 128)
+	if (_mousePos.y > position.y + Atlas::spriteBounds.at(SpriteName::ArrowHead).height / 2)
 		return false;
 	return true;
 };
 
 void ArrowHead::applyVariantToSprite() {
+	sprite->setPosition(position);
 	switch (variant) {
 		case ArrowHeadVariant::PointToTheLeft:
-			sprite->setPosition(position.x + Atlas::spriteBounds.at(SpriteName::ArrowHead).width, position.y);
-			sprite->setScale(-1.0f, 1.0f);
+			sprite->setRotation(180.0f);
+			break;
+		case ArrowHeadVariant::PointToTheTop:
+			sprite->setRotation(-90.0f);
 			break;
 		case ArrowHeadVariant::PointToTheRight:
-			sprite->setPosition(position);
-			sprite->setScale(1.0f, 1.0f);
+			sprite->setRotation(0.0f);
+			break;
+		case ArrowHeadVariant::PointToTheBottom:
+			sprite->setRotation(90.0f);
 			break;
 		default:
 			std::cout << "ERROR in ArrowHead.cpp->ArrowHead::applyVariantToSprite in line #" << __LINE__ << ". Unknown arrowHeadVariant." << std::endl;

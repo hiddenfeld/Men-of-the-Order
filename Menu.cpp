@@ -148,6 +148,10 @@ float Menu::getInventoryCardGapWidth() {
 	return inventoryCardGapWidth;
 };
 
+float Menu::getInventoryCardGapHeight() {
+	return inventoryCardGapHeight;
+};
+
 float Menu::getCheckboxRowHeight() {
 	return checkboxRowHeight;
 };
@@ -166,27 +170,45 @@ I_Menu* Menu::getOpenMenu() {
 
 void Menu::scrollLeft() {
 	if (scrollFrom > 0) {
-		if (scrollUntil == scrollLimit) {
+		if (scrollUntil == scrollLimit)
 			enableRightScrollers();
-		}
 		scrollFrom--;
 		scrollUntil--;
-		if (scrollFrom == 0) {
+		if (scrollFrom == 0)
 			disableLeftScrollers();
-		}
+	}	
+};
+
+void Menu::scrollUp() {
+	if (scrollFrom > 0) {
+		if (scrollUntil >= scrollLimit)
+			enableDownScrollers();
+		scrollFrom -= 8;
+		scrollUntil -= 8;
+		if (scrollFrom == 0)
+			disableUpScrollers();
 	}	
 };
 
 void Menu::scrollRight() {
 	if (scrollUntil < scrollLimit) {
-		if (scrollFrom == 0) {
+		if (scrollFrom == 0)
 			enableLeftScrollers();
-		}
 		scrollFrom++;
 		scrollUntil++;
-		if (scrollUntil == scrollLimit) {
+		if (scrollUntil == scrollLimit)
 			disableRightScrollers();
-		}
+	}
+};
+
+void Menu::scrollDown() {
+	if (scrollUntil < scrollLimit) {
+		if (scrollFrom == 0)
+			enableUpScrollers();
+		scrollFrom += 8;
+		scrollUntil += 8;
+		if (scrollUntil >= scrollLimit)
+			disableDownScrollers();
 	}
 };
 
@@ -238,6 +260,17 @@ void Menu::disableLeftScrollers() {
 	}
 };
 
+void Menu::disableUpScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollUp)
+			arrowHeads.at(i)->enabled = false;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollUp)
+			buttons.at(i)->enabled = false;
+	}
+};
+
 void Menu::disableRightScrollers() {
 	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
 		if (arrowHeads.at(i)->function == ButtonFunction::ScrollRight)
@@ -245,6 +278,17 @@ void Menu::disableRightScrollers() {
 	}
 	for (unsigned int i{0}; i < buttons.size(); i++) {
 		if (buttons.at(i)->function == ButtonFunction::ScrollRight)
+			buttons.at(i)->enabled = false;
+	}
+};
+
+void Menu::disableDownScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollDown)
+			arrowHeads.at(i)->enabled = false;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollDown)
 			buttons.at(i)->enabled = false;
 	}
 };
@@ -260,6 +304,17 @@ void Menu::enableLeftScrollers() {
 	}
 };
 
+void Menu::enableUpScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollUp)
+			arrowHeads.at(i)->enabled = true;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollUp)
+			buttons.at(i)->enabled = true;
+	}
+};
+
 void Menu::enableRightScrollers() {
 	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
 		if (arrowHeads.at(i)->function == ButtonFunction::ScrollRight)
@@ -267,6 +322,17 @@ void Menu::enableRightScrollers() {
 	}
 	for (unsigned int i{0}; i < buttons.size(); i++) {
 		if (buttons.at(i)->function == ButtonFunction::ScrollRight)
+			buttons.at(i)->enabled = true;
+	}
+};
+
+void Menu::enableDownScrollers() {
+	for (unsigned int i{0}; i < arrowHeads.size(); i++) {
+		if (arrowHeads.at(i)->function == ButtonFunction::ScrollDown)
+			arrowHeads.at(i)->enabled = true;
+	}
+	for (unsigned int i{0}; i < buttons.size(); i++) {
+		if (buttons.at(i)->function == ButtonFunction::ScrollDown)
 			buttons.at(i)->enabled = true;
 	}
 };

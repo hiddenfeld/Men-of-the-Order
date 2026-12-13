@@ -25,7 +25,7 @@ void Atlas::load() {
 
 	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows				});
 	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon	});
-	itemNameSpriteNames.insert({ItemName::WoodenBow			, SpriteName::WoodenBow				});
+	itemNameSpriteNames.insert({ItemName::WoodenBow			, SpriteName::WoodenBowInventoryIcon});
 	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer			});
 	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet			});
 	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler			});
