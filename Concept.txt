@@ -173,9 +173,6 @@
 	
 	Fix bug: The item attached to the cursor disappears are switches to a different item if an item is destroyed or created.
 
-	There should be a fake 3D feature, where goblins that spawn close to each other spawn at different y levels
-	so they look more like they are fighting next to each other, should to shoulder so to speark.
-
 	There could be toggle buttons in the inventory menu, allowing the player to configure filter settings, only displaying tools, shields, weaponry
 	
 	There could be a sound when a tool is broken.

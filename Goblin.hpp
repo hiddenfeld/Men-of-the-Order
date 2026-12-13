@@ -15,11 +15,12 @@ struct Goblin : public I_Unit {
 	bool patrolingToPoint1;
 	float deadTimer{0.0f};
 	RespawnMode respawnMode{RespawnMode::None};
+	float groupIndex{0.0f};
 
-	Goblin(I_Engine*, const sf::Vector2f&, const float&);
-	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&);
-	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&);
-	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
+	Goblin(I_Engine*, const sf::Vector2f&, const float&, const float&);
+	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const float&);
+	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&, const float&);
+	Goblin(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&, const float&);
 
 	void update(const float&, const float&, const bool&, const bool&);
 	void countDownCountdowns(const float&);

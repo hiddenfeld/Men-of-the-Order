@@ -3,37 +3,8 @@
 Goblin::Goblin(
 	I_Engine* _engine,
 	const sf::Vector2f& _spawnPosition,
-	const float& _patrolRange)
-	:	I_Unit(
-			_engine,
-			_spawnPosition,
-			300,
-			false,
-			6,
-			6,
-			OrderType::Patrol,
-			90,
-			900,
-			NULL,
-			0.8f,
-			2.7f,
-			2,
-			95),
-		spawnPosition(_spawnPosition)
-{
-	attackableType = AttackableType::Goblin;
-	patrolPosition1 = {_spawnPosition.x - _patrolRange, _spawnPosition.y};
-	patrolPosition2 = {_spawnPosition.x + _patrolRange, _spawnPosition.y};
-	patrolingToPoint1 = false;
-	swingCountdown = 0.0f;
-	swingRecoveryCountdown = 0.0f;
-};
-
-Goblin::Goblin(
-	I_Engine* _engine,
-	const sf::Vector2f& _spawnPosition,
-	const sf::Vector2f& _patrolPosition1,
-	const sf::Vector2f& _patrolPosition2)
+	const float& _patrolRange,
+	const float& _groupIndex)
 	:	I_Unit(
 			_engine,
 			_spawnPosition,
@@ -50,10 +21,11 @@ Goblin::Goblin(
 			2,
 			95),
 		spawnPosition(_spawnPosition),
-		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2)
+		groupIndex(_groupIndex)
 {
 	attackableType = AttackableType::Goblin;
+	patrolPosition1 = {_spawnPosition.x - _patrolRange, _spawnPosition.y};
+	patrolPosition2 = {_spawnPosition.x + _patrolRange, _spawnPosition.y};
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -64,7 +36,7 @@ Goblin::Goblin(
 	const sf::Vector2f& _spawnPosition,
 	const sf::Vector2f& _patrolPosition1,
 	const sf::Vector2f& _patrolPosition2,
-	const RespawnMode& _respawnMode)
+	const float& _groupIndex)
 	:	I_Unit(
 			_engine,
 			_spawnPosition,
@@ -83,7 +55,41 @@ Goblin::Goblin(
 		spawnPosition(_spawnPosition),
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2),
-		respawnMode(_respawnMode)
+		groupIndex(_groupIndex)
+{
+	attackableType = AttackableType::Goblin;
+	patrolingToPoint1 = false;
+	swingCountdown = 0.0f;
+	swingRecoveryCountdown = 0.0f;
+};
+
+Goblin::Goblin(
+	I_Engine* _engine,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
+	const RespawnMode& _respawnMode,
+	const float& _groupIndex)
+	:	I_Unit(
+			_engine,
+			_spawnPosition,
+			300,
+			false,
+			6,
+			6,
+			OrderType::Patrol,
+			90,
+			900,
+			NULL,
+			0.8f,
+			2.7f,
+			2,
+			95),
+		spawnPosition(_spawnPosition),
+		patrolPosition1(_patrolPosition1),
+		patrolPosition2(_patrolPosition2),
+		respawnMode(_respawnMode),
+		groupIndex(_groupIndex)
 {
 	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
@@ -108,7 +114,8 @@ Goblin::Goblin(
 	const float& _swingSpeed,
 	const float& _strikeRecoverySpeed,
 	const int& _attackDamage,
-	const int& _chanceToHit)
+	const int& _chanceToHit,
+	const float& _groupIndex)
 	:	I_Unit(
 			_engine,
 			_position,
@@ -126,7 +133,8 @@ Goblin::Goblin(
 			_chanceToHit),
 		spawnPosition(_spawnPosition),
 		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2)
+		patrolPosition2(_patrolPosition2),
+		groupIndex(_groupIndex)
 {
 	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
@@ -222,7 +230,7 @@ void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRi
 	if (swingCountdown <= 0.0f) {
 		if (Atlas::rollChanceToSucceed(chanceToHit))
 			attackTarget->getHurt(attackDamage, position);
-		swingRecoveryCountdown = swingRecoverySpeed;
+		swingRecoveryCountdown = swingRecoverySpeed + 0.15f * ((float)randomIntFromZeroTo(1) == 1 ? -1.0f : 1.0f);
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;

@@ -105,53 +105,6 @@ WebbingDevil::WebbingDevil(
 	spawnCountdown = spawnSpeed;
 };
 
-WebbingDevil::WebbingDevil(
-	I_Engine* _engine,
-	I_Attackable* _webbingTarget,
-	const sf::Vector2f& _position,
-	const sf::Vector2f& _spawnPosition,
-	const sf::Vector2f& _patrolPosition1,
-	const sf::Vector2f& _patrolPosition2,
-	const int& _movementSpeed,
-	const bool& _facingRight,
-	const int& _hp,
-	const int& _maxHp,
-	const OrderType& _activeOrder,
-	const int& _attackRange,
-	const int& _aggroRange,
-	I_Unit* _attackTarget,
-	const float& _swingSpeed,
-	const float& _strikeRecoverySpeed,
-	const int& _attackDamage,
-	const int& _chanceToHit)
-	:	I_Unit(
-			_engine,
-			_position,
-			_movementSpeed,
-			_facingRight,
-			_hp,
-			_maxHp,
-			_activeOrder,
-			_attackRange,
-			_aggroRange,
-			_attackTarget,
-			_swingSpeed,
-			_strikeRecoverySpeed,
-			_attackDamage,
-			_chanceToHit),
-		spawnPosition(_spawnPosition),
-		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2),
-		webbingTarget(_webbingTarget)
-{
-	attackableType = AttackableType::WebbingDevil;
-	patrolingToPoint1 = false;
-	swingCountdown = 0.0f;
-	swingRecoveryCountdown = 0.0f;
-	spawnSpeed = 2.5f;
-	spawnCountdown = spawnSpeed;
-};
-
 void WebbingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {

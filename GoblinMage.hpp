@@ -7,10 +7,9 @@
 struct Brother;
 
 struct GoblinMage : public Goblin {
-	GoblinMage(I_Engine*, const sf::Vector2f&, const float&);
-	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&);
-	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&);
-	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
+	GoblinMage(I_Engine*, const sf::Vector2f&, const float&, const float&);
+	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const float&);
+	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&, const float&);
 
 	void update(const float&, const float&, const bool&, const bool&);
 	void checkAggro(const float&, const bool&);
