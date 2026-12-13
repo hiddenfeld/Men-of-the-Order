@@ -4,7 +4,7 @@
 Brother::Brother(
 	I_Engine* _engine,
 	const std::string& _name,
-	const int& _position,
+	const sf::Vector2f& _position,
 	const int& _movementSpeed,
 	const bool& _facingRight,
 	const int& _hp,
@@ -49,7 +49,7 @@ Brother::Brother(
 };
 
 
-void Brother::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool&) {
+void Brother::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool&) {
 	countDownCountdowns(_seconds);
 	if (   hp > 0
 		&& !webbed)
@@ -61,7 +61,7 @@ void Brother::update(const float& _seconds, const int& _designatedPosition, cons
 				if (   !checkSwitchToBuild()
 					&& !checkSwitchToWoodCraft()
 					&& !checkSwitchToSpellBeadCraft())
-					move(_seconds, restingPosition, position < 0, NULL);
+					move(_seconds, restingPosition.x, position.x < 0, NULL);
 				break;
 			case OrderType::SwingWeapon:
 				checkWeaponSwing(_seconds, _playerFacingRight);
@@ -77,7 +77,7 @@ void Brother::update(const float& _seconds, const int& _designatedPosition, cons
 				if (activeOrder == OrderType::Follow) {
 					checkInitiateHarvest(_designatedPosition);
 					if (   activeOrder == OrderType::Follow
-						&& position != _designatedPosition)
+						&& position.x != (float)_designatedPosition)
 						move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				}
 				break;
@@ -122,15 +122,13 @@ void Brother::countDownCountdowns(const float& _seconds) {
 	countDownBy(spellBeadCraftingRecoveryCountdown, _seconds);
 };
 
-void Brother::move( const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
-	int distanceTraveled{(int)(_seconds * (float)(movementSpeed + movementSpeedExtra))};
-	if (distanceTraveled == 0)
-		distanceTraveled++;
-	int distanceBetweenPositionAndDestination{std::abs(_designatedPosition - position)};
+void Brother::move(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
+	float distanceTraveled{_seconds * (float)(movementSpeed + movementSpeedExtra)};
+	float distanceBetweenPositionAndDestination{std::abs(_designatedPosition - position.x)};
 	if (distanceBetweenPositionAndDestination <= distanceTraveled) {
-		if (_designatedPosition < position) {
+		if (_designatedPosition < position.x) {
 			if (   _kitable != NULL
-				&& _kitable->position > position)
+				&& _kitable->position.x > position.x)
 			{
 				facingRight = true;
 				distanceTraveled /= 2;	// Move half as fast while kiting = back paddling
@@ -138,10 +136,10 @@ void Brother::move( const float& _seconds, const int& _designatedPosition, const
 				facingRight = false;
 			CollisionType collision{checkCollision()};
 			if (collision != CollisionType::ToTheLeft)
-				position = _designatedPosition;
+				position.x = _designatedPosition;
 		} else {
 			if (   _kitable != NULL
-				&& _kitable->position < position)
+				&& _kitable->position.x < position.x)
 			{
 				facingRight = false;
 				distanceTraveled /= 2;
@@ -149,12 +147,12 @@ void Brother::move( const float& _seconds, const int& _designatedPosition, const
 				facingRight = true;
 			CollisionType collision{checkCollision()};
 			if (collision != CollisionType::ToTheRight)
-				position = _designatedPosition;
+				position.x = _designatedPosition;
 		}
 	}
-	else if (_designatedPosition < position) {
+	else if (_designatedPosition < position.x) {
 		if (   _kitable != NULL
-			&& _kitable->position > position)
+			&& _kitable->position.x > position.x)
 		{
 			facingRight = true;
 			distanceTraveled /= 2;
@@ -162,10 +160,10 @@ void Brother::move( const float& _seconds, const int& _designatedPosition, const
 			facingRight = false;
 		CollisionType collision{checkCollision()};
 		if (collision != CollisionType::ToTheLeft)
-			position -= distanceTraveled;
+			position.x -= distanceTraveled;
 	} else {
 		if (   _kitable != NULL
-			&& _kitable->position < position)
+			&& _kitable->position.x < position.x)
 		{
 			facingRight = false;
 			distanceTraveled /= 2;
@@ -173,7 +171,7 @@ void Brother::move( const float& _seconds, const int& _designatedPosition, const
 			facingRight = true;
 		CollisionType collision{checkCollision()};
 		if (collision != CollisionType::ToTheRight)
-			position += distanceTraveled;
+			position.x += distanceTraveled;
 	}
 };
 
@@ -181,9 +179,9 @@ CollisionType Brother::checkCollision() {
 	for (std::vector<Goblin*>::iterator it{engine->getGoblins()->begin()}; it != engine->getGoblins()->end(); it++) {
 		I_Unit* goblin{*it};
 		if (goblin->hp > 0) {
-			int distanceBetweenThisAndTarget{std::abs(position - goblin->position)};
+			float distanceBetweenThisAndTarget{std::abs(position.x - goblin->position.x)};
 			if (distanceBetweenThisAndTarget <= attackRange + goblin->attackRange - 50)
-				if (goblin->position < position)
+				if (goblin->position.x < position.x)
 					return CollisionType::ToTheLeft;
 				else
 					return CollisionType::ToTheRight;
@@ -192,9 +190,20 @@ CollisionType Brother::checkCollision() {
 	for (std::vector<GoblinMage*>::iterator it{engine->getGoblinMages()->begin()}; it != engine->getGoblinMages()->end(); it++) {
 		I_Unit* goblinMage{*it};
 		if (goblinMage->hp > 0) {
-			int distanceBetweenThisAndTarget{std::abs(position - goblinMage->position)};
+			float distanceBetweenThisAndTarget{std::abs(position.x - goblinMage->position.x)};
 			if (distanceBetweenThisAndTarget <= attackRange + goblinMage->attackRange - 50)
-				if (goblinMage->position < position)
+				if (goblinMage->position.x < position.x)
+					return CollisionType::ToTheLeft;
+				else
+					return CollisionType::ToTheRight;
+		}
+	}
+	for (std::vector<WebbingDevil*>::iterator it{engine->getWebbingDevils()->begin()}; it != engine->getWebbingDevils()->end(); it++) {
+		I_Unit* webbingDevil{*it};
+		if (webbingDevil->hp > 0) {
+			float distanceBetweenThisAndTarget{std::abs(position.x - webbingDevil->position.x)};
+			if (distanceBetweenThisAndTarget <= attackRange + webbingDevil->attackRange - 50)
+				if (webbingDevil->position.x < position.x)
 					return CollisionType::ToTheLeft;
 				else
 					return CollisionType::ToTheRight;
@@ -221,13 +230,13 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 			}
 		} else {
 			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
-			int distanceToTarget{std::abs(position - attackTargetWithinAttackRange->position)};
-			int sufficientAttackRangeDistance{attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange};
+			float distanceToTarget{std::abs(position.x - attackTargetWithinAttackRange->position.x)};
+			float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
 			if (distanceToTarget < sufficientAttackRangeDistance) {
-				if (position - attackTargetWithinAttackRange->position > 0) {
-					move(_elapsedSeconds, position + (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
+				if (position.x - attackTargetWithinAttackRange->position.x > 0) {
+					move(_elapsedSeconds, (position.x + (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
 				} else {
-					move(_elapsedSeconds, position - (sufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, attackTargetWithinAttackRange);
+					move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, attackTargetWithinAttackRange);
 				}
 			}
 		}
@@ -238,14 +247,14 @@ void Brother::checkAggro(const float& _elapsedSeconds, const bool& _playerFacing
 		{
 			I_Attackable* nearbyThreat{determineAttackTargetWithinAttackRange(AttackTargetDeterminationMode::AnyEnemyWithinAttackRange)};
 			if (nearbyThreat != NULL) {
-				int distanceToTarget{std::abs(position - nearbyThreat->position)};
-				int halfOfSufficientAttackRangeDistance{(attackRange + attackRangeExtra + nearbyThreat->attackRange) / 2};
+				float distanceToTarget{std::abs(position.x - nearbyThreat->position.x)};
+				float halfOfSufficientAttackRangeDistance{(float)((attackRange + attackRangeExtra + nearbyThreat->attackRange) / 2)};
 				if (distanceToTarget < halfOfSufficientAttackRangeDistance) {
 					distancingFromThreatWithNoClearLineOfFire = true;
-					if (position - nearbyThreat->position > 0) {
-						move(_elapsedSeconds, position + (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+					if (position.x - nearbyThreat->position.x > 0) {
+						move(_elapsedSeconds, (position.x + (halfOfSufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, nearbyThreat);
 					} else {
-						move(_elapsedSeconds, position - (halfOfSufficientAttackRangeDistance - distanceToTarget), _playerFacingRight, nearbyThreat);
+						move(_elapsedSeconds, (position.x - (halfOfSufficientAttackRangeDistance - distanceToTarget)), _playerFacingRight, nearbyThreat);
 					}
 				}
 			}
@@ -295,12 +304,12 @@ bool Brother::checkSwitchToSpellBeadCraft() {
 	return false;
 };
 
-void Brother::checkCharge(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void Brother::checkCharge(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
 
 };
 
 void Brother::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
-	if (attackTarget->position > position)
+	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
 		facingRight = false;
@@ -316,14 +325,14 @@ void Brother::checkWeaponSwing(const float& _seconds, const bool& _playerFacingR
 	}
 	if (attackTarget != NULL) {
 		// chase the attack target while swinging
-		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
+		float distanceBetweenThisAndTarget{std::abs(position.x - attackTarget->position.x)};
 		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
-			move(_seconds, attackTarget->position, _playerFacingRight, NULL);
+			move(_seconds, attackTarget->position.x, _playerFacingRight, NULL);
 	}
 };
 
 void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerFacingRight) {
-	if (attackTarget->position > position)
+	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
 		facingRight = false;
@@ -352,8 +361,8 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 					effectiveAttackDamage /= 2;
 				attemptToLearn(SkillName::Archer);
 				engine->launchArrow(new Arrow(	this,
-												{(float)position, (float)engine->getWorldViewCenterY()},
-												lengthenVector(normalizeVector({(float)(attackTarget->position - position),
+												position,
+												lengthenVector(normalizeVector({attackTarget->position.x - position.x,
 													50.0f + (30.0f * (float)randomIntFromZeroTo(2))}),
 												2750.0f),
 												effectiveAttackDamage,
@@ -380,9 +389,9 @@ void Brother::checkWeaponSwingFinish(const float& _seconds, const bool& _playerF
 		swingRecoveryCountdown = swingRecoverySpeed + swingRecoverySpeedExtra;
 		attackTarget = NULL;
 	} else if (attackTarget != NULL) {
-		int distanceBetweenThisAndTarget{std::abs(position - attackTarget->position)};
+		float distanceBetweenThisAndTarget{std::abs(position.x - attackTarget->position.x)};
 		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
-			move(_seconds, attackTarget->position, _playerFacingRight, NULL);
+			move(_seconds, attackTarget->position.x, _playerFacingRight, NULL);
 	}
 };
 
@@ -448,16 +457,16 @@ void Brother::checkSwingSpellBeadCrafter(const float& _seconds) {
 	}
 };
 
-void Brother::checkInitiateHarvest(const int& _designatedPosition) {
+void Brother::checkInitiateHarvest(const float& _designatedPosition) {
 	for (unsigned int i{0}; i < engine->getInteractibleDoodads()->size(); i++) {
 		InteractibleDoodad* doodad{engine->getInteractibleDoodads()->at(i)};
-		if (   std::abs(doodad->position - position) < 100
+		if (   std::abs(doodad->position.x - position.x) < 100.0f
 			&& doodad->remainingHarvestAmount > 0
-			&& position == _designatedPosition
+			&& position.x == _designatedPosition
 			&& checkIfRoleForResourceIsActive(doodad)
 			&& (   mainHandWeaponOrTool != NULL
 				|| hp > 1)) {
-			if (doodad->position < position)
+			if (doodad->position.x < position.x)
 				facingRight = false;
 			else
 				facingRight = true;
@@ -478,8 +487,8 @@ void Brother::checkOngoingConstruction(const float& _seconds, const bool& _playe
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position != constructionTarget->position)
-			move(_seconds, constructionTarget->position, _playerFacingRight, NULL);
+		if (position.x != constructionTarget->position.x)
+			move(_seconds, constructionTarget->position.x, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::Builder)
@@ -499,8 +508,8 @@ void Brother::checkOngoingCrafting(const float& _seconds, const bool& _playerFac
 	if (   hp > 0
 		&& hammerSwingRecoveryCountdown <= 0.0f)
 	{
-		if (position != engine->getWorkshop()->position)
-			move(_seconds, engine->getWorkshop()->position, _playerFacingRight, NULL);
+		if (position.x != engine->getWorkshop()->position.x)
+			move(_seconds, engine->getWorkshop()->position.x, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::WoodCrafter)
@@ -520,8 +529,8 @@ void Brother::checkOngoingSpellBeadCrafting(const float& _seconds, const bool& _
 	if (   hp > 0
 		&& spellBeadCraftingRecoveryCountdown <= 0.0f)
 	{
-		if (position != engine->getSpellBeadOrb()->position)
-			move(_seconds, engine->getSpellBeadOrb()->position, _playerFacingRight, NULL);
+		if (position.x != engine->getSpellBeadOrb()->position.x)
+			move(_seconds, engine->getSpellBeadOrb()->position.x, _playerFacingRight, NULL);
 		else {
 			if (   !inParty
 				&& roles.at(BrotherRole::SpellBeadCrafter)
@@ -565,7 +574,7 @@ I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTarget
 	for (std::vector<WebbingDevil*>::iterator it{engine->getWebbingDevils()->begin()}; it != engine->getWebbingDevils()->end() && attackTargetWithinAttackRange == NULL; it++) {
 		I_Unit* webbingDevil{*it};
 		if (   webbingDevil->hp > 0
-			&& std::abs(position - webbingDevil->position) <= attackRange + attackRangeExtra + webbingDevil->attackRange)
+			&& std::abs(position.x - webbingDevil->position.x) <= attackRange + attackRangeExtra + webbingDevil->attackRange)
 		{
 			if (   mainHandWeaponOrTool == NULL
 				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
@@ -579,7 +588,7 @@ I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTarget
 	for (std::vector<Goblin*>::iterator it{engine->getGoblins()->begin()}; it != engine->getGoblins()->end() && attackTargetWithinAttackRange == NULL; it++) {
 		I_Unit* goblin{*it};
 		if (   goblin->hp > 0
-			&& std::abs(position - goblin->position) <= attackRange + attackRangeExtra + goblin->attackRange)
+			&& std::abs(position.x - goblin->position.x) <= attackRange + attackRangeExtra + goblin->attackRange)
 		{
 			if (   mainHandWeaponOrTool == NULL
 				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
@@ -593,7 +602,7 @@ I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTarget
 	for (std::vector<GoblinMage*>::iterator it{engine->getGoblinMages()->begin()}; it != engine->getGoblinMages()->end() && attackTargetWithinAttackRange == NULL; it++) {
 		I_Unit* goblinMage{*it};
 		if (   goblinMage->hp > 0
-			&& std::abs(position - goblinMage->position) <= attackRange + attackRangeExtra + goblinMage->attackRange)
+			&& std::abs(position.x - goblinMage->position.x) <= attackRange + attackRangeExtra + goblinMage->attackRange)
 		{
 			if (   mainHandWeaponOrTool == NULL
 				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
@@ -607,7 +616,7 @@ I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTarget
 	for (std::vector<Webbing*>::iterator it{engine->getWebbings()->begin()}; it != engine->getWebbings()->end() && attackTargetWithinAttackRange == NULL; it++) {
 		I_Attackable* webbing{*it};
 		if (   webbing->hp > 0
-			&& std::abs(position - webbing->position) <= attackRange + attackRangeExtra + webbing->attackRange)
+			&& std::abs(position.x - webbing->position.x) <= attackRange + attackRangeExtra + webbing->attackRange)
 		{
 			if (   mainHandWeaponOrTool == NULL
 				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
@@ -637,10 +646,10 @@ bool Brother::theOtherBrotherIsInLineOfFire(I_Attackable* _target, Brother* _bro
 			       && !inParty)
 			   || (   _brother->inParty
 				   && inParty))
-		   && (   (   _brother->position > position
-			       && _brother->position <= _target->position)
-			   || (   _brother->position < position
-				   && _brother->position >= _target->position));
+		   && (   (   _brother->position.x > position.x
+			       && _brother->position.x <= _target->position.x)
+			   || (   _brother->position.x < position.x
+				   && _brother->position.x >= _target->position.x));
 };
 
 int Brother::determineHarvestAmount() {
@@ -670,16 +679,16 @@ int Brother::determineHarvestAmount() {
 	return harvestAmount;
 };
 
-void Brother::getHurt(const int& _amount, const int& _attackerPosition) {
+void Brother::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition) {
 	if (hp > 0) {
 		bool attackBlocked{false};
 		int damage(_amount);
 		if (   shield != NULL
 			&& blockCooldown <= 0.0f
 			&& activeOrder != OrderType::Harvest
-			&& (   (   _attackerPosition < position
+			&& (   (   _attackerPosition.x <  position.x
 			        && !facingRight)
-				|| (   _attackerPosition >= position
+				|| (   _attackerPosition.x >= position.x
 					&& facingRight)))
 		{
 			if (getSkillLevel(SkillName::Blocking) >= 100)
@@ -733,24 +742,22 @@ void Brother::getHealed(const int& _amount) {
 bool Brother::containsMouseAt(const sf::Vector2i& _mousePosition) {
     float yOffset{0.0f};
     if (!inParty) {
-        if (activeOrder == OrderType::Rest)
-            yOffset = 400.0f;
-        else if (   activeOrder == OrderType::SwingBuildingHammer
+        if (   activeOrder == OrderType::SwingBuildingHammer
 				 || activeOrder == OrderType::SwingCraftingHammer
                  || activeOrder == OrderType::SwingSpellBeadCrafter)
-            yOffset = -150.0f;
+            yOffset = -550.0f;
         else if (activeOrder == OrderType::ConstructBuilding) {
-            float brothersDistanceToBuilding{(float)std::abs(constructionTarget->position - position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(constructionTarget->position.x - position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         } else if (activeOrder == OrderType::CraftItem) {
-            float brothersDistanceToBuilding{(float)std::abs(engine->getWorkshop()->position - position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(engine->getWorkshop()->position.x - position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         } else if (activeOrder == OrderType::CraftSpellBeads) {
-            float brothersDistanceToBuilding{(float)std::abs(engine->getSpellBeadOrb()->position - position)};
-            yOffset = -150.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
+            float brothersDistanceToBuilding{std::abs(engine->getSpellBeadOrb()->position.x - position.x)};
+            yOffset = -550.0f + (brothersDistanceToBuilding > 150.0f ? 150.0f : brothersDistanceToBuilding);
         }
     }
-	return calculateDistance({(float)position, 450.0f + yOffset}, _mousePosition) < 145.0f;
+	return calculateDistance({position.x, position.y + yOffset}, _mousePosition) < 145.0f;
 };
 
 void Brother::improveSkillExperience(const SkillName& _skillName, const int& _experience) {

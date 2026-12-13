@@ -20,7 +20,7 @@ C_Engine::C_Engine()
     arialFont.loadFromFile("arial.ttf");
     debugText.setFont(arialFont);
     helpText.setFont(arialFont);
-
+    playerPosition = {0.0f, 400.0f};
     Atlas::load();
     altModeActive = false;
     debugModeEnabled = false;
@@ -37,13 +37,13 @@ C_Engine::C_Engine()
     learningSetting = LearningSetting::Incremental;
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
-    spellBeadOrb->position = 400;
+    spellBeadOrb->position = {580.0f, 270.0f};
     spellBeadOrb->leftContainsMouseAtCorrector = -75;
 	spellBeadOrb->rightContainsMouseAtCorrector = -40;
 	spellBeadOrb->topContainsMouseAtCorrector = 250;
 	spellBeadOrb->bottomContainsMouseAtCorrector = 275;
     workshop = new Building(this, BuildingType::Workshop);
-    workshop->position = -500;
+    workshop->position = {-600.0f, 220.0f};
     workshop->leftContainsMouseAtCorrector = -100;
 	workshop->rightContainsMouseAtCorrector = -100;
 	workshop->topContainsMouseAtCorrector = 175;
@@ -128,7 +128,7 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
 };
 
 I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) {
-    int shortestDistance{99999};
+    float shortestDistance{99999.0f};
     I_Unit* closestTarget{NULL};
     if (currentLocation == TravelLocation::Campsite) {
         for (unsigned int i{0}; i < brothers.size(); i++)
@@ -136,7 +136,7 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
                 && brothers.at(i)->hp > 0
                 && !brothers.at(i)->webbed)
             {
-                int distanceToBrother{std::abs(_monster->position - brothers.at(i)->position)};
+                float distanceToBrother{std::abs(_monster->position.x - brothers.at(i)->position.x)};
                 if (distanceToBrother < shortestDistance) {
                     shortestDistance = distanceToBrother;
                     closestTarget = brothers.at(i);
@@ -148,7 +148,7 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
                 && party.at(i)->hp > 0
                 && !party.at(i)->webbed)
             {
-                int distanceToPartyMember{std::abs(_monster->position - party.at(i)->position)};
+                float distanceToPartyMember{std::abs(_monster->position.x - party.at(i)->position.x)};
                 if (distanceToPartyMember < shortestDistance) {
                     shortestDistance = distanceToPartyMember;
                     closestTarget = party.at(i);
@@ -178,21 +178,21 @@ void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification
     else if (_building == workshop)
         refreshWorkshopMenu();
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, (float)std::abs(workshop->position - playerPosition));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, std::abs(workshop->position.x - playerPosition.x));
 };
 
 void C_Engine::notifyAboutWorkshopCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, (float)std::abs(workshop->position - playerPosition));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, std::abs(workshop->position.x - playerPosition.x));
     refreshWorkshopMenu();
 };
 void C_Engine::notifyAboutSpellBeadOrbCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpellBeadCrafterHit}, (float)std::abs(spellBeadOrb->position - playerPosition));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpellBeadCrafterHit}, std::abs(spellBeadOrb->position.x - playerPosition.x));
     refreshSpellBeadOrbMenu();
 };
 
@@ -203,7 +203,7 @@ void C_Engine::createNewItemFromCraftingProcessAndPushItIntoTheInventory(Craftin
 
 void C_Engine::launchArrow(Arrow* _arrow) {
     arrows.push_back(_arrow);
-    SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Spawn}, std::abs((float)(_arrow->position.x - playerPosition)));
+    SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Spawn}, std::abs(_arrow->position.x - playerPosition.x));
 };
 
 void C_Engine::launchSpellOrb(SpellOrb* _orb) {
@@ -214,11 +214,11 @@ int C_Engine::getWorldViewCenterY() {
     return (int)gameWorldView.getCenter().y;
 };
 
-int C_Engine::getLeftEdgeOfTheMap() {
+float C_Engine::getLeftEdgeOfTheMap() {
     return leftEdgeOfTheMap;
 };
 
-int C_Engine::getRightEdgeOfTheMap() {
+float C_Engine::getRightEdgeOfTheMap() {
     return rightEdgeOfTheMap;
 };
 
@@ -306,13 +306,13 @@ void C_Engine::alertWebbingDevil(Brother* _brother) {
         && spawnWebbingDevilCooldown <= 0.0f)
     {
         spawnWebbingDevilCooldown += 300.0f;
-        int xSummandOrSubtrahend{0};
-        if (playerPosition < _brother->position)
-            xSummandOrSubtrahend = 200;
+        float xSummandOrSubtrahend{0.0f};
+        if (playerPosition.x < _brother->position.x)
+            xSummandOrSubtrahend = 200.0f;
         else 
-            xSummandOrSubtrahend = -200;
-        webbingDevils.push_back(new WebbingDevil(this, _brother, _brother->position + xSummandOrSubtrahend, _brother->position - xSummandOrSubtrahend * 2, _brother->position + _brother->position + xSummandOrSubtrahend, xSummandOrSubtrahend < 0));
-        SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Spawn}, (float)std::abs(_brother->position - playerPosition));
+            xSummandOrSubtrahend = -200.0f;
+        webbingDevils.push_back(new WebbingDevil(this, _brother, {_brother->position.x + xSummandOrSubtrahend, 470.0f}, {_brother->position.x - xSummandOrSubtrahend * 3.0f, 470.0f}, {_brother->position.x + xSummandOrSubtrahend * 3.0f, 470.0f}, xSummandOrSubtrahend < 0.0f));
+        SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Spawn}, std::abs(_brother->position.x - playerPosition.x));
     } else {
          spawnWebbingDevilCooldown -= 5.0f;
          if (spawnWebbingDevilCooldown < 0.0f)

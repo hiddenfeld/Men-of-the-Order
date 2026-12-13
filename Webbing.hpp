@@ -5,7 +5,7 @@
 struct Webbing : public I_Attackable {
 	I_Attackable* webbedVictim{NULL};
 
-	Webbing(I_Engine*, I_Attackable*, const int&, const int&);
+	Webbing(I_Engine*, I_Attackable*, const sf::Vector2f&, const int&);
 
-	void getHurt(const int&, const int&);
+	void getHurt(const int&, const sf::Vector2f&);
 };

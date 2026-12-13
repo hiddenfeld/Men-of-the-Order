@@ -104,18 +104,18 @@ class C_Engine : public I_Engine {
     std::vector<InteractibleDoodad*> interactibleDoodads;
 
     bool playerFacingRight;
-    int playerPosition;
+    sf::Vector2f playerPosition;
     float playerSpellOrbLaunchCooldown{0.0f};
     float playerSpellOrbLaunchSpeed{2.4f};
     float playerEMPCooldown{0.0f};
     float playerEMPSpeed{3.0f};
-    int frontBrotherPosition1;
-    int frontBrotherPosition2;
-    int frontBrotherPosition3;
-    int frontBrotherPosition4;
-    int backBrotherPosition1;
-    int backBrotherPosition2;
-    int backBrotherPosition3;
+    float frontBrotherPosition1;
+    float frontBrotherPosition2;
+    float frontBrotherPosition3;
+    float frontBrotherPosition4;
+    float backBrotherPosition1;
+    float backBrotherPosition2;
+    float backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
     std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
     std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
@@ -130,8 +130,8 @@ class C_Engine : public I_Engine {
     int respawnTriggeredAt{0};
     float spawnWebbingDevilCooldown{0.0f};
 
-    int leftEdgeOfTheMap{0};
-    int rightEdgeOfTheMap{0};
+    float leftEdgeOfTheMap{0};
+    float rightEdgeOfTheMap{0};
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
     std::vector<WebbingDevil*> webbingDevils;
@@ -319,6 +319,8 @@ class C_Engine : public I_Engine {
     void drawInventoryCardInfoWindow(InventoryCard*);
     void drawResourceIcons();
     void drawHealConfigOrb();
+    void drawPositionBelow(I_Attackable*);
+    void drawPositionAndOrderBelow(I_Unit*);
 
     void clearLevel();
     void generateEasyForestLevel();
@@ -356,8 +358,8 @@ public:
     void launchArrow(Arrow*);
     void launchSpellOrb(SpellOrb*);
     int getWorldViewCenterY();
-    int getLeftEdgeOfTheMap();
-	int getRightEdgeOfTheMap();
+    float getLeftEdgeOfTheMap();
+	float getRightEdgeOfTheMap();
     bool gotAnArrowForAnArcherToShoot(Brother*);
     void consumeResources(Brother*, const ResourceType&, const int&);
     LearningSetting getLearningSetting();

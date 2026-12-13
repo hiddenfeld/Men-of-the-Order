@@ -203,4 +203,10 @@
 
 	Like with the archer, there could be fighting skills for the other weapons.
 	If a brother fails at swordfighting, the damage of the sword could not be added or he could only do half damage, like the archer skill too.
+
+	Kollisionsabfrage sollte nicht nur für die einfachen Goblins funktionieren.
+	
+	There shouldnt be a NO_DOODADS zone at the end of the level.
+	
+	Maybe there could be a rock or something, blocking the way aswell
 */

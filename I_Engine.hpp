@@ -42,8 +42,8 @@ struct I_Engine {
 	virtual void launchArrow(Arrow*) = 0;
 	virtual void launchSpellOrb(SpellOrb*) = 0;
 	virtual int getWorldViewCenterY() = 0;
-	virtual int getLeftEdgeOfTheMap() = 0;
-	virtual int getRightEdgeOfTheMap() = 0;
+	virtual float getLeftEdgeOfTheMap() = 0;
+	virtual float getRightEdgeOfTheMap() = 0;
 	virtual bool gotAnArrowForAnArcherToShoot(Brother*) = 0;
 	virtual void consumeResources(Brother*, const ResourceType&, const int&) = 0;
 	virtual LearningSetting getLearningSetting() = 0;

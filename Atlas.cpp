@@ -19,7 +19,7 @@ sf::Color Atlas::inventoryCardRectangleFillColor	{   0,   0,   0, 255};
 sf::Color Atlas::inventoryCardRectangleOutlineColor	{ 125, 125, 125, 255};
 
 bool Atlas::loaded{false};
-int Atlas::distanceBetweenPositions{175};
+float Atlas::distanceBetweenPositions{175.0f};
 int Atlas::woodNeededPerConstruction{50};
 std::map<SpriteName, sf::Texture> Atlas::textures;
 std::map<SpriteName, sf::Texture> Atlas::textureOverlays;

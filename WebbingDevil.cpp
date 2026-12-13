@@ -3,7 +3,7 @@
 WebbingDevil::WebbingDevil(
 	I_Engine* _engine,
 	I_Attackable* _webbingTarget,
-	const int& _spawnPosition,
+	const sf::Vector2f& _spawnPosition,
 	const int& _patrolRange)
 	:	I_Unit(
 			_engine,
@@ -24,8 +24,8 @@ WebbingDevil::WebbingDevil(
 		webbingTarget(_webbingTarget)
 {
 	attackableType = AttackableType::WebbingDevil;
-	patrolPosition1 = _spawnPosition - _patrolRange;
-	patrolPosition2 = _spawnPosition + _patrolRange;
+	patrolPosition1 = {_spawnPosition.x - (float)_patrolRange, _spawnPosition.y};
+	patrolPosition2 = {_spawnPosition.x + (float)_patrolRange, _spawnPosition.y};
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
@@ -36,9 +36,9 @@ WebbingDevil::WebbingDevil(
 WebbingDevil::WebbingDevil(
 	I_Engine* _engine,
 	I_Attackable* _webbingTarget,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const bool& _facingRight)
 	:	I_Unit(
 			_engine,
@@ -72,9 +72,9 @@ WebbingDevil::WebbingDevil(
 WebbingDevil::WebbingDevil(
 	I_Engine* _engine,
 	I_Attackable* _webbingTarget,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const RespawnMode& _respawnMode)
 	:	I_Unit(
 			_engine,
@@ -108,10 +108,10 @@ WebbingDevil::WebbingDevil(
 WebbingDevil::WebbingDevil(
 	I_Engine* _engine,
 	I_Attackable* _webbingTarget,
-	const int& _position,
-	const int& _spawnPosition,
-	const int& _patrolPosition1,
-	const int& _patrolPosition2,
+	const sf::Vector2f& _position,
+	const sf::Vector2f& _spawnPosition,
+	const sf::Vector2f& _patrolPosition1,
+	const sf::Vector2f& _patrolPosition2,
 	const int& _movementSpeed,
 	const bool& _facingRight,
 	const int& _hp,
@@ -152,7 +152,7 @@ WebbingDevil::WebbingDevil(
 	spawnCountdown = spawnSpeed;
 };
 
-void WebbingDevil::update(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void WebbingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -192,13 +192,13 @@ void WebbingDevil::update(const float& _seconds, const int& _designatedPosition,
 			&& deadTimer >= 150.0f) {
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 		} else if (   respawnMode == RespawnMode::Group
 				   && _groupedRespawnTriggered)
 		{
 			deadTimer = 0.0f;
 			hp = maxHp;
-			position = spawnPosition > 0 ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
+			position.x = spawnPosition.x > 0.0f ? engine->getRightEdgeOfTheMap() : engine->getLeftEdgeOfTheMap();
 			activeOrder = OrderType::Patrol;
 			attackTarget = NULL;
 		}
@@ -219,14 +219,14 @@ void WebbingDevil::checkAggro(const float&, const bool&) {
 };
 
 void WebbingDevil::checkAggroForUnit(I_Unit* _unit) {
-	if (   std::abs(position - _unit->position) < aggroRange
+	if (   std::abs(position.x - _unit->position.x) < (float)aggroRange
 		&& _unit->hp > 0) {
 		activeOrder = OrderType::Charge;
 		attackTarget = _unit;
 	}
 };
 
-void WebbingDevil::checkCharge(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight) {
+void WebbingDevil::checkCharge(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
@@ -235,8 +235,8 @@ void WebbingDevil::checkCharge(const float& _seconds, const int& _designatedPosi
 	if (   closestValidAttackTarget != NULL
 		&& closestValidAttackTarget != attackTarget)
 		attackTarget = closestValidAttackTarget;
-	int distanceToTarget{std::abs(position - attackTarget->position)};
-	if (distanceToTarget > attackRange + attackTarget->attackRange)
+	float distanceToTarget{std::abs(position.x - attackTarget->position.x)};
+	if (distanceToTarget > (float)(attackRange + attackTarget->attackRange))
 		move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
@@ -248,7 +248,7 @@ void WebbingDevil::checkCharge(const float& _seconds, const int& _designatedPosi
 };
 
 void WebbingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
-	if (attackTarget->position > position)
+	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
 		facingRight = false;
@@ -265,21 +265,19 @@ void WebbingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFa
 	}
 };
 
-void WebbingDevil::move(const float& _seconds, const int& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
-	int distanceTraveled{(int)(_seconds * (float)movementSpeed)};
-	if (distanceTraveled == 0)
-		distanceTraveled++;
+void WebbingDevil::move(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
+	float distanceTraveled{_seconds * (float)movementSpeed};
 	// determine destination
-	int designatedPosition{0};
+	float designatedPosition{0.0f};
 	switch (activeOrder) {
 		case OrderType::Patrol:
 			if (patrolingToPoint1)
-				designatedPosition = patrolPosition1;
+				designatedPosition = patrolPosition1.x;
 			else
-				designatedPosition = patrolPosition2;
+				designatedPosition = patrolPosition2.x;
 			break;
 		case OrderType::Charge:
-			designatedPosition = attackTarget->position;
+			designatedPosition = attackTarget->position.x;
 			break;
 		case OrderType::Kite:
 			designatedPosition = _designatedPosition;
@@ -288,25 +286,25 @@ void WebbingDevil::move(const float& _seconds, const int& _designatedPosition, c
 			std::cout << "ERROR in WebbingDevil.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
 			break;
 	}
-	int distanceBetweenPositionAndDestination{std::abs(designatedPosition - position)};
+	float distanceBetweenPositionAndDestination{std::abs(designatedPosition - position.x)};
 	if (distanceBetweenPositionAndDestination <= distanceTraveled) {
-		position = designatedPosition;
+		position.x = designatedPosition;
 		if (activeOrder == OrderType::Patrol)
 			if (patrolingToPoint1)
 				patrolingToPoint1 = false;
 			else
 				patrolingToPoint1 = true;
 	}
-	else if (designatedPosition < position) {
+	else if (designatedPosition < position.x) {
 		facingRight = false;
-		position -= distanceTraveled;
+		position.x -= distanceTraveled;
 	} else {
 		facingRight = true;
-		position += distanceTraveled;
+		position.x += distanceTraveled;
 	}
 };
 
-void WebbingDevil::getHurt(const int& _amount, const int& _attackerPosition) {
+void WebbingDevil::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition) {
 	if (hp > 0) {
 		hp -= _amount;
 		if (hp < 0)
