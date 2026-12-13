@@ -204,8 +204,6 @@
 	Like with the archer, there could be fighting skills for the other weapons.
 	If a brother fails at swordfighting, the damage of the sword could not be added or he could only do half damage, like the archer skill too.
 
-	Collision detection for the player shouldn't just work for simple Goblins, but other enemies as well.
-
 	Enemies should be able to target the player somehow.
 	How big is his life pool and how does he heal himself? Still to be determined.
 	
