@@ -12,6 +12,7 @@ enum class OrderType {
 	Patrol,
 	Rest,
 	Spawn,
+	Swerve,
 	SwingBuildingHammer,
 	SwingCraftingHammer,
 	SwingSpellBeadCrafter,

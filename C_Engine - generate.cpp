@@ -7,6 +7,14 @@ void C_Engine::clearLevel() {
 		delete(interactibleDoodads.at(i));
 	};
 	interactibleDoodads.clear();
+	for (unsigned int i{0}; i < cursingDevils.size(); i++) {
+		delete(cursingDevils.at(i));
+	};
+	cursingDevils.clear();
+	for (unsigned int i{0}; i < eightLeggedDevils.size(); i++) {
+		delete(eightLeggedDevils.at(i));
+	};
+	eightLeggedDevils.clear();
 	for (unsigned int i{0}; i < goblins.size(); i++) {
 		delete(goblins.at(i));
 	};
@@ -165,8 +173,8 @@ void C_Engine::generateHarderForestLevel() {
 };
 
 void C_Engine::generateWebbyForestLevel() {
-	leftEdgeOfTheMap  = -24000;
-	rightEdgeOfTheMap =  24000;
+	leftEdgeOfTheMap  = -25000;
+	rightEdgeOfTheMap =  25000;
 	for (int i{0}; i <= 2; i++) {
 		backgroundTreePositions.push_back((i - 1) * 1100);
 	}
@@ -190,7 +198,7 @@ void C_Engine::generateWebbyForestLevel() {
 				herbs++;
 			else if (type == InteractibleDoodadType::Log)
 				logs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 200));
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 100 * std::abs(i) == 6 ? 2 : 1));
 			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
 			if (   type == InteractibleDoodadType::Bush
 				&& herbs >= totalNumber / 2)
@@ -202,7 +210,7 @@ void C_Engine::generateWebbyForestLevel() {
 				herbs++;
 			else if (type == InteractibleDoodadType::Log)
 				logs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 200));
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 100 * std::abs(i) == 6 ? 2 : 1));
 		}
 	}
 	foregroundTreePositions.push_back(750);
@@ -215,40 +223,121 @@ void C_Engine::generateWebbyForestLevel() {
 	float randomDirection{-1.0f};
 	if (randomIntFromZeroTo(1) == 1)
 		randomDirection = 1.0f;
-	goblins.push_back(new Goblin(this, {-21900.0f * randomDirection, 470.0f}, {-21900.0f, 470.0f}, {21900.0f, 470.0f}, RespawnMode::Group, -2.0f));
-	goblins.push_back(new Goblin(this, {-21950.0f * randomDirection, 470.0f}, {-21950.0f, 470.0f}, {21950.0f, 470.0f}, RespawnMode::Group, 0.0f));
-    goblinMages.push_back(new GoblinMage(this, {-22000.0f * randomDirection, 470.0f}, {-22000.0f, 470.0f}, {22000.0f, 470.0f}, RespawnMode::Group, 2.0f));
+	cursingDevils.push_back(new CursingDevil(this, {-21900.0f * randomDirection, -190.0f}, {-21900.0f, -190.0f}, {21900.0f, -190.0f}, 4, 1, 1.4f, 0.5f, RespawnMode::Group, -2.0f));
+	eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-21950.0f * randomDirection, 520.0f}, {-21950.0f, 520.0f}, {21950.0f, 520.0f}, RespawnMode::Group, -2.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22000.0f * randomDirection, 520.0f}, {-22000.0f, 520.0f}, {22000.0f, 520.0f}, RespawnMode::Group,  0.0f));
 
-	goblins.push_back(new Goblin(this, {-4200, 470.0f}, 900, -2.0f));
-    goblins.push_back(new Goblin(this, { 4300, 470.0f}, 850, -2.0f));
-	goblinMages.push_back(new GoblinMage(this, {-4300, 470.0f}, 750, 2.0f));
-    goblinMages.push_back(new GoblinMage(this, { 4400, 470.0f}, 700, 2.0f));
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 1) {
+			cursingDevils.push_back(new CursingDevil(this, {         (float)i * 1500.0f, -180.0f}, 310.0f, 4, 1, 1.6f, 0.3f,  0.0f));
+		}
+		if (std::abs(i) > 4) {
+			cursingDevils.push_back(new CursingDevil(this, { 30.0f + (float)i * 1500.0f, -190.0f}, 320.0f, 4, 1, 1.6f, 0.3f, -2.0f));
+		}
+		if (std::abs(i) > 7) {
+			cursingDevils.push_back(new CursingDevil(this, {-30.0f + (float)i * 1500.0f, -170.0f}, 330.0f, 4, 1, 1.6f, 0.3f,  2.0f));
+		}
+	}
+	for (int i{-8}; i <= 8; i++) {
+		if (std::abs(i) > 1) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {         (float)i * 3000.0f, 520.0f}, 710,  0.0f));
+		}
+		if (std::abs(i) > 3) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, { 30.0f + (float)i * 3000.0f, 520.0f}, 720, -2.0f));
+		}
+		if (std::abs(i) > 5) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-30.0f + (float)i * 3000.0f, 520.0f}, 730,  2.0f));
+		}
+	}
+	for (unsigned int i{0}; i < eightLeggedDevils.size(); i++) {
+		eightLeggedDevils.at(i)->attackDamage = 3;
+		eightLeggedDevils.at(i)->hp = 8;
+		eightLeggedDevils.at(i)->maxHp = 8;
+	}
+};
 
-	goblins.push_back(new Goblin(this, {-8200, 470.0f}, 900, -1.0f));
-    goblins.push_back(new Goblin(this, { 8200, 470.0f}, 900, -1.0f));
+void C_Engine::generateHardWebbyForestLevel() {
+	leftEdgeOfTheMap  = -25000;
+	rightEdgeOfTheMap =  25000;
+	for (int i{0}; i <= 2; i++) {
+		backgroundTreePositions.push_back((i - 1) * 1100);
+	}
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 0)
+			backgroundDeadTreePositions.push_back(i * 1500);
+	}
+	int logs{0};
+	int herbs{0};
+	const int totalNumber{20};
+	for (int i{-6}; i <= 6; i++) {
+		if (std::abs(i) > 0) {
+			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+				&& logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 200 * std::abs(i) == 6 ? 2 : 1));
+			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
+			if (   type == InteractibleDoodadType::Bush
+				&& herbs >= totalNumber / 2)
+				type = InteractibleDoodadType::Log;
+			else if (   type == InteractibleDoodadType::Log
+					 && logs >= totalNumber / 2)
+				type = InteractibleDoodadType::Bush;
+			if (type == InteractibleDoodadType::Bush)
+				herbs++;
+			else if (type == InteractibleDoodadType::Log)
+				logs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 200 * std::abs(i) == 6 ? 2 : 1));
+		}
+	}
+	foregroundTreePositions.push_back(750);
+	foregroundTreePositions.push_back(-1250);
+	for (int i{-17}; i <= 17; i++) {
+		if (std::abs(i) > 0)
+			foregroundDeadTreePositions.push_back(i * 2550);
+	}
 
-    goblins.push_back(new Goblin(this, {-12200, 470.0f}, 820, -2.0f));
-    goblins.push_back(new Goblin(this, { 12250, 470.0f}, 820, -2.0f));
-	goblins.push_back(new Goblin(this, {-12600, 470.0f}, 850,  2.0f));
-    goblins.push_back(new Goblin(this, { 12700, 470.0f}, 850,  2.0f));
-    goblinMages.push_back(new GoblinMage(this, {-12750, 470.0f}, 840, 0.0f));
-    goblinMages.push_back(new GoblinMage(this, { 12750, 470.0f}, 845, 0.0f));
+	float randomDirection{-1.0f};
+	if (randomIntFromZeroTo(1) == 1)
+		randomDirection = 1.0f;
+	cursingDevils.push_back(new CursingDevil(this, {-21900.0f * randomDirection, -190.0f}, {-21900.0f, -190.0f}, {21900.0f, -190.0f}, 7, 2, 1.4f, 0.5f, RespawnMode::Group, -2.0f));
+	cursingDevils.push_back(new CursingDevil(this, {-21950.0f * randomDirection, -190.0f}, {-21950.0f, -190.0f}, {21950.0f, -190.0f}, 7, 2, 1.4f, 0.5f, RespawnMode::Group,  2.0f));
+	eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-21950.0f * randomDirection, 520.0f}, {-21950.0f, 520.0f}, {21950.0f, 520.0f}, RespawnMode::Group, -2.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22000.0f * randomDirection, 520.0f}, {-22000.0f, 520.0f}, {22000.0f, 520.0f}, RespawnMode::Group,  0.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22050.0f * randomDirection, 520.0f}, {-22050.0f, 520.0f}, {22050.0f, 520.0f}, RespawnMode::Group,  2.0f));
 
-    goblins.push_back(new Goblin(this, {-16000, 470.0f}, 500, -2.0f));
-    goblins.push_back(new Goblin(this, { 16500, 470.0f}, 500, -2.0f));
-    goblins.push_back(new Goblin(this, {-16100, 470.0f}, 550,  2.0f));
-    goblins.push_back(new Goblin(this, { 16200, 470.0f}, 600,  2.0f));
-    goblinMages.push_back(new GoblinMage(this, {-16300, 470.0f}, 550, 0.0f));
-    goblinMages.push_back(new GoblinMage(this, { 16400, 470.0f}, 600, 0.0f));
-
-	goblins.push_back(new Goblin(this, {-20000, 470.0f}, 500, -2.0f));
-    goblins.push_back(new Goblin(this, { 20500, 470.0f}, 500, -2.0f));
-    goblins.push_back(new Goblin(this, {-20100, 470.0f}, 550,  2.0f));
-    goblins.push_back(new Goblin(this, { 20200, 470.0f}, 600,  2.0f));
-    goblinMages.push_back(new GoblinMage(this, {-20300, 470.0f}, 550, -1.0f));
-    goblinMages.push_back(new GoblinMage(this, { 20400, 470.0f}, 600, -1.0f));
-    goblinMages.push_back(new GoblinMage(this, {-20100, 470.0f}, 570, 1.0f));
-    goblinMages.push_back(new GoblinMage(this, { 20100, 470.0f}, 570, 1.0f));
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 1) {
+			cursingDevils.push_back(new CursingDevil(this, {         (float)i * 1500.0f, -180.0f}, 310.0f, 0.5f,  0.0f));
+		}
+		if (std::abs(i) > 4) {
+			cursingDevils.push_back(new CursingDevil(this, { 30.0f + (float)i * 1500.0f, -190.0f}, 320.0f, 0.5f, -1.0f));
+		}
+		if (std::abs(i) > 7) {
+			cursingDevils.push_back(new CursingDevil(this, {-30.0f + (float)i * 1500.0f, -170.0f}, 330.0f, 0.5f,  1.0f));
+		}
+		if (std::abs(i) > 11) {
+			cursingDevils.push_back(new CursingDevil(this, {-45.0f + (float)i * 1500.0f, -175.0f}, 330.0f, 0.5f,  2.0f));
+		}
+	}
+	for (int i{-8}; i <= 8; i++) {
+		if (std::abs(i) > 1) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {         (float)i * 3000.0f, 520.0f}, 710,  0.0f));
+		}
+		if (std::abs(i) > 3) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, { 30.0f + (float)i * 3000.0f, 520.0f}, 720, -1.0f));
+		}
+		if (std::abs(i) > 5) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-30.0f + (float)i * 3000.0f, 520.0f}, 730, 1.0f));
+		}
+	}
 };
 
 void C_Engine::generateCampsiteLevel() {

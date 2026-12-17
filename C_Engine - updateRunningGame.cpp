@@ -76,7 +76,7 @@ void C_Engine::updateArrows(const float& _elapsedSeconds) {
 				if (   party.at(i) != NULL
 					&& party.at(i)->hp > 0
 					&& !party.at(i)->webbed
-					&& calculateDistance(arrow->position, party.at(i)->position) < 140.0f
+					&& calculateDistance(arrow->position, party.at(i)->position) < 120.0f
 					&& (   (   arrow->movement.x > 0.0f
 							&& party.at(i)->position.x > arrow->position.x)
 					    || (   arrow->movement.x < 0.0f
@@ -141,6 +141,38 @@ void C_Engine::updateArrows(const float& _elapsedSeconds) {
 					arrow->spent = true;
 				}
 			}
+			for (unsigned int i{0}; i < eightLeggedDevils.size() && !arrow->spent; i++) {
+				if (   eightLeggedDevils.at(i) != NULL
+					&& calculateDistance(arrow->position, eightLeggedDevils.at(i)->position) < 140.0f
+					&& eightLeggedDevils.at(i)->hp > 0
+					&& arrow->shooter != eightLeggedDevils.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& eightLeggedDevils.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					eightLeggedDevils.at(i)->getHurt(arrow->strength, arrow->position);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
+			for (unsigned int i{0}; i < cursingDevils.size() && !arrow->spent; i++) {
+				if (   cursingDevils.at(i) != NULL
+					&& calculateDistance(arrow->position, cursingDevils.at(i)->position) < 140.0f
+					&& cursingDevils.at(i)->hp > 0
+					&& arrow->shooter != cursingDevils.at(i)
+					&& (   (   arrow->mayOnlyHitTarget
+							&& cursingDevils.at(i) == arrow->target)
+						|| !arrow->mayOnlyHitTarget))
+				{
+					cursingDevils.at(i)->getHurt(arrow->strength, arrow->position);
+					if (arrow->timeToLive > 0.03f)
+						arrow->timeToLive = 0.03f;
+					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+					arrow->spent = true;
+				}
+			}
 			for (unsigned int i{0}; i < webbings.size() && !arrow->spent; i++) {
 				if (   webbings.at(i) != NULL
 					&& calculateDistance(arrow->position, sf::Vector2f{webbings.at(i)->position.x, 535.0f}) < 120.0f
@@ -186,6 +218,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 			{
 				if (spellOrb->type == SpellOrbType::Damage) {
 					party.at(i)->getHurt(spellOrb->strength, spellOrb->position);
+					party.at(i)->getBuffed(spellOrb->buffType, spellOrb->buffTime);
 					if (spellOrb->timeToLive > 0.05f)
 						spellOrb->timeToLive = 0.05f;
 					spellOrb->spent = true;
@@ -225,15 +258,23 @@ void C_Engine::updateMonsters(const float& _elapsedSeconds) {
 	}
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
-        goblin->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        goblin->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);			// 0 is a dummy value here that is not used at all
     }
     for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
 		GoblinMage* goblinMage{*it};
-        goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);		// 0 is a dummy value here that is not used at all
     }
     for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
 		WebbingDevil* webbingDevil{*it};
         webbingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<CursingDevil*>::iterator it{cursingDevils.begin()}; it != cursingDevils.end(); it++) {
+		CursingDevil* cursingDevil{*it};
+        cursingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end(); it++) {
+		WebbingDevil* eightLeggedDevil{*it};
+        eightLeggedDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
 };
 

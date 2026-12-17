@@ -26,7 +26,9 @@ void C_Engine::drawLevelBackground() {
         {
             dirtRoadInTheWoodsSprite.setPosition((float)x, -310.0f);
             window.draw(dirtRoadInTheWoodsSprite);
-        } else if (currentLocation == TravelLocation::WebbyWoods) {
+        } else if (   currentLocation == TravelLocation::WebbyWoods
+                   || currentLocation == TravelLocation::HarderWebbyWoods)
+        {
             dirtRoadInTheDarkWoodsSprite.setPosition((float)x, -310.0f);
             window.draw(dirtRoadInTheDarkWoodsSprite);
         }
@@ -201,41 +203,89 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
 };
 
 void C_Engine::drawSpiders() {
-    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
-        drawWebbingDevil(*it);
-    }
+    for (std::vector<CursingDevil*>::iterator it{cursingDevils.begin()}; it != cursingDevils.end(); it++)
+        drawCursingDevil(*it);
+    for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++)
+        drawWebbingDevil(*it, sf::Color::Red);
+    for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end(); it++)
+        drawWebbingDevil(*it, sf::Color::Yellow);
 };
 
-void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
+void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
     int xOffset{0};
-    switch (_webbingDevil->activeOrder) {
+    float xCoordinateOffset{_cursingDevil->groupIndex * 4.0f};
+    float yCoordinateOffset{_cursingDevil->groupIndex * 8.0f};
+    switch (_cursingDevil->activeOrder) {
         case OrderType::Spawn:
+        case OrderType::SwingWeapon:
             xOffset =   0;
             break;
         case OrderType::Patrol:
+        case OrderType::Kite:
+        case OrderType::Charge:
+        case OrderType::Swerve:
             xOffset = 270;
             break;
+        case OrderType::None:
+            if (_cursingDevil->hp == 0)
+                xOffset = 810;
+            break;
+        default:
+            std::cout << "ERROR in C_Engine - drawGameWorld.cpp->C_Engine.cpp::drawCursingDevil() on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
+            break;
+    }
+    if (_cursingDevil->facingRight)
+        cursingDevilSprite.setScale(-1.2f, 1.2f);
+    else 
+        cursingDevilSprite.setScale(1.2f, 1.2f);
+    cursingDevilSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::CursingDevil).width, Atlas::spriteBounds.at(SpriteName::CursingDevil).height});
+    cursingDevilSprite.setPosition(_cursingDevil->position.x + xCoordinateOffset, _cursingDevil->position.y + yCoordinateOffset);
+    if (   _cursingDevil->hp > 0
+        && _cursingDevil->hp < _cursingDevil->maxHp)
+        cursingDevilSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_cursingDevil->hp, _cursingDevil->maxHp) * 0.5f)),
+                                     (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_cursingDevil->hp, _cursingDevil->maxHp) * 1.0f)),
+                                     (sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_cursingDevil->hp, _cursingDevil->maxHp) * 1.0f)),
+                                                 255});
+    else
+        cursingDevilSprite.setColor(sf::Color::White);
+    window.draw(cursingDevilSprite);
+    if (debugModeEnabled)
+        drawPositionAndOrderBelow(_cursingDevil);
+};
+
+void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil, const sf::Color& _color) {
+    int xOffset{0};
+    float xCoordinateOffset{_webbingDevil->groupIndex * 4.0f};
+    float yCoordinateOffset{_webbingDevil->position.y + _webbingDevil->groupIndex * 8.0f};
+    switch (_webbingDevil->activeOrder) {
+        case OrderType::Spawn:
+            xOffset +=   0;
+            break;
+        case OrderType::Patrol:
         case OrderType::Charge:
         case OrderType::Kite:
+            xOffset += 270;
+            break;
         case OrderType::SwingWeapon:
-            xOffset = 520;
+            xOffset += 520;
             break;
         case OrderType::None:
-            if (_webbingDevil->hp == 0)
-                xOffset = 810;
+            if (_webbingDevil->hp == 0) {
+                xOffset += 810;
+                yCoordinateOffset += 50.0f;
+            }
             break;
         default:
             std::cout << "ERROR in C_Engine - drawGameWorld.cpp->C_Engine.cpp::drawWebbingDevil() on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
             break;
     }
-    float yCoordinate{470.0f};
     if (_webbingDevil->activeOrder == OrderType::Spawn) {
-        yCoordinate -= (470.0f + (float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).height * 1.5f)
+        yCoordinateOffset -= (520.0f + (float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).height * 1.5f)
                         * (_webbingDevil->spawnCountdown / _webbingDevil->spawnSpeed);
         sf::RectangleShape rectangle;
         rectangle.setFillColor(sf::Color::White);
-        rectangle.setPosition(_webbingDevil->position.x - 2.0f, -700.0f);
-        rectangle.setSize({3.0f, 700.0f + yCoordinate});
+        rectangle.setPosition(_webbingDevil->position.x + xCoordinateOffset - 2.0f, -700.0f);
+        rectangle.setSize({3.0f, 700.0f + yCoordinateOffset});
         window.draw(rectangle);
     }
     if (_webbingDevil->facingRight)
@@ -243,7 +293,7 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
     else 
         webbingDevilSprite.setScale(1.2f, 1.2f);
     webbingDevilSprite.setTextureRect({xOffset,   0, Atlas::spriteBounds.at(SpriteName::WebbingDevil).width, Atlas::spriteBounds.at(SpriteName::WebbingDevil).height});
-    webbingDevilSprite.setPosition(_webbingDevil->position.x, yCoordinate);
+    webbingDevilSprite.setPosition(_webbingDevil->position.x + xCoordinateOffset, yCoordinateOffset);
     if (   _webbingDevil->hp > 0
         && _webbingDevil->hp < _webbingDevil->maxHp)
         webbingDevilSprite.setColor({(sf::Uint8)(255 - (int)((float)calculateMissingHealthPercentile(_webbingDevil->hp, _webbingDevil->maxHp) * 0.5f)),
@@ -252,6 +302,10 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil) {
                                                  255});
     else
         webbingDevilSprite.setColor(sf::Color::White);
+    webbingDevilSprite.setTexture(Atlas::textures.at(SpriteName::WebbingDevil));
+    window.draw(webbingDevilSprite);
+    webbingDevilSprite.setTexture(Atlas::textureOverlays.at(SpriteName::WebbingDevil));
+    webbingDevilSprite.setColor(_color);
     window.draw(webbingDevilSprite);
     if (debugModeEnabled)
         drawPositionAndOrderBelow(_webbingDevil);

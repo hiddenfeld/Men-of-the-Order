@@ -156,6 +156,7 @@
     <ClCompile Include="EarieMagicPulse.cpp" />
     <ClCompile Include="Explosion.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
+    <ClCompile Include="Graph.cpp" />
     <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
     <ClCompile Include="Brother.cpp" />
@@ -177,6 +178,7 @@
     <ClCompile Include="I_Equipment.cpp" />
     <ClCompile Include="I_Tool.cpp" />
     <ClCompile Include="I_Unit.cpp" />
+    <ClCompile Include="Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Notification.cpp" />
@@ -210,6 +212,7 @@
     <ClInclude Include="BookOfTheFlame.hpp" />
     <ClInclude Include="Bow.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
+    <ClInclude Include="BuffType.hpp" />
     <ClInclude Include="Building.hpp" />
     <ClInclude Include="BuildingType.hpp" />
     <ClInclude Include="ButtonAlignmentType.hpp" />
@@ -222,6 +225,7 @@
     <ClInclude Include="Force.hpp" />
     <ClInclude Include="FrameName.hpp" />
     <ClInclude Include="GoblinMage.hpp" />
+    <ClInclude Include="Graph.hpp" />
     <ClInclude Include="Hammer.hpp" />
     <ClInclude Include="Hatchet.hpp" />
     <ClInclude Include="Brother.hpp" />
@@ -232,6 +236,7 @@
     <ClInclude Include="C_Engine.hpp" />
     <ClInclude Include="Goblin.hpp" />
     <ClInclude Include="LearningSetting.hpp" />
+    <ClInclude Include="Line.hpp" />
     <ClInclude Include="RectangleRenderMode.hpp" />
     <ClInclude Include="Webbing.hpp" />
     <ClInclude Include="HealConfigOrb.hpp" />

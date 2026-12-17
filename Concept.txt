@@ -211,4 +211,12 @@
 
 	The parameter _playerFacingRight that cascades through many update and move methods of various I_Units and the like, should be desolved entirely.
 	If the information if the player is facing right or not is one day needed again, the respective unit can always call on it's I_Engine* to get that information via call to some new interface-Method.
+
+	Activating debug information slows down the game significantly.
+	-> Attempt to solve this problem, by printing debug information under enemies only if they are in view of the player.
+
+	Check if units are rendered outside of the view of the player.
+	-> If so -> alter to only render in view of the player to improve performance and reduce system load.
+
+	There should be a text in the upper right corner telling the player at what travel location he is currently.
 */

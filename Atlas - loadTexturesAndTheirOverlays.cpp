@@ -8,6 +8,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::Bush					, newTexture("spritesheets/bush.png"						)});
 	textures.insert({SpriteName::CampsiteBackground		, newTexture("spritesheets/campsite.jpg"					)});
 	textures.insert({SpriteName::Checkbox				, newTexture("spritesheets/checkbox.png"					)});
+	textures.insert({SpriteName::CursingDevil			, newTexture("spritesheets/cursing devil.png"				)});
 	textures.insert({SpriteName::Cursor					, newTexture("spritesheets/cursor.png"						)});
 	textures.insert({SpriteName::DeadTree				, newTexture("spritesheets/dead tree.png"					)});
 	textures.insert({SpriteName::DirtRoadInTheWoods		, newTexture("spritesheets/dirtRoadInTheWoods.jpg"			)});
@@ -18,6 +19,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::HealConfigOrb			, newTexture("spritesheets/heal config orb.png"				)});
 	textures.insert({SpriteName::HerbResourceIcon		, newTexture("spritesheets/herb resource icon.png"			)});
 	textures.insert({SpriteName::Log					, newTexture("spritesheets/log.png"							)});
+	textures.insert({SpriteName::SlowingWeb				, newTexture("spritesheets/slowing web.png"					)});
 	textures.insert({SpriteName::SpellBeadOrb			, newTexture("spritesheets/spell bead orb.png"				)});
 	textures.insert({SpriteName::Protector				, newTexture("spritesheets/protector.png"					)});
 	textures.insert({SpriteName::SpellBeadResourceIcon	, newTexture("spritesheets/spell bead resource icon.png"	)});
@@ -38,4 +40,5 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::Workshop				, newTexture("spritesheets/workshop.png"					)});
 
 	textureOverlays.insert({SpriteName::Protector		, newTexture("spritesheets/protector overlay.png"			)});
+	textureOverlays.insert({SpriteName::WebbingDevil	, newTexture("spritesheets/webbing devil overlay.png"		)});
 };

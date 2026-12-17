@@ -109,7 +109,7 @@ void GoblinMage::update(const float& _seconds, const float& _designatedPosition,
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_seconds, _playerFacingRight);
+				checkAggro(_seconds, NULL, _playerFacingRight);
 				if (attackTarget == NULL)
 					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
@@ -143,7 +143,7 @@ void GoblinMage::update(const float& _seconds, const float& _designatedPosition,
 	}
 };
 
-void GoblinMage::checkAggro(const float&, const bool&) {
+void GoblinMage::checkAggro(const float&, const float&, const bool&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);

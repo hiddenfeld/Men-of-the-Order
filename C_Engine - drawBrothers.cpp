@@ -55,6 +55,11 @@ void C_Engine::drawProtectorBrother(Brother* _brother, const int& _index) {
     }
 
     drawBrotherBody(_brother, yOffset);
+    if (_brother->buffs.at(BuffType::Slow) > 0.0f) {
+        slowingWebSprite.setPosition({_brother->position.x, _brother->position.y - 20.0f});
+        slowingWebSprite.setRotation(_brother->restingPosition.x);
+        window.draw(slowingWebSprite);
+    }
     drawBrotherShield(_brother, spriteName, yOffset);
     drawBrotherMainHandWeaponOrTool(_brother, spriteName, renderPose, yOffset);
 

@@ -13,6 +13,7 @@ struct Arrow;
 struct Brother;
 struct Building;
 struct CraftingProcess;
+struct CursingDevil;
 struct Goblin;
 struct GoblinMage;
 struct InteractibleDoodad;
@@ -27,6 +28,8 @@ struct I_Engine {
 	virtual Building* getSpellBeadOrb() = 0;
 	virtual Building* getWorkshop() = 0;
 	virtual std::map<ResourceType, int>* getStockpile() = 0;
+	virtual std::vector<CursingDevil*>* getCursingDevils() = 0;
+	virtual std::vector<WebbingDevil*>* getEightLeggedDevils() = 0;
 	virtual std::vector<Goblin*>* getGoblins() = 0;
 	virtual std::vector<GoblinMage*>* getGoblinMages() = 0;
 	virtual std::vector<Webbing*>* getWebbings() = 0;
@@ -55,4 +58,6 @@ struct I_Engine {
 	virtual void receiveNewWebbing(Webbing*) = 0;
 	virtual bool collisionToTheLeftDetected(const sf::Vector2f&, const Force&) = 0;
 	virtual bool collisionToTheRightDetected(const sf::Vector2f&, const Force&) = 0;
+	virtual void refundArrowToParty() = 0;
+	virtual void refundArrowToStockpile() = 0;
 };

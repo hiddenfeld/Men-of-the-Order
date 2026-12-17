@@ -10,9 +10,11 @@
 #include "BrotherRole.hpp"
 #include "Building.hpp"
 #include "CollisionType.hpp"
+#include "CursingDevil.hpp"
 #include "Goblin.hpp"
 #include "GoblinMage.hpp"
 #include "InteractibleDoodad.hpp"
+#include "Line.hpp"
 #include "OrderType.hpp"
 #include "Shield.hpp"
 #include "SkillName.hpp"
@@ -56,7 +58,7 @@ struct Brother : public I_Unit {
 	void countDownCountdowns(const float&);
 	void move(const float&, const float&, const bool&, I_Attackable*);
 	CollisionType checkCollision();
-	void checkAggro(const float&, const bool&);
+	void checkAggro(const float&, const float&, const bool&);
 	bool checkSwitchToBuild();
 	bool checkSwitchToWoodCraft();
 	bool checkSwitchToSpellBeadCraft();
@@ -72,6 +74,7 @@ struct Brother : public I_Unit {
 	void checkOngoingSpellBeadCrafting(const float&, const bool&);
 	void checkOngoingHarvest();
 	I_Attackable* determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode&);
+	bool validateAttackable(I_Attackable*, const AttackTargetDeterminationMode&);
 	bool theLineOfFireIsClear(I_Attackable*);
 	bool theOtherBrotherIsInLineOfFire(I_Attackable*, Brother*);
 	int determineHarvestAmount();

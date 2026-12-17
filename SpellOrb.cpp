@@ -40,6 +40,27 @@ SpellOrb::SpellOrb(
 	const sf::Vector2f& _movement,
 	const float& _timeToLive,
 	const int& _strength,
+	const BuffType& _buffType,
+	const float& _buffTime)
+	:	force(_force),
+		type(_type),
+		position(_position),
+		movement(_movement),
+		timeToLive(_timeToLive),
+		strength(_strength),
+		buffType(_buffType),
+		buffTime(_buffTime)
+{
+	target = NULL;
+};
+
+SpellOrb::SpellOrb(
+	const Force& _force,
+	const SpellOrbType& _type, 
+	const sf::Vector2f& _position,
+	const sf::Vector2f& _movement,
+	const float& _timeToLive,
+	const int& _strength,
 	I_Attackable* _target,
 	const bool& _mayOnlyHitTarget)
 	:	force(_force),

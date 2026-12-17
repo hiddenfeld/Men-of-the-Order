@@ -14,6 +14,9 @@ void C_Engine::prepareSprites() {
     campsiteBackgroundSprite.setPosition(-1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).width  / 2.0f),
                                          -1.0f * ((float)Atlas::spriteBounds.at(SpriteName::CampsiteBackground).height / 2.0f) + 548.0f);
     checkboxSprite.setTexture(Atlas::textures.at(SpriteName::Checkbox));
+    cursingDevilSprite.setTexture(Atlas::textures.at(SpriteName::CursingDevil));
+    cursingDevilSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::CursingDevil).width  / 2.0f,
+                                 (float)Atlas::spriteBounds.at(SpriteName::CursingDevil).height / 2.0f);
     cursorSprite.setTexture(Atlas::textures.at(SpriteName::Cursor));
     deadTreeSprite.setTexture(Atlas::textures.at(SpriteName::DeadTree));
     deadTreeSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::DeadTree).width  / 2.0f,
@@ -28,6 +31,9 @@ void C_Engine::prepareSprites() {
     goblinMageSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::GoblinMage).width  / 2.0f,
                                (float)Atlas::spriteBounds.at(SpriteName::GoblinMage).height / 2.0f);
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
+    slowingWebSprite.setTexture(Atlas::textures.at(SpriteName::SlowingWeb));
+    slowingWebSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).width  / 2.0f,
+                               (float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).height / 2.0f);
     spellBeadOrbSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadOrb));
     spellBeadOrbSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width  / 2.0f,
                                  (float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).height / 2.0f);
@@ -83,7 +89,7 @@ void C_Engine::prepareMenus() {
 };
 
 void C_Engine::prepareTravelMenu() {
-    travelMenu.rectangle = sf::RectangleShape({400.0f, 700.0f});
+    travelMenu.rectangle = sf::RectangleShape({400.0f, 750.0f});
     travelMenu.rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f);
     travelMenu.rectangle.setFillColor(sf::Color::Black);
     travelMenu.headline.setFillColor(sf::Color::Blue);
@@ -104,6 +110,10 @@ void C_Engine::prepareTravelMenu() {
                                             "Broken forest",
                                             arialFont));
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWebbyWoodsForTravel,
+                                            {0.0f, 0.0f},
+                                            "Wetlands",
+                                            arialFont));
+    travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHardWebbyWoodsForTravel,
                                             {0.0f, 0.0f},
                                             "Haunted hallow",
                                             arialFont));
