@@ -264,11 +264,17 @@
     <ClCompile Include="I_Attackable.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
-    <ClCompile Include="C_Engine _ collision.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Pythagoras.cpp">
       <Filter>Source Files\Pathing &amp; Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Checkbox.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine - collision.cpp">
+      <Filter>Source Files\C_Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Explosion.cpp">
+      <Filter>Source Files\Projectiles</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -483,6 +489,15 @@
       <Filter>Header Files\Items</Filter>
     </ClInclude>
     <ClInclude Include="LearningSetting.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Explosion.hpp">
+      <Filter>Header Files\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="Checkbox.hpp">
+      <Filter>Header Files\guiElements</Filter>
+    </ClInclude>
+    <ClInclude Include="RectangleRenderMode.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>
