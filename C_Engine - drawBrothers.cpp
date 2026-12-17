@@ -175,7 +175,7 @@ sf::Sprite* C_Engine::determineSpriteByEquipmentAndOrderType(I_Equipment* _equip
 };
 
 void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
-    SpriteName spriteName{determineSpriteNameByBrotherRole(_brother->roles.at(BrotherRole::HerbHarvester).first || _brother->roles.at(BrotherRole::WoodHarvester).first ? BrotherRole::WoodHarvester : BrotherRole::None)};
+    SpriteName spriteName{SpriteName::Harvester};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
     int textureRectXOffset{spriteName == SpriteName::Protector && _brother->mainHandWeaponOrTool != NULL && _brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? Atlas::spriteBounds.at(spriteName).width * 2 : 0};
     int textureRectYOffset{0};
@@ -218,6 +218,11 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
     }
 
     drawBrotherBody(_brother, yOffset);
+    if (_brother->buffs.at(BuffType::Slow) > 0.0f) {
+        slowingWebSprite.setPosition({_brother->position.x, _brother->position.y - 20.0f});
+        slowingWebSprite.setRotation(_brother->restingPosition.x);
+        window.draw(slowingWebSprite);
+    }
     drawBrotherShield(_brother, spriteName, yOffset);
 
     if (_brother->mainHandWeaponOrTool != NULL) {
@@ -270,55 +275,13 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
                 selectedSprite->setScale(1.2f, 1.2f);
                 selectedSprite->setPosition(_brother->position.x + (float)coords.x, _brother->position.y - 145.0f + (float)coords.y + yOffset);
             }
-            if (spriteName == SpriteName::Protector) {
-                if (   _brother->activeOrder == OrderType::SwingWeapon
-                    || _brother->activeOrder == OrderType::SwingBuildingHammer
-                    || _brother->activeOrder == OrderType::SwingCraftingHammer
-                    || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
-                    || _brother->activeOrder == OrderType::Charge)
-                {
-                    if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
-                        if (_brother->facingRight)
-                            selectedSprite->setRotation(69.0f);
-                        else
-                            selectedSprite->setRotation(-69.0f);
-                    } else {
-                        if (_brother->facingRight)
-                            selectedSprite->setRotation(-130.0f);
-                        else
-                            selectedSprite->setRotation(130.0f);
-                        if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
-                            arrowSprite.setPosition(selectedSprite->getPosition());
-                            arrowSprite.setRotation(selectedSprite->getRotation());
-                            arrowSprite.setScale(selectedSprite->getScale());
-                            sf::Vector2f originalOrigin{arrowSprite.getOrigin()};
-                            arrowSprite.setOrigin(10.0f, 3.5f);
-                            window.draw(arrowSprite);
-                            arrowSprite.setOrigin(originalOrigin);
-                        }
-                    }
-                } else {
-                    if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
-                        if (_brother->facingRight) {
-                            selectedSprite->setRotation(45.0f);
-                        } else {
-                            selectedSprite->setRotation(-45.0f);
-                        }
-                        arrowSprite.setPosition(selectedSprite->getPosition());
-                        arrowSprite.setRotation(selectedSprite->getRotation());
-                        arrowSprite.setScale(selectedSprite->getScale());
-                        window.draw(arrowSprite);
-                    }
-                }
-                window.draw(*selectedSprite);
-                selectedSprite->setRotation(0.0f);
-            } else if (spriteName == SpriteName::Harvester
-                && (   _brother->activeOrder == OrderType::SwingWeapon
-                    || _brother->activeOrder == OrderType::Harvest
-                    || _brother->activeOrder == OrderType::SwingBuildingHammer
-                    || _brother->activeOrder == OrderType::SwingCraftingHammer
-                    || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
-                    || _brother->activeOrder == OrderType::Charge)) {
+            if (   _brother->activeOrder == OrderType::SwingWeapon
+                || _brother->activeOrder == OrderType::Harvest
+                || _brother->activeOrder == OrderType::SwingBuildingHammer
+                || _brother->activeOrder == OrderType::SwingCraftingHammer
+                || _brother->activeOrder == OrderType::SwingSpellBeadCrafter
+                || _brother->activeOrder == OrderType::Charge)
+            {
                 if (_brother->facingRight)
                     selectedSprite->setRotation(-50.0f);
                 else
@@ -328,10 +291,6 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
             } else
                 window.draw(*selectedSprite);
         }
-    }
-    if (spriteName == SpriteName::Protector) {
-        brotherSprite.setTexture(Atlas::textureOverlays.at(SpriteName::Protector));
-        window.draw(brotherSprite);
     }
 
     if (debugModeEnabled)
