@@ -142,7 +142,7 @@ WebbingDevil::WebbingDevil(
 	spawnCountdown = spawnSpeed;
 };
 
-void WebbingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void WebbingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
@@ -161,15 +161,15 @@ void WebbingDevil::update(const float& _seconds, const float& _designatedPositio
 				}
 				break;
 			case OrderType::Patrol:
-				checkAggro(_seconds, NULL, _playerFacingRight);
+				checkAggro(_seconds, NULL);
 				if (attackTarget == NULL)
-					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
+					move(_seconds, _designatedPosition, NULL);
 				break;
 			case OrderType::Charge:
-				checkCharge(_seconds, _designatedPosition, _playerFacingRight);
+				checkCharge(_seconds, _designatedPosition);
 				break;
 			case OrderType::SwingWeapon:
-				checkWeaponSwing(_seconds, _playerFacingRight);
+				checkWeaponSwing(_seconds);
 				break;
 			default:
 				std::cout << "ERROR in WebbingDevil.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -202,7 +202,7 @@ void WebbingDevil::countDownCountdowns(const float& _seconds) {
 	countDownBy(spawnCountdown, _seconds);
 };
 
-void WebbingDevil::checkAggro(const float&, const float&, const bool&) {
+void WebbingDevil::checkAggro(const float&, const float&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -216,7 +216,7 @@ void WebbingDevil::checkAggroForUnit(I_Unit* _unit) {
 	}
 };
 
-void WebbingDevil::checkCharge(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
+void WebbingDevil::checkCharge(const float& _seconds, const float& _designatedPosition) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
@@ -227,7 +227,7 @@ void WebbingDevil::checkCharge(const float& _seconds, const float& _designatedPo
 		attackTarget = closestValidAttackTarget;
 	float distanceToTarget{std::abs(position.x - attackTarget->position.x)};
 	if (distanceToTarget > (float)(attackRange + attackTarget->attackRange))
-		move(_seconds, _designatedPosition, _playerFacingRight, NULL);
+		move(_seconds, _designatedPosition, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
@@ -237,7 +237,7 @@ void WebbingDevil::checkCharge(const float& _seconds, const float& _designatedPo
 	}
 };
 
-void WebbingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
+void WebbingDevil::checkWeaponSwing(const float& _seconds) {
 	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
@@ -249,13 +249,13 @@ void WebbingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFa
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_seconds, NULL, _playerFacingRight);
+			checkAggro(_seconds, NULL);
 		} else
 			activeOrder = OrderType::Charge;
 	}
 };
 
-void WebbingDevil::move(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
+void WebbingDevil::move(const float& _seconds, const float& _designatedPosition, I_Attackable* _kitable) {
 	float distanceTraveled{_seconds * (float)movementSpeed};
 	// determine destination
 	float designatedPosition{0.0f};

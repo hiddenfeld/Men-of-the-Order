@@ -181,9 +181,6 @@
 	Idea: The player could have two or three different party setup configurations
 	that he can switch back and forth between while out on an adventure.
 
-	Like with the archer, there could be fighting skills for the other weapons.
-	If a brother fails at swordfighting, the damage of the sword could not be added or he could only do half damage, like the archer skill too.
-
 	Enemies should be able to target the player somehow.
 	How big is his life pool and how does he heal himself? Still to be determined.
 	
@@ -195,7 +192,9 @@
 	 No new insights except for the fact that the game is in need of:
 	 A. a challenge for endgame parties
 	 B. a reason to clear out an entire zone
+	 -> Resource clusters at the very ends of zones now have double the volume. This should give at least a little reason to try to reach the end.
 	 C. a more viable use case for archers who seem pretty useless because they dont synergize well with others and dont stack well unlike shield bearers and lancers
+	 -> Done. Flying enemies out of reach of the melee protectors, swerving over the party, bombarding them with debuffing attacks. The archers are the only way to get rid of them.
 	 D. a fire mage to deal with those pesky kiters
 	 E. more dynamic challenges
 	 F. more hero/brother weapons/classes to make the game more dynamic
@@ -208,15 +207,10 @@
 
 	 There should be a reason for knights not to stack up. An enemy with a fireball like AoE (Area of Effect) attack that attacks the tank and damages every glass canon cuddling up to him for example.
 	 -> which gives the player an incentive to have the tank be an isolated wave breaker in front of the party to create distance from the fire ball explosions / aoe attacks and the rest of the party.
-
-	The parameter _playerFacingRight that cascades through many update and move methods of various I_Units and the like, should be desolved entirely.
-	If the information if the player is facing right or not is one day needed again, the respective unit can always call on it's I_Engine* to get that information via call to some new interface-Method.
-
-	Activating debug information slows down the game significantly.
-	-> Attempt to solve this problem, by printing debug information under enemies only if they are in view of the player.
-
-	Check if units are rendered outside of the view of the player.
-	-> If so -> alter to only render in view of the player to improve performance and reduce system load.
+	 -> Fireball is done and implemented. Just need a new kind of enemy to throw it.
 
 	There should be a text in the upper right corner telling the player at what travel location he is currently.
+	
+	The swerving cursing devils should not always swerve to the left first upon encountering the party.
+	This creates an imbalance between going to the left or right when entering a zone.
 */

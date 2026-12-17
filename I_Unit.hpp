@@ -36,11 +36,11 @@ struct I_Unit : public I_Attackable {
 
 	I_Unit(I_Engine*, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const int&);
 
-	virtual void update(const float&, const float&, const bool&, const bool&) = 0;
-	virtual void move(const float&, const float&, const bool&, I_Attackable*) = 0;
-	virtual void checkAggro(const float&, const float&, const bool&) = 0;
-	virtual void checkCharge(const float&, const float&, const bool&) = 0;
-	virtual void checkWeaponSwing(const float&, const bool&) = 0;
+	virtual void update(const float&, const float&, const bool&) = 0;
+	virtual void move(const float&, const float&, I_Attackable*) = 0;
+	virtual void checkAggro(const float&, const float&) = 0;
+	virtual void checkCharge(const float&, const float&) = 0;
+	virtual void checkWeaponSwing(const float&) = 0;
 
 	virtual void getHealed(const int&) = 0;
 };

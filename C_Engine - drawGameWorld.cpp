@@ -82,6 +82,8 @@ void C_Engine::drawInteractibleDoodads() {
 };
 
 void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
+    if (calculateDistance(_id->position, playerPosition) > renderDistanceBoundary)
+        return;
     switch (_id->interactibleDoodadType) {
         case InteractibleDoodadType::Bush: {
             int xOffset{0};
@@ -127,6 +129,8 @@ void C_Engine::drawGoblins() {
 };
 
 void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
+    if (calculateDistance(_goblinMage->position, playerPosition) > renderDistanceBoundary)
+        return;
     int xOffset{0};
     switch (_goblinMage->activeOrder) {
         case OrderType::Patrol:
@@ -165,6 +169,8 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
 };
 
 void C_Engine::drawGoblin(Goblin* _goblin) {
+    if (calculateDistance(_goblin->position, playerPosition) > renderDistanceBoundary)
+        return;
     int xOffset{0};
     switch (_goblin->activeOrder) {
         case OrderType::Patrol:
@@ -212,6 +218,8 @@ void C_Engine::drawSpiders() {
 };
 
 void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
+    if (calculateDistance(_cursingDevil->position, playerPosition) > renderDistanceBoundary)
+        return;
     int xOffset{0};
     float xCoordinateOffset{_cursingDevil->groupIndex * 4.0f};
     float yCoordinateOffset{_cursingDevil->groupIndex * 8.0f};
@@ -254,6 +262,8 @@ void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
 };
 
 void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil, const sf::Color& _color) {
+    if (calculateDistance(_webbingDevil->position, playerPosition) > renderDistanceBoundary)
+        return;
     int xOffset{0};
     float xCoordinateOffset{_webbingDevil->groupIndex * 4.0f};
     float yCoordinateOffset{_webbingDevil->position.y + _webbingDevil->groupIndex * 8.0f};
@@ -317,6 +327,8 @@ void C_Engine::drawWebbings() {
 };
 
 void C_Engine::drawWebbing(Webbing* _webbing) {
+    if (calculateDistance(_webbing->position, playerPosition) > renderDistanceBoundary)
+        return;
     webbingSprite.setPosition((float)_webbing->position.x, 630.0f);
     if (_webbing->hp > 0)
         webbingSprite.setTextureRect(Atlas::renderPoseIntRects.at(SpriteName::Webbing).at(RenderPose::Idle));

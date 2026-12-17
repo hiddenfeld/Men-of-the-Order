@@ -158,23 +158,23 @@ CursingDevil::CursingDevil(
 	spawnPosition = _position;
 };
 
-void CursingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void CursingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_seconds, NULL, _playerFacingRight);
+				checkAggro(_seconds, NULL);
 				if (attackTarget == NULL)
-					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
+					move(_seconds, _designatedPosition, NULL);
 				break;
 			case OrderType::Charge:
-				checkCharge(_seconds, _designatedPosition, _playerFacingRight);
+				checkCharge(_seconds, _designatedPosition);
 				break;
 			case OrderType::SwingWeapon:
-				checkWeaponSwing(_seconds, _playerFacingRight);
+				checkWeaponSwing(_seconds);
 				break;
 			case OrderType::Swerve:
-				checkSwerve(_seconds, _designatedPosition, _playerFacingRight);
+				checkSwerve(_seconds, _designatedPosition);
 				break;
 			default:
 				std::cout << "ERROR in Goblin.cpp on Line #" << __LINE__ << ". Unknown orderType!" << std::endl;
@@ -207,7 +207,7 @@ void CursingDevil::update(const float& _seconds, const float& _designatedPositio
 	}
 };
 
-void CursingDevil::move(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, I_Attackable* _kitable) {
+void CursingDevil::move(const float& _seconds, const float& _designatedPosition, I_Attackable* _kitable) {
 	float distanceTraveled{_seconds * (float)movementSpeed};
 	// determine destination
 	float designatedPosition{0.0f};
@@ -248,13 +248,13 @@ void CursingDevil::move(const float& _seconds, const float& _designatedPosition,
 	}
 };
 
-void CursingDevil::checkAggro(const float&, const float&, const bool&) {
+void CursingDevil::checkAggro(const float&, const float&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
 };
 
-void CursingDevil::checkCharge(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
+void CursingDevil::checkCharge(const float& _seconds, const float& _designatedPosition) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
@@ -265,7 +265,7 @@ void CursingDevil::checkCharge(const float& _seconds, const float& _designatedPo
 		attackTarget = closestValidAttackTarget;
 	float distanceToTarget{calculateDistance(position, attackTarget->position)};
 	if (distanceToTarget > (float)(attackRange + attackRangeExtra + attackTarget->attackRange))
-		move(_seconds, _designatedPosition, _playerFacingRight, NULL);
+		move(_seconds, _designatedPosition, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			activeOrder = OrderType::SwingWeapon;
@@ -274,16 +274,16 @@ void CursingDevil::checkCharge(const float& _seconds, const float& _designatedPo
 			activeOrder = OrderType::Swerve;
 			if (attackTarget->position.x > position.x) {
 				swervingToTheRight = true;
-				move(_seconds, position.x + 10.0f, _playerFacingRight, NULL);
+				move(_seconds, position.x + 10.0f, NULL);
 			} else {
 				swervingToTheRight = false;
-				move(_seconds, position.x - 10.0f, _playerFacingRight, NULL);
+				move(_seconds, position.x - 10.0f, NULL);
 			}
 		}
 	}
 };
 
-void CursingDevil::checkSwerve(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight) {
+void CursingDevil::checkSwerve(const float& _seconds, const float& _designatedPosition) {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
 		return;
@@ -300,13 +300,13 @@ void CursingDevil::checkSwerve(const float& _seconds, const float& _designatedPo
 			activeOrder = OrderType::SwingWeapon;
 			swingCountdown = swingSpeed + swingSpeedExtra;
 		} else if (swervingToTheRight)
-				move(_seconds, position.x + 10.0f, _playerFacingRight, NULL);
+				move(_seconds, position.x + 10.0f, NULL);
 			else
-				move(_seconds, position.x - 10.0f, _playerFacingRight, NULL);
+				move(_seconds, position.x - 10.0f, NULL);
 	}
 };
 
-void CursingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRight) {
+void CursingDevil::checkWeaponSwing(const float& _seconds) {
 	if (attackTarget->position.x > position.x)
 		facingRight = true;
 	else
@@ -329,7 +329,7 @@ void CursingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFa
 		} else {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_seconds, NULL, _playerFacingRight);
+			checkAggro(_seconds, NULL);
 		}
 	}
 };

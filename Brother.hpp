@@ -54,24 +54,24 @@ struct Brother : public I_Unit {
 
 	Brother(I_Engine*, const std::string&, const sf::Vector2f&, const int&, const bool&, const int&, const int&, const OrderType&, const int&, const int&, I_Unit*, const float&, const float&, const int&, const float&, const float&);
 
-	void update(const float&, const float&, const bool&, const bool&);
+	void update(const float&, const float&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(const float&, const float&, const bool&, I_Attackable*);
+	void move(const float&, const float&, I_Attackable*);
 	CollisionType checkCollision();
-	void checkAggro(const float&, const float&, const bool&);
+	void checkAggro(const float&, const float&);
 	bool checkSwitchToBuild();
 	bool checkSwitchToWoodCraft();
 	bool checkSwitchToSpellBeadCraft();
-	void checkCharge(const float&, const float&, const bool&);
-	void checkWeaponSwing(const float&, const bool&);
-	void checkWeaponSwingFinish(const float&, const bool&);
+	void checkCharge(const float&, const float&);
+	void checkWeaponSwing(const float&);
+	void checkWeaponSwingFinish(const float&);
 	void checkBuildingHammerSwing(const float&);
 	void checkCraftingHammerSwing(const float&);
 	void checkSwingSpellBeadCrafter(const float&);
 	void checkInitiateHarvest(const float&);
-	void checkOngoingConstruction(const float&, const bool&);
-	void checkOngoingCrafting(const float&, const bool&);
-	void checkOngoingSpellBeadCrafting(const float&, const bool&);
+	void checkOngoingConstruction(const float&);
+	void checkOngoingCrafting(const float&);
+	void checkOngoingSpellBeadCrafting(const float&);
 	void checkOngoingHarvest();
 	I_Attackable* determineAttackTargetWithinAttackRange(const AttackTargetDeterminationMode&);
 	bool validateAttackable(I_Attackable*, const AttackTargetDeterminationMode&);

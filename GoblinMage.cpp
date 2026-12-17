@@ -104,17 +104,17 @@ GoblinMage::GoblinMage(
 	respawnMode = _respawnMode;
 };
 
-void GoblinMage::update(const float& _seconds, const float& _designatedPosition, const bool& _playerFacingRight, const bool& _groupedRespawnTriggered) {
+void GoblinMage::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {
 	countDownCountdowns(_seconds);
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_seconds, NULL, _playerFacingRight);
+				checkAggro(_seconds, NULL);
 				if (attackTarget == NULL)
-					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
+					move(_seconds, _designatedPosition, NULL);
 				break;
 			case OrderType::Kite:
-				checkKite(_seconds, _designatedPosition, _playerFacingRight);
+				checkKite(_seconds, _designatedPosition);
 				break;
 			case OrderType::SwingWeapon:
 				checkWeaponSwing(_seconds);
@@ -143,7 +143,7 @@ void GoblinMage::update(const float& _seconds, const float& _designatedPosition,
 	}
 };
 
-void GoblinMage::checkAggro(const float&, const float&, const bool&) {
+void GoblinMage::checkAggro(const float&, const float&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -160,8 +160,7 @@ void GoblinMage::checkAggroForUnit(I_Unit* _unit) {
 
 void GoblinMage::checkKite(
 	const float& _seconds,
-	const float& _designatedPosition,
-	const bool& _playerFacingRight)
+	const float& _designatedPosition)
 {
 	if (attackTarget == NULL) {
 		activeOrder = OrderType::Patrol;
@@ -173,7 +172,7 @@ void GoblinMage::checkKite(
 		attackTarget = closestValidAttackTarget;
 	float distanceToTarget{std::abs(position.x - attackTarget->position.x)};
 	if (distanceToTarget > (float)(castRange + attackTarget->attackRange))
-		move(_seconds, attackTarget->position.x, _playerFacingRight, NULL);
+		move(_seconds, attackTarget->position.x, NULL);
 	else {
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate weapon swing
@@ -185,7 +184,7 @@ void GoblinMage::checkKite(
 				designatedFleeingPosition -= 100.0f;
 			else
 				designatedFleeingPosition += 100.0f;
-			move(_seconds, designatedFleeingPosition, _playerFacingRight, NULL);
+			move(_seconds, designatedFleeingPosition, NULL);
 		}
 	}
 };

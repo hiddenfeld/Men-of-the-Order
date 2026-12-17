@@ -24,13 +24,13 @@ struct WebbingDevil : public I_Unit {
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const bool&);
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&, const float&);
 
-	void update(const float&, const float&, const bool&, const bool&);
+	void update(const float&, const float&, const bool&);
 	void countDownCountdowns(const float&);
-	void move(const float&, const float&, const bool&, I_Attackable*);
-	void checkAggro(const float&, const float&, const bool&);
+	void move(const float&, const float&, I_Attackable*);
+	void checkAggro(const float&, const float&);
 	void checkAggroForUnit(I_Unit*);
-	void checkCharge(const float&, const float&, const bool&);
-	void checkWeaponSwing(const float&, const bool&);
+	void checkCharge(const float&, const float&);
+	void checkWeaponSwing(const float&);
 	void getHurt(const int&, const sf::Vector2f&);
 	void getHealed(const int&);
 };

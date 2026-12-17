@@ -200,23 +200,23 @@ void C_Engine::updateMonsters(const float& _elapsedSeconds) {
 	}
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
-        goblin->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);			// 0 is a dummy value here that is not used at all
+        goblin->update(_elapsedSeconds, 0, respawnGrouped);			// 0 is a dummy value here that is not used at all
     }
     for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
 		GoblinMage* goblinMage{*it};
-        goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);		// 0 is a dummy value here that is not used at all
+        goblinMage->update(_elapsedSeconds, 0, respawnGrouped);		// 0 is a dummy value here that is not used at all
     }
     for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
 		WebbingDevil* webbingDevil{*it};
-        webbingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        webbingDevil->update(_elapsedSeconds, 0, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
     for (std::vector<CursingDevil*>::iterator it{cursingDevils.begin()}; it != cursingDevils.end(); it++) {
 		CursingDevil* cursingDevil{*it};
-        cursingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        cursingDevil->update(_elapsedSeconds, 0, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
     for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end(); it++) {
 		WebbingDevil* eightLeggedDevil{*it};
-        eightLeggedDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        eightLeggedDevil->update(_elapsedSeconds, 0, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
 };
 
@@ -227,26 +227,26 @@ void C_Engine::updateBrothers(const float& _elapsedSeconds) {
 		if (   brother != NULL
 			&& !brother->inParty)
 		{
-			brother->update(_elapsedSeconds, frontBrotherPosition1, playerFacingRight, false);
+			brother->update(_elapsedSeconds, frontBrotherPosition1, false);
 		}
 	}
 };
 
 void C_Engine::updateParty(const float& _elapsedSeconds) {
 	if (party.at(0) != NULL)
-		party.at(0)->update(_elapsedSeconds, frontBrotherPosition1, playerFacingRight, false);
+		party.at(0)->update(_elapsedSeconds, frontBrotherPosition1, false);
 	if (party.at(1) != NULL)
-		party.at(1)->update(_elapsedSeconds, frontBrotherPosition2, playerFacingRight, false);
+		party.at(1)->update(_elapsedSeconds, frontBrotherPosition2, false);
 	if (party.at(2) != NULL)
-		party.at(2)->update(_elapsedSeconds, frontBrotherPosition3, playerFacingRight, false);
+		party.at(2)->update(_elapsedSeconds, frontBrotherPosition3, false);
 	if (party.at(3) != NULL)
-		party.at(3)->update(_elapsedSeconds, frontBrotherPosition4, playerFacingRight, false);
+		party.at(3)->update(_elapsedSeconds, frontBrotherPosition4, false);
 	if (party.at(4) != NULL)
-		party.at(4)->update(_elapsedSeconds,  backBrotherPosition1, playerFacingRight, false);
+		party.at(4)->update(_elapsedSeconds,  backBrotherPosition1, false);
 	if (party.at(5) != NULL)
-		party.at(5)->update(_elapsedSeconds,  backBrotherPosition2, playerFacingRight, false);
+		party.at(5)->update(_elapsedSeconds,  backBrotherPosition2, false);
 	if (party.at(6) != NULL)
-		party.at(6)->update(_elapsedSeconds,  backBrotherPosition3, playerFacingRight, false);
+		party.at(6)->update(_elapsedSeconds,  backBrotherPosition3, false);
 };
 
 void C_Engine::updateInventory() {

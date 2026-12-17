@@ -143,6 +143,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     foregroundView.reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
+    renderDistanceBoundary = (float)(gameWorldView.getSize().x / 2.0f) + 500.0f;
     travelMenu.realignAccordingToView(guiView);
     brotherMenu.realignAccordingToView(guiView);
     inventoryMenu.realignAccordingToView(guiView);
