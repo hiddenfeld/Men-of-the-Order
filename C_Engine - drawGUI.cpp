@@ -296,9 +296,7 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
     lines.push_back("Brother " + _brother->name);
     lines.push_back("- Hitpoints: " + std::to_string(_brother->hp) + " / " + std::to_string(_brother->maxHp));
     lines.push_back("- Damage: " + std::to_string(_brother->attackDamage + _brother->attackDamageExtra));
-    if (   _brother->mainHandWeaponOrTool == NULL
-        || _brother->mainHandWeaponOrTool->type != EquipmentType::Bow)
-        lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
+    lines.push_back("- Chance to hit: " + std::to_string(_brother->getSkillLevel(SkillName::Hitting)) + "%");
     if (_brother->shield != NULL)
         lines.push_back("- Chance to block: " + std::to_string(_brother->getSkillLevel(SkillName::Blocking)) + "%");
     if (_brother->roles.at(BrotherRole::WoodHarvester).first)

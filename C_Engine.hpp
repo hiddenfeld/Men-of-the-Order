@@ -30,6 +30,7 @@
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
+#include "Explosion.hpp"
 #include "Goblin.hpp"
 #include "GoblinMage.hpp"
 #include "Hammer.hpp"
@@ -144,6 +145,7 @@ class C_Engine : public I_Engine {
     std::vector<Arrow*> arrows;
     std::vector<SpellOrb*> spellOrbs;
     std::vector<EarieMagicPulse*> emps;
+    std::vector<Explosion*> explosions;
     Building* spellBeadOrb;
     Building* workshop;
 
@@ -276,6 +278,7 @@ class C_Engine : public I_Engine {
     void countDownCooldownsAndTimewindows(const float&);
     void updateArrows(const float&);
     void updateEMPs(const float&);
+    void updateExplosions(const float&);
     void updateSpellOrbs(const float&);
     void updateMonsters(const float&);
     void updateBrothers(const float&);
@@ -284,6 +287,8 @@ class C_Engine : public I_Engine {
     void deleteBrokenEquipment();
     void notifyAboutBrokenEquipment(I_Equipment*);
     I_Equipment* createItem(const CraftingProcess&);
+    void executeExplosionAt(const sf::Vector2f&, const int&);
+    void hurtIfNearExplosion(const sf::Vector2f&, const int&, I_Attackable*);
 
     void draw();
     void drawGameWorld();
@@ -314,6 +319,8 @@ class C_Engine : public I_Engine {
     void drawSpellOrb(SpellOrb*);
     void drawEMPs();
     void drawEMP(EarieMagicPulse*);
+    void drawExplosions();
+    void drawExplosion(Explosion*);
     void drawLevelForeground();
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);

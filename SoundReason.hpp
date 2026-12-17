@@ -11,6 +11,7 @@ enum class SoundReason {
 	DrawBow,
 	EquipPickUp,
 	EquipPutDown,
+	Explode,
 	Grunt,
 	HarvestWood,
 	HarvestHerbs,

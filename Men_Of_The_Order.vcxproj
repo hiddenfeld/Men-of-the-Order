@@ -153,6 +153,7 @@
     <ClCompile Include="C_Engine - spawn.cpp" />
     <ClCompile Include="C_Engine - collision.cpp" />
     <ClCompile Include="EarieMagicPulse.cpp" />
+    <ClCompile Include="Explosion.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
     <ClCompile Include="Hammer.cpp" />
     <ClCompile Include="Hatchet.cpp" />
@@ -215,6 +216,7 @@
     <ClInclude Include="Checkbox.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="EarieMagicPulse.hpp" />
+    <ClInclude Include="Explosion.hpp" />
     <ClInclude Include="Force.hpp" />
     <ClInclude Include="FrameName.hpp" />
     <ClInclude Include="GoblinMage.hpp" />
