@@ -197,7 +197,7 @@ void GoblinMage::checkWeaponSwing(const float& _seconds) {
 		facingRight = false;
 	if (swingCountdown <= 0.0f) {
 		I_Unit* attackTargetUnit{NULL};
-		if (attackTarget->attackableType == AttackableType::Brother
+		if (   attackTarget->attackableType == AttackableType::Brother
 			|| attackTarget->attackableType == AttackableType::Goblin
 			|| attackTarget->attackableType == AttackableType::GoblinMage)
 			attackTargetUnit = static_cast<I_Unit*>(attackTarget);

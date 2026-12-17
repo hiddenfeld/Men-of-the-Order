@@ -27,6 +27,7 @@
 #include "CountDownByUtility.cpp"
 #include "CraftingBuildingMenu.hpp"
 #include "CraftingProcess.hpp"
+#include "CursingDevil.hpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
@@ -134,11 +135,12 @@ class C_Engine : public I_Engine {
 
     float leftEdgeOfTheMap{0};
     float rightEdgeOfTheMap{0};
+    std::vector<Brother*> brothers;
+    std::vector<CursingDevil*> cursingDevils;
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
     std::vector<WebbingDevil*> webbingDevils;
     std::vector<Webbing*> webbings;
-    std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
 
     std::vector<Arrow*> arrows;
@@ -351,6 +353,7 @@ public:
     Building* getSpellBeadOrb();
     Building* getWorkshop();
     std::vector<Brother*>* getBrothers();
+    std::vector<CursingDevil*>* getCursingDevils();
     std::vector<Goblin*>* getGoblins();
     std::vector<GoblinMage*>* getGoblinMages();
     std::vector<Webbing*>* getWebbings();

@@ -4,6 +4,7 @@ enum class SoundOrigin {
 	None,
 	Arrow,
 	Brother,
+	CursingDevil,
 	EMP,
 	Goblin,
 	GoblinMage,

@@ -82,6 +82,10 @@ std::vector<Brother*>* C_Engine::getBrothers() {
     return &brothers;
 };
 
+std::vector<CursingDevil*>* C_Engine::getCursingDevils() {
+    return &cursingDevils;
+};
+
 std::vector<Goblin*>* C_Engine::getGoblins() {
     return &goblins;
 };

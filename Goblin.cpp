@@ -217,7 +217,7 @@ void Goblin::checkCharge(const float& _seconds, const float& _designatedPosition
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
 			activeOrder = OrderType::SwingWeapon;
-			swingCountdown = swingSpeed;
+			swingCountdown = swingSpeed + swingSpeedExtra;
 		}
 	}
 };
