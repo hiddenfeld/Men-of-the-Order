@@ -103,6 +103,7 @@ class C_Engine : public I_Engine {
     Sprite workshopSprite;
 
     int xRenderBoundary;
+    float renderDistanceBoundary;
     std::vector<int> backgroundTreePositions;
     std::vector<int> backgroundDeadTreePositions;
     std::vector<int> foregroundTreePositions;

@@ -11,9 +11,9 @@ struct GoblinMage : public Goblin {
 	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const float&);
 	GoblinMage(I_Engine*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&, const float&);
 
-	void update(const float&, const float&, const bool&, const bool&);
-	void checkAggro(const float&, const float&, const bool&);
+	void update(const float&, const float&, const bool&);
+	void checkAggro(const float&, const float&);
 	void checkAggroForUnit(I_Unit*);
-	void checkKite(const float&, const float&, const bool&);
+	void checkKite(const float&, const float&);
 	void checkWeaponSwing(const float&);
 };
