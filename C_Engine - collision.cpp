@@ -11,6 +11,9 @@ bool C_Engine::collisionToTheLeftDetected(const Vector2f& _potentialCollidorPosi
         for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++)
 		    if (collisionToTheLeftDetectedForAttackable(_potentialCollidorPosition, *it))
                 return true;
+        for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end(); it++)
+		    if (collisionToTheLeftDetectedForAttackable(_potentialCollidorPosition, *it))
+                return true;
     } else if (_force == Force::MenOfTheOrder) {
         if (currentLocation == TravelLocation::Campsite) {
             for (std::vector<Brother*>::iterator it{brothers.begin()}; it != brothers.end(); it++)
