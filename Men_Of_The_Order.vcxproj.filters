@@ -82,6 +82,9 @@
     <Filter Include="Source Files\Atlas">
       <UniqueIdentifier>{a3bec919-3a5c-461f-9f0e-cbbde069059d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Pathing &amp; Geometry">
+      <UniqueIdentifier>{02de43dd-b2fc-44bf-bcc1-adcb06133d99}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -275,6 +278,15 @@
     </ClCompile>
     <ClCompile Include="Explosion.cpp">
       <Filter>Source Files\Projectiles</Filter>
+    </ClCompile>
+    <ClCompile Include="Line.cpp">
+      <Filter>Source Files\Pathing &amp; Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Graph.cpp">
+      <Filter>Source Files\Pathing &amp; Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="CursingDevil.cpp">
+      <Filter>Source Files\Units</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -498,6 +510,18 @@
       <Filter>Header Files\guiElements</Filter>
     </ClInclude>
     <ClInclude Include="RectangleRenderMode.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="CursingDevil.hpp">
+      <Filter>Header Files\Units</Filter>
+    </ClInclude>
+    <ClInclude Include="Line.hpp">
+      <Filter>Header Files\Pathing &amp; Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="Graph.hpp">
+      <Filter>Header Files\Pathing &amp; Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="BuffType.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>

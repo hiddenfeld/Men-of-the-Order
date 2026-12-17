@@ -37,6 +37,41 @@ WebbingDevil::WebbingDevil(
 	I_Engine* _engine,
 	I_Attackable* _webbingTarget,
 	const sf::Vector2f& _spawnPosition,
+	const int& _patrolRange,
+	const float& _groupIndex)
+	:	I_Unit(
+			_engine,
+			_spawnPosition,
+			500,
+			false,
+			11,
+			11,
+			OrderType::Spawn,
+			130,
+			1000,
+			NULL,
+			0.8f,
+			2.2f,
+			4,
+			95),
+		spawnPosition(_spawnPosition),
+		webbingTarget(_webbingTarget),
+		groupIndex(_groupIndex)
+{
+	attackableType = AttackableType::WebbingDevil;
+	patrolPosition1 = {_spawnPosition.x - (float)_patrolRange, _spawnPosition.y};
+	patrolPosition2 = {_spawnPosition.x + (float)_patrolRange, _spawnPosition.y};
+	patrolingToPoint1 = false;
+	swingCountdown = 0.0f;
+	swingRecoveryCountdown = 0.0f;
+	spawnSpeed = 2.5f;
+	spawnCountdown = spawnSpeed;
+};
+
+WebbingDevil::WebbingDevil(
+	I_Engine* _engine,
+	I_Attackable* _webbingTarget,
+	const sf::Vector2f& _spawnPosition,
 	const sf::Vector2f& _patrolPosition1,
 	const sf::Vector2f& _patrolPosition2,
 	const bool& _facingRight)
@@ -75,7 +110,8 @@ WebbingDevil::WebbingDevil(
 	const sf::Vector2f& _spawnPosition,
 	const sf::Vector2f& _patrolPosition1,
 	const sf::Vector2f& _patrolPosition2,
-	const RespawnMode& _respawnMode)
+	const RespawnMode& _respawnMode,
+	const float& _groupIndex)
 	:	I_Unit(
 			_engine,
 			_spawnPosition,
@@ -95,7 +131,8 @@ WebbingDevil::WebbingDevil(
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2),
 		respawnMode(_respawnMode),
-		webbingTarget(_webbingTarget)
+		webbingTarget(_webbingTarget),
+		groupIndex(_groupIndex)
 {
 	attackableType = AttackableType::WebbingDevil;
 	patrolingToPoint1 = false;
@@ -124,7 +161,7 @@ void WebbingDevil::update(const float& _seconds, const float& _designatedPositio
 				}
 				break;
 			case OrderType::Patrol:
-				checkAggro(_seconds, _playerFacingRight);
+				checkAggro(_seconds, NULL, _playerFacingRight);
 				if (attackTarget == NULL)
 					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
@@ -165,7 +202,7 @@ void WebbingDevil::countDownCountdowns(const float& _seconds) {
 	countDownBy(spawnCountdown, _seconds);
 };
 
-void WebbingDevil::checkAggro(const float&, const bool&) {
+void WebbingDevil::checkAggro(const float&, const float&, const bool&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -212,7 +249,7 @@ void WebbingDevil::checkWeaponSwing(const float& _seconds, const bool& _playerFa
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_seconds, _playerFacingRight);
+			checkAggro(_seconds, NULL, _playerFacingRight);
 		} else
 			activeOrder = OrderType::Charge;
 	}

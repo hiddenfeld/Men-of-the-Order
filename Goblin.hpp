@@ -25,7 +25,7 @@ struct Goblin : public I_Unit {
 	void update(const float&, const float&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
 	void move(const float&, const float&, const bool&, I_Attackable*);
-	void checkAggro(const float&, const bool&);
+	void checkAggro(const float&, const float&, const bool&);
 	void checkAggroForUnit(I_Unit*);
 	void checkCharge(const float&, const float&, const bool&);
 	void checkWeaponSwing(const float&, const bool&);

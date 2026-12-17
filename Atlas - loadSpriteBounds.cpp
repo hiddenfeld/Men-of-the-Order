@@ -8,6 +8,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::Bush					, {0, 0,  270,  290}});
 	spriteBounds.insert({SpriteName::CampsiteBackground		, {0, 0, 3010, 1694}});
 	spriteBounds.insert({SpriteName::Checkbox				, {0, 0,   55,   55}});
+	spriteBounds.insert({SpriteName::CursingDevil			, {0, 0,  270,  294}});
 	spriteBounds.insert({SpriteName::Cursor					, {0, 0,   26,   26}});
 	spriteBounds.insert({SpriteName::DeadTree				, {0, 0,  641,  667}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods		, {0, 0, 1175, 1689}});
@@ -19,6 +20,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::HerbResourceIcon		, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Log					, {0, 0,  360,  180}});
 	spriteBounds.insert({SpriteName::Protector				, {0, 0,  260,  295}});
+	spriteBounds.insert({SpriteName::SlowingWeb				, {0, 0,  131,  135}});
 	spriteBounds.insert({SpriteName::SpellBeadOrb			, {0, 0,  313,  460}});
 	spriteBounds.insert({SpriteName::SpellBeadResourceIcon	, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Squire					, {0, 0,  260,  295}});

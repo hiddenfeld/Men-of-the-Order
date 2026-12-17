@@ -27,6 +27,84 @@ void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
 	countDownBy(spawnWebbingDevilCooldown, _seconds);
 };
 
+void C_Engine::updateArrows(const float& _elapsedSeconds) {
+	for (unsigned int i{0}; i < arrows.size(); i++) {
+		Arrow* arrow{arrows.at(i)};
+        arrow->update(_elapsedSeconds);
+		if (!arrow->spent) {
+			I_Attackable* attackableHitByArrow{NULL};
+			for (unsigned int i{0}; i < party.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, party.at(i)))
+					attackableHitByArrow = party.at(i);
+			for (unsigned int i{0}; i < goblins.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, goblins.at(i)))
+					attackableHitByArrow = goblins.at(i);
+			for (unsigned int i{0}; i < goblinMages.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, goblinMages.at(i)))
+					attackableHitByArrow = goblinMages.at(i);
+			for (unsigned int i{0}; i < webbingDevils.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, webbingDevils.at(i)))
+					attackableHitByArrow = webbingDevils.at(i);
+			for (unsigned int i{0}; i < eightLeggedDevils.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, eightLeggedDevils.at(i)))
+					attackableHitByArrow = eightLeggedDevils.at(i);
+			for (unsigned int i{0}; i < cursingDevils.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, cursingDevils.at(i)))
+					attackableHitByArrow = cursingDevils.at(i);
+			for (unsigned int i{0}; i < webbings.size() && attackableHitByArrow == NULL; i++)
+				if (validateArrowHit(arrow, webbings.at(i)))
+					attackableHitByArrow = webbings.at(i);
+			if (attackableHitByArrow != NULL) {
+				attackableHitByArrow->getHurt(arrow->strength, arrow->position);
+				if (arrow->timeToLive > 0.03f)
+					arrow->timeToLive = 0.03f;
+				SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+				arrow->spent = true;
+			}
+		}
+		if (arrow->position.y > 600.0f) {
+			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
+			arrow->timeToLive = 0.0f;
+		}
+		if (arrow->timeToLive <= 0.0f) {
+			delete(arrows.at(i));
+			arrows.at(i) = NULL;
+		}
+    }
+	auto it{remove_if(arrows.begin(), arrows.end(), [&](Arrow* _arrow){return _arrow == NULL;})};
+    if (it != arrows.end())
+        arrows.erase(it, arrows.end());
+};
+
+bool C_Engine::validateArrowHit(Arrow* _arrow, I_Attackable* _attackable) {
+	if (_attackable == NULL)
+		return false;
+	if (_attackable-> hp == 0)
+		return false;
+	if (_attackable->webbed)
+		return false;
+	if (calculateDistance(_arrow->position, _attackable->position) >= 110.0f)
+		return false;
+	if (_arrow->shooter == _attackable)
+		return false;
+	if (   _arrow->mayOnlyHitTarget
+		&& _attackable != _arrow->target)
+		return false;
+	if (   _arrow->movement.x > 0.0f
+		&& _attackable->position.x < _arrow->position.x)
+		return false;
+	if (   _arrow->movement.y > 0.0f
+		&& _attackable->position.y < _arrow->position.y)
+		return false;
+	if (   _arrow->movement.x < 0.0f
+		&& _attackable->position.x > _arrow->position.x)
+		return false;
+	if (   _arrow->movement.y < 0.0f
+		&& _attackable->position.y > _arrow->position.y)
+		return false;
+	return true;
+};
+
 void C_Engine::updateEMPs(const float& _elapsedSeconds) {
 	for (unsigned int i{0}; i < emps.size(); i++) {
 		EarieMagicPulse* emp{emps.at(i)};
@@ -67,110 +145,6 @@ void C_Engine::updateExplosions(const float& _elapsedSeconds) {
         explosions.erase(it, explosions.end());
 };
 
-void C_Engine::updateArrows(const float& _elapsedSeconds) {
-	for (unsigned int i{0}; i < arrows.size(); i++) {
-		Arrow* arrow{arrows.at(i)};
-        arrow->update(_elapsedSeconds);
-		if (!arrow->spent) {
-			for (unsigned int i{0}; i < party.size() && !arrow->spent; i++) {
-				if (   party.at(i) != NULL
-					&& party.at(i)->hp > 0
-					&& !party.at(i)->webbed
-					&& calculateDistance(arrow->position, party.at(i)->position) < 140.0f
-					&& (   (   arrow->movement.x > 0.0f
-							&& party.at(i)->position.x > arrow->position.x)
-					    || (   arrow->movement.x < 0.0f
-							&& party.at(i)->position.x < arrow->position.x))
-					&& arrow->shooter != party.at(i)
-					&& (   (   arrow->mayOnlyHitTarget
-							&& party.at(i) == arrow->target)
-						|| !arrow->mayOnlyHitTarget))
-				{
-					party.at(i)->getHurt(arrow->strength, arrow->position);
-					if (arrow->timeToLive > 0.03f)
-						arrow->timeToLive = 0.03f;
-					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
-					arrow->spent = true;
-				}
-			}
-			for (unsigned int i{0}; i < goblins.size() && !arrow->spent; i++) {
-				if (   goblins.at(i) != NULL
-					&& calculateDistance(arrow->position, goblins.at(i)->position) < 140.0f
-					&& goblins.at(i)->hp > 0
-					&& arrow->shooter != goblins.at(i)
-					&& (   (   arrow->mayOnlyHitTarget
-							&& goblins.at(i) == arrow->target)
-						|| !arrow->mayOnlyHitTarget))
-				{
-					goblins.at(i)->getHurt(arrow->strength, arrow->position);
-					if (arrow->timeToLive > 0.03f)
-						arrow->timeToLive = 0.03f;
-					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
-					arrow->spent = true;
-				}
-			}
-			for (unsigned int i{0}; i < goblinMages.size() && !arrow->spent; i++) {
-				if (   goblinMages.at(i) != NULL
-					&& calculateDistance(arrow->position, goblinMages.at(i)->position) < 140.0f
-					&& goblinMages.at(i)->hp > 0
-					&& arrow->shooter != goblinMages.at(i)
-					&& (   (   arrow->mayOnlyHitTarget
-							&& goblinMages.at(i) == arrow->target)
-						|| !arrow->mayOnlyHitTarget))
-				{
-					goblinMages.at(i)->getHurt(arrow->strength, arrow->position);
-					if (arrow->timeToLive > 0.03f)
-						arrow->timeToLive = 0.03f;
-					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
-					arrow->spent = true;
-				}
-			}
-			for (unsigned int i{0}; i < webbingDevils.size() && !arrow->spent; i++) {
-				if (   webbingDevils.at(i) != NULL
-					&& calculateDistance(arrow->position, webbingDevils.at(i)->position) < 140.0f
-					&& webbingDevils.at(i)->hp > 0
-					&& arrow->shooter != webbingDevils.at(i)
-					&& (   (   arrow->mayOnlyHitTarget
-							&& webbingDevils.at(i) == arrow->target)
-						|| !arrow->mayOnlyHitTarget))
-				{
-					webbingDevils.at(i)->getHurt(arrow->strength, arrow->position);
-					if (arrow->timeToLive > 0.03f)
-						arrow->timeToLive = 0.03f;
-					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
-					arrow->spent = true;
-				}
-			}
-			for (unsigned int i{0}; i < webbings.size() && !arrow->spent; i++) {
-				if (   webbings.at(i) != NULL
-					&& calculateDistance(arrow->position, sf::Vector2f{webbings.at(i)->position.x, 535.0f}) < 120.0f
-					&& webbings.at(i)->hp > 0
-					&& (   (   arrow->mayOnlyHitTarget
-							&& webbings.at(i) == arrow->target)
-						|| !arrow->mayOnlyHitTarget))
-				{
-					webbings.at(i)->getHurt(arrow->strength, arrow->position);
-					if (arrow->timeToLive > 0.03f)
-						arrow->timeToLive = 0.03f;
-					SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
-					arrow->spent = true;
-				}
-			}
-		}
-		if (arrow->position.y > 600.0f) {
-			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
-			arrow->timeToLive = 0.0f;
-		}
-		if (arrow->timeToLive <= 0.0f) {
-			delete(arrows.at(i));
-			arrows.at(i) = NULL;
-		}
-    }
-	auto it{remove_if(arrows.begin(), arrows.end(), [&](Arrow* _arrow){return _arrow == NULL;})};
-    if (it != arrows.end())
-        arrows.erase(it, arrows.end());
-};
-
 void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 	for (unsigned int i{0}; i < spellOrbs.size(); i++) {
 		SpellOrb* spellOrb{spellOrbs.at(i)};
@@ -186,6 +160,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 			{
 				if (spellOrb->type == SpellOrbType::Damage) {
 					party.at(i)->getHurt(spellOrb->strength, spellOrb->position);
+					party.at(i)->getBuffed(spellOrb->buffType, spellOrb->buffTime);
 					if (spellOrb->timeToLive > 0.05f)
 						spellOrb->timeToLive = 0.05f;
 					spellOrb->spent = true;
@@ -225,15 +200,23 @@ void C_Engine::updateMonsters(const float& _elapsedSeconds) {
 	}
     for (std::vector<Goblin*>::iterator it{goblins.begin()}; it != goblins.end(); it++) {
 		Goblin* goblin{*it};
-        goblin->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        goblin->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);			// 0 is a dummy value here that is not used at all
     }
     for (std::vector<GoblinMage*>::iterator it{goblinMages.begin()}; it != goblinMages.end(); it++) {
 		GoblinMage* goblinMage{*it};
-        goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+        goblinMage->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);		// 0 is a dummy value here that is not used at all
     }
     for (std::vector<WebbingDevil*>::iterator it{webbingDevils.begin()}; it != webbingDevils.end(); it++) {
 		WebbingDevil* webbingDevil{*it};
         webbingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<CursingDevil*>::iterator it{cursingDevils.begin()}; it != cursingDevils.end(); it++) {
+		CursingDevil* cursingDevil{*it};
+        cursingDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
+    }
+    for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end(); it++) {
+		WebbingDevil* eightLeggedDevil{*it};
+        eightLeggedDevil->update(_elapsedSeconds, 0, playerFacingRight, respawnGrouped);	// 0 is a dummy value here that is not used at all
     }
 };
 

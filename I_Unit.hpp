@@ -38,7 +38,7 @@ struct I_Unit : public I_Attackable {
 
 	virtual void update(const float&, const float&, const bool&, const bool&) = 0;
 	virtual void move(const float&, const float&, const bool&, I_Attackable*) = 0;
-	virtual void checkAggro(const float&, const bool&) = 0;
+	virtual void checkAggro(const float&, const float&, const bool&) = 0;
 	virtual void checkCharge(const float&, const float&, const bool&) = 0;
 	virtual void checkWeaponSwing(const float&, const bool&) = 0;
 

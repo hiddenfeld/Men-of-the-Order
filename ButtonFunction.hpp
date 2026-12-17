@@ -14,6 +14,7 @@ enum class ButtonFunction {
 	ChooseEasyWoodsForTravel,
 	ChooseHarderWoodsForTravel,
 	ChooseWebbyWoodsForTravel,
+	ChooseHardWebbyWoodsForTravel,
 	CommitResourcesToConstruction,
 	EnqueueItemRecipeIntoCraftingDeque,
 	ChooseItemByInventoryCard,

@@ -133,7 +133,31 @@ void C_Engine::drawGUI() {
                 && webbingDevil->hp > 0)
             {
                 if (altModeActive)
-                    drawWebbingDevilInfoWindow(webbingDevil);
+                    drawWebbingDevilInfoWindow(webbingDevil, "Webbing devil");
+                cursorSprite.setColor(sf::Color::Red);
+                enemyFound = true;
+            }
+        }
+        for (std::vector<CursingDevil*>::iterator it{cursingDevils.begin()}; it != cursingDevils.end() && !enemyFound; it++) {
+		    CursingDevil* cursingDevil{*it};
+            if (   calculateDistance(cursingDevil->position, relativeMousePosition) < 100.0f
+                && cursingDevil->hp > 0)
+            {
+                if (altModeActive)
+                    drawCursingDevilInfoWindow(cursingDevil);
+                cursorSprite.setColor(sf::Color::Red);
+                enemyFound = true;
+            }
+        }
+        for (std::vector<WebbingDevil*>::iterator it{eightLeggedDevils.begin()}; it != eightLeggedDevils.end() && !enemyFound; it++) {
+		    WebbingDevil* eightLeggedDevil{*it};
+            if (   std::abs(relativeMousePosition.x - (int)eightLeggedDevil->position.x) < 200
+                && relativeMousePosition.y > 400
+                && relativeMousePosition.y < 600
+                && eightLeggedDevil->hp > 0)
+            {
+                if (altModeActive)
+                    drawWebbingDevilInfoWindow(eightLeggedDevil, "Eight legged devil");
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
             }
@@ -281,11 +305,20 @@ void C_Engine::drawWebbingInfoWindow(Webbing* _webbing) {
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, 475.0f);
 };
 
-void C_Engine::drawWebbingDevilInfoWindow(WebbingDevil* _webbingDevil) {
+void C_Engine::drawWebbingDevilInfoWindow(WebbingDevil* _webbingDevil, const std::string& _name) {
     std::vector<std::string> lines;
-    lines.push_back("WebbingDevil");
+    lines.push_back(_name);
     lines.push_back("HP: " + std::to_string(_webbingDevil->hp) + " / " + std::to_string(_webbingDevil->maxHp));
     lines.push_back("Dmg: " + std::to_string(_webbingDevil->attackDamage));
+    drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
+};
+
+void C_Engine::drawCursingDevilInfoWindow(CursingDevil* _cursingDevil) {
+    std::vector<std::string> lines;
+    lines.push_back("Cursing devil");
+    lines.push_back("HP: " + std::to_string(_cursingDevil->hp) + " / " + std::to_string(_cursingDevil->maxHp));
+    lines.push_back("Dmg: " + std::to_string(_cursingDevil->attackDamage));
+    lines.push_back("Applies debuff >Slow<");
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Red, -1.0f);
 };
 
@@ -338,6 +371,9 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
         lines.push_back("- BlockValue: " + std::to_string(_brother->shield->blockValue));
         lines.push_back("- Durability: " + std::to_string(_brother->shield->durability));
     }
+    for (unsigned int i{1}; i < (int)BuffType::COUNT; i++)
+        if (_brother->buffs.at(static_cast<BuffType>(i)) > 0.0f)
+            lines.push_back("Buff - " + convertBuffTypeToString(static_cast<BuffType>(i)) + ": " + formForcedCropStr(_brother->buffs.at(static_cast<BuffType>(i))) + "s");
     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, lines, sf::Color::Blue, -1.0f);
 };
 

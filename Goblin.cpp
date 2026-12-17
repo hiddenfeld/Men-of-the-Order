@@ -147,7 +147,7 @@ void Goblin::update(const float& _seconds, const float& _designatedPosition, con
 	if (hp > 0) {
 		switch (activeOrder) {
 			case OrderType::Patrol:
-				checkAggro(_seconds, _playerFacingRight);
+				checkAggro(_seconds, NULL, _playerFacingRight);
 				if (attackTarget == NULL)
 					move(_seconds, _designatedPosition, _playerFacingRight, NULL);
 				break;
@@ -187,7 +187,7 @@ void Goblin::countDownCountdowns(const float& _seconds) {
 	countDownBy(hammerSwingCountdown, _seconds);
 };
 
-void Goblin::checkAggro(const float&, const bool&) {
+void Goblin::checkAggro(const float&, const float&, const bool&) {
 	I_Unit* closestValidAttackTarget{engine->ascertainClosestValidAttackTargetForMonster(this)};
 	if (closestValidAttackTarget != NULL)
 		checkAggroForUnit(closestValidAttackTarget);
@@ -217,7 +217,7 @@ void Goblin::checkCharge(const float& _seconds, const float& _designatedPosition
 		if (swingRecoveryCountdown <= 0.0f) {
 			// initiate melee attack
 			activeOrder = OrderType::SwingWeapon;
-			swingCountdown = swingSpeed;
+			swingCountdown = swingSpeed + swingSpeedExtra;
 		}
 	}
 };
@@ -234,7 +234,7 @@ void Goblin::checkWeaponSwing(const float& _seconds, const bool& _playerFacingRi
 		if (attackTarget->hp <= 0) {
 			attackTarget = NULL;
 			activeOrder = OrderType::Patrol;
-			checkAggro(_seconds, _playerFacingRight);
+			checkAggro(_seconds, NULL, _playerFacingRight);
 		} else
 			activeOrder = OrderType::Charge;
 	}

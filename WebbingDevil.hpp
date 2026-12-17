@@ -17,15 +17,17 @@ struct WebbingDevil : public I_Unit {
 	float deadTimer{0.0f};
 	RespawnMode respawnMode{RespawnMode::None};
 	I_Attackable* webbingTarget;
+	float groupIndex{0.0f};
 
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const int&);
+	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const int&, const float&);
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const bool&);
-	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&);
+	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const sf::Vector2f&, const sf::Vector2f&, const RespawnMode&, const float&);
 
 	void update(const float&, const float&, const bool&, const bool&);
 	void countDownCountdowns(const float&);
 	void move(const float&, const float&, const bool&, I_Attackable*);
-	void checkAggro(const float&, const bool&);
+	void checkAggro(const float&, const float&, const bool&);
 	void checkAggroForUnit(I_Unit*);
 	void checkCharge(const float&, const float&, const bool&);
 	void checkWeaponSwing(const float&, const bool&);

@@ -4,6 +4,7 @@
 #include <string>
 #include "AttackableType.hpp"
 #include "BrotherRole.hpp"
+#include "BuffType.hpp"
 #include "BuildingType.hpp"
 #include "EquipmentType.hpp"
 #include "InteractibleDoodadType.hpp"
@@ -257,6 +258,17 @@ inline std::string convertAttackableTypeToString(const AttackableType& _at) {
 			return "Webbing devil";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertAttackableTypeToString on line #" << __LINE__ << ". Unknown AttackableType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertBuffTypeToString(const BuffType& _bt) {
+	switch (_bt) {
+		case BuffType::Slow:
+			return "Slow";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBuffTypeToString on line #" << __LINE__ << ". Unknown BuffType." << std::endl;
 			break;
 	}
 	return "<NULL>";

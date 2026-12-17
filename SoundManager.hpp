@@ -12,11 +12,11 @@ struct SoundManager {
 	static std::array<sf::Sound*, 20> sounds;
 
 	static void update();
-	static void playSound( const std::pair<SoundOrigin, SoundReason>&, const float& );
-	static void playSound( const std::pair<SoundOrigin, SoundReason>&, const sf::Vector2f& );
+	static void playSound(const std::pair<SoundOrigin, SoundReason>&, const float&);
+	static void playSound(const std::pair<SoundOrigin, SoundReason>&, const sf::Vector2f&);
 	static void pauseSounds();
 	static void unpauseSounds();
-	static void setVolume( const float& );
+	static void setVolume(const float& );
 
 private:
 	static float volume;

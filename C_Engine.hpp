@@ -27,6 +27,7 @@
 #include "CountDownByUtility.cpp"
 #include "CraftingBuildingMenu.hpp"
 #include "CraftingProcess.hpp"
+#include "CursingDevil.hpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
@@ -70,6 +71,7 @@ class C_Engine : public I_Engine {
     Sprite bushSprite;
     Sprite campsiteBackgroundSprite;
     Sprite checkboxSprite;
+    Sprite cursingDevilSprite;
     Sprite cursorSprite;
     Sprite deadTreeSprite;
     Sprite dirtRoadInTheWoodsSprite;
@@ -81,6 +83,7 @@ class C_Engine : public I_Engine {
     Sprite herbResourceIconSprite;
     Sprite inventoryCardSprite;
     Sprite logSprite;
+    Sprite slowingWebSprite;
     Sprite spellBeadOrbSprite;
     Sprite spellBeadResourceIconSprite;
     Sprite squireSprite;
@@ -135,11 +138,13 @@ class C_Engine : public I_Engine {
 
     float leftEdgeOfTheMap{0};
     float rightEdgeOfTheMap{0};
+    std::vector<Brother*> brothers;
+    std::vector<CursingDevil*> cursingDevils;
     std::vector<Goblin*> goblins;
     std::vector<GoblinMage*> goblinMages;
+    std::vector<WebbingDevil*> eightLeggedDevils;
     std::vector<WebbingDevil*> webbingDevils;
     std::vector<Webbing*> webbings;
-    std::vector<Brother*> brothers;
     std::map<unsigned int, Brother*> party;
 
     std::vector<Arrow*> arrows;
@@ -251,6 +256,7 @@ class C_Engine : public I_Engine {
     void travelToEasyWoods();
     void travelToHarderWoods();
     void travelToWebbyWoods();
+    void travelToHardWebbyWoods();
     void stockpilePartyResources();
     void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
@@ -277,6 +283,7 @@ class C_Engine : public I_Engine {
     void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
     void updateArrows(const float&);
+    bool validateArrowHit(Arrow*, I_Attackable*);
     void updateEMPs(const float&);
     void updateExplosions(const float&);
     void updateSpellOrbs(const float&);
@@ -310,7 +317,8 @@ class C_Engine : public I_Engine {
     void drawHarvesterBrother(Brother*, const int&);
     void drawSquire();
     void drawSpiders();
-    void drawWebbingDevil(WebbingDevil*);
+    void drawCursingDevil(CursingDevil*);
+    void drawWebbingDevil(WebbingDevil*, const sf::Color&);
     void drawWebbings();
     void drawWebbing(Webbing*);
     void drawArrows();
@@ -327,7 +335,8 @@ class C_Engine : public I_Engine {
     void drawGoblinInfoWindow(Goblin*);
     void drawGoblinMageInfoWindow(GoblinMage*);
     void drawWebbingInfoWindow(Webbing*);
-    void drawWebbingDevilInfoWindow(WebbingDevil*);
+    void drawWebbingDevilInfoWindow(WebbingDevil*, const std::string&);
+    void drawCursingDevilInfoWindow(CursingDevil*);
     void drawBrotherInfoWindow(Brother*);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const sf::Color&, const float&);
     void drawInfoWindow(const Vector2i&, const std::vector<std::string>&, const std::vector<sf::Color>&, const float&);
@@ -344,8 +353,10 @@ class C_Engine : public I_Engine {
     void generateEasyForestLevel();
     void generateHarderForestLevel();
     void generateWebbyForestLevel();
+    void generateHardWebbyForestLevel();
     void generateCampsiteLevel();
     void spawnNewPlayer();
+    void spawnLonelyTestingBrother();
     void spawnNewTestingPlayer();
     void spawnNewPlayerRockBottomBlankSlate();
     void spawnPlayerIntoLevel();
@@ -358,6 +369,8 @@ public:
     Building* getSpellBeadOrb();
     Building* getWorkshop();
     std::vector<Brother*>* getBrothers();
+    std::vector<CursingDevil*>* getCursingDevils();
+    std::vector<WebbingDevil*>* getEightLeggedDevils();
     std::vector<Goblin*>* getGoblins();
     std::vector<GoblinMage*>* getGoblinMages();
     std::vector<Webbing*>* getWebbings();
@@ -386,4 +399,6 @@ public:
     void receiveNewWebbing(Webbing*);
     bool collisionToTheLeftDetected(const Vector2f&, const Force&);
     bool collisionToTheRightDetected(const Vector2f&, const Force&);
+	void refundArrowToParty();
+	void refundArrowToStockpile();
 };

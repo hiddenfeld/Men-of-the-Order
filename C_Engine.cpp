@@ -32,6 +32,7 @@ C_Engine::C_Engine()
     currentLocation = TravelLocation::EasyWoods;
     generateEasyForestLevel();
   //spawnNewPlayer();
+  //spawnLonelyTestingBrother();
     spawnNewTestingPlayer();
   //spawnNewPlayerRockBottomBlankSlate();
     learningSetting = LearningSetting::Incremental;
@@ -80,6 +81,14 @@ Building* C_Engine::getWorkshop() {
 
 std::vector<Brother*>* C_Engine::getBrothers() {
     return &brothers;
+};
+
+std::vector<CursingDevil*>* C_Engine::getCursingDevils() {
+    return &cursingDevils;
+};
+
+std::vector<WebbingDevil*>* C_Engine::getEightLeggedDevils() {
+    return &eightLeggedDevils;
 };
 
 std::vector<Goblin*>* C_Engine::getGoblins() {
@@ -277,6 +286,14 @@ void C_Engine::receiveNewWebbing(Webbing* _newWebbing) {
     webbings.push_back(_newWebbing);
 };
 
+void C_Engine::refundArrowToParty() {
+    partyResources.at(ResourceType::Arrows)++;
+};
+
+void C_Engine::refundArrowToStockpile() {
+    stockpileResources.at(ResourceType::Arrows)++;
+};
+
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
         case EquipmentType::Bow:
@@ -315,20 +332,22 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
 
 void C_Engine::alertWebbingDevil(Brother* _brother) {
     if (   currentLocation == TravelLocation::WebbyWoods
-        && spawnWebbingDevilCooldown <= 0.0f)
-    {
-        spawnWebbingDevilCooldown += 300.0f;
-        float xSummandOrSubtrahend{0.0f};
-        if (playerPosition.x < _brother->position.x)
-            xSummandOrSubtrahend = 200.0f;
-        else 
-            xSummandOrSubtrahend = -200.0f;
-        webbingDevils.push_back(new WebbingDevil(this, _brother, {_brother->position.x + xSummandOrSubtrahend, 470.0f}, {_brother->position.x - xSummandOrSubtrahend * 3.0f, 470.0f}, {_brother->position.x + xSummandOrSubtrahend * 3.0f, 470.0f}, xSummandOrSubtrahend < 0.0f));
-        SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Spawn}, std::abs(_brother->position.x - playerPosition.x));
-    } else {
-         spawnWebbingDevilCooldown -= 5.0f;
-         if (spawnWebbingDevilCooldown < 0.0f)
-             spawnWebbingDevilCooldown = 0.0f;
+        || currentLocation == TravelLocation::HarderWebbyWoods)
+    {   
+        if (spawnWebbingDevilCooldown <= 0.0f) {
+            spawnWebbingDevilCooldown += 300.0f;
+            float xSummandOrSubtrahend{0.0f};
+            if (playerPosition.x < _brother->position.x)
+                xSummandOrSubtrahend = 200.0f;
+            else 
+                xSummandOrSubtrahend = -200.0f;
+            webbingDevils.push_back(new WebbingDevil(this, _brother, {_brother->position.x + xSummandOrSubtrahend, 520.0f}, {_brother->position.x - xSummandOrSubtrahend * 3.0f, 520.0f}, {_brother->position.x + xSummandOrSubtrahend * 3.0f, 520.0f}, xSummandOrSubtrahend < 0.0f));
+            SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Spawn}, std::abs(_brother->position.x - playerPosition.x));
+        } else {
+             spawnWebbingDevilCooldown -= 5.0f;
+             if (spawnWebbingDevilCooldown < 0.0f)
+                 spawnWebbingDevilCooldown = 0.0f;
+        }
     }
 };
 
