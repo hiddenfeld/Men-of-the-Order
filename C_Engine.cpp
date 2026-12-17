@@ -211,6 +211,8 @@ void C_Engine::launchArrow(Arrow* _arrow) {
 };
 
 void C_Engine::launchSpellOrb(SpellOrb* _orb) {
+    if (_orb->type == SpellOrbType::Fireball)
+        SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Spawn}, calculateDistance(_orb->position, playerPosition));
     spellOrbs.push_back(_orb);
 };
 

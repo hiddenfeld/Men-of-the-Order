@@ -1,6 +1,7 @@
 #pragma once
 
 enum class SpellOrbType {
-	Heal,
-	Damage
+	Damage,
+	Fireball,
+	Heal
 };

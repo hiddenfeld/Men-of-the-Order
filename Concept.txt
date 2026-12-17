@@ -191,6 +191,24 @@
 	
 	Maybe there could be a rock or something, blocking the way aswell. This definetly relates to all levels at the time.
 
+	 Playtesting: 13. december:
+	 No new insights except for the fact that the game is in need of:
+	 A. a challenge for endgame parties
+	 B. a reason to clear out an entire zone
+	 C. a more viable use case for archers who seem pretty useless because they dont synergize well with others and dont stack well unlike shield bearers and lancers
+	 D. a fire mage to deal with those pesky kiters
+	 E. more dynamic challenges
+	 F. more hero/brother weapons/classes to make the game more dynamic
+	 G. more items and resources, like spider silk and shade timber resulting in advanced bows and an "amber blossom" kind of weed that allows crafting fire spell beads for the new fire mage
+	 H. Resources accumulate to a huge pile in the late game.
+	 -> there should be massive costs to get better gear so the tens of thousands of herbs and wood are usable.
+	 P.S.: A Reason to go to zone 2 and 3 instead of 1 ?
+	 -> If I only get wood and herbs, why not go to zone 1 all the time?
+	 -> There could be advanced resources and tech. Like a sort of equipment I can only access with advanced resources
+
+	 There should be a reason for knights not to stack up. An enemy with a fireball like AoE (Area of Effect) attack that attacks the tank and damages every glass canon cuddling up to him for example.
+	 -> which gives the player an incentive to have the tank be an isolated wave breaker in front of the party to create distance from the fire ball explosions / aoe attacks and the rest of the party.
+
 	The parameter _playerFacingRight that cascades through many update and move methods of various I_Units and the like, should be desolved entirely.
 	If the information if the player is facing right or not is one day needed again, the respective unit can always call on it's I_Engine* to get that information via call to some new interface-Method.
 */

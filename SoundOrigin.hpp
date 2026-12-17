@@ -6,6 +6,7 @@ enum class SoundOrigin {
 	Brother,
 	CursingDevil,
 	EMP,
+	Fireball,
 	Goblin,
 	GoblinMage,
 	Squire,

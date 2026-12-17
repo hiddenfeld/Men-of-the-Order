@@ -10,6 +10,7 @@ void C_Engine::drawGameWorld() {
     drawArrows();
     drawSpellOrbs();
     drawEMPs();
+    drawExplosions();
     window.setView(foregroundView);
     foregroundView.setCenter(playerPosition.x * 2.0f, playerPosition.y);
     drawLevelForeground();
@@ -292,20 +293,27 @@ void C_Engine::drawSpellOrbs() {
 
 void C_Engine::drawSpellOrb(SpellOrb* _orb) {
     sf::CircleShape circleShape{};
-    if (_orb->type == SpellOrbType::Heal)
+    if (_orb->type == SpellOrbType::Heal) {
         circleShape.setFillColor(sf::Color::Green);
-    else
+        circleShape.setRadius(20.0f);
+    } else if (_orb->type == SpellOrbType::Damage) {
         circleShape.setFillColor(sf::Color::Cyan);
+        circleShape.setRadius(20.0f);
+    } else if (_orb->type == SpellOrbType::Fireball) {
+        circleShape.setFillColor(sf::Color::Red);
+        circleShape.setRadius(30.0f);
+    }
     int pulseNumber{(int)(_orb->timeToLive * 10.0f) % 4};
     if (   pulseNumber == 0
         || pulseNumber == 1) {
         if (_orb->type == SpellOrbType::Heal)
             circleShape.setOutlineColor(sf::Color::White);
-        else
+        else if (_orb->type == SpellOrbType::Damage)
             circleShape.setOutlineColor(sf::Color::Blue);
+        else if (_orb->type == SpellOrbType::Fireball)
+            circleShape.setOutlineColor(sf::Color::Yellow);
         circleShape.setOutlineThickness(3);
     }
-    circleShape.setRadius(20.0f);
     circleShape.setPosition(_orb->position);
     circleShape.setOrigin(10.0f,10.0f);
     window.draw(circleShape);
@@ -329,6 +337,24 @@ void C_Engine::drawEMP(EarieMagicPulse* _emp) {
     circleShape.setRadius(_emp->radius);
     circleShape.setPosition(_emp->position);
     circleShape.setPointCount(100);
+    window.draw(circleShape);
+};
+
+void C_Engine::drawExplosions() {
+    for (unsigned int i{0}; i < explosions.size(); i++)
+        if (explosions.at(i) != NULL)
+            drawExplosion(explosions.at(i));
+};
+
+void C_Engine::drawExplosion(Explosion* _explosion) {
+    sf::CircleShape circleShape{};
+    circleShape.setOutlineColor(sf::Color::Red);
+    circleShape.setOutlineThickness(10.0f);
+    circleShape.setFillColor({255, 155, 55, 175});
+    circleShape.setOrigin(_explosion->radius,_explosion->radius);
+    circleShape.setRadius(_explosion->radius);
+    circleShape.setPosition(_explosion->position);
+    circleShape.setPointCount(40);
     window.draw(circleShape);
 };
 

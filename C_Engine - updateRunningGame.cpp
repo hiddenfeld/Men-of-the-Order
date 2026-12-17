@@ -12,6 +12,7 @@ void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	backBrotherPosition3  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -3.0f :  3.0f);
 	updateArrows(_elapsedSeconds);
 	updateEMPs(_elapsedSeconds);
+	updateExplosions(_elapsedSeconds);
 	updateSpellOrbs(_elapsedSeconds);
 	updateMonsters(_elapsedSeconds);
 	updateBrothers(_elapsedSeconds);
@@ -50,6 +51,20 @@ void C_Engine::updateEMPs(const float& _elapsedSeconds) {
 	auto itSO{remove_if(spellOrbs.begin(), spellOrbs.end(), [&](SpellOrb* _orb){return _orb == NULL;})};
     if (itSO != spellOrbs.end())
         spellOrbs.erase(itSO, spellOrbs.end());
+};
+
+void C_Engine::updateExplosions(const float& _elapsedSeconds) {
+	for (unsigned int i{0}; i < explosions.size(); i++) {
+		Explosion* explosion{explosions.at(i)};
+        explosion->update(_elapsedSeconds);
+		if (explosion->radius >= explosion->maxRadius) {
+			delete(explosions.at(i));
+			explosions.at(i) = NULL;
+		}
+    }
+	auto it{remove_if(explosions.begin(), explosions.end(), [&](Explosion* _explosion){return _explosion == NULL;})};
+    if (it != explosions.end())
+        explosions.erase(it, explosions.end());
 };
 
 void C_Engine::updateArrows(const float& _elapsedSeconds) {
@@ -180,6 +195,11 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 					if (spellOrb->timeToLive > 0.15f)
 						spellOrb->timeToLive = 0.15f;
 					spellOrb->spent = true;
+				} else if (spellOrb->type == SpellOrbType::Fireball) {
+					executeExplosionAt(spellOrb->position, spellOrb->strength);
+					SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Explode}, calculateDistance(spellOrb->position, playerPosition));
+					spellOrb->timeToLive = 0.0f;
+					spellOrb->spent = true;
 				}
 			}
 		}
@@ -265,4 +285,23 @@ void C_Engine::deleteBrokenEquipment() {
 	}
 	if (itemDeleted)
 		refreshInventoryMenu();
+};
+
+void C_Engine::executeExplosionAt(const sf::Vector2f& _position, const int& _strength) {
+	explosions.push_back(new Explosion(_position));
+	for (unsigned int i{0}; i < party.size(); i++)
+		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(party.at(i)));
+	for (unsigned int i{0}; i < goblins.size(); i++)
+		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(goblins.at(i)));
+	for (unsigned int i{0}; i < goblinMages.size(); i++)
+		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(goblinMages.at(i)));
+	for (unsigned int i{0}; i < webbingDevils.size(); i++)
+		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(webbingDevils.at(i)));
+};
+
+void C_Engine::hurtIfNearExplosion(const sf::Vector2f& _position, const int& _strength, I_Attackable* _attackable) {
+	if (   _attackable != NULL
+		&& calculateDistance(_position, _attackable->position) < 160.0f
+		&& _attackable->hp > 0)
+		_attackable->getHurt(_strength, _position);
 };
