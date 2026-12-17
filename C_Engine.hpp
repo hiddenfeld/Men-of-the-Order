@@ -283,6 +283,7 @@ class C_Engine : public I_Engine {
     void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
     void updateArrows(const float&);
+    bool validateArrowHit(Arrow*, I_Attackable*);
     void updateEMPs(const float&);
     void updateExplosions(const float&);
     void updateSpellOrbs(const float&);

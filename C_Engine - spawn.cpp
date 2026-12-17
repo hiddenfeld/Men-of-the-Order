@@ -90,10 +90,6 @@ void C_Engine::spawnLonelyTestingBrother() {
     inventory.push_back(shield1);
     Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
     inventory.push_back(sword);
-    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
-    inventory.push_back(hatchet);
-    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
-    inventory.push_back(sickle);
     Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
     inventory.push_back(hammer);
     Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
@@ -128,10 +124,6 @@ void C_Engine::spawnNewTestingPlayer() {
     inventory.push_back(shield1);
     Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
     inventory.push_back(sword);
-    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
-    inventory.push_back(hatchet);
-    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
-    inventory.push_back(sickle);
     Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
     inventory.push_back(hammer);
     Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
