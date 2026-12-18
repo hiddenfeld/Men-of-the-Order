@@ -83,25 +83,29 @@ bool C_Engine::validateArrowHit(Arrow* _arrow, I_Attackable* _attackable) {
 		return false;
 	if (_attackable->webbed)
 		return false;
-	if (calculateDistance(_arrow->position, _attackable->position) >= 110.0f)
+	if (calculateDistance(_arrow->position, _attackable->position) >= 120.0f)
 		return false;
 	if (_arrow->shooter == _attackable)
 		return false;
 	if (   _arrow->mayOnlyHitTarget
 		&& _attackable != _arrow->target)
 		return false;
-	if (   _arrow->movement.x > 0.0f
-		&& _attackable->position.x < _arrow->position.x)
-		return false;
-	if (   _arrow->movement.y > 0.0f
-		&& _attackable->position.y < _arrow->position.y)
-		return false;
-	if (   _arrow->movement.x < 0.0f
-		&& _attackable->position.x > _arrow->position.x)
-		return false;
-	if (   _arrow->movement.y < 0.0f
-		&& _attackable->position.y > _arrow->position.y)
-		return false;
+	if (   _arrow->shooter->attackableType == AttackableType::Brother
+		&& _attackable->attackableType     == AttackableType::Brother)
+	{
+		if (   _arrow->movement.x > 0.0f
+			&& _attackable->position.x < _arrow->position.x)
+			return false;
+		if (   _arrow->movement.y > 0.0f
+			&& _attackable->position.y < _arrow->position.y)
+			return false;
+		if (   _arrow->movement.x < 0.0f
+			&& _attackable->position.x > _arrow->position.x)
+			return false;
+		if (   _arrow->movement.y < 0.0f
+			&& _attackable->position.y > _arrow->position.y)
+			return false;
+	}
 	return true;
 };
 
@@ -280,6 +284,8 @@ void C_Engine::executeExplosionAt(const sf::Vector2f& _position, const int& _str
 		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(goblinMages.at(i)));
 	for (unsigned int i{0}; i < webbingDevils.size(); i++)
 		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(webbingDevils.at(i)));
+	for (unsigned int i{0}; i < eightLeggedDevils.size(); i++)
+		hurtIfNearExplosion(_position, _strength, static_cast<I_Attackable*>(eightLeggedDevils.at(i)));
 };
 
 void C_Engine::hurtIfNearExplosion(const sf::Vector2f& _position, const int& _strength, I_Attackable* _attackable) {

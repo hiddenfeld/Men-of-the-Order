@@ -13,6 +13,7 @@
 #include "ResourceType.hpp"
 #include "SkillName.hpp"
 #include "ToolType.hpp"
+#include "TravelLocation.hpp"
 
 inline std::string convertInteractibleDoodadTypeToString(const InteractibleDoodadType& _idt) {
 	switch (_idt) {
@@ -277,6 +278,25 @@ inline std::string convertBuffTypeToString(const BuffType& _bt) {
 			return "Slow";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertBuffTypeToString on line #" << __LINE__ << ". Unknown BuffType." << std::endl;
+			break;
+	}
+	return "<NULL>";
+};
+
+inline std::string convertTravelLocationToString(const TravelLocation& _tl) {
+	switch (_tl) {
+		case TravelLocation::Campsite:
+			return "Campsite";
+		case TravelLocation::EasyWoods:
+			return "Serene clearing";
+		case TravelLocation::HarderWoods:
+			return "Duskwood";
+		case TravelLocation::WebbyWoods:
+			return "Wetlands";
+		case TravelLocation::HarderWebbyWoods:
+			return "Haunted grove";
+		default:
+			std::cout << "ERROR in EnumsToStringUtility.cpp::convertTravelLocationToString on line #" << __LINE__ << ". Unknown TravelLocation." << std::endl;
 			break;
 	}
 	return "<NULL>";

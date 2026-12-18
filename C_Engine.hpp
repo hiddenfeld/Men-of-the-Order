@@ -162,6 +162,7 @@ class C_Engine : public I_Engine {
     Font arialFont;
     sf::Text debugText;
     sf::Text helpText;
+    sf::Text zoneTitleText;
     sf::RectangleShape rectangle;
 
     TravelLocation currentLocation;
@@ -351,6 +352,7 @@ class C_Engine : public I_Engine {
     void drawInventoryCardInfoWindow(InventoryCard*);
     void drawResourceIcons();
     void drawHealConfigOrb();
+    void drawZoneTitle();
     void drawPositionBelow(I_Attackable*);
     void drawPositionAndOrderBelow(I_Unit*);
 

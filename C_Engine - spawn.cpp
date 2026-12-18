@@ -117,6 +117,8 @@ void C_Engine::spawnNewTestingPlayer() {
     stockpileResources.at(ResourceType::Wood) = 10000;
     stockpileResources.at(ResourceType::Herbs) = 10000;
     stockpileResources.at(ResourceType::SpellBeads) = 10000;
+    stockpileResources.at(ResourceType::ShadeWood) = 10000;
+    stockpileResources.at(ResourceType::SpiderSilk) = 10000;
 
     playerFacingRight = false;
     playerPosition.x = 0.0f;
