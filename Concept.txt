@@ -208,8 +208,6 @@
 	 There should be a reason for knights not to stack up. An enemy with a fireball like AoE (Area of Effect) attack that attacks the tank and damages every glass canon cuddling up to him for example.
 	 -> which gives the player an incentive to have the tank be an isolated wave breaker in front of the party to create distance from the fire ball explosions / aoe attacks and the rest of the party.
 	 -> Fireball is done and implemented. Just need a new kind of enemy to throw it.
-
-	There should be a text in the upper right corner telling the player at what travel location he is currently.
 	
 	The swerving cursing devils should not always swerve to the left first upon encountering the party.
 	This creates an imbalance between going to the left or right when entering a zone.
