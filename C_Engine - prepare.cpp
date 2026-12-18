@@ -108,23 +108,23 @@ void C_Engine::prepareTravelMenu() {
     travelMenu.headline.setCharacterSize(30);
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseCampsiteForTravel,
                                             {0.0f, 0.0f},
-                                            "Order's camp site",
+                                            convertTravelLocationToString(TravelLocation::Campsite),
                                             arialFont));
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseEasyWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            "Tranquil woods",
+                                            convertTravelLocationToString(TravelLocation::EasyWoods),
                                             arialFont));
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHarderWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            "Broken forest",
+                                            convertTravelLocationToString(TravelLocation::HarderWoods),
                                             arialFont));
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseWebbyWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            "Wetlands",
+                                            convertTravelLocationToString(TravelLocation::WebbyWoods),
                                             arialFont));
     travelMenu.buttons.push_back(new Button(ButtonFunction::ChooseHardWebbyWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            "Haunted hallow",
+                                            convertTravelLocationToString(TravelLocation::HarderWebbyWoods),
                                             arialFont));
     travelMenu.buttons.push_back(createNewCloseButton());
 };

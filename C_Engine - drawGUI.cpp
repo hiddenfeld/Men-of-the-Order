@@ -69,6 +69,7 @@ void C_Engine::drawGUI() {
     }
 
     if (!gamePaused) {
+        drawZoneTitle();
         if (   inventoryCardUnderMouse != NULL
             && inventoryCardUnderMouse->textRenderMode == TextRenderMode::ScrollOverRectangle)
         {
@@ -511,4 +512,11 @@ void C_Engine::drawHealConfigOrb() {
                                             Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height});
         window.draw(healConfigOrbSprite);
     }
+};
+
+void C_Engine::drawZoneTitle() {
+    zoneTitleText.setString(convertTravelLocationToString(currentLocation));
+    zoneTitleText.setOrigin(zoneTitleText.getLocalBounds().left + zoneTitleText.getLocalBounds().width, 0.0f);
+    zoneTitleText.setPosition(guiView.getSize().x - 8.0f, 0.0f);
+    window.draw(zoneTitleText);
 };

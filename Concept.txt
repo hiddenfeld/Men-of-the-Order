@@ -208,9 +208,20 @@
 	 There should be a reason for knights not to stack up. An enemy with a fireball like AoE (Area of Effect) attack that attacks the tank and damages every glass canon cuddling up to him for example.
 	 -> which gives the player an incentive to have the tank be an isolated wave breaker in front of the party to create distance from the fire ball explosions / aoe attacks and the rest of the party.
 	 -> Fireball is done and implemented. Just need a new kind of enemy to throw it.
-
-	There should be a text in the upper right corner telling the player at what travel location he is currently.
 	
 	The swerving cursing devils should not always swerve to the left first upon encountering the party.
 	This creates an imbalance between going to the left or right when entering a zone.
+
+	Thorn plants could be a thing in a new zone. They can enable the player to build a thorn spell book.
+	They thorn spell book enabled attack is a thorny vine that burrows through the ground underneath the tank and lancer and damages enemies in front of him.
+	The damage is capped at 1 with a possible armor penetration upgrade, but it never goes beyond 1. It damages multiple targets though.
+	It requires some sort of special spell bead crafted from thornes and spider silk or something.
+
+	Zone number 3 is a fiery mountain zone with a vista in the background like in the grand canyon or something.
+	The enemies are rolling armadillos that can't be cought in melee, because they are so fast at kiting.
+	The solution is fireball throwing mages, which are available once the player has harvested a fiery plant and rocks in the new zone.
+	The kiting enemies will stay at a distance from the brothers of the party but won't run away from fireball projectiles thrown at them.
+
+	What about enchantments? A new building with recipes of various costs of advanced resources, allowing the player to augment items.
+	Like explosion damage resistance or thorns for shields, fire damage over time effects for fire spell books etc.
 */

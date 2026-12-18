@@ -289,7 +289,7 @@ void C_Engine::generateHardWebbyForestLevel() {
 				webbedTrees++;
 			else if (type == InteractibleDoodadType::ShadeLog)
 				shadeLogs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 500.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
 			number = randomIntFromZeroTo(1);
 			type = number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree;
 			if (   type == InteractibleDoodadType::WebbedTree
@@ -302,7 +302,7 @@ void C_Engine::generateHardWebbyForestLevel() {
 				webbedTrees++;
 			else if (type == InteractibleDoodadType::ShadeLog)
 				shadeLogs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 500.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
 		}
 	}
 	foregroundTreePositions.push_back(750);

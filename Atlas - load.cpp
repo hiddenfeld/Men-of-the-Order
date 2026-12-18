@@ -61,7 +61,7 @@ void Atlas::load() {
 	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
 	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
-	itemNameAttackRangeExtra.insert({ItemName::WoodenBow	, 850});
+	itemNameAttackRangeExtra.insert({ItemName::WoodenBow	, 1350});
 	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear	, 110});
 
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::None							}, {30, 145}});

@@ -20,6 +20,9 @@ C_Engine::C_Engine()
     arialFont.loadFromFile("arial.ttf");
     debugText.setFont(arialFont);
     helpText.setFont(arialFont);
+    zoneTitleText.setFont(arialFont);
+    zoneTitleText.setCharacterSize(40);
+    zoneTitleText.setFillColor(sf::Color::White);
     playerPosition = {0.0f, 400.0f};
     Atlas::load();
     altModeActive = false;

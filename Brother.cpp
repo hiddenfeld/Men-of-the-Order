@@ -249,7 +249,8 @@ void Brother::checkAggro(const float& _elapsedSeconds, const float& _designatedP
 			} else {
 				if (attackTargetWithinAttackRange->attackableType != AttackableType::Webbing) {
 					I_Unit* unit{static_cast<I_Unit*>(attackTargetWithinAttackRange)};
-					bool couldPotentiallyKiteMyEnemy{attackRange + attackRangeExtra > unit->attackRange + unit->attackRangeExtra};
+					bool couldPotentiallyKiteMyEnemy{   attackRange + attackRangeExtra > unit->attackRange + unit->attackRangeExtra
+													 && unit->position.y > 500.0f}; // Never kite airborn units
 					if (couldPotentiallyKiteMyEnemy) {
 						float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
 						if (distanceToTarget < sufficientAttackRangeDistance) {
@@ -409,7 +410,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 												{position.x, position.y - 20.0f},
 												lengthenVector(normalizeVector({attackTarget->position.x - position.x,
 														attackTarget->position.y - position.y - 20.0f - 30.0f + (15.0f * (float)randomIntFromZeroTo(4))}),
-													2750.0f),
+													3750.0f),
 												effectiveAttackDamage,
 												attackTarget,
 												false));
@@ -449,8 +450,8 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 		swingRecoveryCountdown = swingRecoverySpeed + swingRecoverySpeedExtra;
 		attackTarget = NULL;
 	} else if (attackTarget != NULL) {
-		float distanceBetweenThisAndTarget{std::abs(position.x - attackTarget->position.x)};
-		if (distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
+		float distanceBetweenThisAndTarget{calculateDistance(position, attackTarget->position)};
+		if ((int)distanceBetweenThisAndTarget > attackRange + attackRangeExtra + attackTarget->attackRange)
 			move(_seconds, attackTarget->position.x, NULL);
 		if (attackTarget->hp == 0) {
 			if (   activeOrder == OrderType::SwingWeaponFinish
@@ -667,14 +668,16 @@ I_Attackable* Brother::determineAttackTargetWithinAttackRange(const AttackTarget
 
 bool Brother::validateAttackable(I_Attackable* _attackableUnit, const AttackTargetDeterminationMode& _mode) {
 	if (   _attackableUnit->hp > 0
+		&& (   _attackableUnit->attackableType == AttackableType::Webbing
+		    || static_cast<I_Unit*>(_attackableUnit)->activeOrder != OrderType::Spawn)
 		&& (int)calculateDistance(position, _attackableUnit->position) <= attackRange + attackRangeExtra + _attackableUnit->attackRange)
 	{
 		if (   mainHandWeaponOrTool == NULL
 			|| mainHandWeaponOrTool->type != EquipmentType::Bow)
 			return true;
 		else if (   (   _mode == AttackTargetDeterminationMode::ValidateForFreeLineOfFire
-				        && theLineOfFireIsClear(_attackableUnit)
-					|| _mode == AttackTargetDeterminationMode::AnyEnemyWithinAttackRange))
+				     && theLineOfFireIsClear(_attackableUnit))
+				 || _mode == AttackTargetDeterminationMode::AnyEnemyWithinAttackRange)
 			return true;
 	}
 	return false;
