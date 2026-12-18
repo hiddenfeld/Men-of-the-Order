@@ -31,6 +31,10 @@ void C_Engine::prepareSprites() {
     goblinMageSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::GoblinMage).width  / 2.0f,
                                (float)Atlas::spriteBounds.at(SpriteName::GoblinMage).height / 2.0f);
     logSprite.setTexture(Atlas::textures.at(SpriteName::Log));
+    shadeLogSprite.setTexture(Atlas::textures.at(SpriteName::ShadeLog));
+    shadeLogSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::ShadeLog).width  / 2.0f,
+                             (float)Atlas::spriteBounds.at(SpriteName::ShadeLog).height / 2.0f);
+    shadeWoodResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::ShadeWoodResourceIcon));
     slowingWebSprite.setTexture(Atlas::textures.at(SpriteName::SlowingWeb));
     slowingWebSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).width  / 2.0f,
                                (float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).height / 2.0f);
@@ -38,9 +42,12 @@ void C_Engine::prepareSprites() {
     spellBeadOrbSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).width  / 2.0f,
                                  (float)Atlas::spriteBounds.at(SpriteName::SpellBeadOrb).height / 2.0f);
     spellBeadResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::SpellBeadResourceIcon));
+    spiderSilkResourceIconSprite.setTexture(Atlas::textures.at(SpriteName::SpiderSilkResourceIcon));
     squireSprite.setTexture(Atlas::textures.at(SpriteName::Squire));
-    squireSprite.setTextureRect({0, 0, 260, 295});
+    squireSprite.setTextureRect(Atlas::spriteBounds.at(SpriteName::Squire));
     treeSprite.setTexture(Atlas::textures.at(SpriteName::Tree));
+    webbedTreeSprite.setTexture(Atlas::textures.at(SpriteName::WebbedTree));
+    webbedTreeSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::WebbedTree).width  / 2.0f, 550.0f);
     webbingSprite.setTexture(Atlas::textures.at(SpriteName::Webbing));
     webbingSprite.setOrigin((float)Atlas::spriteBounds.at(SpriteName::Webbing).width  / 2.0f,
                             (float)Atlas::spriteBounds.at(SpriteName::Webbing).height / 2.0f);
@@ -74,10 +81,12 @@ void C_Engine::prepareSprites() {
 };
 
 void C_Engine::prepareResourceIcons() {
-    resourceIcons.push_back({ResourceType::Wood         , {  0.0f, 0.0f}, 120.0f, 120.0f, &woodResourceIconSprite     });
-    resourceIcons.push_back({ResourceType::Herbs        , {120.0f, 0.0f}, 120.0f, 120.0f, &herbResourceIconSprite     });
-    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f, 0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite});
-    resourceIcons.push_back({ResourceType::Arrows       , {360.0f, 0.0f}, 120.0f, 120.0f, &arrowsResourceIconSprite   });
+    resourceIcons.push_back({ResourceType::Wood         , {  0.0f, 0.0f}, 120.0f, 120.0f, &woodResourceIconSprite       });
+    resourceIcons.push_back({ResourceType::Herbs        , {120.0f, 0.0f}, 120.0f, 120.0f, &herbResourceIconSprite       });
+    resourceIcons.push_back({ResourceType::SpellBeads   , {240.0f, 0.0f}, 120.0f, 120.0f, &spellBeadResourceIconSprite  });
+    resourceIcons.push_back({ResourceType::ShadeWood    , {360.0f, 0.0f}, 120.0f, 120.0f, &shadeWoodResourceIconSprite  });
+    resourceIcons.push_back({ResourceType::SpiderSilk   , {480.0f, 0.0f}, 120.0f, 120.0f, &spiderSilkResourceIconSprite });
+    resourceIcons.push_back({ResourceType::Arrows       , {600.0f, 0.0f}, 120.0f, 120.0f, &arrowsResourceIconSprite     });
 };
 
 void C_Engine::prepareMenus() {

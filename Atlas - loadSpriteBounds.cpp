@@ -20,11 +20,15 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::HerbResourceIcon		, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Log					, {0, 0,  360,  180}});
 	spriteBounds.insert({SpriteName::Protector				, {0, 0,  260,  295}});
+	spriteBounds.insert({SpriteName::ShadeLog				, {0, 0,  360,  180}});
+	spriteBounds.insert({SpriteName::ShadeWoodResourceIcon	, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::SlowingWeb				, {0, 0,  131,  135}});
 	spriteBounds.insert({SpriteName::SpellBeadOrb			, {0, 0,  313,  460}});
 	spriteBounds.insert({SpriteName::SpellBeadResourceIcon	, {0, 0,  120,  120}});
+	spriteBounds.insert({SpriteName::SpiderSilkResourceIcon	, {0, 0,  120,  120}});
 	spriteBounds.insert({SpriteName::Squire					, {0, 0,  260,  295}});
 	spriteBounds.insert({SpriteName::Tree					, {0, 0,  476,  449}});
+	spriteBounds.insert({SpriteName::WebbedTree				, {0, 0,  515,  667}});
 	spriteBounds.insert({SpriteName::Webbing				, {0, 0,  422,  165}});
 	spriteBounds.insert({SpriteName::WebbingDevil			, {0, 0,  270,  294}});
 	spriteBounds.insert({SpriteName::WoodenBow				, {0, 0,  111,  129}});

@@ -95,6 +95,16 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
             bushSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Bush).width, Atlas::spriteBounds.at(SpriteName::Bush).height});
             window.draw(bushSprite);
             break;}
+        case InteractibleDoodadType::WebbedTree: {
+            int xOffset{0};
+            if (_id->remainingHarvestAmount == 0)
+                xOffset = Atlas::spriteBounds.at(SpriteName::WebbedTree).width * 2;
+            else if (_id->remainingHarvestAmount < 300)
+                xOffset = Atlas::spriteBounds.at(SpriteName::WebbedTree).width;
+            webbedTreeSprite.setPosition(_id->position);
+            webbedTreeSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::WebbedTree).width, Atlas::spriteBounds.at(SpriteName::WebbedTree).height});
+            window.draw(webbedTreeSprite);
+            break;}
         case InteractibleDoodadType::Log: {
             int xOffset{0};
             if (_id->remainingHarvestAmount == 0)
@@ -104,6 +114,16 @@ void C_Engine:: drawInteractibleDoodad(InteractibleDoodad* _id) {
             logSprite.setPosition((float)(_id->position.x - Atlas::spriteBounds.at(SpriteName::Log).width / 2), 390);
             logSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::Log).width, Atlas::spriteBounds.at(SpriteName::Log).height});
             window.draw(logSprite);
+            break;}
+        case InteractibleDoodadType::ShadeLog: {
+            int xOffset{0};
+            if (_id->remainingHarvestAmount == 0)
+                xOffset = Atlas::spriteBounds.at(SpriteName::ShadeLog).width * 2;
+            else if (_id->remainingHarvestAmount < 300)
+                xOffset = Atlas::spriteBounds.at(SpriteName::ShadeLog).width;
+            shadeLogSprite.setPosition(_id->position);
+            shadeLogSprite.setTextureRect({xOffset, 0, Atlas::spriteBounds.at(SpriteName::ShadeLog).width, Atlas::spriteBounds.at(SpriteName::ShadeLog).height});
+            window.draw(shadeLogSprite);
             break;}
         default:
             std::cout << "ERROR in C_Engine::drawGameWorld.cpp on line #" << __LINE__ << ". Unknown InteractibleDoodadType!" << std::endl;

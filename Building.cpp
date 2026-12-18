@@ -4,10 +4,10 @@ Building::Building(I_Engine* _engine, const BuildingType& _type)
 	:	engine(_engine),
 		type(_type)
 {
-	depositedResourcesForConstruction.insert({ResourceType::Wood, 0});
-	depositedResourcesForConstruction.insert({ResourceType::Herbs, 0});
-	depositedResourcesForCrafting.insert({ResourceType::Wood, 0});
-	depositedResourcesForCrafting.insert({ResourceType::Herbs, 0});
+	for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++) {
+		depositedResourcesForConstruction.insert({static_cast<ResourceType>(i), 0});
+		depositedResourcesForCrafting.insert({static_cast<ResourceType>(i), 0});
+	}
 };
 
 bool Building::registerConstructionProgress(const int& _qualityPoints) {

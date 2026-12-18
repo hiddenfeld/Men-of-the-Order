@@ -26,6 +26,10 @@ C_Engine::C_Engine()
     debugModeEnabled = false;
     f2Enabled = true;
     
+    for (unsigned int i{0}; i < (int)ResourceType::COUNT; i++) {
+        stockpileResources.insert({static_cast<ResourceType>(i), 0});
+        partyResources.insert({static_cast<ResourceType>(i), 0});
+    }
     for (unsigned int i{0}; i <= 6; i++)
         party.insert({i, NULL});
     clearLevel();
@@ -120,13 +124,14 @@ void C_Engine::acknowledgeHarvestInitiation(Brother* _brother) {
 };
 
 void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const int& _amount) {
+    partyResources.at(_interactibleDoodad->resourceType) += _amount;
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
-            partyResources.at(ResourceType::Wood) += _amount;
+        case ResourceType::ShadeWood:
             SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestWood}, 0.0f);
             break;
         case ResourceType::Herbs:
-            partyResources.at(ResourceType::Herbs) += _amount;
+        case ResourceType::SpiderSilk:
             SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestHerbs}, 0.0f);
             break;
         default:
@@ -380,6 +385,7 @@ void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
 		notificationText = "Brother " + _eq->brother->name + "'s ";
 	notificationText = notificationText + convertEquipmentTypeToString(_eq->type) + " has broken";
 	notifications.push_back(new Notification(notificationText, &Atlas::warningNotificationTextFillColor));
+    updateInventory();
 };
 
 I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {

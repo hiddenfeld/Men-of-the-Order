@@ -83,11 +83,15 @@ class C_Engine : public I_Engine {
     Sprite herbResourceIconSprite;
     Sprite inventoryCardSprite;
     Sprite logSprite;
+    Sprite shadeLogSprite;
+    Sprite shadeWoodResourceIconSprite;
     Sprite slowingWebSprite;
     Sprite spellBeadOrbSprite;
     Sprite spellBeadResourceIconSprite;
+    Sprite spiderSilkResourceIconSprite;
     Sprite squireSprite;
     Sprite treeSprite;
+    Sprite webbedTreeSprite;
     Sprite webbingSprite;
     Sprite webbingDevilSprite;
     Sprite woodenBowSprite;
@@ -124,8 +128,8 @@ class C_Engine : public I_Engine {
     float backBrotherPosition2;
     float backBrotherPosition3;
     std::vector<I_Equipment*> inventory;
-    std::map<ResourceType, int> stockpileResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
-    std::map<ResourceType, int> partyResources{{ResourceType::Wood, 0}, {ResourceType::Herbs, 0}, {ResourceType::SpellBeads, 0}, {ResourceType::Arrows, 0}};
+    std::map<ResourceType, int> stockpileResources;
+    std::map<ResourceType, int> partyResources;
     int inventorySlotAttachedToCursor{-1};
     CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
     int healingStrength{1};

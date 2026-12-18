@@ -51,7 +51,9 @@ void C_Engine::generateEasyForestLevel() {
 	}
 	for (int i{-7}; i <= 7; i++) {
 		if (std::abs(i) > 1) {
-			InteractibleDoodad* doodad{new InteractibleDoodad({(float)(i * 3250), 0.0f}, (InteractibleDoodadType)randomIntFromZeroTo(1), std::abs(i) * 100)};
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::Bush : InteractibleDoodadType::Log};
+			InteractibleDoodad* doodad{new InteractibleDoodad({(float)(i * 3250), 0.0f}, type, std::abs(i) * 100)};
 			interactibleDoodads.push_back(doodad);
 		}
 	}
@@ -95,7 +97,8 @@ void C_Engine::generateHarderForestLevel() {
 	const int totalNumber{20};
 	for (int i{-6}; i <= 6; i++) {
 		if (std::abs(i) > 1) {
-			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::Bush : InteractibleDoodadType::Log};
 			if (   type == InteractibleDoodadType::Bush
 				&& herbs >= totalNumber / 2)
 				type = InteractibleDoodadType::Log;
@@ -107,7 +110,8 @@ void C_Engine::generateHarderForestLevel() {
 			else if (type == InteractibleDoodadType::Log)
 				logs++;
 			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 200));
-			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
+			number = randomIntFromZeroTo(1);
+			type = number == 0 ? InteractibleDoodadType::Bush : InteractibleDoodadType::Log;
 			if (   type == InteractibleDoodadType::Bush
 				&& herbs >= totalNumber / 2)
 				type = InteractibleDoodadType::Log;
@@ -182,35 +186,37 @@ void C_Engine::generateWebbyForestLevel() {
 		if (std::abs(i) > 0)
 			backgroundDeadTreePositions.push_back(i * 1500);
 	}
-	int logs{0};
-	int herbs{0};
+	int shadeLogs{0};
+	int webbedTrees{0};
 	const int totalNumber{20};
 	for (int i{-6}; i <= 6; i++) {
 		if (std::abs(i) > 0) {
-			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
-			if (   type == InteractibleDoodadType::Bush
-				&& herbs >= totalNumber / 2)
-				type = InteractibleDoodadType::Log;
-			else if (   type == InteractibleDoodadType::Log
-				&& logs >= totalNumber / 2)
-				type = InteractibleDoodadType::Bush;
-			if (type == InteractibleDoodadType::Bush)
-				herbs++;
-			else if (type == InteractibleDoodadType::Log)
-				logs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
-			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
-			if (   type == InteractibleDoodadType::Bush
-				&& herbs >= totalNumber / 2)
-				type = InteractibleDoodadType::Log;
-			else if (   type == InteractibleDoodadType::Log
-					 && logs >= totalNumber / 2)
-				type = InteractibleDoodadType::Bush;
-			if (type == InteractibleDoodadType::Bush)
-				herbs++;
-			else if (type == InteractibleDoodadType::Log)
-				logs++;
-			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree};
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+				&& shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 500.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
+			number = randomIntFromZeroTo(1);
+			type = number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree;
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+					 && shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 500.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
 		}
 	}
 	foregroundTreePositions.push_back(750);
@@ -266,34 +272,36 @@ void C_Engine::generateHardWebbyForestLevel() {
 		if (std::abs(i) > 0)
 			backgroundDeadTreePositions.push_back(i * 1500);
 	}
-	int logs{0};
-	int herbs{0};
+	int shadeLogs{0};
+	int webbedTrees{0};
 	const int totalNumber{20};
 	for (int i{-6}; i <= 6; i++) {
 		if (std::abs(i) > 0) {
-			InteractibleDoodadType type{(InteractibleDoodadType)randomIntFromZeroTo(1)};
-			if (   type == InteractibleDoodadType::Bush
-				&& herbs >= totalNumber / 2)
-				type = InteractibleDoodadType::Log;
-			else if (   type == InteractibleDoodadType::Log
-				&& logs >= totalNumber / 2)
-				type = InteractibleDoodadType::Bush;
-			if (type == InteractibleDoodadType::Bush)
-				herbs++;
-			else if (type == InteractibleDoodadType::Log)
-				logs++;
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree};
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+				&& shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
 			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 0.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
-			type = (InteractibleDoodadType)randomIntFromZeroTo(1);
-			if (   type == InteractibleDoodadType::Bush
-				&& herbs >= totalNumber / 2)
-				type = InteractibleDoodadType::Log;
-			else if (   type == InteractibleDoodadType::Log
-					 && logs >= totalNumber / 2)
-				type = InteractibleDoodadType::Bush;
-			if (type == InteractibleDoodadType::Bush)
-				herbs++;
-			else if (type == InteractibleDoodadType::Log)
-				logs++;
+			number = randomIntFromZeroTo(1);
+			type = number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree;
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+					 && shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
 			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 0.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
 		}
 	}
