@@ -101,10 +101,12 @@ bool Atlas::toolTypeFitsResourceType(
 	const ResourceType& _resourceType)
 {
 	if (   _toolType     == ToolType::Hatchet
-		&& _resourceType == ResourceType::Wood)
+		&& (   _resourceType == ResourceType::Wood
+			|| _resourceType == ResourceType::ShadeWood))
 		return true;
 	if (   _toolType     == ToolType::Sickle
-		&& _resourceType == ResourceType::Herbs)
+		&& (   _resourceType == ResourceType::Herbs
+			|| _resourceType == ResourceType::SpiderSilk))
 		return true;
 	return false;
 };

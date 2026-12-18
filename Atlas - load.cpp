@@ -107,9 +107,10 @@ void Atlas::load() {
 
 	loadSounds();
 
-	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::Wood, 100}}},
-											 {ItemName::WoodenBow			, {{ResourceType::Wood,  50},
-																			   {ResourceType::Herbs, 50}}},
+	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::ShadeWood,  100},
+																			   {ResourceType::SpiderSilk, 100}}},
+											 {ItemName::WoodenBow			, {{ResourceType::ShadeWood,  250},
+																			   {ResourceType::SpiderSilk, 250}}},
 											 {ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
 											 {ItemName::WoodenBuckler		, {{ResourceType::Wood,  25}}},

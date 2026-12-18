@@ -3,6 +3,9 @@
 enum class ResourceType {
 	Arrows,
 	Herbs,
+	ShadeWood,
 	SpellBeads,
-	Wood
+	SpiderSilk,
+	Wood,
+	COUNT
 };

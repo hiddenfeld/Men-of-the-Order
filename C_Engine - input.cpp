@@ -506,14 +506,10 @@ void C_Engine::escape() {
 };
 
 void C_Engine::stockpilePartyResources() {
-    stockpileResources.at(ResourceType::Arrows    ) += partyResources.at(ResourceType::Arrows    );
-    stockpileResources.at(ResourceType::Herbs     ) += partyResources.at(ResourceType::Herbs     );
-    stockpileResources.at(ResourceType::SpellBeads) += partyResources.at(ResourceType::SpellBeads);
-    stockpileResources.at(ResourceType::Wood      ) += partyResources.at(ResourceType::Wood      );
-    partyResources.at(ResourceType::Arrows    ) = 0;
-    partyResources.at(ResourceType::Herbs     ) = 0;
-    partyResources.at(ResourceType::SpellBeads) = 0;
-    partyResources.at(ResourceType::Wood      ) = 0;
+    for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++) {
+        stockpileResources.at(static_cast<ResourceType>(i)) += partyResources.at(static_cast<ResourceType>(i));
+        partyResources.at(static_cast<ResourceType>(i)) = 0;
+    }
 };
 
 void C_Engine::takeResourcesOntoAdventure() {

@@ -2,5 +2,7 @@
 
 enum class InteractibleDoodadType {
 	Bush,
-	Log
+	Log,
+	ShadeLog,
+	WebbedTree
 };

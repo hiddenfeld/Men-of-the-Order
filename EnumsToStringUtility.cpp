@@ -20,6 +20,10 @@ inline std::string convertInteractibleDoodadTypeToString(const InteractibleDooda
 			return "Bush";
 		case InteractibleDoodadType::Log:
 			return "Log";
+		case InteractibleDoodadType::ShadeLog:
+			return "Shade log";
+		case InteractibleDoodadType::WebbedTree:
+			return "Webbed tree";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertInteractibleDoodadTypeToString on line #" << __LINE__ << ". Unknown InteractibleDoodadType." << std::endl;
 			break;
@@ -33,8 +37,12 @@ inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 			return "Arrows";
 		case ResourceType::Herbs:
 			return "Herbs";
+		case ResourceType::ShadeWood:
+			return "Shade wood";
 		case ResourceType::SpellBeads:
-			return "SpellBeads";
+			return "Spell beads";
+		case ResourceType::SpiderSilk:
+			return "Spider silk";
 		case ResourceType::Wood:
 			return "Wood";
 		default:

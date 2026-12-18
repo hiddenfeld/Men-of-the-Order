@@ -13,6 +13,12 @@ InteractibleDoodad::InteractibleDoodad(
 		case InteractibleDoodadType::Bush:
 			resourceType = ResourceType::Herbs;
 			break;
+		case InteractibleDoodadType::ShadeLog:
+			resourceType = ResourceType::ShadeWood;
+			break;
+		case InteractibleDoodadType::WebbedTree:
+			resourceType = ResourceType::SpiderSilk;
+			break;
 		default:
 		case InteractibleDoodadType::Log:
 			resourceType = ResourceType::Wood;

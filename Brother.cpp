@@ -703,7 +703,8 @@ bool Brother::theOtherBrotherIsInLineOfFire(I_Attackable* _target, Brother* _bro
 
 int Brother::determineHarvestAmount() {
 	int harvestSkillLevel{0};
-	if (harvestTarget->resourceType == ResourceType::Wood)
+	if (   harvestTarget->resourceType == ResourceType::Wood
+		|| harvestTarget->resourceType == ResourceType::ShadeWood)
 		harvestSkillLevel = getSkillLevel(SkillName::HarvestWood);
 	else
 		harvestSkillLevel = getSkillLevel(SkillName::HarvestHerbs);
@@ -721,7 +722,8 @@ int Brother::determineHarvestAmount() {
 			harvestAmount = 20;
 	}
 	if (harvestSkillLevel < 100)
-		if (harvestTarget->resourceType == ResourceType::Wood)
+		if (   harvestTarget->resourceType == ResourceType::Wood
+			|| harvestTarget->resourceType == ResourceType::ShadeWood)
 			attemptToLearn(SkillName::HarvestWood);
 		else
 			attemptToLearn(SkillName::HarvestHerbs);
@@ -869,7 +871,9 @@ int Brother::getSkillLevel(const SkillName& _skillName) {
 bool Brother::checkIfRoleForResourceIsActive(InteractibleDoodad* _doodad) {
 	switch (_doodad->resourceType) {
 		case ResourceType::Herbs:
+		case ResourceType::SpiderSilk:
 			return validateRoleExecution(BrotherRole::HerbHarvester);
+		case ResourceType::ShadeWood:
 		case ResourceType::Wood:
 			return validateRoleExecution(BrotherRole::WoodHarvester);
 		default:
@@ -1002,7 +1006,8 @@ void Brother::executeAutoEquip() {
 		|| !inParty)
 	{
 		if (   mainHandWeaponOrTool == NULL
-			&& autoEquipMainHand != EquipmentType::None) {
+			&& autoEquipMainHand != EquipmentType::None)
+		{
 			for (unsigned int i{0}; i < engine->getInventory()->size() && mainHandWeaponOrTool == NULL; i++) {
 				I_Equipment* equipment{engine->getInventory()->at(i)};
 				if (   equipment->brother == NULL
