@@ -3,7 +3,8 @@
 void C_Engine::draw() {
     window.clear(Color::Black);
     
-    drawGameWorld();
+    if (gameWorldInitiated)
+        drawGameWorld();
     drawGUI();
 
     window.display();

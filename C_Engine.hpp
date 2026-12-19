@@ -140,6 +140,8 @@ class C_Engine : public I_Engine {
     int inMissionMinutesClock{0};
     int respawnTriggeredAt{0};
     float spawnWebbingDevilCooldown{0.0f};
+    int saveSlot{-1};
+    bool gameWorldInitiated{false};
 
     float leftEdgeOfTheMap{0};
     float rightEdgeOfTheMap{0};
@@ -167,6 +169,7 @@ class C_Engine : public I_Engine {
 
     TravelLocation currentLocation;
     std::vector<ResourceIcon> resourceIcons;
+    Menu mainMenu;
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
@@ -175,8 +178,11 @@ class C_Engine : public I_Engine {
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
-    bool aButtonPressed{false};
-    bool dButtonPressed{false};
+    bool aButtonDown{false};
+    bool cButtonDown{false};
+    bool dButtonDown{false};
+    bool eButtonDown{false};
+    bool hButtonDown{false};
     bool iButtonDown{false};
     bool tButtonDown{false};
     bool oButtonDown{false};
@@ -190,8 +196,8 @@ class C_Engine : public I_Engine {
     float doubleTapAButtonTimeWindow{0.0f};
     float doubleTapDButtonTimeWindow{0.0f};
     bool debugModeEnabled;
-    bool f2Enabled;
-    bool altModeActive;
+    bool f2ButtonDown;
+    bool altButtonDown;
     bool gamePaused{false};
     ArrowHead* arrowHeadUnderMouse{NULL};
     Button* buttonUnderMouse{NULL};
@@ -207,6 +213,7 @@ class C_Engine : public I_Engine {
     void prepareSprites();
     void prepareResourceIcons();
     void prepareMenus();
+    void prepareMainMenu();
     void prepareTravelMenu();
     void prepareBrotherMenu();
     void prepareInventoryMenu();
@@ -367,6 +374,11 @@ class C_Engine : public I_Engine {
     void spawnNewTestingPlayer();
     void spawnNewPlayerRockBottomBlankSlate();
     void spawnPlayerIntoLevel();
+    void startNewGameWithCheatPlayer();
+    void startNewGameOnEasy();
+    void startNewGameOnMedium();
+    void startNewGameOnHard();
+    void resetProgress();
 
 public:
     C_Engine();

@@ -90,11 +90,86 @@ void C_Engine::prepareResourceIcons() {
 };
 
 void C_Engine::prepareMenus() {
+    prepareMainMenu();
     prepareTravelMenu();
     prepareBrotherMenu();
     prepareInventoryMenu();
     prepareSpellBeadOrbMenu();
     prepareWorkshopMenu();
+};
+
+void C_Engine::prepareMainMenu() {
+    mainMenu.rectangle = sf::RectangleShape({400.0f, 750.0f});
+    mainMenu.rectangle.setFillColor(sf::Color::Black);
+    mainMenu.headline.setFillColor(sf::Color::White);
+    mainMenu.headline.setString("Main menu");
+    mainMenu.headline.setFont(arialFont);
+    mainMenu.headline.setCharacterSize(30);
+    mainMenu.buttons.push_back(new Button(ButtonFunction::NewGame,
+                                          {0.0f, 0.0f},
+                                          "New Game...",
+                                          arialFont));
+    mainMenu.buttons.push_back(new Button(ButtonFunction::Save,
+                                          {0.0f, 0.0f},
+                                          "Save",
+                                          arialFont));
+    mainMenu.buttons.at(1)->enabled = false;
+    mainMenu.buttons.push_back(new Button(ButtonFunction::Load,
+                                          {0.0f, 0.0f},
+                                          "Load...",
+                                          arialFont));
+    mainMenu.buttons.push_back(new Button(ButtonFunction::ExitGame,
+                                          {0.0f, 0.0f},
+                                          "Exit game",
+                                          arialFont));
+    mainMenu.buttons.push_back(createNewCloseButton());
+    mainMenu.buttons.at(mainMenu.buttons.size() - 1)->enabled = false;
+    Menu chooseSaveSlotMenu;
+    chooseSaveSlotMenu.rectangle = sf::RectangleShape({590.0f, 550.0f});
+    chooseSaveSlotMenu.rectangle.setFillColor(sf::Color::Black);
+    chooseSaveSlotMenu.headline.setFillColor(sf::Color::White);
+    chooseSaveSlotMenu.headline.setCharacterSize(30);
+    chooseSaveSlotMenu.headline.setFont(arialFont);
+    chooseSaveSlotMenu.headline.setString("Choose save slot");
+    chooseSaveSlotMenu.parentMenu = &mainMenu;
+    for (unsigned int i{0}; i < 9; i++) {
+        Button* saveSlotButton{new Button(ButtonFunction::ChooseSaveSlot,
+                                          {0.0f, 0.0f},
+                                          "Slot " + std::to_string(i + 1),
+                                          arialFont)};
+        saveSlotButton->rectangle.setSize({140.0f, 70.0f});
+        saveSlotButton->functionFactor = 0;
+        saveSlotButton->rowIndex = (float)((int)i / 3);
+        saveSlotButton->columnIndex = (float)((int)i % 3);
+        saveSlotButton->alignmentType = ButtonAlignmentType::HorizontalList;
+        chooseSaveSlotMenu.buttons.push_back(saveSlotButton);
+    }
+    chooseSaveSlotMenu.buttonColumnWidth = 170.0f;
+    chooseSaveSlotMenu.buttonRowHeight = 100.0f;
+    chooseSaveSlotMenu.buttons.push_back(createNewCloseButton());
+    mainMenu.subMenus.push_back(chooseSaveSlotMenu);
+    Menu chooseDifficultyMenu;
+    chooseDifficultyMenu.rectangle = sf::RectangleShape({400.0f, 530.0f});
+    chooseDifficultyMenu.rectangle.setFillColor(sf::Color::Black);
+    chooseDifficultyMenu.headline.setFillColor(sf::Color::White);
+    chooseDifficultyMenu.headline.setCharacterSize(30);
+    chooseDifficultyMenu.headline.setFont(arialFont);
+    chooseDifficultyMenu.headline.setString("Choose difficulty");
+    chooseDifficultyMenu.parentMenu = &mainMenu;
+    chooseDifficultyMenu.buttons.push_back(new Button(ButtonFunction::ChooseEasyDifficulty,
+                                        {0.0f, 0.0f},
+                                        "Easy",
+                                        arialFont));
+    chooseDifficultyMenu.buttons.push_back(new Button(ButtonFunction::ChooseMediumDifficulty,
+                                        {0.0f, 0.0f},
+                                        "Medium",
+                                        arialFont));
+    chooseDifficultyMenu.buttons.push_back(new Button(ButtonFunction::ChooseHardDifficulty,
+                                        {0.0f, 0.0f},
+                                        "Hard",
+                                        arialFont));
+    chooseDifficultyMenu.buttons.push_back(createNewCloseButton());
+    mainMenu.subMenus.push_back(chooseDifficultyMenu);
 };
 
 void C_Engine::prepareTravelMenu() {
@@ -189,7 +264,8 @@ void C_Engine::prepareBrotherMenu() {
 	equipMenu.linesTempText.setCharacterSize(26);
 	equipMenu.linesTempText.setFillColor(sf::Color::Blue);
     equipMenu.buttonColumnWidth = 430.0f;
-    equipMenu.buttonRowHeight += 10.0f;
+    equipMenu.buttonRowHeight = 110.0f;
+    equipMenu.topButtonMargin = 550.0f;
     equipMenu.parentMenu = &brotherMenu;
     Menu chooseMainHandWeaponOrToolAutoEquipTypeMenu{};
     chooseMainHandWeaponOrToolAutoEquipTypeMenu.rectangle.setSize({800.0f, 950.0f});

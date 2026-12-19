@@ -25,9 +25,9 @@ C_Engine::C_Engine()
     zoneTitleText.setFillColor(sf::Color::White);
     playerPosition = {0.0f, 400.0f};
     Atlas::load();
-    altModeActive = false;
+    altButtonDown = false;
     debugModeEnabled = false;
-    f2Enabled = true;
+    f2ButtonDown = true;
     
     for (unsigned int i{0}; i < (int)ResourceType::COUNT; i++) {
         stockpileResources.insert({static_cast<ResourceType>(i), 0});
@@ -36,12 +36,7 @@ C_Engine::C_Engine()
     for (unsigned int i{0}; i <= 6; i++)
         party.insert({i, NULL});
     clearLevel();
-    currentLocation = TravelLocation::EasyWoods;
-    generateEasyForestLevel();
-  //spawnNewPlayer();
-  //spawnLonelyTestingBrother();
-    spawnNewTestingPlayer();
-  //spawnNewPlayerRockBottomBlankSlate();
+    currentLocation = TravelLocation::Campsite;
     learningSetting = LearningSetting::Incremental;
 
     spellBeadOrb = new Building(this, BuildingType::SpellBeadOrb);
@@ -60,6 +55,7 @@ C_Engine::C_Engine()
     prepareSprites();
     prepareResourceIcons();
     prepareMenus();
+    mainMenu.open = true;
 };
 
 void C_Engine::start() {

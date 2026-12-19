@@ -101,7 +101,7 @@ void Button::realignAccordingToMenuRectangle(sf::RectangleShape* _rectangle, con
 	else if (alignmentType == ButtonAlignmentType::VerticalListUpperRightBound)
 		rectangle.setPosition({_rectangle->getPosition().x + _rectangle->getSize().x - _menu->getRightContentMargin() - rectangle.getSize().x, _rectangle->getPosition().y +  75.0f + _menu->getButtonRowHeight() * (float)_rowFactor});
 	else if (alignmentType == ButtonAlignmentType::HorizontalList)
-		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getLeftButtonMargin() + _menu->getButtonColumnWidth() * columnIndex, _rectangle->getPosition().y + _menu->getButtonRowHeight() * rowIndex + _rectangle->getSize().y - 340.0f });
+		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin() + _menu->getLeftButtonMargin() + _menu->getButtonColumnWidth() * columnIndex, _rectangle->getPosition().y + _menu->getTopButtonMargin() + _menu->getButtonRowHeight() * rowIndex});
 	else if (alignmentType == ButtonAlignmentType::LowerLeftCorner)
 		rectangle.setPosition({_rectangle->getPosition().x + _menu->getLeftContentMargin(), _rectangle->getPosition().y + _rectangle->getSize().y - _menu->getLeftContentMargin() - rectangle.getSize().y});
 	text.setPosition({rectangle.getPosition().x +  leftTextMargin,

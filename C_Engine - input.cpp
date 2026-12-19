@@ -10,6 +10,17 @@ void C_Engine::input() {
         resetViewsAndRenderBounds();
     }
     if (window.hasFocus()) {
+        if (   !gameWorldInitiated
+            && mainMenu.open
+            && mainMenu.subMenus.at(1).open
+            && debugModeEnabled
+            && altButtonDown
+            && aButtonDown
+            && cButtonDown
+            && eButtonDown
+            && hButtonDown
+            && tButtonDown)
+            startNewGameWithCheatPlayer();
         if (event.type == sf::Event::MouseWheelScrolled) {
             if (event.mouseWheelScroll.delta > 0.0f)
                 scrollUp();
@@ -35,7 +46,8 @@ void C_Engine::input() {
             pauseButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::T)) {
             if (   !tButtonDown
-                && !gamePaused)
+                && !gamePaused
+                && gameWorldInitiated)
                 toggleTravelMenu();
             tButtonDown = true;
         } else
@@ -47,16 +59,30 @@ void C_Engine::input() {
             iButtonDown = true;
         } else
             iButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::C))
+            cButtonDown = true;
+        else
+            cButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::E))
+            eButtonDown = true;
+        else
+            eButtonDown = false;
+        if (Keyboard::isKeyPressed(Keyboard::H))
+            hButtonDown = true;
+        else
+            hButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::W)) {
             if (   !wButtonDown
-                && !gamePaused)
+                && !gamePaused
+                && gameWorldInitiated)
                 toggleWorkshopMenu();
             wButtonDown = true;
         } else
             wButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::O)) {
             if (   !oButtonDown
-                && !gamePaused)
+                && !gamePaused
+                && gameWorldInitiated)
                 toggleSpellBeadOrbMenu();
             oButtonDown = true;
         } else
@@ -67,44 +93,40 @@ void C_Engine::input() {
             leftShiftButtonDown = false;
         if (!gamePaused) {
             if (Keyboard::isKeyPressed(Keyboard::D)) {
-                if (!dButtonPressed) {
+                if (!dButtonDown) {
                     if (doubleTapDButtonTimeWindow > 0.0f)
                         playerFacingRight = true;
                     doubleTapDButtonTimeWindow = 0.35f;
                 }
-                dButtonPressed = true;
+                dButtonDown = true;
                 movePlayerToTheRight();
-            } else {
-                dButtonPressed = false;
-            }
+            } else
+                dButtonDown = false;
             if (Keyboard::isKeyPressed(Keyboard::A)) {
-                if (!aButtonPressed) {
+                if (!aButtonDown) {
                     if (doubleTapAButtonTimeWindow > 0.0f)
                         playerFacingRight = false;
                     doubleTapAButtonTimeWindow = 0.35f;
                 }
-                aButtonPressed = true;
+                aButtonDown = true;
                 movePlayerToTheLeft();
-            } else {
-                aButtonPressed = false;
-            }
+            } else
+                aButtonDown = false;
         }
-        if (Keyboard::isKeyPressed(Keyboard::LAlt)) {
-            altModeActive = true;
-        } else {
-            altModeActive = false;
-        }
+        if (Keyboard::isKeyPressed(Keyboard::LAlt))
+            altButtonDown = true;
+        else
+            altButtonDown = false;
         if (Keyboard::isKeyPressed(Keyboard::F2)) {
-            if (f2Enabled) {
+            if (!f2ButtonDown) {
                 if (debugModeEnabled)
                     debugModeEnabled = false;
                 else
                     debugModeEnabled = true;
             }
-            f2Enabled = false;
-        } else {
-            f2Enabled = true;
-        }
+            f2ButtonDown = true;
+        } else
+            f2ButtonDown = false;
         determineArrowHeadUnderMouse();
         determineButtonUnderMouse();
         determineCheckboxUnderMouse();
@@ -144,6 +166,7 @@ void C_Engine::resetViewsAndRenderBounds() {
     guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
     renderDistanceBoundary = (float)(gameWorldView.getSize().x / 2.0f) + 500.0f;
+    mainMenu.realignAccordingToView(guiView);
     travelMenu.realignAccordingToView(guiView);
     brotherMenu.realignAccordingToView(guiView);
     inventoryMenu.realignAccordingToView(guiView);
@@ -503,6 +526,8 @@ void C_Engine::escape() {
     I_Menu* menu{determineDominantMenu()};
     if (menu != NULL)
         menu->close();
+    else
+        mainMenu.open = true;
 };
 
 void C_Engine::stockpilePartyResources() {
@@ -644,7 +669,10 @@ I_Menu* C_Engine::determineDominantMenu() {
     openMenu = spellBeadOrbMenu.getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    return workshopMenu.getOpenMenu();
+    openMenu = workshopMenu.getOpenMenu();
+    if (openMenu != NULL)
+        return openMenu;
+    return mainMenu.getOpenMenu();
 };
 
 bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderType) {

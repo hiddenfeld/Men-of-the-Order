@@ -2,6 +2,18 @@
 #include "Menu.hpp"
 
 void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
+	bool openSubMenuFound{false};
+	for (unsigned int i{0}; i < subMenus.size(); i++) {
+		if (subMenus.at(i).open) {
+			subMenus.at(i).draw(_window, _buttonUnderMouse, _arrowHeadUnderMouse);
+			openSubMenuFound = true;
+		}
+	}
+	if (!openSubMenuFound)
+		drawSelf(_window, _buttonUnderMouse, _arrowHeadUnderMouse);
+};
+
+void Menu::drawSelf(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
 	_window->draw(rectangle);
 	for (unsigned int i{0}; i < inventoryCards.size(); i++) {
 		inventoryCards.at(i)->draw(_window, &linesTempText, this);
@@ -66,7 +78,7 @@ void Menu::realignAccordingToViewCenter(const sf::View& _view) {
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < checkboxes.size(); i++)
         checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
-    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
+    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().left - headline.getLocalBounds().width / 2.0f, rectangle.getPosition().y + 25.0f);
 	for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
 };
@@ -81,8 +93,8 @@ void Menu::realignAccordingToViewTop(const sf::View& _view) {
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < checkboxes.size(); i++)
         checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
-    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getString().getSize() * 7.0f, rectangle.getPosition().y + 25.0f);
-	for (unsigned int i{0}; i < subMenus.size(); i++)
+    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().left - headline.getLocalBounds().width / 2.0f, rectangle.getPosition().y + 25.0f);
+    for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
 };
 

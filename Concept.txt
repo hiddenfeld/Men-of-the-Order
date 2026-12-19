@@ -224,4 +224,8 @@
 
 	What about enchantments? A new building with recipes of various costs of advanced resources, allowing the player to augment items.
 	Like explosion damage resistance or thorns for shields, fire damage over time effects for fire spell books etc.
+
+	What about a level where there is no light and the player has to put up brought, crafted torches or something.
+	
+	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
 */
