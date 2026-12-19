@@ -75,7 +75,7 @@ void C_Engine::drawBrotherBody(Brother* _brother, const float& _yOffset) {
     if (   (   brotherMenu.open
             && _brother == brotherMenu.brother)
         || (   !gamePaused
-            && altModeActive
+            && altButtonDown
             && _brother == brotherUnderMouse))
         brotherSprite.setColor({(sf::Uint8)195, (sf::Uint8)255, (sf::Uint8)195, (sf::Uint8)255});
     else

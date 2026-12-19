@@ -4,35 +4,23 @@ void C_Engine::drawGUI() {
     window.setView(guiView);
     cursorSprite.setColor(sf::Color::White);
 
-    if (brotherMenu.open) {
-        bool openSubMenuFound{false};
-        for (unsigned int i{0}; i < brotherMenu.subMenus.size() && !openSubMenuFound; i++) {
-            if (brotherMenu.subMenus.at(i).open) {
-                bool openSubSubMenuFound{false};
-                for (unsigned int j{0}; j < brotherMenu.subMenus.at(i).subMenus.size() && !openSubSubMenuFound; j++) {
-                    if (brotherMenu.subMenus.at(i).subMenus.at(j).open) {
-                        brotherMenu.subMenus.at(i).subMenus.at(j).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
-                        openSubSubMenuFound = true;
-                    }
-                }
-                if (!openSubSubMenuFound)
-                    brotherMenu.subMenus.at(i).draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);
-                openSubMenuFound = true;
-            }
-        }
-        if (!openSubMenuFound)
-            brotherMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
-    }
-
+    Button* highlightedButton{gamePaused ? NULL : buttonUnderMouse}; // I don't want buttons to be highlighted while the game is paused
+    if (mainMenu.open)
+        mainMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);   
+    if (brotherMenu.open)
+        brotherMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);
     if (inventoryMenu.open)
-        inventoryMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+        inventoryMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);
     if (spellBeadOrbMenu.open)
-        spellBeadOrbMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+        spellBeadOrbMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);
     if (workshopMenu.open)
-        workshopMenu.draw(&window, gamePaused ? NULL : buttonUnderMouse, arrowHeadUnderMouse);    // I don't want buttons to be highlighted while the game is paused
+        workshopMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);
+    if (travelMenu.open)
+        travelMenu.draw(&window, highlightedButton, arrowHeadUnderMouse);
 
     drawResourceIcons();
-    drawHealConfigOrb();
+    if (gameWorldInitiated)
+        drawHealConfigOrb();
 
     if (gamePaused) {
         rectangle.setPosition({0.0f, 0.0f});
@@ -41,7 +29,7 @@ void C_Engine::drawGUI() {
         window.draw(rectangle);
     }
 
-    if (altModeActive) {
+    if (altButtonDown) {
         rectangle.setFillColor(sf::Color::Black);
         rectangle.setPosition({0.0f, 0.0f});
         rectangle.setSize({45.0f, 35.0f});
@@ -52,8 +40,7 @@ void C_Engine::drawGUI() {
         window.draw(helpText);
     }
 
-    if (   gamePaused
-        && !travelMenu.open) {
+    if (gamePaused) {
         sf::RectangleShape rectangle{{400.0f, 200.0f}};
         rectangle.setPosition(guiView.getCenter().x - 200.0f, guiView.getCenter().y - 100.f);
         rectangle.setFillColor(sf::Color::Black);
@@ -64,11 +51,10 @@ void C_Engine::drawGUI() {
         window.draw(helpText);
     }
 
-    if (travelMenu.open) {
-        travelMenu.draw(&window, buttonUnderMouse, arrowHeadUnderMouse);
-    }
 
-    if (!gamePaused) {
+    if (   gameWorldInitiated
+        && !gamePaused)
+    {
         drawZoneTitle();
         if (   inventoryCardUnderMouse != NULL
             && inventoryCardUnderMouse->textRenderMode == TextRenderMode::ScrollOverRectangle)
@@ -81,7 +67,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y > 300
                 && relativeMousePosition.y < 575)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawInteractibleDoodadInfoWindow(id);
                 cursorSprite.setColor(sf::Color::Blue);
             }
@@ -94,7 +80,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y < 600
                 && goblin->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawGoblinInfoWindow(goblin);
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -107,7 +93,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y < 600
                 && goblinMage->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawGoblinMageInfoWindow(goblinMage);
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -120,7 +106,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y < 700
                 && webbing->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawWebbingInfoWindow(webbing);
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -133,7 +119,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y < 600
                 && webbingDevil->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawWebbingDevilInfoWindow(webbingDevil, "Webbing devil");
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -144,7 +130,7 @@ void C_Engine::drawGUI() {
             if (   calculateDistance(cursingDevil->position, relativeMousePosition) < 100.0f
                 && cursingDevil->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawCursingDevilInfoWindow(cursingDevil);
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -157,7 +143,7 @@ void C_Engine::drawGUI() {
                 && relativeMousePosition.y < 600
                 && eightLeggedDevil->hp > 0)
             {
-                if (altModeActive)
+                if (altButtonDown)
                     drawWebbingDevilInfoWindow(eightLeggedDevil, "Eight legged devil");
                 cursorSprite.setColor(sf::Color::Red);
                 enemyFound = true;
@@ -167,7 +153,7 @@ void C_Engine::drawGUI() {
             && menuUnderMouse    == NULL)
         {
             cursorSprite.setColor(sf::Color::Blue);
-            if (altModeActive)
+            if (altButtonDown)
                 drawBrotherInfoWindow(brotherUnderMouse);
         }
         if (   brotherUnderMouse == NULL
@@ -176,15 +162,15 @@ void C_Engine::drawGUI() {
         {
             if (buildingUnderMouse == workshop) {
                 cursorSprite.setColor(sf::Color::Yellow);
-                if (altModeActive)
+                if (altButtonDown)
                     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {convertBuildingTypeToString(buildingUnderMouse->type), "click to open menu"}, sf::Color::Yellow, 275.0f);
             } else if (buildingUnderMouse == spellBeadOrb) {
                 cursorSprite.setColor(sf::Color::Green);
-                if (altModeActive)
+                if (altButtonDown)
                     drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, {convertBuildingTypeToString(buildingUnderMouse->type), "click to open menu"}, sf::Color::Green, 275.0f);
             }
         }
-        if (altModeActive) {
+        if (altButtonDown) {
             std::vector<std::string> lines;
             lines.push_back("Equipment");
             for (unsigned int i{0}; i < inventory.size(); i++) {
@@ -253,7 +239,7 @@ void C_Engine::drawGUI() {
         && healConfigOrb.containsMouseAt(mousePosRelativeToTopLeftCornerOfWindow))
     {
         cursorSprite.setColor(sf::Color::Green);
-        if (altModeActive)
+        if (altButtonDown)
             drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow,
                 {"Heal setting",
                     "Hit points: " + std::to_string(healingStrength) + " - left click to change",

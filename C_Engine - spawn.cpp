@@ -1,295 +1,50 @@
 #include "C_Engine.hpp"
 
-void C_Engine::spawnNewPlayer() {
-    stockpileResources.at(ResourceType::Wood) = 750;
-
-    stockpileResources.at(ResourceType::Wood) = 2000;
-    stockpileResources.at(ResourceType::Herbs) = 1000;
-    stockpileResources.at(ResourceType::SpellBeads) = 2000;
-
-    playerFacingRight = false;
-    playerPosition.x = 0.0f;
-    Shield* shield1{new Shield(ItemName::WoodenBuckler, 32, 1)};
-    inventory.push_back(shield1);
-    Shield* shield2{new Shield(ItemName::WoodenTowerShield, 28, 2, 0.5f, 0.2f)};
-    inventory.push_back(shield2);
-    Shield* shield3{new Shield(ItemName::WoodenBuckler, 25, 1)};
-    inventory.push_back(shield3);
-    Sword* sword{new Sword(ItemName::WoodenSword, 40, 1)};
-    inventory.push_back(sword);
-    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 10)};
-    inventory.push_back(hatchet);
-    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 10)};
-    inventory.push_back(sickle);
-    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 50)};
-    inventory.push_back(hammer);
-    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    hugo->improveSkillLevel(SkillName::Blocking, 40);
-    hugo->improveSkillLevel(SkillName::HarvestHerbs, 10);
-    hugo->improveSkillLevel(SkillName::HarvestWood, 10);
-    hugo->improveSkillLevel(SkillName::Hitting, 40);
-    marry(hugo, sword);
-    marry(hugo, shield1);
-    party.at(0) = hugo;
-    hugo->restingPosition = {-800.0f, 845.0f};
-    brothers.push_back(hugo);
-    Brother* krill = new Brother(this, "Krill", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    party.at(1) = krill;
-    krill->restingPosition = {-575.0f, 845.0f};
-    brothers.push_back(krill);
-    Brother* dante = new Brother(this, "Dante", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    dante->improveSkillLevel(SkillName::Blocking, 5);
-    dante->improveSkillLevel(SkillName::HarvestWood, 18);
-    dante->roles.at(BrotherRole::HerbHarvester).first = false;
-    dante->roles.at(BrotherRole::HerbHarvester).second = true;
-    dante->roles.at(BrotherRole::WoodHarvester).first = true;
-    dante->roles.at(BrotherRole::WoodHarvester).second = true;
-    dante->roles.at(BrotherRole::Builder).first = false;
-    dante->roles.at(BrotherRole::Builder).second = true;
-    marry(dante, hatchet);
-    marry(dante, shield2);
-    party.at(3) = dante;
-    dante->restingPosition = {-350.0f, 845.0f};
-    brothers.push_back(dante);
-    Brother* fiono = new Brother(this, "Fiono", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    fiono->improveSkillLevel(SkillName::Building, 35);
-    fiono->improveSkillLevel(SkillName::HarvestWood, 10);
-    fiono->roles.at(BrotherRole::HerbHarvester).first = false;
-    fiono->roles.at(BrotherRole::HerbHarvester).second = true;
-    fiono->roles.at(BrotherRole::WoodHarvester).first = false;
-    fiono->roles.at(BrotherRole::WoodHarvester).second = true;
-    fiono->roles.at(BrotherRole::Builder).first = true;
-    fiono->roles.at(BrotherRole::Builder).second = true;
-    marry(fiono, hammer);
-    party.at(5) = fiono;
-    fiono->restingPosition = {-125.0f, 845.0f};
-    brothers.push_back(fiono);
-    Brother* gallo = new Brother(this, "Gallo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    gallo->improveSkillLevel(SkillName::Building, 5);
-    gallo->improveSkillLevel(SkillName::HarvestHerbs, 12);
-    gallo->roles.at(BrotherRole::HerbHarvester).first = true;
-    gallo->roles.at(BrotherRole::HerbHarvester).second = true;
-    gallo->roles.at(BrotherRole::WoodHarvester).first = false;
-    gallo->roles.at(BrotherRole::WoodHarvester).second = true;
-    gallo->roles.at(BrotherRole::Builder).first = false;
-    gallo->roles.at(BrotherRole::Builder).second = true;
-    marry(gallo, sickle);
-    party.at(6) = gallo;
-    gallo->restingPosition = {100.0f, 845.0f};
-    brothers.push_back(gallo);
-};
-
-void C_Engine::spawnLonelyTestingBrother() {
-    stockpileResources.at(ResourceType::Wood) = 10000;
-    stockpileResources.at(ResourceType::Herbs) = 10000;
-    stockpileResources.at(ResourceType::SpellBeads) = 10000;
-
-    playerFacingRight = false;
-    playerPosition.x = 0.0f;
-    Shield* shield1{new Shield(ItemName::WoodenTowerShield, 228, 2, 0.5f, 0.2f)};
-    inventory.push_back(shield1);
-    Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
-    inventory.push_back(sword);
-    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
-    inventory.push_back(hammer);
-    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    hugo->improveSkillLevel(SkillName::Blocking, 100);
-    hugo->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    hugo->improveSkillLevel(SkillName::HarvestWood, 100);
-    hugo->improveSkillLevel(SkillName::Hitting, 100);
-    hugo->improveSkillLevel(SkillName::Toughness, 100);
-    hugo->improveSkillLevel(SkillName::Building, 100);
-    hugo->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    hugo->improveSkillLevel(SkillName::WoodCrafting, 100);
-    hugo->improveSkillLevel(SkillName::Archer, 100);
-    hugo->improveSkillLevel(SkillName::Swordsman, 100);
-    hugo->improveSkillLevel(SkillName::Lancer, 100);
-    hugo->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
-    hugo->autoEquipShield = EquipmentType::TowerShield;
-    marry(hugo, sword);
-    marry(hugo, shield1);
-    party.at(0) = hugo;
-    hugo->restingPosition = {-800.0f, 845.0f};
-    brothers.push_back(hugo);
-};
-
-void C_Engine::spawnNewTestingPlayer() {
-    stockpileResources.at(ResourceType::Wood) = 10000;
-    stockpileResources.at(ResourceType::Herbs) = 10000;
-    stockpileResources.at(ResourceType::SpellBeads) = 10000;
-    stockpileResources.at(ResourceType::ShadeWood) = 10000;
-    stockpileResources.at(ResourceType::SpiderSilk) = 10000;
-
-    playerFacingRight = false;
-    playerPosition.x = 0.0f;
-    Shield* shield1{new Shield(ItemName::WoodenTowerShield, 228, 2, 0.5f, 0.2f)};
-    inventory.push_back(shield1);
-    Sword* sword{new Sword(ItemName::WoodenSword, 140, 1)};
-    inventory.push_back(sword);
-    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 500)};
-    inventory.push_back(hammer);
-    Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    hugo->improveSkillLevel(SkillName::Blocking, 100);
-    hugo->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    hugo->improveSkillLevel(SkillName::HarvestWood, 100);
-    hugo->improveSkillLevel(SkillName::Hitting, 100);
-    hugo->improveSkillLevel(SkillName::Toughness, 100);
-    hugo->improveSkillLevel(SkillName::Building, 100);
-    hugo->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    hugo->improveSkillLevel(SkillName::WoodCrafting, 100);
-    hugo->improveSkillLevel(SkillName::Archer, 100);
-    hugo->improveSkillLevel(SkillName::Swordsman, 100);
-    hugo->improveSkillLevel(SkillName::Lancer, 100);
-    hugo->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
-    hugo->autoEquipShield = EquipmentType::TowerShield;
-    marry(hugo, sword);
-    marry(hugo, shield1);
-    party.at(0) = hugo;
-    hugo->restingPosition = {-800.0f, 845.0f};
-    brothers.push_back(hugo);
-    Brother* grand = new Brother(this, "Grand", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    grand->improveSkillLevel(SkillName::Blocking, 100);
-    grand->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    grand->improveSkillLevel(SkillName::HarvestWood, 100);
-    grand->improveSkillLevel(SkillName::Hitting, 100);
-    grand->improveSkillLevel(SkillName::Toughness, 100);
-    grand->improveSkillLevel(SkillName::Building, 100);
-    grand->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    grand->improveSkillLevel(SkillName::WoodCrafting, 100);
-    grand->improveSkillLevel(SkillName::Archer, 100);
-    grand->improveSkillLevel(SkillName::Swordsman, 100);
-    grand->improveSkillLevel(SkillName::Lancer, 100);
-    grand->roles.at(BrotherRole::Builder).first = true;
-    grand->roles.at(BrotherRole::Builder).second = true;
-    grand->roles.at(BrotherRole::SpellBeadCrafter).first = true;
-    grand->roles.at(BrotherRole::SpellBeadCrafter).second = true;
-    grand->roles.at(BrotherRole::WoodCrafter).first = true;
-    grand->roles.at(BrotherRole::WoodCrafter).second = true;
-    grand->autoEquipMainHand = EquipmentType::Tool;
-    grand->autoEquipToolType = ToolType::Hammer;
-    grand->inParty = false;
-    marry(grand, hammer);
-    grand->restingPosition = {-350.0f, 845.0f};
-    brothers.push_back(grand);
-    grand->hammerSwingSpeedExtra = -2.4f;
-    grand->hammerSwingRecoverySpeedExtra = -0.45f;
-    Brother* glee = new Brother(this, "Glee", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    glee->restingPosition = {775.0f, 845.0f};
-    glee->improveSkillLevel(SkillName::Blocking, 100);
-    glee->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    glee->improveSkillLevel(SkillName::HarvestWood, 100);
-    glee->improveSkillLevel(SkillName::Hitting, 100);
-    glee->improveSkillLevel(SkillName::Toughness, 100);
-    glee->improveSkillLevel(SkillName::Building, 100);
-    glee->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    glee->improveSkillLevel(SkillName::WoodCrafting, 100);
-    glee->improveSkillLevel(SkillName::Archer, 100);
-    glee->improveSkillLevel(SkillName::Swordsman, 100);
-    glee->improveSkillLevel(SkillName::Lancer, 100);
-    glee->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
-    party.at(1) = glee;
-    brothers.push_back(glee);
-    Brother* randal = new Brother(this, "Randal", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    randal->restingPosition = {1000.0f, 845.0f};
-    randal->improveSkillLevel(SkillName::Blocking, 100);
-    randal->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    randal->improveSkillLevel(SkillName::HarvestWood, 100);
-    randal->improveSkillLevel(SkillName::Hitting, 100);
-    randal->improveSkillLevel(SkillName::Toughness, 100);
-    randal->improveSkillLevel(SkillName::Building, 100);
-    randal->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    randal->improveSkillLevel(SkillName::WoodCrafting, 100);
-    randal->improveSkillLevel(SkillName::Archer, 100);
-    randal->improveSkillLevel(SkillName::Swordsman, 100);
-    randal->improveSkillLevel(SkillName::Lancer, 100);
-    randal->autoEquipMainHand = EquipmentType::Bow;
-    party.at(3) = randal;
-    brothers.push_back(randal);
-    Brother* tuc = new Brother(this, "Tuc", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    tuc->restingPosition = {1225.0f, 845.0f};
-    tuc->improveSkillLevel(SkillName::Blocking, 100);
-    tuc->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    tuc->improveSkillLevel(SkillName::HarvestWood, 100);
-    tuc->improveSkillLevel(SkillName::Hitting, 100);
-    tuc->improveSkillLevel(SkillName::Toughness, 100);
-    tuc->improveSkillLevel(SkillName::Building, 100);
-    tuc->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    tuc->improveSkillLevel(SkillName::WoodCrafting, 100);
-    tuc->improveSkillLevel(SkillName::Archer, 100);
-    tuc->improveSkillLevel(SkillName::Swordsman, 100);
-    tuc->improveSkillLevel(SkillName::Lancer, 100);
-    tuc->autoEquipMainHand = EquipmentType::Bow;
-    party.at(4) = tuc;
-    brothers.push_back(tuc);
-    Brother* ray = new Brother(this, "Ray", {0.0f, 445.0f}, 400, false, 17, 17, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    ray->restingPosition = {1450.0f, 845.0f};
-    ray->improveSkillLevel(SkillName::Blocking, 100);
-    ray->improveSkillLevel(SkillName::HarvestHerbs, 100);
-    ray->improveSkillLevel(SkillName::HarvestWood, 100);
-    ray->improveSkillLevel(SkillName::Hitting, 100);
-    ray->improveSkillLevel(SkillName::Toughness, 100);
-    ray->improveSkillLevel(SkillName::Building, 100);
-    ray->improveSkillLevel(SkillName::SpellBeadCrafting, 100);
-    ray->improveSkillLevel(SkillName::WoodCrafting, 100);
-    ray->improveSkillLevel(SkillName::Archer, 100);
-    ray->improveSkillLevel(SkillName::Swordsman, 100);
-    ray->improveSkillLevel(SkillName::Lancer, 100);
-    ray->autoEquipMainHand = EquipmentType::Tool;
-    ray->autoEquipToolType = ToolType::Hatchet;
-    ray->autoEquipShield = EquipmentType::Buckler;
-    ray->roles.at(BrotherRole::HerbHarvester) = {true, false};
-    ray->roles.at(BrotherRole::WoodHarvester) = {true, false};
-    party.at(6) = ray;
-    brothers.push_back(ray);
-};
-
 void C_Engine::spawnNewPlayerRockBottomBlankSlate() {
     playerFacingRight = false;
     playerPosition.x = 0.0f;
     Brother* hugo = new Brother(this, "Hugo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(0) = hugo;
-    hugo->restingPosition = {-800.0f, 845.0f};
     brothers.push_back(hugo);
     Brother* krill = new Brother(this, "Krill", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(1) = krill;
-    krill->restingPosition = {-575.0f, 845.0f};
     brothers.push_back(krill);
     Brother* zing = new Brother(this, "Zing", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(2) = zing;
-    zing->restingPosition = {-350.0f, 845.0f};
     brothers.push_back(zing);
     Brother* dante = new Brother(this, "Dante", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(3) = dante;
-    dante->restingPosition = {-125.0f, 845.0f};
     brothers.push_back(dante);
     Brother* fiono = new Brother(this, "Fiono", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(4) = fiono;
-    fiono->restingPosition = {100.0f, 845.0f};
     brothers.push_back(fiono);
     Brother* gallo = new Brother(this, "Gallo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(5) = gallo;
-    gallo->restingPosition = {325.0f, 845.0f};
     brothers.push_back(gallo);
     Brother* joggle = new Brother(this, "Joggle", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Follow, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
     party.at(6) = joggle;
-    joggle->restingPosition = {550.0f, 845.0f};
     brothers.push_back(joggle);
     Brother* glee = new Brother(this, "Glee", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    glee->restingPosition = {775.0f, 845.0f};
     glee->inParty = false;
     brothers.push_back(glee);
     Brother* randal = new Brother(this, "Randal", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    randal->restingPosition = {1000.0f, 845.0f};
     randal->inParty = false;
     brothers.push_back(randal);
     Brother* tuc = new Brother(this, "Tuc", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    tuc->restingPosition = {1225.0f, 845.0f};
     tuc->inParty = false;
     brothers.push_back(tuc);
     Brother* ray = new Brother(this, "Ray", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
-    ray->restingPosition = {1450.0f, 845.0f};
     ray->inParty = false;
     brothers.push_back(ray);
+    Brother* luke = new Brother(this, "Luke", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    luke->inParty = false;
+    brothers.push_back(luke);
+    Brother* aigo = new Brother(this, "Aigo", {0.0f, 445.0f}, 400, false, 8, 8, OrderType::Rest, 110, 600, NULL, 1.0f, 2.0f, 1, 2.0f, 2.5f);
+    aigo->inParty = false;
+    brothers.push_back(aigo);
+
+    for (int i{0}; i < brothers.size(); i++)
+        brothers.at(i)->restingPosition = {-1350.0f + (float)i * 225.0f, 845.0f};
 };
 
 void C_Engine::spawnPlayerIntoLevel() {
@@ -303,4 +58,108 @@ void C_Engine::spawnPlayerIntoLevel() {
             party.at(i)->position = {0.0f, 445.0f};
         }
     }
+};
+
+void C_Engine::startNewGameWithCheatPlayer() {
+    startNewGameOnEasy();
+    for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++)
+        stockpileResources.at(static_cast<ResourceType>(i)) = 50000;
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        brothers.at(i)->maxHp = 5000;
+        brothers.at(i)->hp = 5000;
+    }
+    Sword* sword{new Sword(ItemName::WoodenSword, 1000, Atlas::itemNameStrength.at(ItemName::WoodenSword))};
+    inventory.push_back(sword);
+    marry(brothers.at(0), sword);
+    brothers.at(0)->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
+    Shield* towerShield{new Shield(ItemName::WoodenTowerShield, 1000, Atlas::itemNameStrength.at(ItemName::WoodenTowerShield), Atlas::itemNameBlockAcceleration.at(ItemName::WoodenTowerShield), Atlas::itemNameSlowDown.at(ItemName::WoodenTowerShield))};
+    inventory.push_back(towerShield);
+    marry(brothers.at(0), towerShield);
+    brothers.at(0)->autoEquipShield = EquipmentType::TowerShield;
+    Spear* spear{new Spear(ItemName::WoodenSpear, 1000, Atlas::itemNameStrength.at(ItemName::WoodenSpear), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenSpear))};
+    inventory.push_back(spear);
+    marry(brothers.at(1), spear);
+    brothers.at(1)->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
+    Spear* spear2{new Spear(ItemName::WoodenSpear, 1000, Atlas::itemNameStrength.at(ItemName::WoodenSpear), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenSpear))};
+    inventory.push_back(spear2);
+    marry(brothers.at(2), spear2);
+    brothers.at(2)->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
+    Bow* bow{new Bow(ItemName::WoodenBow, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBow), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenBow))};
+    inventory.push_back(bow);
+    marry(brothers.at(3), bow);
+    brothers.at(3)->autoEquipMainHand = EquipmentType::Bow;
+    Bow* bow2{new Bow(ItemName::WoodenBow, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBow), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenBow))};
+    inventory.push_back(bow2);
+    marry(brothers.at(4), bow2);
+    brothers.at(4)->autoEquipMainHand = EquipmentType::Bow;
+    Hatchet* hatchet{new Hatchet(ItemName::WoodenHatchet, 1000)};
+    inventory.push_back(hatchet);
+    marry(brothers.at(5), hatchet);
+    brothers.at(5)->autoEquipMainHand = EquipmentType::Tool;
+    brothers.at(5)->autoEquipToolType = ToolType::Hatchet;
+    Shield* buckler1{new Shield(ItemName::WoodenBuckler, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBuckler), Atlas::itemNameBlockAcceleration.at(ItemName::WoodenBuckler), Atlas::itemNameSlowDown.at(ItemName::WoodenBuckler))};
+    inventory.push_back(buckler1);
+    marry(brothers.at(5), buckler1);
+    brothers.at(5)->autoEquipShield = EquipmentType::Buckler;
+    brothers.at(5)->roles.at(BrotherRole::WoodHarvester).first = true;
+    Sickle* sickle{new Sickle(ItemName::WoodenSickle, 1000)};
+    inventory.push_back(sickle);
+    marry(brothers.at(6), sickle);
+    brothers.at(6)->autoEquipMainHand = EquipmentType::Tool;
+    brothers.at(6)->autoEquipToolType = ToolType::Sickle;
+    Shield* buckler2{new Shield(ItemName::WoodenBuckler, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBuckler), Atlas::itemNameBlockAcceleration.at(ItemName::WoodenBuckler), Atlas::itemNameSlowDown.at(ItemName::WoodenBuckler))};
+    inventory.push_back(buckler2);
+    marry(brothers.at(6), buckler2);
+    brothers.at(6)->autoEquipShield = EquipmentType::Buckler;
+    brothers.at(6)->roles.at(BrotherRole::HerbHarvester).first = true;
+    Hammer* hammer{new Hammer(ItemName::WoodenHammer, 10000)};
+    inventory.push_back(hammer);
+    marry(brothers.at(7), hammer);
+    brothers.at(7)->autoEquipMainHand = EquipmentType::Tool;
+    brothers.at(7)->autoEquipToolType = ToolType::Hammer;
+    brothers.at(7)->hammerSwingRecoverySpeedExtra = brothers.at(7)->hammerSwingRecoverySpeed * -0.95f;
+    brothers.at(7)->hammerSwingSpeedExtra = brothers.at(7)->hammerSwingSpeed * -0.95f;
+    brothers.at(7)->roles.at(BrotherRole::Builder).first = true;
+    brothers.at(7)->roles.at(BrotherRole::WoodCrafter).first = true;
+};
+
+void C_Engine::startNewGameOnEasy() {
+    startNewGameOnHard();
+    for (unsigned int i{0}; i < brothers.size(); i++)
+        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++)
+            brothers.at(i)->skills.insert({static_cast<SkillName>(j), {0, 100}});
+};
+
+void C_Engine::startNewGameOnMedium() {
+    startNewGameOnHard();
+    for (unsigned int i{0}; i < brothers.size(); i++)
+        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++)
+            brothers.at(i)->skills.insert({static_cast<SkillName>(j), {0, 50}});
+};
+
+void C_Engine::startNewGameOnHard() {
+    resetProgress();
+    spawnNewPlayerRockBottomBlankSlate();
+    travelToCampsite();
+    gameWorldInitiated = true;
+    mainMenu.close();
+    mainMenu.buttons.at(1)->enabled = true;
+    mainMenu.buttons.at(mainMenu.buttons.size() - 1)->enabled = true;
+};
+
+void C_Engine::resetProgress() {
+    for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++) {
+        stockpileResources.at(static_cast<ResourceType>(i)) = 0;
+        partyResources.at(static_cast<ResourceType>(i)) = 0;
+    }
+	for (unsigned int i{0}; i < brothers.size(); i++) {
+		delete(brothers.at(i));
+	};
+	brothers.clear();
+	for (unsigned int i{0}; i < inventory.size(); i++) {
+		delete(inventory.at(i));
+	};
+    inventory.clear();
+    healingStrength = 1;
+    castingSpeedSetting = CastingSpeedSetting::Slow;
 };

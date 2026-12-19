@@ -47,6 +47,7 @@ struct Menu : public I_Menu {
 	float checkboxRowHeight{60.0f};
 
 	void draw(sf::RenderWindow*, Button*, ArrowHead*);
+	void drawSelf(sf::RenderWindow*, Button*, ArrowHead*);
 	void realignAccordingToView(const sf::View&);
 	void realignAccordingToViewCenter(const sf::View&);
 	void realignAccordingToViewTop(const sf::View&);

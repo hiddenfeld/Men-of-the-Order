@@ -22,6 +22,7 @@ struct Button {
 	bool enabled{true};
 	float rowIndex{0.0f};
 	float columnIndex{0.0f};
+	int functionFactor{0};
 
 	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&);
 	Button(const ButtonFunction&, const sf::Vector2f&, std::string, const sf::Font&, const float&, const float&);

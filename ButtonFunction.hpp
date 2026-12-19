@@ -2,6 +2,9 @@
 
 enum class ButtonFunction {
 	None,
+	ChooseEasyDifficulty,
+	ChooseMediumDifficulty,
+	ChooseHardDifficulty,
 	ChooseCampsiteForTravel,
 	ChooseNoPosition,
 	ChoosePositionFront1,
@@ -11,6 +14,7 @@ enum class ButtonFunction {
 	ChoosePositionBack1,
 	ChoosePositionBack2,
 	ChoosePositionBack3,
+	ChooseSaveSlot,
 	ChooseEasyWoodsForTravel,
 	ChooseHarderWoodsForTravel,
 	ChooseWebbyWoodsForTravel,
@@ -42,5 +46,9 @@ enum class ButtonFunction {
 	ChooseEquipmentTypeHammer,
 	ChooseEquipmentTypeSickle,
 	ChooseEquipmentTypeBuckler,
-	ChooseEquipmentTypeTowerShield
+	ChooseEquipmentTypeTowerShield,
+	NewGame,
+	Save,
+	Load,
+	ExitGame
 };

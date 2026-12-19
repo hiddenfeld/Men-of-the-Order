@@ -5,6 +5,15 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
     switch (_function) {
         case ButtonFunction::None:
             break;
+        case ButtonFunction::ChooseEasyDifficulty:
+            startNewGameOnEasy();
+            break;
+        case ButtonFunction::ChooseMediumDifficulty:
+            startNewGameOnMedium();
+            break;
+        case ButtonFunction::ChooseHardDifficulty:
+            startNewGameOnHard();
+            break;
         case ButtonFunction::ChooseCampsiteForTravel:
             travelToCampsite();
             break;
@@ -74,6 +83,16 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::ChoosePositionBack3:
             choosePositionForBrotherInMenu(6);
+            break;
+        case ButtonFunction::NewGame:
+            mainMenu.subMenus.at(0).open = true;
+            break;
+        case ButtonFunction::ChooseSaveSlot:
+            if (menuUnderMouse == &mainMenu.subMenus.at(0)) {
+                menuUnderMouse->close();
+                saveSlot = buttonUnderMouse->functionFactor;
+                mainMenu.subMenus.at(1).open = true; // Open choose difficulty subMenu
+            }
             break;
         case ButtonFunction::CommitResourcesToConstruction:
             if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
@@ -210,6 +229,9 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
                 brotherMenu.subMenus.at(0).subMenus.at(1).close();
                 refreshBrotherMenu(brotherMenu.brother);
             }
+            break;
+        case ButtonFunction::ExitGame:
+            window.close();
             break;
         default:
             std::cout << "ERROR in input.cpp->C_Engine::executeButtonFunction on line #" << __LINE__ << ". Unknown buttonFunction." << std::endl;
