@@ -40,6 +40,13 @@ std::map<ItemName, int> Atlas::itemNameStrength;
 std::map<ItemName, float> Atlas::itemNameBlockAcceleration;
 std::map<ItemName, float> Atlas::itemNameSlowDown;
 std::map<ItemName, int> Atlas::itemNameAttackRangeExtra;
+std::map<Difficulty, std::map<AttackableType, int>> Atlas::difficultyAttackableHp;
+std::map<Difficulty, std::map<AttackableType, int>> Atlas::difficultyAttackableMovementSpeed;
+std::map<Difficulty, std::map<AttackableType, int>> Atlas::difficultyAttackableAttackRange;
+std::map<Difficulty, std::map<AttackableType, float>> Atlas::difficultyAttackableSwingSpeed;
+std::map<Difficulty, std::map<AttackableType, float>> Atlas::difficultyAttackableSwingRecoverySpeed;
+std::map<Difficulty, std::map<AttackableType, float>> Atlas::difficultyAttackableBlockSpeed;
+std::map<Difficulty, std::map<AttackableType, float>> Atlas::difficultyAttackableHarvestSpeed;
 std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> Atlas::bufferedSounds;
 std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> Atlas::recipes;
 

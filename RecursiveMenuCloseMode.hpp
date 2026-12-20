@@ -1,7 +1,7 @@
 #pragma once
 
 enum class RecursiveMenuCloseMode {
-	None,
+	NONE,
 	ParentMenu,
 	SubMenues,
 	BothSubAndParentMenues

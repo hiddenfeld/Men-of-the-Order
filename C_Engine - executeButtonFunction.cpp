@@ -3,15 +3,18 @@
 void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
     SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
     switch (_function) {
-        case ButtonFunction::None:
+        case ButtonFunction::NONE:
             break;
         case ButtonFunction::ChooseEasyDifficulty:
+            difficulty = Difficulty::Easy;
             startNewGameOnEasy();
             break;
         case ButtonFunction::ChooseMediumDifficulty:
+            difficulty = Difficulty::Medium;
             startNewGameOnMedium();
             break;
         case ButtonFunction::ChooseHardDifficulty:
+            difficulty = Difficulty::Hard;
             startNewGameOnHard();
             break;
         case ButtonFunction::ChooseCampsiteForTravel:
@@ -84,14 +87,26 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChoosePositionBack3:
             choosePositionForBrotherInMenu(6);
             break;
+        case ButtonFunction::Load:
+            mainMenu.subMenus.at(0).open = true;
+            mainMenuTempFunction = ButtonFunction::Load;
+            break;
         case ButtonFunction::NewGame:
             mainMenu.subMenus.at(0).open = true;
+            mainMenuTempFunction = ButtonFunction::NewGame;
             break;
         case ButtonFunction::ChooseSaveSlot:
-            if (menuUnderMouse == &mainMenu.subMenus.at(0)) {
-                menuUnderMouse->close();
+            if (menuUnderMouse == &mainMenu.subMenus.at(0))
+            {
                 saveSlot = buttonUnderMouse->functionFactor;
-                mainMenu.subMenus.at(1).open = true; // Open choose difficulty subMenu
+                if (mainMenuTempFunction == ButtonFunction::NewGame) {
+                    menuUnderMouse->close();
+                    mainMenu.subMenus.at(1).open = true; // Open choose difficulty subMenu
+                } else if (mainMenuTempFunction == ButtonFunction::Load) {
+                    mainMenu.close();
+                    load();
+                    notifications.push_back(new Notification("Game from slot " + std::to_string(saveSlot + 1) + " loaded.", &Atlas::pleasentNotificationTextFillColor));
+                }
             }
             break;
         case ButtonFunction::CommitResourcesToConstruction:
@@ -132,7 +147,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::UnequipShield:
             if (brotherMenu.brother->shield != NULL) {
                 if (brotherMenu.brother->shield->type == brotherMenu.brother->autoEquipShield) {
-                    brotherMenu.brother->autoEquipShield = EquipmentType::None;
+                    brotherMenu.brother->autoEquipShield = EquipmentType::NONE;
                     notifications.push_back(new Notification("Automatic equipping of shields deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
                 }
                 divorce(brotherMenu.brother, brotherMenu.brother->shield);
@@ -145,7 +160,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
                     && (   brotherMenu.brother->mainHandWeaponOrTool->type != EquipmentType::Tool
                         || static_cast<I_Tool*>(brotherMenu.brother->mainHandWeaponOrTool)->toolType == brotherMenu.brother->autoEquipToolType))
                 {
-                    brotherMenu.brother->autoEquipMainHand = EquipmentType::None;
+                    brotherMenu.brother->autoEquipMainHand = EquipmentType::NONE;
                     notifications.push_back(new Notification("Automatic equipping of weapon or tool deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
                 }
                 divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
@@ -163,10 +178,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::ChooseEquipmentTypeNone:
             if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::None;
+                brotherMenu.brother->autoEquipMainHand = EquipmentType::NONE;
                 brotherMenu.subMenus.at(0).subMenus.at(0).close();
             } else if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
-                brotherMenu.brother->autoEquipShield = EquipmentType::None;
+                brotherMenu.brother->autoEquipShield = EquipmentType::NONE;
                 brotherMenu.subMenus.at(0).subMenus.at(1).close();
             }
             refreshBrotherMenu(brotherMenu.brother);
@@ -229,6 +244,11 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
                 brotherMenu.subMenus.at(0).subMenus.at(1).close();
                 refreshBrotherMenu(brotherMenu.brother);
             }
+            break;
+        case ButtonFunction::Save:
+            save();
+            notifications.push_back(new Notification("Game saved to slot " + std::to_string(saveSlot + 1) + ".", &Atlas::pleasentNotificationTextFillColor));
+            mainMenu.close();
             break;
         case ButtonFunction::ExitGame:
             window.close();
@@ -415,8 +435,8 @@ void C_Engine::scrollDown() {
 
 void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
     if (   inventoryCardUnderMouse != NULL
-        && inventoryCardUnderMouse->buildingType != BuildingType::None
-        && inventoryCardUnderMouse->itemName != ItemName::None)
+        && inventoryCardUnderMouse->buildingType != BuildingType::NONE
+        && inventoryCardUnderMouse->itemName != ItemName::NONE)
     {
         std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
                                                            .at(inventoryCardUnderMouse->itemName)};
@@ -446,8 +466,8 @@ void C_Engine::enqueueItemRecipeIntoCraftingQueue() {
 
 void C_Engine::unqueueItemRecipeFromCraftingQueue() {
     if (   inventoryCardUnderMouse != NULL
-        && inventoryCardUnderMouse->buildingType != BuildingType::None
-        && inventoryCardUnderMouse->itemName != ItemName::None)
+        && inventoryCardUnderMouse->buildingType != BuildingType::NONE
+        && inventoryCardUnderMouse->itemName != ItemName::NONE)
     {
         std::map<ResourceType, int>* recipe{&Atlas::recipes.at(inventoryCardUnderMouse->buildingType)
                                                            .at(inventoryCardUnderMouse->itemName)};

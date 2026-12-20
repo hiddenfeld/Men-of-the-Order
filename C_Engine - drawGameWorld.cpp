@@ -162,7 +162,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
         case OrderType::SwingWeapon:
             xOffset = 320;
             break;
-        case OrderType::None:
+        case OrderType::NONE:
             if (_goblinMage->hp == 0)
                 xOffset = 480;
             break;
@@ -202,7 +202,7 @@ void C_Engine::drawGoblin(Goblin* _goblin) {
         case OrderType::SwingWeapon:
             xOffset = 320;
             break;
-        case OrderType::None:
+        case OrderType::NONE:
             if (_goblin->hp == 0)
                 xOffset = 480;
             break;
@@ -254,7 +254,7 @@ void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
         case OrderType::Swerve:
             xOffset = 270;
             break;
-        case OrderType::None:
+        case OrderType::NONE:
             if (_cursingDevil->hp == 0)
                 xOffset = 810;
             break;
@@ -299,7 +299,7 @@ void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil, const sf::Color& _c
         case OrderType::SwingWeapon:
             xOffset += 520;
             break;
-        case OrderType::None:
+        case OrderType::NONE:
             if (_webbingDevil->hp == 0) {
                 xOffset += 810;
                 yCoordinateOffset += 50.0f;

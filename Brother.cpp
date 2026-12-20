@@ -57,7 +57,7 @@ void Brother::update(const float& _seconds, const float& _designatedPosition, co
 	{
 		executeAutoEquip();
 		switch (activeOrder) {
-			case OrderType::None:
+			case OrderType::NONE:
 				break;
 			case OrderType::Rest:
 				if (   !checkSwitchToBuild()
@@ -214,7 +214,7 @@ CollisionType Brother::checkCollision() {
 					return CollisionType::ToTheRight;
 		}
 	}
-	return CollisionType::None;
+	return CollisionType::NONE;
 };
 
 void Brother::checkAggro(const float& _elapsedSeconds, const float& _designatedPosition) {
@@ -863,6 +863,14 @@ void Brother::reduceSkill(const SkillName& _skillName, const int& _level) {
 	}
 };
 
+int Brother::getExperiencePoints(const SkillName& _skillName) {
+	auto it = skills.find(_skillName);
+	if (it != skills.end()) {
+		return it->second.first;
+	}
+	return 0;
+};
+
 int Brother::getSkillLevel(const SkillName& _skillName) {
 	auto it = skills.find(_skillName);
 	if (it != skills.end()) {
@@ -1009,7 +1017,7 @@ void Brother::executeAutoEquip() {
 		|| !inParty)
 	{
 		if (   mainHandWeaponOrTool == NULL
-			&& autoEquipMainHand != EquipmentType::None)
+			&& autoEquipMainHand != EquipmentType::NONE)
 		{
 			for (unsigned int i{0}; i < engine->getInventory()->size() && mainHandWeaponOrTool == NULL; i++) {
 				I_Equipment* equipment{engine->getInventory()->at(i)};
@@ -1035,7 +1043,7 @@ void Brother::executeAutoEquip() {
 		if (   shield == NULL
 			&& (   mainHandWeaponOrTool == NULL
 				|| !mainHandWeaponOrTool->twoHander)
-			&& autoEquipShield != EquipmentType::None) {
+			&& autoEquipShield != EquipmentType::NONE) {
 			for (unsigned int i{0}; i < engine->getInventory()->size() && shield == NULL; i++) {
 				I_Equipment* equipment{engine->getInventory()->at(i)};
 				if (   equipment->brother == NULL

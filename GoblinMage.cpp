@@ -124,7 +124,7 @@ void GoblinMage::update(const float& _seconds, const float& _designatedPosition,
 				break;
 		}
 	} else {
-		if (respawnMode != RespawnMode::None)
+		if (respawnMode != RespawnMode::NONE)
 			deadTimer += _seconds;
 		if (   respawnMode == RespawnMode::Individual 
 			&& deadTimer >= 150.0f) {

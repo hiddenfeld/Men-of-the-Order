@@ -1,10 +1,11 @@
 #pragma once
 
 enum class BrotherRole {
-	None,
+	NONE,
 	Builder,
 	HerbHarvester,
 	SpellBeadCrafter,
 	WoodCrafter,
-	WoodHarvester
+	WoodHarvester,
+	COUNT
 };

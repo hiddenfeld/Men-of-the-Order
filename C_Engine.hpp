@@ -29,6 +29,7 @@
 #include "CraftingProcess.hpp"
 #include "CursingDevil.hpp"
 #include "DetermineSpriteNameByBrotherRole.cpp"
+#include "Difficulty.hpp"
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
 #include "Explosion.hpp"
@@ -131,9 +132,10 @@ class C_Engine : public I_Engine {
     std::map<ResourceType, int> stockpileResources;
     std::map<ResourceType, int> partyResources;
     int inventorySlotAttachedToCursor{-1};
+    TravelLocation currentLocation;
     CastingSpeedSetting castingSpeedSetting{CastingSpeedSetting::Slow};
     int healingStrength{1};
-    HealConfigOrb healConfigOrb;
+    Difficulty difficulty;
     float secondsClock{0.0f};
     int minutesClock{0};
     float inMissionSecondsClock{0.0f};
@@ -167,9 +169,10 @@ class C_Engine : public I_Engine {
     sf::Text zoneTitleText;
     sf::RectangleShape rectangle;
 
-    TravelLocation currentLocation;
+    HealConfigOrb healConfigOrb;
     std::vector<ResourceIcon> resourceIcons;
     Menu mainMenu;
+    ButtonFunction mainMenuTempFunction{ButtonFunction::NewGame};
     Menu travelMenu;
     BrotherMenu brotherMenu;
     InventoryMenu inventoryMenu;
@@ -307,6 +310,7 @@ class C_Engine : public I_Engine {
     void deleteBrokenEquipment();
     void notifyAboutBrokenEquipment(I_Equipment*);
     I_Equipment* createItem(const CraftingProcess&);
+    I_Equipment* createItem(const ItemName&, const int&);
     void executeExplosionAt(const sf::Vector2f&, const int&);
     void hurtIfNearExplosion(const sf::Vector2f&, const int&, I_Attackable*);
 
@@ -369,9 +373,6 @@ class C_Engine : public I_Engine {
     void generateWebbyForestLevel();
     void generateHardWebbyForestLevel();
     void generateCampsiteLevel();
-    void spawnNewPlayer();
-    void spawnLonelyTestingBrother();
-    void spawnNewTestingPlayer();
     void spawnNewPlayerRockBottomBlankSlate();
     void spawnPlayerIntoLevel();
     void startNewGameWithCheatPlayer();
@@ -379,12 +380,29 @@ class C_Engine : public I_Engine {
     void startNewGameOnMedium();
     void startNewGameOnHard();
     void resetProgress();
+    void resetBuilding(Building*);
 
 public:
     C_Engine();
 
     void start();
+    std::string createFileName() const;
     void save();
+    void saveGame();
+    void saveWorkshop(std::ofstream&);
+    void saveSpellBeadOrb(std::ofstream&);
+    void saveBuilding(std::ofstream&, const std::string&, Building*);
+    void savePlayerSettings(std::ofstream&);
+    void saveResources(std::ofstream&);
+    void saveInventory(std::ofstream&);
+    void saveEquipment(std::ofstream&, I_Equipment*);
+    void saveBrothers(std::ofstream&);
+    void saveBrother(std::ofstream&, Brother*, std::map<I_Equipment*, int>*, const int&);
+    void load();
+    void loadSavedGameFromFile(std::ifstream&);
+    void loadBuilding(std::stringstream&, std::string&, Building*);
+    Brother* newDefaultBrother(const std::string&);
+
     Building* getSpellBeadOrb();
     Building* getWorkshop();
     std::vector<Brother*>* getBrothers();

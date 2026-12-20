@@ -13,15 +13,15 @@
 struct InventoryCard {
 	bool enabled{true};
 	sf::RectangleShape rectangle;
-	BuildingType buildingType{BuildingType::None};
-	ItemName itemName{ItemName::None};
-	SpriteName spriteName{SpriteName::None};
+	BuildingType buildingType{BuildingType::NONE};
+	ItemName itemName{ItemName::NONE};
+	SpriteName spriteName{SpriteName::NONE};
 	sf::Sprite* sprite;
 	std::vector<std::string> lines;
 	std::vector<sf::Color> lineColors;
 	RectangleRenderMode rectangleRenderMode{RectangleRenderMode::OnlyIfSpriteSet};
 	TextRenderMode textRenderMode{TextRenderMode::ScrollOverRectangle};
-	ButtonFunction buttonFunction{ButtonFunction::None};
+	ButtonFunction buttonFunction{ButtonFunction::NONE};
 	unsigned int auxiliaryReferenceIndex{0};
 	CraftingProcess* craftingProcess{NULL};
 

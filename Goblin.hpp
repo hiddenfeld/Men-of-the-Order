@@ -14,7 +14,7 @@ struct Goblin : public I_Unit {
 	sf::Vector2f patrolPosition2;
 	bool patrolingToPoint1;
 	float deadTimer{0.0f};
-	RespawnMode respawnMode{RespawnMode::None};
+	RespawnMode respawnMode{RespawnMode::NONE};
 	float groupIndex{0.0f};
 
 	Goblin(I_Engine*, const sf::Vector2f&, const float&, const float&);

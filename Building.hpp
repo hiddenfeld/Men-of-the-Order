@@ -17,7 +17,7 @@ struct Building {
 	int level{0};
 	int constructionPoints{0};
 	int constructionPointsAccu{0};
-	int requiredConstructionPointsForLevelUp{25};
+	int requiredConstructionPointsForLevelUp{0};	// is defined in spawn->resetBuilding
 	std::map<ResourceType, int> depositedResourcesForConstruction;
 	std::map<ResourceType, int> depositedResourcesForCrafting;
 	std::deque<CraftingProcess> craftingDeque;

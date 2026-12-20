@@ -25,7 +25,7 @@ void C_Engine::drawBrother(Brother* _brother, const int& _index) {
 void C_Engine::drawProtectorBrother(Brother* _brother, const int& _index) {
     SpriteName spriteName{SpriteName::Protector};
     brotherSprite.setTexture(Atlas::textures.at(spriteName));
-    EquipmentType equipmentType{EquipmentType::None};
+    EquipmentType equipmentType{EquipmentType::NONE};
     if (_brother->mainHandWeaponOrTool != NULL)
         equipmentType = _brother->mainHandWeaponOrTool->type;
     RenderPose renderPose{Atlas::animatedSpritePoses.at(spriteName).at(equipmentType).at(_brother->activeOrder)};

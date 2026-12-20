@@ -1,7 +1,7 @@
 #pragma once
 
 enum class OrderType {
-	None,
+	NONE,
 	Charge,
 	ConstructBuilding,
 	CraftItem,

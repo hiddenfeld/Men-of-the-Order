@@ -13,7 +13,7 @@ struct CursingDevil : public I_Unit {
 	bool swervingToTheRight{false};
 	float swerveFactor{1.0f};
 	float deadTimer{0.0f};
-	RespawnMode respawnMode{RespawnMode::None};
+	RespawnMode respawnMode{RespawnMode::NONE};
 	float groupIndex{0.0f};
 
 	CursingDevil(I_Engine*, const sf::Vector2f&, const float&, const float&);

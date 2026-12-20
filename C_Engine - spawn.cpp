@@ -61,6 +61,7 @@ void C_Engine::spawnPlayerIntoLevel() {
 };
 
 void C_Engine::startNewGameWithCheatPlayer() {
+    difficulty = Difficulty::Easy;
     startNewGameOnEasy();
     for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++)
         stockpileResources.at(static_cast<ResourceType>(i)) = 50000;
@@ -125,16 +126,24 @@ void C_Engine::startNewGameWithCheatPlayer() {
 
 void C_Engine::startNewGameOnEasy() {
     startNewGameOnHard();
-    for (unsigned int i{0}; i < brothers.size(); i++)
-        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++)
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++) {
             brothers.at(i)->skills.insert({static_cast<SkillName>(j), {0, 100}});
+        }
+        brothers.at(i)->maxHp += 10;
+        brothers.at(i)->hp += 10;
+    }
 };
 
 void C_Engine::startNewGameOnMedium() {
     startNewGameOnHard();
-    for (unsigned int i{0}; i < brothers.size(); i++)
-        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++)
+    for (unsigned int i{0}; i < brothers.size(); i++) {
+        for (unsigned int j{0}; j < (unsigned int)SkillName::COUNT; j++) {
             brothers.at(i)->skills.insert({static_cast<SkillName>(j), {0, 50}});
+        }
+        brothers.at(i)->maxHp += 5;
+        brothers.at(i)->hp += 5;
+    }
 };
 
 void C_Engine::startNewGameOnHard() {
@@ -162,4 +171,19 @@ void C_Engine::resetProgress() {
     inventory.clear();
     healingStrength = 1;
     castingSpeedSetting = CastingSpeedSetting::Slow;
+    resetBuilding(workshop);
+    resetBuilding(spellBeadOrb);
+};
+
+void C_Engine::resetBuilding(Building* _building) {
+    _building->level = 0;
+    _building->constructionPoints = 0;
+    _building->constructionPointsAccu = 0;
+    _building->progress = 0;
+    _building->requiredConstructionPointsForLevelUp = 25;
+    for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++) {
+        _building->depositedResourcesForConstruction.at(static_cast<ResourceType>(i)) = 0;
+        _building->depositedResourcesForCrafting.at(static_cast<ResourceType>(i)) = 0;
+    }
+    _building->craftingDeque.clear();
 };

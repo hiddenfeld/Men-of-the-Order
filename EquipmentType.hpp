@@ -1,7 +1,7 @@
 #pragma once
 
 enum class EquipmentType {
-	None,
+	NONE,
 	Bow,
 	Buckler,
 	TowerShield,

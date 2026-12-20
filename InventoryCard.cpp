@@ -22,12 +22,12 @@ InventoryCard::InventoryCard(
 };
 
 void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu* _menu) {
-	if (   spriteName != SpriteName::None
+	if (   spriteName != SpriteName::NONE
 		|| rectangleRenderMode == RectangleRenderMode::Always)
 	{
 		_window->draw(rectangle);
 	}
-	if (spriteName != SpriteName::None) {
+	if (spriteName != SpriteName::NONE) {
 		sprite->setTexture(Atlas::textures.at(spriteName));
 		sprite->setTextureRect(Atlas::spriteBounds.at(spriteName));
 		sprite->setOrigin(sprite->getTextureRect().width / 2.0f, sprite->getTextureRect().height / 2.0f);
@@ -55,7 +55,7 @@ void InventoryCard::draw(sf::RenderWindow* _window, sf::Text* _linesText, I_Menu
 	else if (   buttonFunction == ButtonFunction::UnqueueItemRecipeFromCraftingDeque
 			 && auxiliaryReferenceIndex == 0
 			 && craftingProcess != NULL
-			 && spriteName != SpriteName::None)
+			 && spriteName != SpriteName::NONE)
 	{
 		sf::RectangleShape progressBarBackground;
 		sf::RectangleShape progressBarForeground;

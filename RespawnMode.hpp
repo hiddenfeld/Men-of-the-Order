@@ -1,7 +1,7 @@
 #pragma once
 
 enum class RespawnMode {
-	None,
+	NONE,
 	Individual,
 	Group,
 };

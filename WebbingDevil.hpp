@@ -15,7 +15,7 @@ struct WebbingDevil : public I_Unit {
 	sf::Vector2f patrolPosition2;
 	bool patrolingToPoint1;
 	float deadTimer{0.0f};
-	RespawnMode respawnMode{RespawnMode::None};
+	RespawnMode respawnMode{RespawnMode::NONE};
 	I_Attackable* webbingTarget;
 	float groupIndex{0.0f};
 

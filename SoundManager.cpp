@@ -17,7 +17,7 @@ void SoundManager::update() {
 };
 
 void SoundManager::playSound( const std::pair<SoundOrigin, SoundReason>& _pair, const float& _volumeByDistanceToPlayer ) {
-	if (_pair.first != SoundOrigin::None) {
+	if (_pair.first != SoundOrigin::NONE) {
 		bool freeSpotFound{ false };
 		for (unsigned int i{ 0 }; i < sounds.size() && !freeSpotFound; i++) {
 			if (sounds.at(i) == NULL) {

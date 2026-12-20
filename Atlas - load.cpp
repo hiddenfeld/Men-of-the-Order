@@ -6,6 +6,28 @@ void Atlas::load() {
 	}
 	loaded = true;
 
+	difficultyAttackableHp					[Difficulty::Easy][AttackableType::Brother] = 12;
+	difficultyAttackableMovementSpeed		[Difficulty::Easy][AttackableType::Brother] = 440;
+	difficultyAttackableAttackRange			[Difficulty::Easy][AttackableType::Brother] = 120;
+	difficultyAttackableSwingSpeed			[Difficulty::Easy][AttackableType::Brother] = 1.0f;
+	difficultyAttackableSwingRecoverySpeed	[Difficulty::Easy][AttackableType::Brother] = 2.0f;
+	difficultyAttackableBlockSpeed			[Difficulty::Easy][AttackableType::Brother] = 2.0f;
+	difficultyAttackableHarvestSpeed		[Difficulty::Easy][AttackableType::Brother] = 2.5f;
+	difficultyAttackableHp					[Difficulty::Medium][AttackableType::Brother] = 10;
+	difficultyAttackableMovementSpeed		[Difficulty::Medium][AttackableType::Brother] = 420;
+	difficultyAttackableAttackRange			[Difficulty::Medium][AttackableType::Brother] = 115;
+	difficultyAttackableSwingSpeed			[Difficulty::Medium][AttackableType::Brother] = 1.0f;
+	difficultyAttackableSwingRecoverySpeed	[Difficulty::Medium][AttackableType::Brother] = 2.0f;
+	difficultyAttackableBlockSpeed			[Difficulty::Medium][AttackableType::Brother] = 2.0f;
+	difficultyAttackableHarvestSpeed		[Difficulty::Medium][AttackableType::Brother] = 2.5f;
+	difficultyAttackableHp					[Difficulty::Hard][AttackableType::Brother] = 8;
+	difficultyAttackableMovementSpeed		[Difficulty::Hard][AttackableType::Brother] = 400;
+	difficultyAttackableAttackRange			[Difficulty::Hard][AttackableType::Brother] = 110;
+	difficultyAttackableSwingSpeed			[Difficulty::Hard][AttackableType::Brother] = 1.0f;
+	difficultyAttackableSwingRecoverySpeed	[Difficulty::Hard][AttackableType::Brother] = 2.0f;
+	difficultyAttackableBlockSpeed			[Difficulty::Hard][AttackableType::Brother] = 2.0f;
+	difficultyAttackableHarvestSpeed		[Difficulty::Hard][AttackableType::Brother] = 2.5f;
+
 	loadTexturesAndTheirOverlays();
 	loadSpriteBounds();
 	loadAnimatedSpritePoses();
@@ -34,8 +56,8 @@ void Atlas::load() {
 	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword			});
 	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield		});
 
-	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::None					});
-	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::None					});
+	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::NONE					});
+	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::NONE					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenBow			, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
@@ -64,7 +86,7 @@ void Atlas::load() {
 	itemNameAttackRangeExtra.insert({ItemName::WoodenBow	, 1350});
 	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear	, 110});
 
-	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::None							}, {30, 145}});
+	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::NONE							}, {30, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Rest							}, {30, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::ConstructBuilding				}, {30, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::CraftItem						}, {30, 145}});

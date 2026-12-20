@@ -465,14 +465,16 @@ void C_Engine::leftClick() {
         && menuUnderMouse == NULL)
     {
         I_Menu* openMenu{determineDominantMenu()};
-        if (openMenu == NULL)
+        if (openMenu == NULL) {
             workshopMenu.open = true;
-        else {
+            refreshWorkshopMenu();
+        } else {
             if (openMenu == &workshopMenu)
                 workshopMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
             else {
                 openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
                 workshopMenu.open = true;
+                refreshWorkshopMenu();
             }
         }
     }
@@ -481,14 +483,16 @@ void C_Engine::leftClick() {
         && menuUnderMouse == NULL)
     {
         I_Menu* openMenu{determineDominantMenu()};
-        if (openMenu == NULL)
+        if (openMenu == NULL) {
             spellBeadOrbMenu.open = true;
-        else {
+            refreshSpellBeadOrbMenu();
+        } else {
             if (openMenu == &workshopMenu)
                 spellBeadOrbMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
             else {
                 openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
                 spellBeadOrbMenu.open = true;
+                refreshSpellBeadOrbMenu();
             }
         }
     }
@@ -580,7 +584,7 @@ void C_Engine::rePositionInactiveBrothersAtCampsite() {
 void C_Engine::rePositionPartyAtCampsite() {
     for (unsigned int i{0}; i <= 3; i++) {
         if (party.at(i) != NULL) {
-            party.at(i)->activeOrder = OrderType::None;
+            party.at(i)->activeOrder = OrderType::NONE;
             party.at(i)->position.x = ((-4.0f + (float)i) * (float)Atlas::distanceBetweenPositions);
             party.at(i)->position.y = 445.0f;
             if (party.at(i)->position.x < 0.0f)
@@ -591,7 +595,7 @@ void C_Engine::rePositionPartyAtCampsite() {
     }
     for (unsigned int i{4}; i < party.size(); i++) {
         if (party.at(i) != NULL) {
-            party.at(i)->activeOrder = OrderType::None;
+            party.at(i)->activeOrder = OrderType::NONE;
             party.at(i)->position.x = ((-3.0f + (float)i) * (float)Atlas::distanceBetweenPositions);
             party.at(i)->position.y = 445.0f;
             if (party.at(i)->position.x < 0.0f)
