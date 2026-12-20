@@ -223,8 +223,6 @@ class C_Engine : public I_Engine {
     void prepareWorkshopMenu();
     Button* createNewEquipButton(const ButtonFunction&, const float&, const float&);
     Button* createNewCloseButton();
-    void marry(Brother*, I_Equipment*);
-    void divorce(Brother*, I_Equipment*);
     void alertWebbingDevil(Brother*);
     void killAndDisarmWebbedBrothers();
     void resetLevelCooldowns();
@@ -270,7 +268,7 @@ class C_Engine : public I_Engine {
     void travelToHarderWoods();
     void travelToWebbyWoods();
     void travelToHardWebbyWoods();
-    void stockpilePartyResources();
+    void stockpilePartyResourcesAndEquipment();
     void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
     void rePositionInactiveBrothersAtCampsite();
@@ -438,4 +436,6 @@ public:
     bool collisionToTheRightDetected(const Vector2f&, const Force&);
 	void refundArrowToParty();
 	void refundArrowToStockpile();
+    void marry(Brother*, I_Equipment*);
+    void divorce(Brother*, I_Equipment*);
 };

@@ -295,10 +295,26 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         }
     }
     if (   !brotherMenu->open
-        && inventoryMenu->open) {
-        inventoryMenu->close();
-        inventorySlotAttachedToCursor = inventoryMenu->scrollFrom + _indexOffset;
-        SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
+        && inventoryMenu->open)
+    
+    {   
+        int slotIndex{(int)inventoryMenu->scrollFrom + _indexOffset};
+        if (   currentLocation == TravelLocation::Campsite
+            || inventory.at(slotIndex)->wasUnequippedDuringAdventure
+            || (   inventory.at(slotIndex)->brother != NULL
+                && inventory.at(slotIndex)->brother->inParty))
+        {
+            inventoryMenu->close();
+            inventorySlotAttachedToCursor = slotIndex;
+            SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
+        } else {
+            Notification* notification{new Notification(
+                {0.0f, 0.0f},
+                "That equipment is back at the campsite.",
+                &Atlas::warningNotificationTextFillColor)};
+            notification->age = 1.0f;
+            notifications.push_back(notification);
+        }
     }
 };
 
@@ -307,7 +323,7 @@ void C_Engine::travelToCampsite() {
     resetLevelCooldowns();
     killAndDisarmWebbedBrothers();
     generateCampsiteLevel();
-    stockpilePartyResources();
+    stockpilePartyResourcesAndEquipment();
     reviveTheFallen();
     spawnPlayerIntoLevel();
     removeIncapacitatedBrothersFromParty();
