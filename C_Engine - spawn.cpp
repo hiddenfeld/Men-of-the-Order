@@ -151,9 +151,9 @@ void C_Engine::startNewGameOnHard() {
     spawnNewPlayerRockBottomBlankSlate();
     travelToCampsite();
     gameWorldInitiated = true;
-    mainMenu.close();
-    mainMenu.buttons.at(1)->enabled = true;
-    mainMenu.buttons.at(mainMenu.buttons.size() - 1)->enabled = true;
+    mainMenu->close();
+    mainMenu->buttons.at(1)->enabled = true;
+    mainMenu->buttons.at(mainMenu->buttons.size() - 1)->enabled = true;
 };
 
 void C_Engine::resetProgress() {

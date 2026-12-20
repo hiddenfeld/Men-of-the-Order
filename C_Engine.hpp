@@ -40,7 +40,6 @@
 #include "HealConfigOrb.hpp"
 #include "InteractibleDoodad.hpp"
 #include "InventoryCard.hpp"
-#include "InventoryMenu.hpp"
 #include "Notification.hpp"
 #include "FormatStringUtility.cpp"
 #include "Pythagoras.cpp"
@@ -64,48 +63,48 @@ class C_Engine : public I_Engine {
     View foregroundView;
     View guiView;
 
-    Sprite arrowSprite;
-    Sprite arrowsSprite;
-    Sprite arrowsResourceIconSprite;
-    Sprite arrowHeadSprite;
-    Sprite brotherSprite;
-    Sprite bushSprite;
-    Sprite campsiteBackgroundSprite;
-    Sprite checkboxSprite;
-    Sprite cursingDevilSprite;
-    Sprite cursorSprite;
-    Sprite deadTreeSprite;
-    Sprite dirtRoadInTheWoodsSprite;
-    Sprite dirtRoadInTheDarkWoodsSprite;
-    Sprite equipmentSprite;
-    Sprite goblinSprite;
-    Sprite goblinMageSprite;
-    Sprite healConfigOrbSprite;
-    Sprite herbResourceIconSprite;
-    Sprite inventoryCardSprite;
-    Sprite logSprite;
-    Sprite shadeLogSprite;
-    Sprite shadeWoodResourceIconSprite;
-    Sprite slowingWebSprite;
-    Sprite spellBeadOrbSprite;
-    Sprite spellBeadResourceIconSprite;
-    Sprite spiderSilkResourceIconSprite;
-    Sprite squireSprite;
-    Sprite treeSprite;
-    Sprite webbedTreeSprite;
-    Sprite webbingSprite;
-    Sprite webbingDevilSprite;
-    Sprite woodenBowSprite;
-    Sprite woodenBowInventoryIconSprite;
-    Sprite woodenHammerSprite;
-    Sprite woodenHatchetSprite;
-    Sprite woodenBucklerSprite;
-    Sprite woodenSickleSprite;
-    Sprite woodenSpearSprite;
-    Sprite woodenSwordSprite;
-    Sprite woodenTowerShieldSprite;
-    Sprite woodResourceIconSprite;
-    Sprite workshopSprite;
+    Sprite* arrowSprite;
+    Sprite* arrowsSprite;
+    Sprite* arrowsResourceIconSprite;
+    Sprite* arrowHeadSprite;
+    Sprite* brotherSprite;
+    Sprite* bushSprite;
+    Sprite* campsiteBackgroundSprite;
+    Sprite* checkboxSprite;
+    Sprite* cursingDevilSprite;
+    Sprite* cursorSprite;
+    Sprite* deadTreeSprite;
+    Sprite* dirtRoadInTheWoodsSprite;
+    Sprite* dirtRoadInTheDarkWoodsSprite;
+    Sprite* equipmentSprite;
+    Sprite* goblinSprite;
+    Sprite* goblinMageSprite;
+    Sprite* healConfigOrbSprite;
+    Sprite* herbResourceIconSprite;
+    Sprite* inventoryCardSprite;
+    Sprite* logSprite;
+    Sprite* shadeLogSprite;
+    Sprite* shadeWoodResourceIconSprite;
+    Sprite* slowingWebSprite;
+    Sprite* spellBeadOrbSprite;
+    Sprite* spellBeadResourceIconSprite;
+    Sprite* spiderSilkResourceIconSprite;
+    Sprite* squireSprite;
+    Sprite* treeSprite;
+    Sprite* webbedTreeSprite;
+    Sprite* webbingSprite;
+    Sprite* webbingDevilSprite;
+    Sprite* woodenBowSprite;
+    Sprite* woodenBowInventoryIconSprite;
+    Sprite* woodenHammerSprite;
+    Sprite* woodenHatchetSprite;
+    Sprite* woodenBucklerSprite;
+    Sprite* woodenSickleSprite;
+    Sprite* woodenSpearSprite;
+    Sprite* woodenSwordSprite;
+    Sprite* woodenTowerShieldSprite;
+    Sprite* woodResourceIconSprite;
+    Sprite* workshopSprite;
 
     int xRenderBoundary;
     float renderDistanceBoundary;
@@ -164,20 +163,20 @@ class C_Engine : public I_Engine {
     Building* workshop;
 
     Font arialFont;
-    sf::Text debugText;
-    sf::Text helpText;
-    sf::Text zoneTitleText;
+    sf::Text* debugText;
+    sf::Text* helpText;
+    sf::Text* zoneTitleText;
     sf::RectangleShape rectangle;
 
     HealConfigOrb healConfigOrb;
     std::vector<ResourceIcon> resourceIcons;
-    Menu mainMenu;
+    Menu* mainMenu;
     ButtonFunction mainMenuTempFunction{ButtonFunction::NewGame};
-    Menu travelMenu;
-    BrotherMenu brotherMenu;
-    InventoryMenu inventoryMenu;
-    CraftingBuildingMenu spellBeadOrbMenu;
-    CraftingBuildingMenu workshopMenu;
+    Menu* travelMenu;
+    BrotherMenu* brotherMenu;
+    Menu* inventoryMenu;
+    CraftingBuildingMenu* spellBeadOrbMenu;
+    CraftingBuildingMenu* workshopMenu;
     std::vector<Notification*> notifications;
     int revivalCost{10};
 
@@ -234,8 +233,6 @@ class C_Engine : public I_Engine {
     Vector2i mousePosRelativeToTopLeftCornerOfWindow;
 	Vector2i ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector2i&) const;
     void resetViewsAndRenderBounds();
-    void inputTriggersSpellOrbShot();
-    void triggerEMP();
     void togglePaused();
     void toggleTravelMenu();
     void toggleInventoryMenu();
@@ -262,7 +259,7 @@ class C_Engine : public I_Engine {
     void refreshWorkshopCardOntoRecipe(InventoryCard*,
                                        const std::pair<ItemName, std::map<ResourceType, int>>&);
     int ascertainPartyPosition(Brother*);
-    String convertPartyPositionToString(const int&);
+    std::string convertPartyPositionToString(const int&);
     void leftClick();
     void rightClick();
     void executeButtonFunction(const ButtonFunction&);
@@ -298,6 +295,9 @@ class C_Engine : public I_Engine {
     void updatePausedGame(const float&);
     void updateRunningGame(const float&);
     void countDownCooldownsAndTimewindows(const float&);
+    void updatePlayer(const float&);
+    void attemptToThrowPlayerSpellOrb();
+    void attemptToFirePlayerEMP();
     void updateArrows(const float&);
     bool validateArrowHit(Arrow*, I_Attackable*);
     void updateEMPs(const float&);

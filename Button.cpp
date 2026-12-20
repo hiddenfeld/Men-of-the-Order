@@ -6,13 +6,13 @@ Button::Button(
 	const sf::Vector2f& _position,
 	std::string _text,
 	const sf::Font& _font)
-	:	function(_function)
+	:	function(_function),
+		text(_font)
 {
 	rectangle.setPosition(_position);
 	rectangle.setSize({300.0f, 70.0f});
 	text.setString(_text);
-	text.setPosition(_position.x + 15.0f, _position.y + 10.0f);
-	text.setFont(_font);
+	text.setPosition({_position.x + 15.0f, _position.y + 10.0f});
 	text.setCharacterSize(28);
 	disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
 	rectangleColor = &Atlas::buttonRectangleColor;
@@ -31,13 +31,13 @@ Button::Button(
 	const float& _columnIndex)
 	:	function(_function),
 		rowIndex(_rowIndex),
-		columnIndex(_columnIndex)
+		columnIndex(_columnIndex),
+		text(_font)
 {
 	rectangle.setPosition(_position);
 	rectangle.setSize({300.0f, 70.0f});
 	text.setString(_text);
-	text.setPosition(_position.x + 15.0f, _position.y + 10.0f);
-	text.setFont(_font);
+	text.setPosition({_position.x + 15.0f, _position.y + 10.0f});
 	text.setCharacterSize(28);
 	disabledRectangleColor = &Atlas::disabledButtonRectangleColor;
 	rectangleColor = &Atlas::buttonRectangleColor;
@@ -64,13 +64,13 @@ Button::Button(
 		highlightedRectangleColor(_highlightedButtonColor),
 		disabledTextColor(_disabledTextColor),
 		textColor(_textColor),
-		highlightedTextColor(_highlightedTextColor)
+		highlightedTextColor(_highlightedTextColor),
+		text(_font)
 {
 	rectangle.setPosition(_position);
 	rectangle.setSize({300.0f, 80.0f});
 	text.setString(_text);
-	text.setPosition(_position.x + 15.0f, _position.y + 15.0f);
-	text.setFont(_font);
+	text.setPosition({_position.x + 15.0f, _position.y + 15.0f});
 	text.setCharacterSize(28);
 };
 

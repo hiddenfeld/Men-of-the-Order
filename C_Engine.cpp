@@ -4,25 +4,27 @@ C_Engine::C_Engine()
     :   healConfigOrb({0.0f, 0.0f}, &castingSpeedSetting, &healingStrength)
 {
     Vector2f resolution(
-        {(float)VideoMode::getDesktopMode().width,
-         (float)VideoMode::getDesktopMode().height}
+        {(float)VideoMode::getDesktopMode().size.x,
+         (float)VideoMode::getDesktopMode().size.y}
     );
     window.create(
-        VideoMode((unsigned int)(((int)(resolution.x) * 3) / 4),
-                  (unsigned int)(((int)(resolution.y) * 3) / 4)),
+        VideoMode({(unsigned int)(((int)(resolution.x) * 3) / 4),
+                   (unsigned int)(((int)(resolution.y) * 3) / 4)}),
         "Men of the Order",
-        Style::Default
+        Style::Default,
+        State::Windowed
     );
     window.setVerticalSyncEnabled(true);
     window.setMouseCursorVisible(false);
     xRenderBoundary = 750;
 
-    arialFont.loadFromFile("arial.ttf");
-    debugText.setFont(arialFont);
-    helpText.setFont(arialFont);
-    zoneTitleText.setFont(arialFont);
-    zoneTitleText.setCharacterSize(40);
-    zoneTitleText.setFillColor(sf::Color::White);
+    if (!arialFont.openFromFile("arial.ttf"))
+        std::cout << "ERROR in C_Engine.cpp->C_Engine::C_Engine on line #" << __LINE__ << ". Couldn't load font from file 'arial.ttf'." << std::endl;
+    debugText = new sf::Text(arialFont);
+    helpText = new sf::Text(arialFont);
+    zoneTitleText = new sf::Text(arialFont);
+    zoneTitleText->setCharacterSize(40);
+    zoneTitleText->setFillColor(sf::Color::White);
     playerPosition = {0.0f, 400.0f};
     Atlas::load();
     altButtonDown = false;
@@ -55,7 +57,7 @@ C_Engine::C_Engine()
     prepareSprites();
     prepareResourceIcons();
     prepareMenus();
-    mainMenu.open = true;
+    mainMenu->open = true;
 };
 
 void C_Engine::start() {
@@ -173,13 +175,13 @@ I_Unit* C_Engine::ascertainClosestValidAttackTargetForMonster(I_Unit* _monster) 
 void C_Engine::notifyAboutBrotherChange(Brother* _brother, Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
-    if (   brotherMenu.open
-        && brotherMenu.brother == _brother)
+    if (   brotherMenu->open
+        && brotherMenu->brother == _brother)
         refreshBrotherMenu(_brother);
 };
 
 void C_Engine::notifyAboutInventoryChange() {
-    if (inventoryMenu.open)
+    if (inventoryMenu->open)
         refreshInventoryMenu();
 };
 

@@ -18,8 +18,8 @@ HealConfigOrb::HealConfigOrb(
 };
 
 void HealConfigOrb::realignAccordingToView(const sf::View& _view) {
-	position.x = (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).width / 2.0f;
-	position.y = _view.getSize().y - (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).height / 2.0f;
+	position.x = (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).size.x / 2.0f;
+	position.y = _view.getSize().y - (float)Atlas::spriteBounds.at(SpriteName::HealConfigOrb).size.y / 2.0f;
 };
 
 bool HealConfigOrb::containsMouseAt(const sf::Vector2i& _mousePosition) {

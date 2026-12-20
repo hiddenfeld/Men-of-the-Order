@@ -21,11 +21,10 @@ void SoundManager::playSound( const std::pair<SoundOrigin, SoundReason>& _pair, 
 		bool freeSpotFound{ false };
 		for (unsigned int i{ 0 }; i < sounds.size() && !freeSpotFound; i++) {
 			if (sounds.at(i) == NULL) {
-				sounds.at(i) = new sf::Sound;
 				if (Atlas::bufferedSounds.at(_pair).size() > 1) {
-					sounds.at(i)->setBuffer(Atlas::bufferedSounds.at(_pair).at(randomIntFromZeroTo((unsigned int)(Atlas::bufferedSounds.at(_pair).size() - 1))));
+					sounds.at(i) = new sf::Sound(Atlas::bufferedSounds.at(_pair).at(randomIntFromZeroTo((unsigned int)(Atlas::bufferedSounds.at(_pair).size() - 1))));
 				} else {
-					sounds.at(i)->setBuffer(Atlas::bufferedSounds.at(_pair).at(0));
+					sounds.at(i) = new sf::Sound(Atlas::bufferedSounds.at(_pair).at(0));
 				}
 				float instanceVolume{ SoundManager::volume - ( 80.f * ( _volumeByDistanceToPlayer / 900.0f ) ) };
 				if (instanceVolume < SoundManager::volume * 0.04f) {
@@ -46,7 +45,7 @@ void SoundManager::playSound( const std::pair<SoundOrigin, SoundReason>& _pair, 
 void SoundManager::pauseSounds() {
 	for (unsigned int i{ 0 }; i < sounds.size(); i++) {
 		if (sounds.at(i) != NULL) {
-			if (sounds.at(i)->Playing) {
+			if (sounds.at(i)->getStatus() == sf::SoundSource::Status::Playing) {
 				sounds.at(i)->pause();
 			}
 		}
@@ -56,7 +55,7 @@ void SoundManager::pauseSounds() {
 void SoundManager::unpauseSounds() {
 	for (unsigned int i{ 0 }; i < sounds.size(); i++) {
 		if (sounds.at(i) != NULL) {
-			if (sounds.at(i)->Paused) {
+			if (sounds.at(i)->getStatus() == sf::SoundSource::Status::Paused) {
 				sounds.at(i)->play();
 			}
 		}

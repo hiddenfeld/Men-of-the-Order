@@ -75,13 +75,13 @@ bool Building::hasEnoughResourcesForCraftingDequeTopOrItsEmpty() {
 
 bool Building::containsMouseAt(const sf::Vector2i& _mousePosition) {
 	sf::IntRect spriteBounds{Atlas::spriteBounds.at(Atlas::buildingTypeSpriteNames.at(type))};
-	if (_mousePosition.x < (int)position.x + leftContainsMouseAtCorrector  - spriteBounds.width  / 3)
+	if (_mousePosition.x < (int)position.x + leftContainsMouseAtCorrector  - spriteBounds.size.x  / 3)
 		return false;
-	if (_mousePosition.x > (int)position.x + rightContainsMouseAtCorrector + spriteBounds.width  / 3)
+	if (_mousePosition.x > (int)position.x + rightContainsMouseAtCorrector + spriteBounds.size.x  / 3)
 		return false;
-	if (_mousePosition.y < topContainsMouseAtCorrector - spriteBounds.height / 3)
+	if (_mousePosition.y < topContainsMouseAtCorrector - spriteBounds.size.y / 3)
 		return false;
-	if (_mousePosition.y > bottomContainsMouseAtCorrector + spriteBounds.height / 3)
+	if (_mousePosition.y > bottomContainsMouseAtCorrector + spriteBounds.size.y / 3)
 		return false;
 	return true;
 };

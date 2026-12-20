@@ -4,4 +4,6 @@
 
 struct BrotherMenu : public Menu {
 	Brother* brother{NULL};
+
+	BrotherMenu(const sf::Font&);
 };

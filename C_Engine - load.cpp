@@ -6,9 +6,9 @@ void C_Engine::load() {
     loadSavedGameFromFile(saveFile);
     travelToCampsite();
     gameWorldInitiated = true;
-    mainMenu.close();
-    mainMenu.buttons.at(1)->enabled = true;
-    mainMenu.buttons.at(mainMenu.buttons.size() - 1)->enabled = true;
+    mainMenu->close();
+    mainMenu->buttons.at(1)->enabled = true;
+    mainMenu->buttons.at(mainMenu->buttons.size() - 1)->enabled = true;
 };
 
 void C_Engine::loadSavedGameFromFile(std::ifstream& _saveFile) {

@@ -1,158 +1,149 @@
 #include "C_Engine.hpp"
 
 void C_Engine::input() {
-    sf::Event event;
-    window.pollEvent(event);
-    if (event.type == sf::Event::Closed) {
-        window.close();
-    }
-    if (event.type == sf::Event::Resized) {
-        resetViewsAndRenderBounds();
-    }
-    if (window.hasFocus()) {
-        if (   !gameWorldInitiated
-            && mainMenu.open
-            && mainMenu.subMenus.at(1).open
-            && debugModeEnabled
-            && altButtonDown
-            && aButtonDown
-            && cButtonDown
-            && eButtonDown
-            && hButtonDown
-            && tButtonDown)
-            startNewGameWithCheatPlayer();
-        if (event.type == sf::Event::MouseWheelScrolled) {
-            if (event.mouseWheelScroll.delta > 0.0f)
-                scrollUp();
-            else if (event.mouseWheelScroll.delta < 0.0f)
-                scrollDown();
-        }
-        if (Keyboard::isKeyPressed(Keyboard::Space)) {
-            triggerEMP();
-            spaceButtonDown = true;
-        } else
-            spaceButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::Escape)) {
-            if (!escapeButtonDown)
-                escape();
-            escapeButtonDown = true;
-        } else
-            escapeButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::Pause)) {
-            if (!pauseButtonDown)
-                togglePaused();
-            pauseButtonDown = true;
-        } else
-            pauseButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::T)) {
-            if (   !tButtonDown
-                && !gamePaused
-                && gameWorldInitiated)
-                toggleTravelMenu();
-            tButtonDown = true;
-        } else
-            tButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::I)) {
-            if (   !iButtonDown
-                && !gamePaused)
-                toggleInventoryMenu();
-            iButtonDown = true;
-        } else
-            iButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::C))
-            cButtonDown = true;
-        else
-            cButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::E))
-            eButtonDown = true;
-        else
-            eButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::H))
-            hButtonDown = true;
-        else
-            hButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::W)) {
-            if (   !wButtonDown
-                && !gamePaused
-                && gameWorldInitiated)
-                toggleWorkshopMenu();
-            wButtonDown = true;
-        } else
-            wButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::O)) {
-            if (   !oButtonDown
-                && !gamePaused
-                && gameWorldInitiated)
-                toggleSpellBeadOrbMenu();
-            oButtonDown = true;
-        } else
-            oButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::LShift))
-            leftShiftButtonDown = true;
-        else
-            leftShiftButtonDown = false;
-        if (!gamePaused) {
-            if (Keyboard::isKeyPressed(Keyboard::D)) {
-                if (!dButtonDown) {
-                    if (doubleTapDButtonTimeWindow > 0.0f)
-                        playerFacingRight = true;
-                    doubleTapDButtonTimeWindow = 0.35f;
-                }
-                dButtonDown = true;
-                movePlayerToTheRight();
-            } else
-                dButtonDown = false;
-            if (Keyboard::isKeyPressed(Keyboard::A)) {
-                if (!aButtonDown) {
-                    if (doubleTapAButtonTimeWindow > 0.0f)
-                        playerFacingRight = false;
-                    doubleTapAButtonTimeWindow = 0.35f;
-                }
-                aButtonDown = true;
-                movePlayerToTheLeft();
-            } else
-                aButtonDown = false;
-        }
-        if (Keyboard::isKeyPressed(Keyboard::LAlt))
-            altButtonDown = true;
-        else
-            altButtonDown = false;
-        if (Keyboard::isKeyPressed(Keyboard::F2)) {
-            if (!f2ButtonDown) {
-                if (debugModeEnabled)
-                    debugModeEnabled = false;
-                else
-                    debugModeEnabled = true;
-            }
-            f2ButtonDown = true;
-        } else
-            f2ButtonDown = false;
-        determineArrowHeadUnderMouse();
-        determineButtonUnderMouse();
-        determineCheckboxUnderMouse();
-        determineBrotherUnderMouse();
-        determineInventoryCardUnderMouse();
-        determineMenuUnderMouse();
-        determineBuildingUnderMouse();
-        determineResourceIconUnderMouse();
-        if (Mouse::isButtonPressed(Mouse::Left)) {
-            if (!leftMouseButtonDown)
-                leftClick();
-            leftMouseButtonDown = true;
-        } else
-            leftMouseButtonDown = false;
-        if (Mouse::isButtonPressed(Mouse::Right)) {
-            if (!rightMouseButtonDown)
-                rightClick();
-            rightMouseButtonDown = true;
-        } else
-            rightMouseButtonDown = false;
-        if (!gamePaused)
-            if (   leftMouseButtonDown
-                && rightMouseButtonDown)
-                inputTriggersSpellOrbShot();
-    }
 	mousePosRelativeToTopLeftCornerOfWindow = ascertainMousePosRelativeToTopLeftCornerOfWindow(Mouse::getPosition());
+    while (const std::optional event = window.pollEvent())
+    {
+        if (event->is<sf::Event::Closed>())
+            window.close();
+        if (event->is<sf::Event::Resized>())
+            resetViewsAndRenderBounds();
+        if (window.hasFocus()) {
+            if (   !gameWorldInitiated
+                && mainMenu->open
+                && mainMenu->subMenus.at(1).open
+                && debugModeEnabled
+                && altButtonDown
+                && aButtonDown
+                && cButtonDown
+                && eButtonDown
+                && hButtonDown
+                && tButtonDown)
+                startNewGameWithCheatPlayer();
+            if (const auto* mouseWheel = event->getIf<sf::Event::MouseWheelScrolled>())
+                if (mouseWheel->delta > 0.f)
+                    scrollUp();
+                else if (mouseWheel->delta < 0.f)
+                    scrollDown();
+            if (Keyboard::isKeyPressed(Keyboard::Key::Space)) {
+                spaceButtonDown = true;
+            } else
+                spaceButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::Escape)) {
+                if (!escapeButtonDown)
+                    escape();
+                escapeButtonDown = true;
+            } else
+                escapeButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::Pause)) {
+                if (!pauseButtonDown)
+                    togglePaused();
+                pauseButtonDown = true;
+            } else
+                pauseButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::T)) {
+                if (   !tButtonDown
+                    && !gamePaused
+                    && gameWorldInitiated)
+                    toggleTravelMenu();
+                tButtonDown = true;
+            } else
+                tButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::I)) {
+                if (   !iButtonDown
+                    && !gamePaused)
+                    toggleInventoryMenu();
+                iButtonDown = true;
+            } else
+                iButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::C))
+                cButtonDown = true;
+            else
+                cButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::E))
+                eButtonDown = true;
+            else
+                eButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::H))
+                hButtonDown = true;
+            else
+                hButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::W)) {
+                if (   !wButtonDown
+                    && !gamePaused
+                    && gameWorldInitiated)
+                    toggleWorkshopMenu();
+                wButtonDown = true;
+            } else
+                wButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::O)) {
+                if (   !oButtonDown
+                    && !gamePaused
+                    && gameWorldInitiated)
+                    toggleSpellBeadOrbMenu();
+                oButtonDown = true;
+            } else
+                oButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::LShift))
+                leftShiftButtonDown = true;
+            else
+                leftShiftButtonDown = false;
+            if (!gamePaused) {
+                if (Keyboard::isKeyPressed(Keyboard::Key::D)) {
+                    if (!dButtonDown) {
+                        if (doubleTapDButtonTimeWindow > 0.0f)
+                            playerFacingRight = true;
+                        doubleTapDButtonTimeWindow = 0.35f;
+                    }
+                    dButtonDown = true;
+                } else
+                    dButtonDown = false;
+                if (Keyboard::isKeyPressed(Keyboard::Key::A)) {
+                    if (!aButtonDown) {
+                        if (doubleTapAButtonTimeWindow > 0.0f)
+                            playerFacingRight = false;
+                        doubleTapAButtonTimeWindow = 0.35f;
+                    }
+                    aButtonDown = true;
+                } else
+                    aButtonDown = false;
+            }
+            if (Keyboard::isKeyPressed(Keyboard::Key::LAlt))
+                altButtonDown = true;
+            else
+                altButtonDown = false;
+            if (Keyboard::isKeyPressed(Keyboard::Key::F2)) {
+                if (!f2ButtonDown) {
+                    if (debugModeEnabled)
+                        debugModeEnabled = false;
+                    else
+                        debugModeEnabled = true;
+                }
+                f2ButtonDown = true;
+            } else
+                f2ButtonDown = false;
+            determineArrowHeadUnderMouse();
+            determineButtonUnderMouse();
+            determineCheckboxUnderMouse();
+            determineBrotherUnderMouse();
+            determineInventoryCardUnderMouse();
+            determineMenuUnderMouse();
+            determineBuildingUnderMouse();
+            determineResourceIconUnderMouse();
+            if (Mouse::isButtonPressed(Mouse::Button::Left)) {
+                if (!leftMouseButtonDown)
+                    leftClick();
+                leftMouseButtonDown = true;
+            } else
+                leftMouseButtonDown = false;
+            if (Mouse::isButtonPressed(Mouse::Button::Right)) {
+                if (!rightMouseButtonDown)
+                    rightClick();
+                rightMouseButtonDown = true;
+            } else
+                rightMouseButtonDown = false;
+        }
+    }
 };
 
 Vector2i C_Engine::ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector2i& _mousePos) const {
@@ -161,70 +152,18 @@ Vector2i C_Engine::ascertainMousePosRelativeToTopLeftCornerOfWindow(const Vector
 };
 
 void C_Engine::resetViewsAndRenderBounds() {
-    gameWorldView. reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
-    foregroundView.reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
-    guiView.       reset(FloatRect(0.0f, 0.0f, (float)(window.getSize().x), (float)(window.getSize().y)));
+    gameWorldView   = sf::View(sf::FloatRect({0.f, 0.f}, sf::Vector2f(window.getSize())));
+    foregroundView  = sf::View(sf::FloatRect({0.f, 0.f}, sf::Vector2f(window.getSize())));
+    guiView         = sf::View(sf::FloatRect({0.f, 0.f}, sf::Vector2f(window.getSize())));
     xRenderBoundary = (int)(gameWorldView.getSize().x / 2) + 750;
     renderDistanceBoundary = (float)(gameWorldView.getSize().x / 2.0f) + 500.0f;
-    mainMenu.realignAccordingToView(guiView);
-    travelMenu.realignAccordingToView(guiView);
-    brotherMenu.realignAccordingToView(guiView);
-    inventoryMenu.realignAccordingToView(guiView);
-    spellBeadOrbMenu.realignAccordingToView(guiView);
-    workshopMenu.realignAccordingToView(guiView);
+    mainMenu->realignAccordingToView(guiView);
+    travelMenu->realignAccordingToView(guiView);
+    brotherMenu->realignAccordingToView(guiView);
+    inventoryMenu->realignAccordingToView(guiView);
+    spellBeadOrbMenu->realignAccordingToView(guiView);
+    workshopMenu->realignAccordingToView(guiView);
     healConfigOrb.realignAccordingToView(guiView);
-};
-
-void C_Engine::inputTriggersSpellOrbShot() {
-    if (   !leftShiftButtonDown
-        && playerSpellOrbLaunchCooldown <= 0.0f)
-    {
-        // read settings and prepare cost check and launching
-        int effectiveHealingStrength{healingStrength};
-        float effectiveplayerSpellOrbLaunchSpeed{playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)};
-        int effectiveSpellOrbLaunchSpellBeadCost{(healingStrength - 1) + (int)castingSpeedSetting};
-        int* relevantResourcePool{currentLocation == TravelLocation::Campsite ?
-                                    &stockpileResources.at(ResourceType::SpellBeads) :
-                                    &partyResources.at(ResourceType::SpellBeads)};
-        // if the player can't afford the boosted cast, do a regular one
-        if (*relevantResourcePool < effectiveSpellOrbLaunchSpellBeadCost) {
-            effectiveHealingStrength = 1;
-            effectiveplayerSpellOrbLaunchSpeed = playerSpellOrbLaunchSpeed;
-            effectiveSpellOrbLaunchSpellBeadCost = 0;
-        }
-        // do the launch with the determined values
-        sf::Vector2f spellOrbMovement{(float)relativeMousePosition.x - playerPosition.x,
-                                      (float)relativeMousePosition.y - playerPosition.y};
-        spellOrbs.push_back(new SpellOrb(Force::MenOfTheOrder,
-                                         SpellOrbType::Heal,
-                                         playerPosition,
-                                         lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
-                                         5.0f,
-                                         effectiveHealingStrength));
-        playerSpellOrbLaunchCooldown = effectiveplayerSpellOrbLaunchSpeed;
-        *relevantResourcePool -= effectiveSpellOrbLaunchSpellBeadCost;
-        SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
-    }
-};
-
-void C_Engine::triggerEMP() {
-    if (playerEMPCooldown <= 0.0f) {
-        bool pricePaid{false};
-        if (   currentLocation == TravelLocation::Campsite
-            && stockpileResources.at(ResourceType::SpellBeads) >= 100) {
-            stockpileResources.at(ResourceType::SpellBeads) -= 100;
-            pricePaid = true;
-        } else if (   currentLocation != TravelLocation::Campsite
-                   && partyResources.at(ResourceType::SpellBeads) >= 100) {
-            partyResources.at(ResourceType::SpellBeads) -= 100;
-            pricePaid = true;
-        }
-        if (pricePaid) {
-            emps.push_back(new EarieMagicPulse(Force::MenOfTheOrder, playerPosition));
-            playerEMPCooldown = playerEMPSpeed;
-            SoundManager::playSound({SoundOrigin::EMP, SoundReason::Spawn}, 500.0f);
-        }
-    }
 };
 
 void C_Engine::togglePaused() {
@@ -232,26 +171,26 @@ void C_Engine::togglePaused() {
 };
 
 void C_Engine::toggleTravelMenu() {
-    if (travelMenu.open) {
-        travelMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    if (travelMenu->open) {
+        travelMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
     } else {
         I_Menu* openIMenu{determineDominantMenu()};
         if (openIMenu != NULL)
             openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-        travelMenu.open = true;
+        travelMenu->open = true;
         inventorySlotAttachedToCursor = -1;
     }
     SoundManager::playSound({SoundOrigin::Gui, SoundReason::ButtonPressed}, 2000.0f);
 };
 
 void C_Engine::toggleInventoryMenu() {
-    if (inventoryMenu.open)
-        inventoryMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    if (inventoryMenu->open)
+        inventoryMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
     else {
         I_Menu* openIMenu{determineDominantMenu()};
         if (openIMenu != NULL)
             openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-        inventoryMenu.open = true;
+        inventoryMenu->open = true;
         refreshInventoryMenu();
         inventorySlotAttachedToCursor = -1;
     }
@@ -259,13 +198,13 @@ void C_Engine::toggleInventoryMenu() {
 };
 
 void C_Engine::toggleSpellBeadOrbMenu() {
-    if (spellBeadOrbMenu.open)
-        spellBeadOrbMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    if (spellBeadOrbMenu->open)
+        spellBeadOrbMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
     else {
         I_Menu* openIMenu{determineDominantMenu()};
         if (openIMenu != NULL)
             openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-        spellBeadOrbMenu.open = true;
+        spellBeadOrbMenu->open = true;
         refreshSpellBeadOrbMenu();
         inventorySlotAttachedToCursor = -1;
     }
@@ -273,13 +212,13 @@ void C_Engine::toggleSpellBeadOrbMenu() {
 };
 
 void C_Engine::toggleWorkshopMenu() {
-    if (workshopMenu.open)
-        workshopMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+    if (workshopMenu->open)
+        workshopMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
     else {
         I_Menu* openIMenu{determineDominantMenu()};
         if (openIMenu != NULL)
             openIMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-        workshopMenu.open = true;
+        workshopMenu->open = true;
         refreshWorkshopMenu();
         inventorySlotAttachedToCursor = -1;
     }
@@ -350,8 +289,8 @@ void C_Engine::determineInventoryCardUnderMouse() {
                 return;
             }
         }
-        if (   menu == &workshopMenu
-            || menu == &spellBeadOrbMenu)
+        if (   menu == workshopMenu
+            || menu == spellBeadOrbMenu)
         {
             CraftingBuildingMenu* workshopMenu{static_cast<CraftingBuildingMenu*>(menu)};
             for (unsigned int i{0}; i < workshopMenu->secondaryInventoryCards.size(); i++) {
@@ -452,7 +391,7 @@ void C_Engine::leftClick() {
     }
     if (   currentLocation == TravelLocation::Campsite
         && !gamePaused
-        && (   brotherMenu.open
+        && (   brotherMenu->open
             || determineDominantMenu() == NULL)
         && menuUnderMouse == NULL
         && brotherUnderMouse != NULL
@@ -466,14 +405,14 @@ void C_Engine::leftClick() {
     {
         I_Menu* openMenu{determineDominantMenu()};
         if (openMenu == NULL) {
-            workshopMenu.open = true;
+            workshopMenu->open = true;
             refreshWorkshopMenu();
         } else {
-            if (openMenu == &workshopMenu)
-                workshopMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+            if (openMenu == workshopMenu)
+                workshopMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
             else {
                 openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-                workshopMenu.open = true;
+                workshopMenu->open = true;
                 refreshWorkshopMenu();
             }
         }
@@ -484,14 +423,14 @@ void C_Engine::leftClick() {
     {
         I_Menu* openMenu{determineDominantMenu()};
         if (openMenu == NULL) {
-            spellBeadOrbMenu.open = true;
+            spellBeadOrbMenu->open = true;
             refreshSpellBeadOrbMenu();
         } else {
-            if (openMenu == &workshopMenu)
-                spellBeadOrbMenu.recursiveClose(RecursiveMenuCloseMode::SubMenues);
+            if (openMenu == spellBeadOrbMenu)
+                spellBeadOrbMenu->recursiveClose(RecursiveMenuCloseMode::SubMenues);
             else {
                 openMenu->recursiveClose(RecursiveMenuCloseMode::BothSubAndParentMenues);
-                spellBeadOrbMenu.open = true;
+                spellBeadOrbMenu->open = true;
                 refreshSpellBeadOrbMenu();
             }
         }
@@ -531,7 +470,7 @@ void C_Engine::escape() {
     if (menu != NULL)
         menu->close();
     else
-        mainMenu.open = true;
+        mainMenu->open = true;
 };
 
 void C_Engine::stockpilePartyResources() {
@@ -624,7 +563,7 @@ void C_Engine::reviveFallenBrother(Brother* _brother) {
 
 void C_Engine::openBrotherMenu(Brother* _brother) {
     refreshBrotherMenu(_brother);
-    brotherMenu.open = true;
+    brotherMenu->open = true;
 };
 
 int C_Engine::ascertainPartyPosition(Brother* _brother) {
@@ -635,7 +574,7 @@ int C_Engine::ascertainPartyPosition(Brother* _brother) {
     return -99;
 };
 
-String C_Engine::convertPartyPositionToString(const int& _position) {
+std::string C_Engine::convertPartyPositionToString(const int& _position) {
     switch (_position) {
         case -99:
             return "- none -";
@@ -661,22 +600,22 @@ String C_Engine::convertPartyPositionToString(const int& _position) {
 };
 
 I_Menu* C_Engine::determineDominantMenu() {
-    I_Menu* openMenu{travelMenu.getOpenMenu()};
+    I_Menu* openMenu{travelMenu->getOpenMenu()};
     if (openMenu != NULL)
         return openMenu;
-    openMenu = inventoryMenu.getOpenMenu();
+    openMenu = inventoryMenu->getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    openMenu = brotherMenu.getOpenMenu();
+    openMenu = brotherMenu->getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    openMenu = spellBeadOrbMenu.getOpenMenu();
+    openMenu = spellBeadOrbMenu->getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    openMenu = workshopMenu.getOpenMenu();
+    openMenu = workshopMenu->getOpenMenu();
     if (openMenu != NULL)
         return openMenu;
-    return mainMenu.getOpenMenu();
+    return mainMenu->getOpenMenu();
 };
 
 bool C_Engine::thereAreNoBrothersCurrentlyWithThisOrder(const OrderType& _orderType) {

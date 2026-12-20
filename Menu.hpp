@@ -52,6 +52,8 @@ struct Menu : public I_Menu {
 	void realignAccordingToViewCenter(const sf::View&);
 	void realignAccordingToViewTop(const sf::View&);
 
+	Menu(const sf::Font&);
+
 	void close();
 	float getLinesLineHeight();
 	float getTableLineHeight();

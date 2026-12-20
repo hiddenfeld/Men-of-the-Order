@@ -99,7 +99,8 @@ int Atlas::calculateChanceToImprove(const int& _chanceToSucceed) {
 
 sf::Texture Atlas::newTexture(const std::string& _path) {
 	sf::Texture texture;
-	texture.loadFromFile(_path);
+	if (!texture.loadFromFile(_path))
+		std::cout << "ERROR in Atlas.cpp->Atlas::newTexture on line #" << __LINE__ << ". Couldn't load texture from file '" << _path << "'." << std::endl;
 	return texture;
 };
 

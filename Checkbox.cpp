@@ -14,9 +14,9 @@ Checkbox::Checkbox(
 void Checkbox::draw(sf::RenderWindow* _window) {
 	sprite->setPosition(position);
 	if (*referenceBool)
-		sprite->setTextureRect({55, 0, 55, 55});
+		sprite->setTextureRect({{55, 0}, {55, 55}});
 	else 
-		sprite->setTextureRect({ 0, 0, 55, 55});
+		sprite->setTextureRect({{ 0, 0}, {55, 55}});
 	_window->draw(*sprite);
 };
 
