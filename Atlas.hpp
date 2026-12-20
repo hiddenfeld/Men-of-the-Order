@@ -78,6 +78,7 @@ struct Atlas {
 	static void loadAnimatedSpritePoses();
 	static void loadRenderPoseIntRects();
 	static void loadSounds();
+	static void loadSoundBuffer(sf::SoundBuffer&, const std::string&);
 	static void loadSpriteBounds();
 	static void loadTexturesAndTheirOverlays();
 	static bool forcesAreEnemies(const Force&, const Force&);

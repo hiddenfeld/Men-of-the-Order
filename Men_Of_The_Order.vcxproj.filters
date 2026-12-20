@@ -291,6 +291,9 @@
     <ClCompile Include="C_Engine - load.cpp">
       <Filter>Source Files\C_Engine - Input</Filter>
     </ClCompile>
+    <ClCompile Include="BrotherMenu.cpp">
+      <Filter>Source Files\GuiElements</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -385,9 +388,6 @@
     </ClInclude>
     <ClInclude Include="ButtonAlignmentType.hpp">
       <Filter>Header Files\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="InventoryMenu.hpp">
-      <Filter>Header Files\guiElements</Filter>
     </ClInclude>
     <ClInclude Include="I_Menu.hpp">
       <Filter>Header Files\guiElements</Filter>
@@ -532,41 +532,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="sfml-network-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-network-d-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-system-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-system-d-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-window-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-window-d-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="openal32.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-audio-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-audio-d-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-graphics-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="sfml-graphics-d-2.dll">
-      <Filter>Resource Files</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <Text Include="Concept.txt">
       <Filter>Resource Files\Concept</Filter>
     </Text>
@@ -634,5 +599,37 @@
     <Image Include="spritesheets\workshop.png">
       <Filter>Resource Files</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="sfml-audio-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-audio-d-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-graphics-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-graphics-d-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-network-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-network-d-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-system-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-system-d-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-window-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sfml-window-d-3.dll">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -1,6 +1,12 @@
 #pragma once
 #include "Menu.hpp"
 
+Menu::Menu(const sf::Font& _font)
+	:	headline(_font),
+		linesTempText(_font) {
+
+};
+
 void Menu::draw(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowHead* _arrowHeadUnderMouse) {
 	bool openSubMenuFound{false};
 	for (unsigned int i{0}; i < subMenus.size(); i++) {
@@ -29,17 +35,18 @@ void Menu::drawSelf(sf::RenderWindow* _window, Button* _buttonUnderMouse, ArrowH
 		}
 	}
 	for (unsigned int i{0}; i < lines.size(); i++) {
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin, rectangle.getPosition().y + topContentMargin + linesLineHeight * i);
+		linesTempText.setPosition({rectangle.getPosition().x + leftContentMargin,
+								   rectangle.getPosition().y + topContentMargin + linesLineHeight * i});
 		linesTempText.setString(lines.at(i));
 		_window->draw(linesTempText);
 	}
 	for (unsigned int i{0}; i < table.size(); i++) {
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + leftTableMargin,
-								  rectangle.getPosition().y + topContentMargin + topTableMargin + tableLineHeight * i);
+		linesTempText.setPosition({rectangle.getPosition().x + leftContentMargin + leftTableMargin,
+								   rectangle.getPosition().y + topContentMargin + topTableMargin + tableLineHeight * i});
 		linesTempText.setString(table.at(i).first);
 		_window->draw(linesTempText);
-		linesTempText.setPosition(rectangle.getPosition().x + leftContentMargin + leftTableMargin + tableColumnWidth,
-								  rectangle.getPosition().y + topContentMargin + topTableMargin + tableLineHeight * i);
+		linesTempText.setPosition({rectangle.getPosition().x + leftContentMargin + leftTableMargin + tableColumnWidth,
+								   rectangle.getPosition().y + topContentMargin + topTableMargin + tableLineHeight * i});
 		linesTempText.setString(table.at(i).second);
 		_window->draw(linesTempText);
 	}
@@ -69,7 +76,8 @@ void Menu::realignAccordingToView(const sf::View& _view) {
 };
 
 void Menu::realignAccordingToViewCenter(const sf::View& _view) {
-    rectangle.setPosition(_view.getCenter().x - rectangle.getSize().x / 2.0f, _view.getCenter().y - rectangle.getSize().y / 2.0f);
+	rectangle.setPosition({_view.getCenter().x - rectangle.getSize().x / 2.0f,
+						   _view.getCenter().y - rectangle.getSize().y / 2.0f});
     for (unsigned int i{0}; i < inventoryCards.size(); i++)
         inventoryCards.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < arrowHeads.size(); i++)
@@ -78,13 +86,13 @@ void Menu::realignAccordingToViewCenter(const sf::View& _view) {
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < checkboxes.size(); i++)
         checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
-    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().left - headline.getLocalBounds().width / 2.0f, rectangle.getPosition().y + 25.0f);
+	headline.setPosition({rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().position.x - headline.getLocalBounds().size.x / 2.0f, rectangle.getPosition().y + 25.0f});
 	for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
 };
 
 void Menu::realignAccordingToViewTop(const sf::View& _view) {
-    rectangle.setPosition(_view.getCenter().x - rectangle.getSize().x / 2.0f, 20.0f);
+	rectangle.setPosition({_view.getCenter().x - rectangle.getSize().x / 2.0f, 20.0f});
     for (unsigned int i{0}; i < inventoryCards.size(); i++)
         inventoryCards.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < arrowHeads.size(); i++)
@@ -93,7 +101,7 @@ void Menu::realignAccordingToViewTop(const sf::View& _view) {
         buttons.at(i)->realignAccordingToMenuRectangle(&rectangle, i, this);
     for (unsigned int i{0}; i < checkboxes.size(); i++)
         checkboxes.at(i)->realignAccordingToMenuRectangle(&rectangle, this);
-    headline.setPosition(rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().left - headline.getLocalBounds().width / 2.0f, rectangle.getPosition().y + 25.0f);
+	headline.setPosition({rectangle.getPosition().x + rectangle.getSize().x / 2.0f - headline.getLocalBounds().position.x - headline.getLocalBounds().size.x / 2.0f, rectangle.getPosition().y + 25.0f});
     for (unsigned int i{0}; i < subMenus.size(); i++)
 		subMenus.at(i).realignAccordingToView(_view);
 };

@@ -3,13 +3,7 @@
 
 void C_Engine::updateRunningGame(const float& _elapsedSeconds) {
 	countDownCooldownsAndTimewindows(_elapsedSeconds);
-	frontBrotherPosition1 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  4.0f : -4.0f);
-	frontBrotherPosition2 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  3.0f : -3.0f);
-	frontBrotherPosition3 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  2.0f : -2.0f);
-	frontBrotherPosition4 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  1.0f : -1.0f);
-	backBrotherPosition1  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -1.0f :  1.0f);
-	backBrotherPosition2  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -2.0f :  2.0f);
-	backBrotherPosition3  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -3.0f :  3.0f);
+	updatePlayer(_elapsedSeconds);
 	updateArrows(_elapsedSeconds);
 	updateEMPs(_elapsedSeconds);
 	updateExplosions(_elapsedSeconds);
@@ -25,6 +19,77 @@ void C_Engine::countDownCooldownsAndTimewindows(const float& _seconds) {
 	countDownBy(doubleTapDButtonTimeWindow, _seconds);
 	countDownBy(playerEMPCooldown, _seconds);
 	countDownBy(spawnWebbingDevilCooldown, _seconds);
+};
+
+void C_Engine::updatePlayer(const float& _seconds) {
+	if (dButtonDown)
+		movePlayerToTheRight();
+	else if (aButtonDown)
+		movePlayerToTheLeft();
+	frontBrotherPosition1 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  4.0f : -4.0f);
+	frontBrotherPosition2 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  3.0f : -3.0f);
+	frontBrotherPosition3 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  2.0f : -2.0f);
+	frontBrotherPosition4 = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ?  1.0f : -1.0f);
+	backBrotherPosition1  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -1.0f :  1.0f);
+	backBrotherPosition2  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -2.0f :  2.0f);
+	backBrotherPosition3  = playerPosition.x + Atlas::distanceBetweenPositions * (playerFacingRight ? -3.0f :  3.0f);
+    if (   leftMouseButtonDown
+        && rightMouseButtonDown)
+        attemptToThrowPlayerSpellOrb();
+	if (spaceButtonDown)
+		attemptToFirePlayerEMP();
+};
+
+void C_Engine::attemptToThrowPlayerSpellOrb() {
+    if (   !leftShiftButtonDown
+        && playerSpellOrbLaunchCooldown <= 0.0f)
+    {
+        // read settings and prepare cost check and launching
+        int effectiveHealingStrength{healingStrength};
+        float effectiveplayerSpellOrbLaunchSpeed{playerSpellOrbLaunchSpeed / (float)pow(2, (int)castingSpeedSetting)};
+        int effectiveSpellOrbLaunchSpellBeadCost{(healingStrength - 1) + (int)castingSpeedSetting};
+        int* relevantResourcePool{currentLocation == TravelLocation::Campsite ?
+                                    &stockpileResources.at(ResourceType::SpellBeads) :
+                                    &partyResources.at(ResourceType::SpellBeads)};
+        // if the player can't afford the boosted cast, do a regular one
+        if (*relevantResourcePool < effectiveSpellOrbLaunchSpellBeadCost) {
+            effectiveHealingStrength = 1;
+            effectiveplayerSpellOrbLaunchSpeed = playerSpellOrbLaunchSpeed;
+            effectiveSpellOrbLaunchSpellBeadCost = 0;
+        }
+        // do the launch with the determined values
+        sf::Vector2f spellOrbMovement{(float)relativeMousePosition.x - playerPosition.x,
+                                      (float)relativeMousePosition.y - playerPosition.y};
+        spellOrbs.push_back(new SpellOrb(Force::MenOfTheOrder,
+                                         SpellOrbType::Heal,
+                                         playerPosition,
+                                         lengthenVector(normalizeVector(spellOrbMovement), 600.0f),
+                                         5.0f,
+                                         effectiveHealingStrength));
+        playerSpellOrbLaunchCooldown = effectiveplayerSpellOrbLaunchSpeed;
+        *relevantResourcePool -= effectiveSpellOrbLaunchSpellBeadCost;
+        SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Spawn}, 3000.0f);
+    }
+};
+
+void C_Engine::attemptToFirePlayerEMP() {
+    if (playerEMPCooldown <= 0.0f) {
+        bool pricePaid{false};
+        if (   currentLocation == TravelLocation::Campsite
+            && stockpileResources.at(ResourceType::SpellBeads) >= 100) {
+            stockpileResources.at(ResourceType::SpellBeads) -= 100;
+            pricePaid = true;
+        } else if (   currentLocation != TravelLocation::Campsite
+                   && partyResources.at(ResourceType::SpellBeads) >= 100) {
+            partyResources.at(ResourceType::SpellBeads) -= 100;
+            pricePaid = true;
+        }
+        if (pricePaid) {
+            emps.push_back(new EarieMagicPulse(Force::MenOfTheOrder, playerPosition));
+            playerEMPCooldown = playerEMPSpeed;
+            SoundManager::playSound({SoundOrigin::EMP, SoundReason::Spawn}, 500.0f);
+        }
+    }
 };
 
 void C_Engine::updateArrows(const float& _elapsedSeconds) {

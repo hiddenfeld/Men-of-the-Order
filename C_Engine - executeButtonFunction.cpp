@@ -33,35 +33,35 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             travelToHardWebbyWoods();
             break;
         case ButtonFunction::Escape:
-            if (   (   brotherMenu.open
+            if (   (   brotherMenu->open
                     && !gamePaused)
-                || !brotherMenu.open)
+                || !brotherMenu->open)
             escape();
             break;
         case ButtonFunction::OpenSubMenu1:
-            if (   brotherMenu.open
+            if (   brotherMenu->open
                 && !gamePaused)
-                brotherMenu.subMenus.at(0).open = true;
+                brotherMenu->subMenus.at(0).open = true;
             break;
         case ButtonFunction::OpenSubMenu2:
-            if (   brotherMenu.open
+            if (   brotherMenu->open
                 && !gamePaused)
-                brotherMenu.subMenus.at(1).open = true;
+                brotherMenu->subMenus.at(1).open = true;
             break;
         case ButtonFunction::OpenSubMenu3:
-            if (   brotherMenu.open
+            if (   brotherMenu->open
                 && !gamePaused)
-                brotherMenu.subMenus.at(2).open = true;
+                brotherMenu->subMenus.at(2).open = true;
             break;
         case ButtonFunction::OpenSubMenu4:
-            if (   brotherMenu.open
+            if (   brotherMenu->open
                 && !gamePaused)
-                brotherMenu.subMenus.at(3).open = true;
+                brotherMenu->subMenus.at(3).open = true;
             break;
         case ButtonFunction::OpenSubMenu5:
-            if (   brotherMenu.open
+            if (   brotherMenu->open
                 && !gamePaused)
-                brotherMenu.subMenus.at(4).open = true;
+                brotherMenu->subMenus.at(4).open = true;
             break;
         case ButtonFunction::ChooseNoPosition:
             choosePositionForBrotherInMenu(-99);
@@ -88,22 +88,22 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             choosePositionForBrotherInMenu(6);
             break;
         case ButtonFunction::Load:
-            mainMenu.subMenus.at(0).open = true;
+            mainMenu->subMenus.at(0).open = true;
             mainMenuTempFunction = ButtonFunction::Load;
             break;
         case ButtonFunction::NewGame:
-            mainMenu.subMenus.at(0).open = true;
+            mainMenu->subMenus.at(0).open = true;
             mainMenuTempFunction = ButtonFunction::NewGame;
             break;
         case ButtonFunction::ChooseSaveSlot:
-            if (menuUnderMouse == &mainMenu.subMenus.at(0))
+            if (menuUnderMouse == &mainMenu->subMenus.at(0))
             {
                 saveSlot = buttonUnderMouse->functionFactor;
                 if (mainMenuTempFunction == ButtonFunction::NewGame) {
                     menuUnderMouse->close();
-                    mainMenu.subMenus.at(1).open = true; // Open choose difficulty subMenu
+                    mainMenu->subMenus.at(1).open = true; // Open choose difficulty subMenu
                 } else if (mainMenuTempFunction == ButtonFunction::Load) {
-                    mainMenu.close();
+                    mainMenu->close();
                     load();
                     notifications.push_back(new Notification("Game from slot " + std::to_string(saveSlot + 1) + " loaded.", &Atlas::pleasentNotificationTextFillColor));
                 }
@@ -111,11 +111,11 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::CommitResourcesToConstruction:
             if (stockpileResources.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-                if (workshopMenu.open) {
+                if (workshopMenu->open) {
                     workshop->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
                     stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
                     refreshWorkshopMenu();
-                } else if (spellBeadOrbMenu.open) {
+                } else if (spellBeadOrbMenu->open) {
                     spellBeadOrb->depositedResourcesForConstruction.at(ResourceType::Wood) += Atlas::woodNeededPerConstruction;
                     stockpileResources.at(ResourceType::Wood) -= Atlas::woodNeededPerConstruction;
                     refreshSpellBeadOrbMenu();
@@ -123,7 +123,7 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             }
             break;
         case ButtonFunction::OpenInventoryMenuForBrotherEquipmentSubMenu:
-            inventoryMenu.open = true;
+            inventoryMenu->open = true;
             refreshInventoryMenu();
             break;
         case ButtonFunction::EnqueueItemRecipeIntoCraftingDeque:
@@ -145,110 +145,110 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             scrollDown();
             break;
         case ButtonFunction::UnequipShield:
-            if (brotherMenu.brother->shield != NULL) {
-                if (brotherMenu.brother->shield->type == brotherMenu.brother->autoEquipShield) {
-                    brotherMenu.brother->autoEquipShield = EquipmentType::NONE;
-                    notifications.push_back(new Notification("Automatic equipping of shields deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
+            if (brotherMenu->brother->shield != NULL) {
+                if (brotherMenu->brother->shield->type == brotherMenu->brother->autoEquipShield) {
+                    brotherMenu->brother->autoEquipShield = EquipmentType::NONE;
+                    notifications.push_back(new Notification("Automatic equipping of shields deactived for Brother " + brotherMenu->brother->name, &Atlas::warningNotificationTextFillColor));
                 }
-                divorce(brotherMenu.brother, brotherMenu.brother->shield);
-                refreshBrotherMenu(brotherMenu.brother);
+                divorce(brotherMenu->brother, brotherMenu->brother->shield);
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::UnequipWeaponOrTool:
-            if (brotherMenu.brother->mainHandWeaponOrTool != NULL) {
-                if (   brotherMenu.brother->mainHandWeaponOrTool->type == brotherMenu.brother->autoEquipMainHand
-                    && (   brotherMenu.brother->mainHandWeaponOrTool->type != EquipmentType::Tool
-                        || static_cast<I_Tool*>(brotherMenu.brother->mainHandWeaponOrTool)->toolType == brotherMenu.brother->autoEquipToolType))
+            if (brotherMenu->brother->mainHandWeaponOrTool != NULL) {
+                if (   brotherMenu->brother->mainHandWeaponOrTool->type == brotherMenu->brother->autoEquipMainHand
+                    && (   brotherMenu->brother->mainHandWeaponOrTool->type != EquipmentType::Tool
+                        || static_cast<I_Tool*>(brotherMenu->brother->mainHandWeaponOrTool)->toolType == brotherMenu->brother->autoEquipToolType))
                 {
-                    brotherMenu.brother->autoEquipMainHand = EquipmentType::NONE;
-                    notifications.push_back(new Notification("Automatic equipping of weapon or tool deactived for Brother " + brotherMenu.brother->name, &Atlas::warningNotificationTextFillColor));
+                    brotherMenu->brother->autoEquipMainHand = EquipmentType::NONE;
+                    notifications.push_back(new Notification("Automatic equipping of weapon or tool deactived for Brother " + brotherMenu->brother->name, &Atlas::warningNotificationTextFillColor));
                 }
-                divorce(brotherMenu.brother, brotherMenu.brother->mainHandWeaponOrTool);
-                refreshBrotherMenu(brotherMenu.brother);
+                divorce(brotherMenu->brother, brotherMenu->brother->mainHandWeaponOrTool);
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::UnqueueItemRecipeFromCraftingDeque:
             unqueueItemRecipeFromCraftingQueue();
             break;
         case ButtonFunction::OpenSubMenuForChoosingMainHandEquipmentType:
-            brotherMenu.subMenus.at(0).subMenus.at(0).open = true;
+            brotherMenu->subMenus.at(0).subMenus.at(0).open = true;
             break;
         case ButtonFunction::OpenSubMenuForChoosingShieldHandEquipmentType:
-            brotherMenu.subMenus.at(0).subMenus.at(1).open = true;
+            brotherMenu->subMenus.at(0).subMenus.at(1).open = true;
             break;
         case ButtonFunction::ChooseEquipmentTypeNone:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::NONE;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-            } else if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
-                brotherMenu.brother->autoEquipShield = EquipmentType::NONE;
-                brotherMenu.subMenus.at(0).subMenus.at(1).close();
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::NONE;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+            } else if (brotherMenu->subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu->brother->autoEquipShield = EquipmentType::NONE;
+                brotherMenu->subMenus.at(0).subMenus.at(1).close();
             }
-            refreshBrotherMenu(brotherMenu.brother);
+            refreshBrotherMenu(brotherMenu->brother);
             break;
         case ButtonFunction::ChooseEquipmentTypeBow:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::Bow;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::Bow;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeShortRangeMeleeWeapon:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::ShortRangeMeleeWeapon;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeLongRangeMeleeWeapon:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeHammer:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                brotherMenu.brother->autoEquipToolType = ToolType::Hammer;
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                brotherMenu->brother->autoEquipToolType = ToolType::Hammer;
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeHatchet:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                brotherMenu.brother->autoEquipToolType = ToolType::Hatchet;
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                brotherMenu->brother->autoEquipToolType = ToolType::Hatchet;
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeSickle:
-            if (brotherMenu.subMenus.at(0).subMenus.at(0).open) {
-                brotherMenu.brother->autoEquipMainHand = EquipmentType::Tool;
-                brotherMenu.subMenus.at(0).subMenus.at(0).close();
-                brotherMenu.brother->autoEquipToolType = ToolType::Sickle;
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(0).open) {
+                brotherMenu->brother->autoEquipMainHand = EquipmentType::Tool;
+                brotherMenu->subMenus.at(0).subMenus.at(0).close();
+                brotherMenu->brother->autoEquipToolType = ToolType::Sickle;
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeBuckler:
-            if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
-                brotherMenu.brother->autoEquipShield = EquipmentType::Buckler;
-                brotherMenu.subMenus.at(0).subMenus.at(1).close();
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu->brother->autoEquipShield = EquipmentType::Buckler;
+                brotherMenu->subMenus.at(0).subMenus.at(1).close();
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::ChooseEquipmentTypeTowerShield:
-            if (brotherMenu.subMenus.at(0).subMenus.at(1).open) {
-                brotherMenu.brother->autoEquipShield = EquipmentType::TowerShield;
-                brotherMenu.subMenus.at(0).subMenus.at(1).close();
-                refreshBrotherMenu(brotherMenu.brother);
+            if (brotherMenu->subMenus.at(0).subMenus.at(1).open) {
+                brotherMenu->brother->autoEquipShield = EquipmentType::TowerShield;
+                brotherMenu->subMenus.at(0).subMenus.at(1).close();
+                refreshBrotherMenu(brotherMenu->brother);
             }
             break;
         case ButtonFunction::Save:
             save();
             notifications.push_back(new Notification("Game saved to slot " + std::to_string(saveSlot + 1) + ".", &Atlas::pleasentNotificationTextFillColor));
-            mainMenu.close();
+            mainMenu->close();
             break;
         case ButtonFunction::ExitGame:
             window.close();
@@ -260,27 +260,27 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
 };
 
 void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
-    if (   brotherMenu.open
-        && brotherMenu.subMenus.at(0).open
-        && inventoryMenu.open
-        && brotherMenu.brother != NULL)
+    if (   brotherMenu->open
+        && brotherMenu->subMenus.at(0).open
+        && inventoryMenu->open
+        && brotherMenu->brother != NULL)
     {
-        I_Equipment* equipment{inventory.at(inventoryMenu.scrollFrom + _indexOffset)};
-        if (   brotherMenu.brother->mainHandWeaponOrTool == NULL
-            || brotherMenu.brother->mainHandWeaponOrTool->twoHander == false
+        I_Equipment* equipment{inventory.at(inventoryMenu->scrollFrom + _indexOffset)};
+        if (   brotherMenu->brother->mainHandWeaponOrTool == NULL
+            || brotherMenu->brother->mainHandWeaponOrTool->twoHander == false
             || (   equipment->type != EquipmentType::Buckler
                 && equipment->type != EquipmentType::TowerShield))
         {
-            if (equipment->brother != brotherMenu.brother) {
+            if (equipment->brother != brotherMenu->brother) {
                 if (equipment->brother != NULL)
                     divorce(equipment->brother, equipment);
-                marry(brotherMenu.brother, equipment);
-                refreshBrotherMenu(brotherMenu.brother);
-                inventoryMenu.close();
+                marry(brotherMenu->brother, equipment);
+                refreshBrotherMenu(brotherMenu->brother);
+                inventoryMenu->close();
             } else {
                 Notification* notification{new Notification(
                     {0.0f, 0.0f},
-                    "Brother " + brotherMenu.brother->name +  " is already equipped with that.",
+                    "Brother " + brotherMenu->brother->name +  " is already equipped with that.",
                     &Atlas::warningNotificationTextFillColor)};
                 notification->age = 1.0f;
                 notifications.push_back(notification);
@@ -288,16 +288,16 @@ void C_Engine::executeButtonFunctionEquipItem(const int& _indexOffset) {
         } else {
             Notification* notification{new Notification(
                 {0.0f, 0.0f},
-                "Brother " + brotherMenu.brother->name +  " is wielding a two hander.",
+                "Brother " + brotherMenu->brother->name +  " is wielding a two hander.",
                 &Atlas::warningNotificationTextFillColor)};
             notification->age = 1.0f;
             notifications.push_back(notification);
         }
     }
-    if (   !brotherMenu.open
-        && inventoryMenu.open) {
-        inventoryMenu.close();
-        inventorySlotAttachedToCursor = inventoryMenu.scrollFrom + _indexOffset;
+    if (   !brotherMenu->open
+        && inventoryMenu->open) {
+        inventoryMenu->close();
+        inventorySlotAttachedToCursor = inventoryMenu->scrollFrom + _indexOffset;
         SoundManager::playSound({SoundOrigin::Gui, SoundReason::EquipPickUp}, 0.0f);
     }
 };
@@ -313,7 +313,7 @@ void C_Engine::travelToCampsite() {
     removeIncapacitatedBrothersFromParty();
     rePositionInactiveBrothersAtCampsite();
     rePositionPartyAtCampsite();
-    travelMenu.open = false;
+    travelMenu->open = false;
     currentLocation = TravelLocation::Campsite;
 };
 
@@ -324,7 +324,7 @@ void C_Engine::travelToEasyWoods() {
     generateEasyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
-    travelMenu.open = false;
+    travelMenu->open = false;
     currentLocation = TravelLocation::EasyWoods;
     inMissionSecondsClock = 0.0f;
     inMissionMinutesClock = 0;
@@ -338,7 +338,7 @@ void C_Engine::travelToHarderWoods() {
     generateHarderForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
-    travelMenu.open = false;
+    travelMenu->open = false;
     currentLocation = TravelLocation::HarderWoods;
     inMissionSecondsClock = 0.0f;
     inMissionMinutesClock = 0;
@@ -352,7 +352,7 @@ void C_Engine::travelToWebbyWoods() {
     generateWebbyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
-    travelMenu.open = false;
+    travelMenu->open = false;
     currentLocation = TravelLocation::WebbyWoods;
     inMissionSecondsClock = 0.0f;
     inMissionMinutesClock = 0;
@@ -366,7 +366,7 @@ void C_Engine::travelToHardWebbyWoods() {
     generateHardWebbyForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
-    travelMenu.open = false;
+    travelMenu->open = false;
     currentLocation = TravelLocation::HarderWebbyWoods;
     inMissionSecondsClock = 0.0f;
     inMissionMinutesClock = 0;
@@ -374,30 +374,30 @@ void C_Engine::travelToHardWebbyWoods() {
 };
 
 void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
-    int partyPos{ascertainPartyPosition(brotherMenu.brother)};
+    int partyPos{ascertainPartyPosition(brotherMenu->brother)};
     if (partyPos != -99)
         party.at(partyPos) = NULL;
     if (_posNum == -99) {
-        brotherMenu.brother->inParty = false;
-        brotherMenu.brother->activeOrder = OrderType::Rest;
+        brotherMenu->brother->inParty = false;
+        brotherMenu->brother->activeOrder = OrderType::Rest;
     } else {
         if (party.at(_posNum) != NULL)
             party.at(_posNum)->inParty = false;
-        party.at(_posNum) = brotherMenu.brother;
-        brotherMenu.brother->inParty = true;
+        party.at(_posNum) = brotherMenu->brother;
+        brotherMenu->brother->inParty = true;
     }
     rePositionInactiveBrothersAtCampsite();
     rePositionPartyAtCampsite();
-    openBrotherMenu(brotherMenu.brother);
+    openBrotherMenu(brotherMenu->brother);
 };
 
 void C_Engine::scrollLeft() {
     I_Menu* openMenu{determineDominantMenu()};
     if (openMenu != NULL) {
         openMenu->scrollLeft();
-        if (openMenu == &inventoryMenu)
+        if (openMenu == inventoryMenu)
             refreshInventoryMenu();
-        else if (openMenu == &workshopMenu)
+        else if (openMenu == workshopMenu)
             refreshWorkshopMenu();
     }
 };
@@ -405,7 +405,7 @@ void C_Engine::scrollLeft() {
 void C_Engine::scrollUp() {
     I_Menu* openMenu{determineDominantMenu()};
     if (   openMenu != NULL
-        && openMenu == &inventoryMenu)
+        && openMenu == inventoryMenu)
     {
         openMenu->scrollUp();
         refreshInventoryMenu();
@@ -416,9 +416,9 @@ void C_Engine::scrollRight() {
     I_Menu* openMenu{determineDominantMenu()};
     if (openMenu != NULL) {
         openMenu->scrollRight();
-        if (openMenu == &inventoryMenu)
+        if (openMenu == inventoryMenu)
             refreshInventoryMenu();
-        else if (openMenu == &workshopMenu)
+        else if (openMenu == workshopMenu)
             refreshWorkshopMenu();
     }
 };
@@ -426,7 +426,7 @@ void C_Engine::scrollRight() {
 void C_Engine::scrollDown() {
     I_Menu* openMenu{determineDominantMenu()};
     if (   openMenu != NULL
-        && openMenu == &inventoryMenu)
+        && openMenu == inventoryMenu)
     {
         openMenu->scrollDown();
         refreshInventoryMenu();
