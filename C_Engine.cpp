@@ -405,8 +405,9 @@ I_Equipment* C_Engine::createItem(const ItemName& _itemName, const int& _durabil
         durability++;
 	I_Equipment* item{NULL};
 	switch (_itemName) {
-		case ItemName::WoodenBow:
-			item = new Bow(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName));
+		case ItemName::ShadewoodShortBow:
+		case ItemName::ShadewoodLongBow:
+			item = new Bow(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName), Atlas::itemNameSwingSpeedExtra.at(_itemName), Atlas::itemNameProjectileSpeedExtra.at(_itemName));
 			break;
 		case ItemName::WoodenHammer:
 			item = new Hammer(_itemName, durability);

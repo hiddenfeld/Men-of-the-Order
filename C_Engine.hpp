@@ -94,8 +94,10 @@ class C_Engine : public I_Engine {
     Sprite* webbedTreeSprite;
     Sprite* webbingSprite;
     Sprite* webbingDevilSprite;
-    Sprite* woodenBowSprite;
-    Sprite* woodenBowInventoryIconSprite;
+    Sprite* shadewoodLongBowSprite;
+    Sprite* shadewoodShortBowSprite;
+    Sprite* shadewoodLongBowInventoryIconSprite;
+    Sprite* shadewoodShortBowInventoryIconSprite;
     Sprite* woodenHammerSprite;
     Sprite* woodenHatchetSprite;
     Sprite* woodenBucklerSprite;

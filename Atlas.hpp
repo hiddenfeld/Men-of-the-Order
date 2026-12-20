@@ -57,6 +57,7 @@ struct Atlas {
 	static std::map<ItemName, std::string> itemDescriptions;
 	static std::map<BuildingType, SpriteName> buildingTypeSpriteNames;
 	static std::map<ItemName, SpriteName> itemNameSpriteNames;
+	static std::map<ItemName, SpriteName> itemNameInventorySpriteNames;
 	static std::map<ItemName, EquipmentType> itemNameEquipmentTypes;
 	static std::map<ItemName, ResourceType> itemNameResourceTypes;
 	static std::map<ItemName, ToolType> itemNameToolTypes;
@@ -64,6 +65,8 @@ struct Atlas {
 	static std::map<ItemName, float> itemNameBlockAcceleration;
 	static std::map<ItemName, float> itemNameSlowDown;
 	static std::map<ItemName, int> itemNameAttackRangeExtra;
+	static std::map<ItemName, float> itemNameSwingSpeedExtra;
+	static std::map<ItemName, float> itemNameProjectileSpeedExtra;
 	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableHp;
 	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableMovementSpeed;
 	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableAttackRange;

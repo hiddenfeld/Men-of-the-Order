@@ -173,7 +173,7 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
         _card->spriteName = SpriteName::NONE;
         _card->rectangle.setOutlineColor(Atlas::inventoryCardRectangleOutlineColor);
     } else {
-        _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
+        _card->spriteName = Atlas::itemNameInventorySpriteNames.at(_equipment->itemName);
         _card->lines.push_back(convertItemNameToString(_equipment->itemName));
         _card->lineColors.push_back(sf::Color::Yellow);
         _card->lines.push_back("- Durability: " + std::to_string(_equipment->durability));
@@ -204,6 +204,10 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
             _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Bow*>(_equipment))->attackDamageExtra));
             _card->lineColors.push_back(sf::Color::Yellow);
             _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<Bow*>(_equipment))->attackRangeExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Swing speed extra: " + formForcedCropStr(static_cast<Bow*>(_equipment)->swingSpeedExtra) + "s");
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Projectile speed extra: " + formForcedCropStr(static_cast<Bow*>(_equipment)->projectileSpeedExtra));
             _card->lineColors.push_back(sf::Color::Yellow);
         } else if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
@@ -329,13 +333,15 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
     _card->lines.clear();
     _card->enabled = true;
     _card->itemName = _recipe.first;
-    _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
+    _card->spriteName = Atlas::itemNameInventorySpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
     switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
         case EquipmentType::Bow:
             _card->lines.push_back("- Two Hander");
             _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             _card->lines.push_back("- Bonus range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            _card->lines.push_back("- Swing speed extra: " + formForcedCropStr(Atlas::itemNameSwingSpeedExtra.at(_recipe.first)) + "s");
+            _card->lines.push_back("- Projectile speed extra: " + formForcedCropStr(Atlas::itemNameProjectileSpeedExtra.at(_recipe.first)));
             break;
         case EquipmentType::Buckler:
         case EquipmentType::TowerShield:
@@ -389,7 +395,7 @@ void C_Engine::refreshSpellBeadOrbCardOntoRecipe(InventoryCard* _card, const std
     _card->lines.clear();
     _card->enabled = true;
     _card->itemName = _recipe.first;
-    _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
+    _card->spriteName = Atlas::itemNameInventorySpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
     switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
         case EquipmentType::NONE: {

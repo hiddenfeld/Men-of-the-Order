@@ -155,12 +155,16 @@ sf::Sprite* C_Engine::determineSpriteByEquipmentAndOrderType(I_Equipment* _equip
     else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon)
         selectedSprite = woodenSpearSprite;
     else if (_equipment->type == EquipmentType::Bow) {
-        selectedSprite = woodenBowSprite;
+        if (_equipment->itemName == ItemName::ShadewoodShortBow)
+            selectedSprite = shadewoodShortBowSprite;
+        else
+            selectedSprite = shadewoodLongBowSprite;
+        SpriteName spriteName{Atlas::itemNameSpriteNames.at(_equipment->itemName)};
         if (   _orderType == OrderType::SwingWeapon
             || _orderType == OrderType::SwingWeaponFinish)
-            selectedSprite->setTextureRect({{Atlas::spriteBounds.at(SpriteName::WoodenBow).size.x, 0}, Atlas::spriteBounds.at(SpriteName::WoodenBow).size});
+            selectedSprite->setTextureRect({{Atlas::spriteBounds.at(spriteName).size.x, 0}, Atlas::spriteBounds.at(spriteName).size});
         else
-            selectedSprite->setTextureRect({{0, 0}, Atlas::spriteBounds.at(SpriteName::WoodenBow).size});
+            selectedSprite->setTextureRect({{0, 0}, Atlas::spriteBounds.at(spriteName).size});
     } else if (_equipment->type == EquipmentType::Tool) {
         I_Tool* tool{static_cast<I_Tool*>(_equipment)};
         if (tool->toolType == ToolType::Hammer)
@@ -227,12 +231,10 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
     if (_brother->mainHandWeaponOrTool != NULL) {
         bool spriteFound{false};
         sf::Vector2i coords{Atlas::mainHandAttachmentCoordinatesOLD.at({_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon ? SpriteName::Harvester : spriteName, _brother->activeOrder})};
-        SpriteName selectedSpriteName{SpriteName::WoodenSword};
         sf::Sprite* selectedSprite{woodenSwordSprite};
         if (_brother->mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon) {
             spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
-            selectedSpriteName = SpriteName::WoodenSpear;
             selectedSprite = woodenSpearSprite;
             if (   _brother->swingCountdown < 0.2f
                 && _brother->activeOrder == OrderType::SwingWeapon) {
@@ -243,25 +245,26 @@ void C_Engine::drawHarvesterBrother(Brother* _brother, const int& _index) {
             }
             spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Bow) {
-            selectedSpriteName = SpriteName::WoodenBow;
-            selectedSprite = woodenBowSprite;
-            if (_brother->activeOrder == OrderType::SwingWeapon)
-                selectedSprite->setTextureRect({{Atlas::spriteBounds.at(SpriteName::WoodenBow).size.x, 0}, Atlas::spriteBounds.at(SpriteName::WoodenBow).size});
-            else
-                selectedSprite->setTextureRect({{0, 0}, Atlas::spriteBounds.at(SpriteName::WoodenBow).size});
+                if (_brother->mainHandWeaponOrTool->itemName == ItemName::ShadewoodShortBow)
+                    selectedSprite = shadewoodShortBowSprite;
+                else
+                    selectedSprite = shadewoodLongBowSprite;
+                SpriteName spriteName{Atlas::itemNameSpriteNames.at(_brother->mainHandWeaponOrTool->itemName)};
+                if (   _brother->activeOrder == OrderType::SwingWeapon
+                    || _brother->activeOrder == OrderType::SwingWeaponFinish)
+                    selectedSprite->setTextureRect({{Atlas::spriteBounds.at(spriteName).size.x, 0}, Atlas::spriteBounds.at(spriteName).size});
+                else
+                    selectedSprite->setTextureRect({{0, 0}, Atlas::spriteBounds.at(spriteName).size});
             spriteFound = true;
         } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)};
             if (tool->toolType == ToolType::Hammer) {
-                selectedSpriteName = SpriteName::WoodenHammer;
                 selectedSprite = woodenHammerSprite;
                 spriteFound = true;
             } else if (tool->toolType == ToolType::Hatchet) {
-                selectedSpriteName = SpriteName::WoodenHatchet;
                 selectedSprite = woodenHatchetSprite;
                 spriteFound = true;
             } else if (tool->toolType == ToolType::Sickle) {
-                selectedSpriteName = SpriteName::WoodenSickle;
                 selectedSprite = woodenSickleSprite;
                 spriteFound = true;
             }

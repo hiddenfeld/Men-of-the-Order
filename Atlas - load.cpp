@@ -33,32 +33,47 @@ void Atlas::load() {
 	loadAnimatedSpritePoses();
 	loadRenderPoseIntRects();
 
-	itemDescriptions.insert({ItemName::WoodenBow		, "Allows to shoot arrows at enemies from a distance, if there is nothing in the way"});
-	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"	});
-	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"		});
-	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"		});
-	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"		});
-	itemDescriptions.insert({ItemName::WoodenSpear		, "Long range melee two hander granting bonus attack damage and range"});
-	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"				});
-	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables swift blocking of enemy attacks"	});
+	itemDescriptions.insert({ItemName::ShadewoodShortBow, "Allows to shoot arrows at enemies from a moderate distance, if there is nothing in the way"	});
+	itemDescriptions.insert({ItemName::ShadewoodLongBow , "Allows to shoot arrows at enemies from a huge distance, if there is nothing in the way"		});
+	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"														});
+	itemDescriptions.insert({ItemName::WoodenHatchet	, "Enables efficient wood harvesting"															});
+	itemDescriptions.insert({ItemName::WoodenBuckler    , "Enables blocking of enemy attacks"															});
+	itemDescriptions.insert({ItemName::WoodenSickle     , "Enables efficient herb harvesting"															});
+	itemDescriptions.insert({ItemName::WoodenSpear		, "Long range melee two hander granting bonus attack damage and range"							});
+	itemDescriptions.insert({ItemName::WoodenSword      , "Boosts melee attack damage"																	});
+	itemDescriptions.insert({ItemName::WoodenTowerShield, "Enables swift blocking of enemy attacks"														});
 
 	buildingTypeSpriteNames.insert({BuildingType::SpellBeadOrb	, SpriteName::SpellBeadOrb	});
 	buildingTypeSpriteNames.insert({BuildingType::Workshop		, SpriteName::Workshop		});
 
-	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows				});
-	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon	});
-	itemNameSpriteNames.insert({ItemName::WoodenBow			, SpriteName::WoodenBowInventoryIcon});
-	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer			});
-	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet			});
-	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler			});
-	itemNameSpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle			});
-	itemNameSpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear			});
-	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword			});
-	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield		});
+	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows					});
+	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon		});
+	itemNameSpriteNames.insert({ItemName::ShadewoodShortBow	, SpriteName::ShadewoodShortBow			});
+	itemNameSpriteNames.insert({ItemName::ShadewoodLongBow	, SpriteName::ShadewoodLongBow			});
+	itemNameSpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer				});
+	itemNameSpriteNames.insert({ItemName::WoodenHatchet		, SpriteName::WoodenHatchet				});
+	itemNameSpriteNames.insert({ItemName::WoodenBuckler		, SpriteName::WoodenBuckler				});
+	itemNameSpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle				});
+	itemNameSpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear				});
+	itemNameSpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword				});
+	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield			});
+
+	itemNameInventorySpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows						});
+	itemNameInventorySpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon			});
+	itemNameInventorySpriteNames.insert({ItemName::ShadewoodShortBow, SpriteName::ShadewoodShortBowInventoryIcon});
+	itemNameInventorySpriteNames.insert({ItemName::ShadewoodLongBow	, SpriteName::ShadewoodLongBowInventoryIcon	});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenHammer		, SpriteName::WoodenHammer					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenHatchet	, SpriteName::WoodenHatchet					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenBuckler	, SpriteName::WoodenBuckler					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenSickle		, SpriteName::WoodenSickle					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenSpear		, SpriteName::WoodenSpear					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenSword		, SpriteName::WoodenSword					});
+	itemNameInventorySpriteNames.insert({ItemName::WoodenTowerShield, SpriteName::WoodenTowerShield				});
 
 	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::NONE					});
+	itemNameEquipmentTypes.insert({ItemName::ShadewoodShortBow	, EquipmentType::Bow					});
+	itemNameEquipmentTypes.insert({ItemName::ShadewoodLongBow	, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::NONE					});
-	itemNameEquipmentTypes.insert({ItemName::WoodenBow			, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHammer		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenHatchet		, EquipmentType::Tool					});
 	itemNameEquipmentTypes.insert({ItemName::WoodenBuckler		, EquipmentType::Buckler				});
@@ -74,7 +89,8 @@ void Atlas::load() {
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
 	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
 
-	itemNameStrength.insert({ItemName::WoodenBow		, 1});
+	itemNameStrength.insert({ItemName::ShadewoodShortBow, 1});
+	itemNameStrength.insert({ItemName::ShadewoodLongBow , 2});
 	itemNameStrength.insert({ItemName::WoodenBuckler	, 1});
 	itemNameStrength.insert({ItemName::WoodenSpear		, 1});
 	itemNameStrength.insert({ItemName::WoodenSword		, 1});
@@ -83,8 +99,13 @@ void Atlas::load() {
 	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
 	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
-	itemNameAttackRangeExtra.insert({ItemName::WoodenBow	, 1350});
-	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear	, 110});
+	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  850});
+	itemNameAttackRangeExtra.insert({ItemName::ShadewoodLongBow	, 1450});
+	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear		,  110});
+	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodShortBow, -0.20f});
+	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodLongBow ,  0.25f});
+	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodShortBow, 0.0f});
+	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodLongBow , 1000.0f});
 
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::NONE							}, {30, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Rest							}, {30, 145}});
@@ -129,17 +150,19 @@ void Atlas::load() {
 
 	loadSounds();
 
-	recipes.insert({BuildingType::Workshop, {{ItemName::Arrows				, {{ResourceType::ShadeWood,  100},
-																			   {ResourceType::SpiderSilk, 100}}},
-											 {ItemName::WoodenBow			, {{ResourceType::ShadeWood,  250},
-																			   {ResourceType::SpiderSilk, 250}}},
-											 {ItemName::WoodenHammer		, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenHatchet		, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenBuckler		, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenSickle		, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenSword			, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenSpear			, {{ResourceType::Wood,  25}}},
-											 {ItemName::WoodenTowerShield	, {{ResourceType::Wood, 250}}}}});
+	recipes.insert({BuildingType::Workshop, {{ItemName::WoodenHammer		, {{ResourceType::Wood		,   25}}},
+											 {ItemName::WoodenHatchet		, {{ResourceType::Wood		,   25}}},
+											 {ItemName::WoodenBuckler		, {{ResourceType::Wood		,   25}}},
+											 {ItemName::WoodenSickle		, {{ResourceType::Wood		,   25}}},
+											 {ItemName::WoodenSword			, {{ResourceType::Wood		,   25}}},
+											 {ItemName::WoodenSpear			, {{ResourceType::Wood		,   50}}},
+											 {ItemName::WoodenTowerShield	, {{ResourceType::Wood		,  250}}},
+											 {ItemName::Arrows				, {{ResourceType::ShadeWood	,  100},
+																			   {ResourceType::SpiderSilk,  100}}},
+											 {ItemName::ShadewoodShortBow	, {{ResourceType::ShadeWood	,  250},
+																			   {ResourceType::SpiderSilk,  250}}},
+											 {ItemName::ShadewoodLongBow	, {{ResourceType::ShadeWood	,  2500},
+																			   {ResourceType::SpiderSilk, 2500}}}}});
 	recipes.insert({BuildingType::SpellBeadOrb, {{ItemName::SpellBeads	, {{ResourceType::Herbs, 100}}}}});
 };
 

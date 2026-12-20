@@ -174,8 +174,10 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "Arrows";
 		case ItemName::SpellBeads:
 			return "Spell beads";
-		case ItemName::WoodenBow:
-			return "Wooden bow";
+		case ItemName::ShadewoodLongBow:
+			return "Shadewood long bow";
+		case ItemName::ShadewoodShortBow:
+			return "Shadewood short bow";
 		case ItemName::WoodenHammer:
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:
