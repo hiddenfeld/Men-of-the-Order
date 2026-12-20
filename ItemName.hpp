@@ -1,7 +1,7 @@
 #pragma once
 
 enum class ItemName {
-	None,
+	NONE,
     Arrows,
     SpellBeads,
 	WoodenBow,

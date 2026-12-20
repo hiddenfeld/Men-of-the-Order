@@ -453,7 +453,7 @@ void C_Engine::drawEquipmentAttachedToCursor() {
 
 void C_Engine::drawInventoryCardInfoWindow(InventoryCard* _card) {
     if (_card->lines.size() > 0) {
-        if (_card->buildingType == BuildingType::None)
+        if (_card->buildingType == BuildingType::NONE)
             drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, _card->lineColors, 510.0f);
         else if (_card->buildingType == BuildingType::Workshop)
             drawInfoWindow(mousePosRelativeToTopLeftCornerOfWindow, _card->lines, sf::Color::Yellow, 510.0f);

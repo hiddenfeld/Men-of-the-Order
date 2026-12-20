@@ -1,7 +1,7 @@
 #pragma once
 
 enum class CollisionType {
-	None,
+	NONE,
 	ToTheLeft,
 	ToTheRight
 };

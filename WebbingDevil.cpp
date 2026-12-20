@@ -176,7 +176,7 @@ void WebbingDevil::update(const float& _seconds, const float& _designatedPositio
 				break;
 		}
 	} else {
-		if (respawnMode != RespawnMode::None)
+		if (respawnMode != RespawnMode::NONE)
 			deadTimer += _seconds;
 		if (   respawnMode == RespawnMode::Individual 
 			&& deadTimer >= 150.0f) {
@@ -300,7 +300,7 @@ void WebbingDevil::getHurt(const int& _amount, const sf::Vector2f& _attackerPosi
 		if (hp < 0)
 			hp = 0;
 		if (hp == 0)
-			activeOrder = OrderType::None;
+			activeOrder = OrderType::NONE;
 		SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Hurt}, 500.0f);
 	}
 };

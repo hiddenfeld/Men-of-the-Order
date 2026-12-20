@@ -388,37 +388,41 @@ void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
 };
 
 I_Equipment* C_Engine::createItem(const CraftingProcess& _cp) {
-    int durability{_cp.overAllAccumulatedDurability};
+    return createItem(_cp.itemName, _cp.overAllAccumulatedDurability);
+};
+
+I_Equipment* C_Engine::createItem(const ItemName& _itemName, const int& _durability) {
+    int durability{_durability};
     if (durability == 0)
         durability++;
 	I_Equipment* item{NULL};
-	switch (_cp.itemName) {
+	switch (_itemName) {
 		case ItemName::WoodenBow:
-			item = new Bow(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), Atlas::itemNameAttackRangeExtra.at(_cp.itemName));
+			item = new Bow(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName));
 			break;
 		case ItemName::WoodenHammer:
-			item = new Hammer(_cp.itemName, _cp.overAllAccumulatedDurability);
+			item = new Hammer(_itemName, durability);
 			break;
 		case ItemName::WoodenHatchet:
-			item = new Hatchet(_cp.itemName, _cp.overAllAccumulatedDurability);
+			item = new Hatchet(_itemName, durability);
 			break;
 		case ItemName::WoodenBuckler:
-			item = new Shield(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName));
+			item = new Shield(_itemName, durability, Atlas::itemNameStrength.at(_itemName));
 			break;
 		case ItemName::WoodenSickle:
-			item = new Sickle(_cp.itemName, _cp.overAllAccumulatedDurability);
+			item = new Sickle(_itemName, durability);
 			break;
 		case ItemName::WoodenSpear:
-			item = new Spear(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), Atlas::itemNameAttackRangeExtra.at(_cp.itemName));
+			item = new Spear(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName));
 			break;
 		case ItemName::WoodenSword:
-			item = new Sword(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName));
+			item = new Sword(_itemName, durability, Atlas::itemNameStrength.at(_itemName));
 			break;
 		case ItemName::WoodenTowerShield:
-			item = new Shield(_cp.itemName, _cp.overAllAccumulatedDurability, Atlas::itemNameStrength.at(_cp.itemName), 0.5f, 0.2f);
+			item = new Shield(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameBlockAcceleration.at(_itemName), Atlas::itemNameSlowDown.at(_itemName));
 			break;
 		default:
-			std::cout << "ERROR in createItemUtility::createItem on line #" << __LINE__ << ". Unknown itemName." << std::endl;
+			std::cout << "ERROR in C_Engine.cpp->C_Engine::createItem on line #" << __LINE__ << ". Unknown itemName." << std::endl;
 			break;
 	};
 	return item;

@@ -288,6 +288,9 @@
     <ClCompile Include="CursingDevil.cpp">
       <Filter>Source Files\Units</Filter>
     </ClCompile>
+    <ClCompile Include="C_Engine - load.cpp">
+      <Filter>Source Files\C_Engine - Input</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -522,6 +525,9 @@
       <Filter>Header Files\Pathing &amp; Geometry</Filter>
     </ClInclude>
     <ClInclude Include="BuffType.hpp">
+      <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="Difficulty.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
   </ItemGroup>

@@ -22,7 +22,7 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     else
         brotherMenu.subMenus.at(0).buttons.at(1)->enabled = false;
     std::string autoEquipMainHandInformation{""};
-    if (   _brother->autoEquipMainHand == EquipmentType::None
+    if (   _brother->autoEquipMainHand == EquipmentType::NONE
         || _brother->autoEquipMainHand == EquipmentType::Bow
         || _brother->autoEquipMainHand == EquipmentType::ShortRangeMeleeWeapon
         || _brother->autoEquipMainHand == EquipmentType::LongRangeMeleeWeapon)
@@ -30,12 +30,12 @@ void C_Engine::refreshBrotherMenu(Brother* _brother) {
     else if (   _brother->autoEquipMainHand == EquipmentType::Tool)
         autoEquipMainHandInformation = convertToolTypeToString(_brother->autoEquipToolType);
     brotherMenu.subMenus.at(0).buttons.at(2)->text.setString("Autoequip: " + autoEquipMainHandInformation + "...");
-    if (_brother->autoEquipMainHand != EquipmentType::None)
+    if (_brother->autoEquipMainHand != EquipmentType::NONE)
         brotherMenu.subMenus.at(0).buttons.at(2)->textColor = &Atlas::pleasentNotificationTextFillColor;
     else
         brotherMenu.subMenus.at(0).buttons.at(2)->textColor = &Atlas::buttonTextColor;
     brotherMenu.subMenus.at(0).buttons.at(3)->text.setString("Autoequip: " + convertEquipmentTypeToShortString(_brother->autoEquipShield) + "...");
-    if (_brother->autoEquipShield != EquipmentType::None)
+    if (_brother->autoEquipShield != EquipmentType::NONE)
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::pleasentNotificationTextFillColor;
     else
         brotherMenu.subMenus.at(0).buttons.at(3)->textColor = &Atlas::buttonTextColor;
@@ -169,7 +169,7 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
     _card->lines.clear();
     _card->lineColors.clear();
     if (_equipment == NULL) {
-        _card->spriteName = SpriteName::None;
+        _card->spriteName = SpriteName::NONE;
         _card->rectangle.setOutlineColor(Atlas::inventoryCardRectangleOutlineColor);
     } else {
         _card->spriteName = Atlas::itemNameSpriteNames.at(_equipment->itemName);
@@ -320,8 +320,8 @@ void C_Engine::refreshWorkshopMenu() {
 void C_Engine::refreshWorkshopCardWithoutRecipe(InventoryCard* _card) {
     _card->lines.clear();
     _card->enabled = false;
-    _card->itemName = ItemName::None;
-    _card->spriteName = SpriteName::None;
+    _card->itemName = ItemName::NONE;
+    _card->spriteName = SpriteName::NONE;
 };
 
 void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pair<ItemName, std::map<ResourceType, int>>& _recipe) {
@@ -361,7 +361,7 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
             else if (type == ToolType::Sickle)
                 _card->lines.push_back("- Enables efficient herb harvest");
             break; }
-        case EquipmentType::None: {
+        case EquipmentType::NONE: {
             ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
             if (resourceType == ResourceType::Arrows) {
                 _card->lines.push_back("- Serve archers as ammunition");
@@ -380,8 +380,8 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
 void C_Engine::refreshSpellBeadOrbCardWithoutRecipe(InventoryCard* _card) {
     _card->lines.clear();
     _card->enabled = false;
-    _card->itemName = ItemName::None;
-    _card->spriteName = SpriteName::None;
+    _card->itemName = ItemName::NONE;
+    _card->spriteName = SpriteName::NONE;
 };
 
 void C_Engine::refreshSpellBeadOrbCardOntoRecipe(InventoryCard* _card, const std::pair<ItemName, std::map<ResourceType, int>>& _recipe) {
@@ -391,7 +391,7 @@ void C_Engine::refreshSpellBeadOrbCardOntoRecipe(InventoryCard* _card, const std
     _card->spriteName = Atlas::itemNameSpriteNames.at(_recipe.first);
     _card->lines.push_back(convertItemNameToString(_recipe.first));
     switch (Atlas::itemNameEquipmentTypes.at(_recipe.first)) {
-        case EquipmentType::None: {
+        case EquipmentType::NONE: {
             ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
             if (resourceType == ResourceType::SpellBeads) {
                 _card->lines.push_back("- enable spell");

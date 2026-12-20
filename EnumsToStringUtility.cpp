@@ -55,7 +55,7 @@ inline std::string convertResourceTypeToString(const ResourceType& _rt) {
 
 inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 	switch (_br) {
-		case BrotherRole::None:
+		case BrotherRole::NONE:
 			return "None";
 		case BrotherRole::Builder:
 			return "Builder";
@@ -76,7 +76,7 @@ inline std::string convertBrotherRoleToString(const BrotherRole& _br) {
 
 inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 	switch (_et) {
-		case EquipmentType::None:
+		case EquipmentType::NONE:
 			return "None";
 		case EquipmentType::Bow:
 			return "Bow";
@@ -99,7 +99,7 @@ inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 
 inline std::string convertEquipmentTypeToShortString(const EquipmentType& _et) {
 	switch (_et) {
-		case EquipmentType::None:
+		case EquipmentType::NONE:
 			return "None";
 		case EquipmentType::Bow:
 			return "Bow";
@@ -168,7 +168,7 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 
 inline std::string convertItemNameToString(const ItemName& _in) {
 	switch (_in) {
-		case ItemName::None:
+		case ItemName::NONE:
 			return "None";
 		case ItemName::Arrows:
 			return "Arrows";
@@ -199,7 +199,7 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 
 inline std::string convertBuildingTypeToString(const BuildingType& _bt) {
 	switch (_bt) {
-		case BuildingType::None:
+		case BuildingType::NONE:
 			return "None";
 		case BuildingType::SpellBeadOrb:
 			return "Spell bead orb";
@@ -214,7 +214,7 @@ inline std::string convertBuildingTypeToString(const BuildingType& _bt) {
 
 inline std::string convertOrderTypeToString(const OrderType& _ot) {
 	switch (_ot) {
-		case OrderType::None:
+		case OrderType::NONE:
 			return "None";
 		case OrderType::Charge:
 			return "Charge";

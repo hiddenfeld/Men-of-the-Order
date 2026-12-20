@@ -239,7 +239,7 @@ bool Menu::containsMouseAt(const sf::Vector2i& _mousePosition) {
 void Menu::recursiveClose(const RecursiveMenuCloseMode& _mode) {
 	open = false;
 	switch (_mode) {
-		case RecursiveMenuCloseMode::None:
+		case RecursiveMenuCloseMode::NONE:
 			break;
 		case RecursiveMenuCloseMode::ParentMenu:
 			if (parentMenu != NULL)

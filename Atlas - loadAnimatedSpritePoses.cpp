@@ -1,8 +1,8 @@
 #include "Atlas.hpp"
 
 void Atlas::loadAnimatedSpritePoses() {
-	animatedSpritePoses[SpriteName::Protector][EquipmentType::None] = {
-		{OrderType::None							, RenderPose::Unarmed},
+	animatedSpritePoses[SpriteName::Protector][EquipmentType::NONE] = {
+		{OrderType::NONE							, RenderPose::Unarmed},
 		{OrderType::Charge							, RenderPose::StrikeWithOneHander},
 		{OrderType::ConstructBuilding				, RenderPose::Unarmed},
 		{OrderType::CraftItem						, RenderPose::Unarmed},
@@ -19,7 +19,7 @@ void Atlas::loadAnimatedSpritePoses() {
 		{OrderType::SwingWeaponFinish				, RenderPose::StrikeWithOneHanderFinish},
 		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::Unarmed}};
 	animatedSpritePoses[SpriteName::Protector][EquipmentType::LongRangeMeleeWeapon] = {
-		{OrderType::None							, RenderPose::CarryingSpear},
+		{OrderType::NONE							, RenderPose::CarryingSpear},
 		{OrderType::Charge							, RenderPose::StabWithSpear},
 		{OrderType::ConstructBuilding				, RenderPose::CarryingSpear},
 		{OrderType::CraftItem						, RenderPose::StrikeWithOneHander},
@@ -36,7 +36,7 @@ void Atlas::loadAnimatedSpritePoses() {
 		{OrderType::SwingWeaponFinish				, RenderPose::StabWithSpearFinish},
 		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::CarryingSpear}};
 	animatedSpritePoses[SpriteName::Protector][EquipmentType::ShortRangeMeleeWeapon] = {
-		{OrderType::None							, RenderPose::CarryingItem},
+		{OrderType::NONE							, RenderPose::CarryingItem},
 		{OrderType::Charge							, RenderPose::StrikeWithOneHander},
 		{OrderType::ConstructBuilding				, RenderPose::CarryingItem},
 		{OrderType::CraftItem						, RenderPose::CarryingItem},
@@ -53,7 +53,7 @@ void Atlas::loadAnimatedSpritePoses() {
 		{OrderType::SwingWeaponFinish				, RenderPose::StrikeWithOneHanderFinish},
 		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::CarryingItem}};
 	animatedSpritePoses[SpriteName::Protector][EquipmentType::Tool] = {
-		{OrderType::None							, RenderPose::CarryingItem},
+		{OrderType::NONE							, RenderPose::CarryingItem},
 		{OrderType::Charge							, RenderPose::StrikeWithOneHander},
 		{OrderType::ConstructBuilding				, RenderPose::CarryingItem},
 		{OrderType::CraftItem						, RenderPose::CarryingItem},
@@ -70,7 +70,7 @@ void Atlas::loadAnimatedSpritePoses() {
 		{OrderType::SwingWeaponFinish				, RenderPose::StrikeWithOneHanderFinish},
 		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::CarryingItem}};
 	animatedSpritePoses[SpriteName::Protector][EquipmentType::Bow] = {
-		{OrderType::None							, RenderPose::CarryingBow},
+		{OrderType::NONE							, RenderPose::CarryingBow},
 		{OrderType::Charge							, RenderPose::CarryingBow},
 		{OrderType::ConstructBuilding				, RenderPose::CarryingBow},
 		{OrderType::CraftItem						, RenderPose::CarryingBow},

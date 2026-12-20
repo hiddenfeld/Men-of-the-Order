@@ -1,7 +1,7 @@
 #pragma once
 
 enum class SpriteName{
-	None,
+	NONE,
 	Arrow,
 	Arrows,
 	ArrowsResourceIcon,

@@ -5,7 +5,7 @@
 
 inline SpriteName determineSpriteNameByBrotherRole(const BrotherRole& _role) {
 	switch (_role) {
-		case BrotherRole::None:
+		case BrotherRole::NONE:
 			return SpriteName::Protector;
 		case BrotherRole::Builder:
 			return SpriteName::Harvester;

@@ -149,6 +149,7 @@
     <ClCompile Include="C_Engine - drawBrothers.cpp" />
     <ClCompile Include="C_Engine - drawDebugMode.cpp" />
     <ClCompile Include="C_Engine - executeButtonFunction.cpp" />
+    <ClCompile Include="C_Engine - load.cpp" />
     <ClCompile Include="C_Engine - prepare.cpp" />
     <ClCompile Include="C_Engine - refresh.cpp" />
     <ClCompile Include="C_Engine - spawn.cpp" />
@@ -220,6 +221,7 @@
     <ClInclude Include="Checkbox.hpp" />
     <ClInclude Include="CraftingProcess.hpp" />
     <ClInclude Include="CursingDevil.hpp" />
+    <ClInclude Include="Difficulty.hpp" />
     <ClInclude Include="EarieMagicPulse.hpp" />
     <ClInclude Include="Explosion.hpp" />
     <ClInclude Include="Force.hpp" />

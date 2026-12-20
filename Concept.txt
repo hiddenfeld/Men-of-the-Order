@@ -193,8 +193,6 @@
 	 A. a challenge for endgame parties
 	 B. a reason to clear out an entire zone
 	 -> Resource clusters at the very ends of zones now have double the volume. This should give at least a little reason to try to reach the end.
-	 C. a more viable use case for archers who seem pretty useless because they dont synergize well with others and dont stack well unlike shield bearers and lancers
-	 -> Done. Flying enemies out of reach of the melee protectors, swerving over the party, bombarding them with debuffing attacks. The archers are the only way to get rid of them.
 	 D. a fire mage to deal with those pesky kiters
 	 E. more dynamic challenges
 	 F. more hero/brother weapons/classes to make the game more dynamic

@@ -47,7 +47,7 @@ bool Building::registerCraftingProgress(const int& _durabilityPoints) {
 			std::map<ResourceType, int> requiredResources{Atlas::recipes.at(type).at(cp.itemName)};
 			for (std::map<ResourceType, int>::iterator it{requiredResources.begin()}; it != requiredResources.end(); it++)
 				depositedResourcesForCrafting.at(it->first) -= it->second;
-			if (Atlas::itemNameEquipmentTypes.at(cp.itemName) != EquipmentType::None) {
+			if (Atlas::itemNameEquipmentTypes.at(cp.itemName) != EquipmentType::NONE) {
 				engine->createNewItemFromCraftingProcessAndPushItIntoTheInventory(&cp);
 				notification = new Notification("New " + convertItemNameToString(cp.itemName) + " crafted", &Atlas::pleasentNotificationTextFillColor);
 			} else

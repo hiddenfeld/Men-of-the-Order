@@ -5,8 +5,10 @@
 #include "SFML/Graphics.hpp"
 #include "I_Equipment.hpp"
 #include "I_Tool.hpp"
+#include "AttackableType.hpp"
 #include "BrotherRole.hpp"
 #include "BuildingType.hpp"
+#include "Difficulty.hpp"
 #include "EquipmentType.hpp"
 #include "Force.hpp"
 #include "FrameName.hpp"
@@ -62,6 +64,13 @@ struct Atlas {
 	static std::map<ItemName, float> itemNameBlockAcceleration;
 	static std::map<ItemName, float> itemNameSlowDown;
 	static std::map<ItemName, int> itemNameAttackRangeExtra;
+	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableHp;
+	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableMovementSpeed;
+	static std::map<Difficulty, std::map<AttackableType, int>> difficultyAttackableAttackRange;
+	static std::map<Difficulty, std::map<AttackableType, float>> difficultyAttackableSwingSpeed;
+	static std::map<Difficulty, std::map<AttackableType, float>> difficultyAttackableSwingRecoverySpeed;
+	static std::map<Difficulty, std::map<AttackableType, float>> difficultyAttackableBlockSpeed;
+	static std::map<Difficulty, std::map<AttackableType, float>> difficultyAttackableHarvestSpeed;
 	static std::map<std::pair<SoundOrigin, SoundReason>, std::vector<sf::SoundBuffer>> bufferedSounds;
 	static std::map<BuildingType, std::map<ItemName, std::map<ResourceType, int>>> recipes;
 

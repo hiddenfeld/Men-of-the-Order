@@ -162,7 +162,7 @@ void Goblin::update(const float& _seconds, const float& _designatedPosition, con
 				break;
 		}
 	} else {
-		if (respawnMode != RespawnMode::None)
+		if (respawnMode != RespawnMode::NONE)
 			deadTimer += _seconds;
 		if (   respawnMode == RespawnMode::Individual 
 			&& deadTimer >= 150.0f) {
@@ -285,7 +285,7 @@ void Goblin::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition) 
 		if (hp < 0)
 			hp = 0;
 		if (hp == 0) {
-			activeOrder = OrderType::None;
+			activeOrder = OrderType::NONE;
 			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Die}, 500.0f);
 		} else {
 			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, 500.0f);

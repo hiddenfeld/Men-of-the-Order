@@ -138,7 +138,7 @@ void C_Engine::prepareMainMenu() {
                                           "Slot " + std::to_string(i + 1),
                                           arialFont)};
         saveSlotButton->rectangle.setSize({140.0f, 70.0f});
-        saveSlotButton->functionFactor = 0;
+        saveSlotButton->functionFactor = i;
         saveSlotButton->rowIndex = (float)((int)i / 3);
         saveSlotButton->columnIndex = (float)((int)i % 3);
         saveSlotButton->alignmentType = ButtonAlignmentType::HorizontalList;
