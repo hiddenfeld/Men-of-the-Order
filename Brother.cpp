@@ -942,10 +942,7 @@ void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 	}
 	if (   mainHandWeaponOrTool->twoHander
 		&& shield != NULL)
-	{
-		shield->brother = NULL;
-		unequipShield();
-	}
+		engine->divorce(this, shield);
 };
 
 void Brother::unequipMainHandWeaponOrTool() {

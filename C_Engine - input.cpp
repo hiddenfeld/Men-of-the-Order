@@ -473,11 +473,13 @@ void C_Engine::escape() {
         mainMenu->open = true;
 };
 
-void C_Engine::stockpilePartyResources() {
+void C_Engine::stockpilePartyResourcesAndEquipment() {
     for (unsigned int i{0}; i < (unsigned int)ResourceType::COUNT; i++) {
         stockpileResources.at(static_cast<ResourceType>(i)) += partyResources.at(static_cast<ResourceType>(i));
         partyResources.at(static_cast<ResourceType>(i)) = 0;
     }
+    for (unsigned int i{0}; i < inventory.size(); i++)
+        inventory.at(i)->wasUnequippedDuringAdventure = false;
 };
 
 void C_Engine::takeResourcesOntoAdventure() {

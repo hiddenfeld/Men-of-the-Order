@@ -159,10 +159,6 @@
 	
 	New Shield and Armor items. -> heavy shield and armor slow the brother down.
 
-	While the party is adventuring in the woods, party members should be able to share items.
-	Only items unequipped and equipped by brothers not in the party should be off limits.
-	Items unequipped during the adventure should be stored in the donkey.
-
 	Play a sound when an item is created (and the player is at the campsite)
 	
 	Fix bug: The item attached to the cursor disappears are switches to a different item if an item is destroyed or created.

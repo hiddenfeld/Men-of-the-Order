@@ -10,6 +10,7 @@ struct I_Equipment {
 	bool twoHander{false};
 	int durability;
 	Brother* brother{nullptr};
+	bool wasUnequippedDuringAdventure{false};
 
 	I_Equipment(const ItemName&, const EquipmentType&, const int&);
 

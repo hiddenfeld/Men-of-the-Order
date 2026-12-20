@@ -332,6 +332,8 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
         _brother->unequipMainHandWeaponOrTool();
     else if (_brother->shield == _equipment)
         _brother->unequipShield();
+    if (currentLocation != TravelLocation::Campsite)
+        _equipment->wasUnequippedDuringAdventure = true;
     if (_equipment->brother == _brother)
         _equipment->brother = NULL;
 };
