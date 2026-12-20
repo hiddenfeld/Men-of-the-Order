@@ -438,7 +438,7 @@ void C_Engine::drawEquipmentAttachedToCursor() {
         && inventorySlotAttachedToCursor < inventory.size())
     {
         SpriteName spriteName{Atlas::itemNameSpriteNames.at(inventory.at(inventorySlotAttachedToCursor)->itemName)};
-        equipmentSprite->setTexture(Atlas::textures.at(spriteName));
+        equipmentSprite = new Sprite(Atlas::textures.at(spriteName));
         equipmentSprite->setTextureRect(Atlas::spriteBounds.at(spriteName));
         equipmentSprite->setOrigin({(float)equipmentSprite->getTextureRect().size.x / 2.0f,
                                     (float)equipmentSprite->getTextureRect().size.y / 2.0f});

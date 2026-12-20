@@ -439,9 +439,10 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 			{
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
-					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
-					mainHandWeaponOrTool->brother = NULL;
+					I_Equipment* brokenMainHand{mainHandWeaponOrTool};
 					unequipMainHandWeaponOrTool();
+					mainHandWeaponOrTool->brother = NULL;
+					engine->notifyAboutBrokenEquipment(&name, brokenMainHand);
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
 				engine->notifyAboutInventoryChange();
@@ -482,7 +483,7 @@ void Brother::checkBuildingHammerSwing(const float& _seconds) {
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
-					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+					engine->notifyAboutBrokenEquipment(&name, mainHandWeaponOrTool);
 					mainHandWeaponOrTool->brother = NULL;
 					mainHandWeaponOrTool = NULL;
 				}
@@ -507,7 +508,7 @@ void Brother::checkCraftingHammerSwing(const float& _seconds) {
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
-					engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+					engine->notifyAboutBrokenEquipment(&name, mainHandWeaponOrTool);
 					mainHandWeaponOrTool->brother = NULL;
 					mainHandWeaponOrTool = NULL;
 				}
@@ -627,7 +628,7 @@ void Brother::checkOngoingHarvest() {
 		if (mainHandWeaponOrTool != NULL) {
 			mainHandWeaponOrTool->decreaseDurability();
 			if (mainHandWeaponOrTool->durability == 0) {
-				engine->notifyAboutBrokenEquipment(mainHandWeaponOrTool);
+				engine->notifyAboutBrokenEquipment(&name, mainHandWeaponOrTool);
 				mainHandWeaponOrTool->brother = NULL;
 				mainHandWeaponOrTool = NULL;
 			}
@@ -760,9 +761,10 @@ void Brother::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition)
 					damage = 0;
 				shield->decreaseDurability();
 				if (shield->durability == 0) {
-					engine->notifyAboutBrokenEquipment(shield);
+					Shield* brokenShield{shield};
 					shield->brother = NULL;
 					unequipShield();
+					engine->notifyAboutBrokenEquipment(&name, brokenShield);
 				}
 				engine->notifyAboutBrotherChange(this, NULL);
 				engine->notifyAboutInventoryChange();

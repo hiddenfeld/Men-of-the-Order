@@ -23,7 +23,7 @@ struct Webbing;
 struct WebbingDevil;
 
 struct I_Engine {
-	virtual void notifyAboutBrokenEquipment(I_Equipment*) = 0;
+	virtual void notifyAboutBrokenEquipment(std::string*, I_Equipment*) = 0;
 
 	virtual Building* getSpellBeadOrb() = 0;
 	virtual Building* getWorkshop() = 0;
