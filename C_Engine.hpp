@@ -308,7 +308,7 @@ class C_Engine : public I_Engine {
     void updateParty(const float&);
     void updateInventory();
     void deleteBrokenEquipment();
-    void notifyAboutBrokenEquipment(I_Equipment*);
+    void notifyAboutBrokenEquipment(std::string*, I_Equipment*);
     I_Equipment* createItem(const CraftingProcess&);
     I_Equipment* createItem(const ItemName&, const int&);
     void executeExplosionAt(const sf::Vector2f&, const int&);

@@ -364,13 +364,15 @@ void C_Engine::killAndDisarmWebbedBrothers() {
             brothers.at(i)->die();
             if (brothers.at(i)->shield != NULL) {
                 brothers.at(i)->shield->durability = 0;
-                notifyAboutBrokenEquipment(brothers.at(i)->shield);
+                Shield* brokenShield{brothers.at(i)->shield};
                 divorce(brothers.at(i), brothers.at(i)->shield);
+                notifyAboutBrokenEquipment(&brothers.at(i)->name, brokenShield);
             }
             if (brothers.at(i)->mainHandWeaponOrTool != NULL) {
                 brothers.at(i)->mainHandWeaponOrTool->durability = 0;
-                notifyAboutBrokenEquipment(brothers.at(i)->mainHandWeaponOrTool);
+                I_Equipment* mainHand{brothers.at(i)->mainHandWeaponOrTool};
                 divorce(brothers.at(i), brothers.at(i)->mainHandWeaponOrTool);
+                notifyAboutBrokenEquipment(&brothers.at(i)->name, mainHand);
             }
         }
     }
@@ -380,10 +382,12 @@ void C_Engine::resetLevelCooldowns() {
     spawnWebbingDevilCooldown = 0.0f;
 };
 
-void C_Engine::notifyAboutBrokenEquipment(I_Equipment* _eq) {
+void C_Engine::notifyAboutBrokenEquipment(std::string* _name, I_Equipment* _eq) {
 	std::string notificationText{};
 	if (_eq->brother != NULL)
 		notificationText = "Brother " + _eq->brother->name + "'s ";
+    else if (_name != NULL)
+        notificationText = "Brother " + *_name + "'s ";
 	notificationText = notificationText + convertEquipmentTypeToString(_eq->type) + " has broken";
 	notifications.push_back(new Notification(notificationText, &Atlas::warningNotificationTextFillColor));
     updateInventory();

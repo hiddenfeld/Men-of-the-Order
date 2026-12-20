@@ -226,4 +226,17 @@
 	What about a level where there is no light and the player has to put up brought, crafted torches or something.
 	
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
+
+	Fix bug: Inventory menu expands lower boundries too fast. (Lower arrow head becomes active rather soon)
+	
+	Fix unwanted feature: Inventory menu can be used to equip brothers with items during an adventure.
+	
+	Skills at level 0 should not be shown in the brother->skills menu.
+	
+	There should be two different models of shade wood bow. 1 with short range and slower arrows, 1 with long range and faster arrows.
+	The second one is way more expensive then the first one. Like 250 -> 2500 or something. You need to put your toe in the wetlands to get version 1.
+	You have to conquere the zone and have a lot to gain version 2.
+
+	There should be a hitPoints gauge or something displaying the health and missing health of brothers that are not at 100% hp.
+	It's difficult to tell if someone is hurt, if the brothers stack up in front of each other and an injured one is right behind a full hp one.
 */
