@@ -4,6 +4,7 @@ void C_Engine::load() {
     resetProgress();
     std::ifstream saveFile{createFileName()};
     loadSavedGameFromFile(saveFile);
+    adjustIndices();
     travelToCampsite();
     gameWorldInitiated = true;
     mainMenu->close();
@@ -119,6 +120,13 @@ void C_Engine::loadSavedGameFromFile(std::ifstream& _saveFile) {
     }
     if (brother != NULL)
         brothers.push_back(brother);
+};
+
+void C_Engine::adjustIndices() {
+    inventoryMenu->scrollLimit = (unsigned int)((int)inventory.size() - 1 >= 0 ? (int)inventory.size() - 1 : 0);
+    inventoryMenu->scrollUntil = inventoryMenu->scrollLimit;
+    if (inventoryMenu->scrollUntil > 23)
+        inventoryMenu->scrollUntil = 23;
 };
 
 void C_Engine::loadBuilding(std::stringstream& _ss, std::string& _subString, Building* _building) {
