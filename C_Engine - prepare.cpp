@@ -36,6 +36,12 @@ void C_Engine::prepareSprites() {
     shadeLogSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::ShadeLog).size.x / 2.0f,
                                (float)Atlas::spriteBounds.at(SpriteName::ShadeLog).size.y / 2.0f});
     shadeWoodResourceIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadeWoodResourceIcon));
+    shadewoodLongBowSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadewoodLongBow));
+    shadewoodLongBowSprite->setOrigin({2.0f, 105.0f});
+    shadewoodLongBowInventoryIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadewoodLongBowInventoryIcon));
+    shadewoodShortBowSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadewoodShortBow));
+    shadewoodShortBowSprite->setOrigin({2.0f, 70.0f});
+    shadewoodShortBowInventoryIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadewoodShortBowInventoryIcon));
     slowingWebSprite = new sf::Sprite(Atlas::textures.at(SpriteName::SlowingWeb));
     slowingWebSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).size.x / 2.0f,
                                  (float)Atlas::spriteBounds.at(SpriteName::SlowingWeb).size.y / 2.0f});
@@ -55,9 +61,6 @@ void C_Engine::prepareSprites() {
     webbingDevilSprite = new sf::Sprite(Atlas::textures.at(SpriteName::WebbingDevil));
     webbingDevilSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).size.x / 2.0f,
                                    (float)Atlas::spriteBounds.at(SpriteName::WebbingDevil).size.y / 2.0f});
-    woodenBowSprite = new sf::Sprite(Atlas::textures.at(SpriteName::WoodenBow));
-    woodenBowSprite->setOrigin({2.0f, 70.0f});
-    woodenBowInventoryIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::WoodenBowInventoryIcon));
     woodenHammerSprite = new sf::Sprite(Atlas::textures.at(SpriteName::WoodenHammer));
     woodenHammerSprite->setOrigin({54.0f, 73.f});
     woodenHatchetSprite = new sf::Sprite(Atlas::textures.at(SpriteName::WoodenHatchet));

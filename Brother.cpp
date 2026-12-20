@@ -388,7 +388,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 											{position.x, position.y - 20.0f},
 											lengthenVector(normalizeVector({attackTarget->position.x - position.x,
 													attackTarget->position.y - position.y - 20.0f - 90.0f + (45.0f * (float)randomIntFromZeroTo(12))}),
-												2750.0f),
+												2250.0f),
 											0,
 											attackTarget,
 											false));
@@ -410,7 +410,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 												{position.x, position.y - 20.0f},
 												lengthenVector(normalizeVector({attackTarget->position.x - position.x,
 														attackTarget->position.y - position.y - 20.0f - 30.0f + (15.0f * (float)randomIntFromZeroTo(4))}),
-													3750.0f),
+													3250.0f + static_cast<Bow*>(mainHandWeaponOrTool)->projectileSpeedExtra),
 												effectiveAttackDamage,
 												attackTarget,
 												false));
@@ -932,6 +932,7 @@ void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 		Bow* bow{static_cast<Bow*>(mainHandWeaponOrTool)};
 		attackRangeExtra += bow->attackRangeExtra;
 		attackDamageExtra += bow->attackDamageExtra;
+		swingSpeedExtra += bow->swingSpeedExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra += spear->attackRangeExtra;
@@ -950,6 +951,7 @@ void Brother::unequipMainHandWeaponOrTool() {
 		Bow* bow{static_cast<Bow*>(mainHandWeaponOrTool)};
 		attackRangeExtra -= bow->attackRangeExtra;
 		attackDamageExtra -= bow->attackDamageExtra;
+		swingSpeedExtra -= bow->swingSpeedExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra -= spear->attackRangeExtra;

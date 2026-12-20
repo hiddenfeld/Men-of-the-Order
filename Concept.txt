@@ -202,9 +202,6 @@
 	 There should be a reason for knights not to stack up. An enemy with a fireball like AoE (Area of Effect) attack that attacks the tank and damages every glass canon cuddling up to him for example.
 	 -> which gives the player an incentive to have the tank be an isolated wave breaker in front of the party to create distance from the fire ball explosions / aoe attacks and the rest of the party.
 	 -> Fireball is done and implemented. Just need a new kind of enemy to throw it.
-	
-	The swerving cursing devils should not always swerve to the left first upon encountering the party.
-	This creates an imbalance between going to the left or right when entering a zone.
 
 	Thorn plants could be a thing in a new zone. They can enable the player to build a thorn spell book.
 	They thorn spell book enabled attack is a thorny vine that burrows through the ground underneath the tank and lancer and damages enemies in front of him.
@@ -222,10 +219,6 @@
 	What about a level where there is no light and the player has to put up brought, crafted torches or something.
 	
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
-	
-	There should be two different models of shade wood bow. 1 with short range and slower arrows, 1 with long range and faster arrows.
-	The second one is way more expensive then the first one. Like 250 -> 2500 or something. You need to put your toe in the wetlands to get version 1.
-	You have to conquere the zone and have a lot to gain version 2.
 
 	There should be a hitPoints gauge or something displaying the health and missing health of brothers that are not at 100% hp.
 	It's difficult to tell if someone is hurt, if the brothers stack up in front of each other and an injured one is right behind a full hp one.

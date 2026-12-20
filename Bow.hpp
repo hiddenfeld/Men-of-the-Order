@@ -4,6 +4,8 @@
 struct Bow : public I_Equipment {
 	int attackDamageExtra;
 	int attackRangeExtra;
+	float swingSpeedExtra;
+	float projectileSpeedExtra;
 
-	Bow(const ItemName&, const int&, const int&, const int&);
+	Bow(const ItemName&, const int&, const int&, const int&, const float&, const float&);
 };

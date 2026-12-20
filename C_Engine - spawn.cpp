@@ -85,11 +85,11 @@ void C_Engine::startNewGameWithCheatPlayer() {
     inventory.push_back(spear2);
     marry(brothers.at(2), spear2);
     brothers.at(2)->autoEquipMainHand = EquipmentType::LongRangeMeleeWeapon;
-    Bow* bow{new Bow(ItemName::WoodenBow, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBow), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenBow))};
+    Bow* bow{new Bow(ItemName::ShadewoodShortBow, 1000, Atlas::itemNameStrength.at(ItemName::ShadewoodShortBow), Atlas::itemNameAttackRangeExtra.at(ItemName::ShadewoodShortBow), Atlas::itemNameSwingSpeedExtra.at(ItemName::ShadewoodShortBow), Atlas::itemNameProjectileSpeedExtra.at(ItemName::ShadewoodShortBow))};
     inventory.push_back(bow);
     marry(brothers.at(3), bow);
     brothers.at(3)->autoEquipMainHand = EquipmentType::Bow;
-    Bow* bow2{new Bow(ItemName::WoodenBow, 1000, Atlas::itemNameStrength.at(ItemName::WoodenBow), Atlas::itemNameAttackRangeExtra.at(ItemName::WoodenBow))};
+    Bow* bow2{new Bow(ItemName::ShadewoodShortBow, 1000, Atlas::itemNameStrength.at(ItemName::ShadewoodShortBow), Atlas::itemNameAttackRangeExtra.at(ItemName::ShadewoodShortBow), Atlas::itemNameSwingSpeedExtra.at(ItemName::ShadewoodShortBow), Atlas::itemNameProjectileSpeedExtra.at(ItemName::ShadewoodShortBow))};
     inventory.push_back(bow2);
     marry(brothers.at(4), bow2);
     brothers.at(4)->autoEquipMainHand = EquipmentType::Bow;
