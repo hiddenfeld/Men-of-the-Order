@@ -440,8 +440,8 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
 					I_Equipment* brokenMainHand{mainHandWeaponOrTool};
-					unequipMainHandWeaponOrTool();
 					mainHandWeaponOrTool->brother = NULL;
+					unequipMainHandWeaponOrTool();
 					engine->notifyAboutBrokenEquipment(&name, brokenMainHand);
 				}
 				engine->notifyAboutBrotherChange(this, NULL);

@@ -222,8 +222,6 @@
 	What about a level where there is no light and the player has to put up brought, crafted torches or something.
 	
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
-
-	Fix bug: Inventory menu expands lower boundries too fast. (Lower arrow head becomes active rather soon)
 	
 	There should be two different models of shade wood bow. 1 with short range and slower arrows, 1 with long range and faster arrows.
 	The second one is way more expensive then the first one. Like 250 -> 2500 or something. You need to put your toe in the wetlands to get version 1.

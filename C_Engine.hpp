@@ -398,6 +398,7 @@ public:
     void saveBrother(std::ofstream&, Brother*, std::map<I_Equipment*, int>*, const int&);
     void load();
     void loadSavedGameFromFile(std::ifstream&);
+    void adjustIndices();
     void loadBuilding(std::stringstream&, std::string&, Building*);
     Brother* newDefaultBrother(const std::string&);
 
