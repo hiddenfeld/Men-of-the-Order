@@ -267,19 +267,21 @@ void CursingDevil::checkCharge(const float& _seconds, const float& _designatedPo
 	if (distanceToTarget > (float)(attackRange + attackRangeExtra + attackTarget->attackRange))
 		move(_seconds, _designatedPosition, NULL);
 	else {
+		if (attackTarget->position.x > position.x)
+			swervingToTheRight = (randomIntFromZeroTo(3) < 3 ? true : false);
+		else
+			swervingToTheRight = (randomIntFromZeroTo(3) < 3 ? false : true);
 		if (swingRecoveryCountdown <= 0.0f) {
 			activeOrder = OrderType::SwingWeapon;
 			swingCountdown = swingSpeed + swingSpeedExtra;
 		} else {
 			activeOrder = OrderType::Swerve;
-			if (attackTarget->position.x > position.x) {
-				swervingToTheRight = true;
+			if (swervingToTheRight)
 				move(_seconds, position.x + 10.0f, NULL);
-			} else {
-				swervingToTheRight = false;
+			else
 				move(_seconds, position.x - 10.0f, NULL);
-			}
 		}
+
 	}
 };
 
