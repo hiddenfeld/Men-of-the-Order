@@ -129,11 +129,13 @@ void C_Engine::acknowledgeHarvest(InteractibleDoodad* _interactibleDoodad, const
     switch (_interactibleDoodad->resourceType) {
         case ResourceType::Wood:
         case ResourceType::ShadeWood:
-            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestWood}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestWood         }, getVolume(_interactibleDoodad->position));
             break;
         case ResourceType::Herbs:
+            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestHerbs        }, getVolume(_interactibleDoodad->position));
+            break;
         case ResourceType::SpiderSilk:
-            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestHerbs}, 0.0f);
+            SoundManager::playSound({SoundOrigin::Brother, SoundReason::HarvestSpiderSilk   }, getVolume(_interactibleDoodad->position));
             break;
         default:
             std::cout << "ERROR in C_Engine::acknowledgeHarvest on line #" << __LINE__ << ". Unknown resourceType." << std::endl;
@@ -193,21 +195,21 @@ void C_Engine::notifyAboutConstructionProgress(Building* _building, Notification
     else if (_building == workshop)
         refreshWorkshopMenu();
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, std::abs(workshop->position.x - playerPosition.x));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::BuildingHammerHit}, getVolume(workshop->position));
 };
 
 void C_Engine::notifyAboutWorkshopCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, std::abs(workshop->position.x - playerPosition.x));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::CraftingHammerHit}, getVolume(workshop->position));
     refreshWorkshopMenu();
 };
 void C_Engine::notifyAboutSpellBeadOrbCraftingProgress(Notification* _notification) {
     if (_notification != NULL)
         notifications.push_back(_notification);
     if (currentLocation == TravelLocation::Campsite)
-        SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpellBeadCrafterHit}, std::abs(spellBeadOrb->position.x - playerPosition.x));
+        SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpellBeadCrafterHit}, getVolume(spellBeadOrb->position));
     refreshSpellBeadOrbMenu();
 };
 
@@ -218,12 +220,12 @@ void C_Engine::createNewItemFromCraftingProcessAndPushItIntoTheInventory(Craftin
 
 void C_Engine::launchArrow(Arrow* _arrow) {
     arrows.push_back(_arrow);
-    SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Spawn}, std::abs(_arrow->position.x - playerPosition.x));
+    SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Spawn}, getVolume(_arrow->position));
 };
 
 void C_Engine::launchSpellOrb(SpellOrb* _orb) {
     if (_orb->type == SpellOrbType::Fireball)
-        SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Spawn}, calculateDistance(_orb->position, playerPosition));
+        SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Spawn}, getVolume(_orb->position));
     spellOrbs.push_back(_orb);
 };
 
@@ -435,4 +437,8 @@ I_Equipment* C_Engine::createItem(const ItemName& _itemName, const int& _durabil
 			break;
 	};
 	return item;
+};
+
+float C_Engine::getVolume(const sf::Vector2f& _position) {
+    return calculateDistance(_position, playerPosition) / 2.0f;
 };

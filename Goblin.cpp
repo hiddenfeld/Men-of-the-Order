@@ -286,9 +286,9 @@ void Goblin::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition) 
 			hp = 0;
 		if (hp == 0) {
 			activeOrder = OrderType::NONE;
-			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Die}, 500.0f);
+			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Die}, engine->getVolume(position));
 		} else {
-			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, 500.0f);
+			SoundManager::playSound({SoundOrigin::Goblin, SoundReason::Hurt}, engine->getVolume(position));
 		}
 	}
 };

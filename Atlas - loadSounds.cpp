@@ -220,6 +220,30 @@ void Atlas::loadSounds() {
 	loadSoundBuffer(buffer, "sounds/brotherWebbed1.ogg");
 	localSounds.push_back(buffer);
 	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::Webbed				}, localSounds});
+	localSounds.clear();
+	loadSoundBuffer(buffer, "sounds/webbing1.ogg");
+	localSounds.push_back(buffer);
+	loadSoundBuffer(buffer, "sounds/webbing2.ogg");
+	localSounds.push_back(buffer);
+	loadSoundBuffer(buffer, "sounds/webbing3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Brother		, SoundReason::HarvestSpiderSilk	}, localSounds});
+	localSounds.clear();
+	loadSoundBuffer(buffer, "sounds/webbing1.ogg");
+	localSounds.push_back(buffer);
+	loadSoundBuffer(buffer, "sounds/webbing2.ogg");
+	localSounds.push_back(buffer);
+	loadSoundBuffer(buffer, "sounds/webbing3.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Webbing		, SoundReason::Hurt					}, localSounds});
+	localSounds.clear();
+	loadSoundBuffer(buffer, "sounds/swordHit1.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Sword			, SoundReason::Hit					}, localSounds});
+	localSounds.clear();
+	loadSoundBuffer(buffer, "sounds/spearHit1.ogg");
+	localSounds.push_back(buffer);
+	bufferedSounds.insert({{SoundOrigin::Spear			, SoundReason::Hit					}, localSounds});
 };
 
 void Atlas::loadSoundBuffer(sf::SoundBuffer& _buffer, const std::string& _path) {

@@ -13,6 +13,7 @@ Webbing::Webbing(
 	hp = _maxHp;
 	maxHp = _maxHp;
 	position = _position;
+	groupIndex = 4.0f;
 };
 
 void Webbing::getHurt(const int& _amount, const sf::Vector2f&) {
@@ -20,12 +21,7 @@ void Webbing::getHurt(const int& _amount, const sf::Vector2f&) {
 		hp -= _amount;
 		if (hp < 0)
 			hp = 0;
-		/*
-		if (hp == 0)		// TODO Add these sounds
-			SoundManager::playSound({SoundOrigin::Webbing, SoundReason::Die}, 500.0f);
-		else
-			SoundManager::playSound({SoundOrigin::Webbing, SoundReason::Hurt}, 500.0f);
-		*/
+		SoundManager::playSound({SoundOrigin::Webbing, SoundReason::Hurt}, engine->getVolume(position));
 		if (hp == 0) {
 			if (webbedVictim != NULL) {
 				webbedVictim->webbed = false;

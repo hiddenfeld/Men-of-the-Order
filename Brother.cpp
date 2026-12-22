@@ -233,7 +233,7 @@ void Brother::checkAggro(const float& _elapsedSeconds, const float& _designatedP
 			if (mainHandWeaponOrTool != NULL) {
 				if (mainHandWeaponOrTool->type == EquipmentType::Bow) {
 					engine->consumeResources(this, ResourceType::Arrows, 1);
-					SoundManager::playSound({SoundOrigin::Brother, SoundReason::DrawBow}, 1500.0f);
+					SoundManager::playSound({SoundOrigin::Brother, SoundReason::DrawBow}, engine->getVolume(position) + 750.0f);
 				}
 			}
 		} else {
@@ -349,10 +349,10 @@ void Brother::checkWeaponSwing(const float& _seconds) {
 		activeOrder = OrderType::SwingWeaponFinish;
 		if (mainHandWeaponOrTool != NULL) {
 			if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon)
-				SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, 500.0f);
+				SoundManager::playSound({SoundOrigin::Brother, SoundReason::SpearThrust}, engine->getVolume(position));
 			else if (   mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon
 					 || mainHandWeaponOrTool->type == EquipmentType::Tool)
-				SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, 500.0f);
+				SoundManager::playSound({SoundOrigin::Brother, SoundReason::WeaponSwing}, engine->getVolume(position));
 		}
 	}
 	if (   attackTarget != NULL
@@ -426,6 +426,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 					if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Swordsman))) {
 						effectiveAttackDamage += attackDamageExtra;
 						weaponSkillSuccess = true;
+						SoundManager::playSound({SoundOrigin::Sword, SoundReason::Hit}, engine->getVolume(position));
 					}
 					attemptToLearn(SkillName::Swordsman);
 				} else if (   mainHandWeaponOrTool != NULL
@@ -434,6 +435,7 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 					if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Lancer))) {
 						effectiveAttackDamage += attackDamageExtra;
 						weaponSkillSuccess = true;
+					    SoundManager::playSound({SoundOrigin::Spear, SoundReason::Hit}, engine->getVolume(position));
 					}
 					attemptToLearn(SkillName::Lancer);
 				}
@@ -643,7 +645,7 @@ void Brother::checkOngoingHarvest() {
 		} else {
 			if (hp > 1)
 				hp--;
-			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, 500.0f);
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, engine->getVolume(position));
 		}
 		harvestTarget = NULL;
 		activeOrder = OrderType::Follow;
@@ -762,7 +764,7 @@ void Brother::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition)
 			}
 			blockCooldown = blockSpeed + blockSpeedExtra;
 			if (attackBlocked) {
-				SoundManager::playSound({SoundOrigin::WoodenShield, SoundReason::Block}, 50.0f);
+				SoundManager::playSound({SoundOrigin::WoodenShield, SoundReason::Block}, engine->getVolume(position));
 				damage -= shield->blockValue;
 				if (damage < 0)
 					damage = 0;
@@ -782,7 +784,7 @@ void Brother::getHurt(const int& _amount, const sf::Vector2f& _attackerPosition)
 			hp = 0;
 		if (   !attackBlocked
 			&& damage > 0)
-			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, 50.0f);
+			SoundManager::playSound({SoundOrigin::Brother, SoundReason::Hurt}, engine->getVolume(position) + 500.0f);
 		if (   hp     > 0
 			&& damage > 0) {
 			attemptToLearn(SkillName::Toughness);
@@ -798,7 +800,7 @@ void Brother::getHealed(const int& _amount) {
 		hp += _amount;
 		if (hp > maxHp)
 			hp = maxHp;
-		SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Heal}, 50.0f);
+		SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Heal}, engine->getVolume(position));
 	}
 };
 

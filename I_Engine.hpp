@@ -62,4 +62,5 @@ struct I_Engine {
 	virtual void refundArrowToStockpile() = 0;
     virtual void marry(Brother*, I_Equipment*) = 0;
     virtual void divorce(Brother*, I_Equipment*) = 0;
+	virtual float getVolume(const sf::Vector2f&) = 0;
 };
