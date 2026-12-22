@@ -366,6 +366,9 @@ class C_Engine : public I_Engine {
     void drawZoneTitle();
     void drawPositionBelow(I_Attackable*);
     void drawPositionAndOrderBelow(I_Unit*);
+    void drawHealthBar(const sf::Vector2f&, const int&, const int&, const int&, const sf::Color&, const sf::Color&);
+    void drawMonsterHealthBar(I_Attackable*);
+    void drawBrotherHealthBar(I_Attackable*, const int&);
 
     void clearLevel();
     void generateEasyForestLevel();

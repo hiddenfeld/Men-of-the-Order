@@ -1,13 +1,14 @@
 #include "C_Engine.hpp"
 
 void C_Engine::drawBrothers() {
-    if (currentLocation == TravelLocation::Campsite)
-        for (unsigned int i{0}; i < brothers.size(); i++)
-            drawBrother(brothers.at(i), i);
-    else {
-        for (unsigned int i{0}; i < party.size(); i++) {
-            drawBrother(party.at(i), i);
-        }
+    if (currentLocation == TravelLocation::Campsite
+        && brothers.size() > 0)
+        for (int i{(int)brothers.size() - 1}; i >= 0; i--)
+            if (!brothers.at(i)->inParty)
+                drawBrother(brothers.at(i), i);
+    for (int i{(int)party.size() - 1}; i >= 0; i--) {
+        drawBrother(party.at(i), i);
+        drawBrotherHealthBar(party.at(i), i);
     }
 };
 

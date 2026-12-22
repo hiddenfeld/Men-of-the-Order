@@ -220,6 +220,9 @@
 	
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
 
-	There should be a hitPoints gauge or something displaying the health and missing health of brothers that are not at 100% hp.
-	It's difficult to tell if someone is hurt, if the brothers stack up in front of each other and an injured one is right behind a full hp one.
+	Harvesters should try to distance themselves from enemies and not insist on staying in melee combat.
+
+	Archer combat experience should again be improved.
+	Archers don't shoot if there is a brother in front of them in their default party formation position.
+	This is very noticible and annoying. The origin of his line of fire should be moved upwards (y--) some more.
 */

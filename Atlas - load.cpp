@@ -99,7 +99,7 @@ void Atlas::load() {
 	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
 	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
-	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  850});
+	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  750});
 	itemNameAttackRangeExtra.insert({ItemName::ShadewoodLongBow	, 1450});
 	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear		,  110});
 	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodShortBow, -0.20f});

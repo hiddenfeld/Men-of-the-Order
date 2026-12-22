@@ -17,6 +17,10 @@ sf::Color Atlas::arrowHeadColor						{ 100, 100, 205, 255};
 sf::Color Atlas::disabledArrowHeadColor				{  75,  75,  75, 255};
 sf::Color Atlas::inventoryCardRectangleFillColor	{   0,   0,   0, 255};
 sf::Color Atlas::inventoryCardRectangleOutlineColor	{ 125, 125, 125, 255};
+sf::Color Atlas::brotherHealthBarColor				{ 100, 100, 250, 255};
+sf::Color Atlas::brotherHealthBarBackgroundColor	{ 150,   0,   0, 150};
+sf::Color Atlas::monsterHealthBarColor				{ 175, 175,   0, 255};
+sf::Color Atlas::monsterHealthBarBackgroundColor	{ 150, 150, 150, 150};
 
 bool Atlas::loaded{false};
 float Atlas::distanceBetweenPositions{175.0f};

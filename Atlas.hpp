@@ -42,6 +42,10 @@ struct Atlas {
 	static sf::Color disabledArrowHeadColor;
 	static sf::Color inventoryCardRectangleFillColor;
 	static sf::Color inventoryCardRectangleOutlineColor;
+	static sf::Color brotherHealthBarColor;
+	static sf::Color brotherHealthBarBackgroundColor;
+	static sf::Color monsterHealthBarColor;
+	static sf::Color monsterHealthBarBackgroundColor;
 	static bool loaded;
 	static float distanceBetweenPositions;
 	static int woodNeededPerConstruction;

@@ -55,8 +55,7 @@ WebbingDevil::WebbingDevil(
 			4,
 			95),
 		spawnPosition(_spawnPosition),
-		webbingTarget(_webbingTarget),
-		groupIndex(_groupIndex)
+		webbingTarget(_webbingTarget)
 {
 	attackableType = AttackableType::WebbingDevil;
 	patrolPosition1 = {_spawnPosition.x - (float)_patrolRange, _spawnPosition.y};
@@ -66,6 +65,7 @@ WebbingDevil::WebbingDevil(
 	swingRecoveryCountdown = 0.0f;
 	spawnSpeed = 2.5f;
 	spawnCountdown = spawnSpeed;
+	groupIndex = _groupIndex;
 };
 
 WebbingDevil::WebbingDevil(
@@ -131,8 +131,7 @@ WebbingDevil::WebbingDevil(
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2),
 		respawnMode(_respawnMode),
-		webbingTarget(_webbingTarget),
-		groupIndex(_groupIndex)
+		webbingTarget(_webbingTarget)
 {
 	attackableType = AttackableType::WebbingDevil;
 	patrolingToPoint1 = false;
@@ -140,6 +139,7 @@ WebbingDevil::WebbingDevil(
 	swingRecoveryCountdown = 0.0f;
 	spawnSpeed = 2.5f;
 	spawnCountdown = spawnSpeed;
+	groupIndex = _groupIndex;
 };
 
 void WebbingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {

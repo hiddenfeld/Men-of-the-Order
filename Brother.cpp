@@ -477,9 +477,8 @@ void Brother::checkBuildingHammerSwing(const float& _seconds) {
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
 		if (constructionTarget->depositedResourcesForConstruction.at(ResourceType::Wood) >= Atlas::woodNeededPerConstruction) {
-			bool learn{constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2))};
-			if (learn)
-				attemptToLearn(SkillName::Building);
+			constructionTarget->registerConstructionProgress(getSkillLevel(SkillName::Building) / (hasAHammerEquiped ? 1 : 2));
+			attemptToLearn(SkillName::Building);
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
@@ -501,10 +500,11 @@ void Brother::checkCraftingHammerSwing(const float& _seconds) {
 		bool hasAHammerEquiped{   mainHandWeaponOrTool != NULL
 							   && mainHandWeaponOrTool->type == EquipmentType::Tool
 							   && static_cast<I_Tool*>(mainHandWeaponOrTool)->toolType == ToolType::Hammer};
-		if (engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()) {
-			bool learn{engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2))};
-			if (learn)
-				attemptToLearn(SkillName::WoodCrafting);
+		if (   engine->getWorkshop()->hasEnoughResourcesForCraftingDequeTopOrItsEmpty()
+			&& engine->getWorkshop()->craftingDeque.size() > 0)
+		{
+			engine->getWorkshop()->registerCraftingProgress(getSkillLevel(SkillName::WoodCrafting) / (hasAHammerEquiped ? 1 : 2));
+			attemptToLearn(SkillName::WoodCrafting);
 			if (hasAHammerEquiped) {
 				mainHandWeaponOrTool->decreaseDurability();
 				if (mainHandWeaponOrTool->durability == 0) {
@@ -523,10 +523,11 @@ void Brother::checkCraftingHammerSwing(const float& _seconds) {
 void Brother::checkSwingSpellBeadCrafter(const float& _seconds) {
 	if (spellBeadCraftingCountdown <= 0.0f) {
 		spellBeadCraftingRecoveryCountdown = spellBeadCraftingRecoverySpeed + spellBeadCraftingRecoverySpeedExtra;
-		if (engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100) {
-			bool learn{engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting))};
-			if (learn)
-				attemptToLearn(SkillName::SpellBeadCrafting);
+		if (   engine->getSpellBeadOrb()->depositedResourcesForCrafting.at(ResourceType::Herbs) >= 100
+			&& engine->getSpellBeadOrb()->craftingDeque.size() > 0)
+		{
+			engine->getSpellBeadOrb()->registerCraftingProgress(getSkillLevel(SkillName::SpellBeadCrafting));
+			attemptToLearn(SkillName::SpellBeadCrafting);
 		}
 		activeOrder = OrderType::CraftSpellBeads;
 	}
