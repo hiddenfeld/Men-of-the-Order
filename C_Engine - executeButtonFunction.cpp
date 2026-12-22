@@ -391,15 +391,25 @@ void C_Engine::travelToHardWebbyWoods() {
 
 void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {
     int partyPos{ascertainPartyPosition(brotherMenu->brother)};
-    if (partyPos != -99)
-        party.at(partyPos) = NULL;
     if (_posNum == -99) {
         brotherMenu->brother->inParty = false;
         brotherMenu->brother->activeOrder = OrderType::Rest;
+        if (partyPos != -99)
+            party.at(partyPos) = NULL;
     } else {
-        if (party.at(_posNum) != NULL)
-            party.at(_posNum)->inParty = false;
-        party.at(_posNum) = brotherMenu->brother;
+        if (party.at(_posNum) != NULL) {
+            if (partyPos != -99)
+                party.at(partyPos) = party.at(_posNum);
+            else {
+                party.at(_posNum)->inParty = false;
+                party.at(_posNum)->activeOrder = OrderType::Rest;
+            }
+            party.at(_posNum) = brotherMenu->brother;
+        } else {
+            party.at(_posNum) = brotherMenu->brother;
+            if (partyPos != -99)
+                party.at(partyPos) = NULL;
+        }
         brotherMenu->brother->inParty = true;
     }
     rePositionInactiveBrothersAtCampsite();
