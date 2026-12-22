@@ -20,8 +20,7 @@ Goblin::Goblin(
 			2.7f,
 			2,
 			95),
-		spawnPosition(_spawnPosition),
-		groupIndex(_groupIndex)
+		spawnPosition(_spawnPosition)
 {
 	attackableType = AttackableType::Goblin;
 	patrolPosition1 = {_spawnPosition.x - _patrolRange, _spawnPosition.y};
@@ -29,6 +28,7 @@ Goblin::Goblin(
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
+	groupIndex = _groupIndex;
 };
 
 Goblin::Goblin(
@@ -54,13 +54,13 @@ Goblin::Goblin(
 			95),
 		spawnPosition(_spawnPosition),
 		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2),
-		groupIndex(_groupIndex)
+		patrolPosition2(_patrolPosition2)
 {
 	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
+	groupIndex = _groupIndex;
 };
 
 Goblin::Goblin(
@@ -88,13 +88,13 @@ Goblin::Goblin(
 		spawnPosition(_spawnPosition),
 		patrolPosition1(_patrolPosition1),
 		patrolPosition2(_patrolPosition2),
-		respawnMode(_respawnMode),
-		groupIndex(_groupIndex)
+		respawnMode(_respawnMode)
 {
 	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
+	groupIndex = _groupIndex;
 };
 
 Goblin::Goblin(
@@ -133,13 +133,13 @@ Goblin::Goblin(
 			_chanceToHit),
 		spawnPosition(_spawnPosition),
 		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2),
-		groupIndex(_groupIndex)
+		patrolPosition2(_patrolPosition2)
 {
 	attackableType = AttackableType::Goblin;
 	patrolingToPoint1 = false;
 	swingCountdown = 0.0f;
 	swingRecoveryCountdown = 0.0f;
+	groupIndex = _groupIndex;
 };
 
 void Goblin::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {

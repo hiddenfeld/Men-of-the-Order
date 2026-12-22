@@ -14,6 +14,7 @@ struct I_Attackable {
 	int hp;
 	int maxHp;
 	bool webbed{false};
+	float groupIndex{0.0f};
 	std::map<BuffType, float> buffs;
 
 	I_Attackable();

@@ -17,7 +17,6 @@ struct WebbingDevil : public I_Unit {
 	float deadTimer{0.0f};
 	RespawnMode respawnMode{RespawnMode::NONE};
 	I_Attackable* webbingTarget;
-	float groupIndex{0.0f};
 
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const int&);
 	WebbingDevil(I_Engine*, I_Attackable*, const sf::Vector2f&, const int&, const float&);

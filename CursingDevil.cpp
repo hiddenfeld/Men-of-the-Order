@@ -49,13 +49,13 @@ CursingDevil::CursingDevil(
 			1.6f,
 			2,
 			100),
-		swerveFactor(_swerveFactor),
-		groupIndex(_groupIndex)
+		swerveFactor(_swerveFactor)
 {
 	attackRangeExtra = 870;
 	spawnPosition = _position;
 	patrolPosition1 = {spawnPosition.x - _patrolRange, spawnPosition.y};
 	patrolPosition2 = {spawnPosition.x + _patrolRange, spawnPosition.y};
+	groupIndex = _groupIndex;
 };
 
 CursingDevil::CursingDevil(
@@ -113,13 +113,13 @@ CursingDevil::CursingDevil(
 			1.6f,
 			_attackDamage,
 			100),
-		swerveFactor(_swerveFactor),
-		groupIndex(_groupIndex)
+		swerveFactor(_swerveFactor)
 {
 	attackRangeExtra = 870;
 	spawnPosition = _position;
 	patrolPosition1 = {spawnPosition.x - _patrolRange, spawnPosition.y};
 	patrolPosition2 = {spawnPosition.x + _patrolRange, spawnPosition.y};
+	groupIndex = _groupIndex;
 };
 
 CursingDevil::CursingDevil(
@@ -151,11 +151,11 @@ CursingDevil::CursingDevil(
 		swerveFactor(_swerveFactor),
 		respawnMode(_respawnMode),
 		patrolPosition1(_patrolPosition1),
-		patrolPosition2(_patrolPosition2),
-		groupIndex(_groupIndex)
+		patrolPosition2(_patrolPosition2)
 {
 	attackRangeExtra = 870;
 	spawnPosition = _position;
+	groupIndex = _groupIndex;
 };
 
 void CursingDevil::update(const float& _seconds, const float& _designatedPosition, const bool& _groupedRespawnTriggered) {
