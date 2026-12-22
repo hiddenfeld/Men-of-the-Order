@@ -221,4 +221,8 @@
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
 
 	Harvesters should try to distance themselves from enemies and not insist on staying in melee combat.
+
+	Archer combat experience should again be improved.
+	Archers don't shoot if there is a brother in front of them in their default party formation position.
+	This is very noticible and annoying. The origin of his line of fire should be moved upwards (y--) some more.
 */
