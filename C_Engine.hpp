@@ -316,6 +316,7 @@ class C_Engine : public I_Engine {
 
     void draw();
     void drawGameWorld();
+    void drawGameWorldLayer1();
     void drawLevelBackground();
     void drawBuildings();
     void drawInteractibleDoodads();
@@ -346,7 +347,14 @@ class C_Engine : public I_Engine {
     void drawEMP(EarieMagicPulse*);
     void drawExplosions();
     void drawExplosion(Explosion*);
+    void drawGameWorldLayer2();
     void drawLevelForeground();
+    void drawGameWorldLayer3();
+    void drawHealthBars();
+    void drawHealthBar(const sf::Vector2f&, const int&, const int&, const int&, const sf::Color&, const sf::Color&);
+    void drawMonsterHealthBar(I_Attackable*);
+    void drawBrotherHealthBar(I_Attackable*, const int&);
+
     void drawGUI();
     void drawInteractibleDoodadInfoWindow(InteractibleDoodad*);
     void drawGoblinInfoWindow(Goblin*);
@@ -366,9 +374,6 @@ class C_Engine : public I_Engine {
     void drawZoneTitle();
     void drawPositionBelow(I_Attackable*);
     void drawPositionAndOrderBelow(I_Unit*);
-    void drawHealthBar(const sf::Vector2f&, const int&, const int&, const int&, const sf::Color&, const sf::Color&);
-    void drawMonsterHealthBar(I_Attackable*);
-    void drawBrotherHealthBar(I_Attackable*, const int&);
 
     void clearLevel();
     void generateEasyForestLevel();

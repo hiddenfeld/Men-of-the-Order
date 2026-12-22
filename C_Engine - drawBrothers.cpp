@@ -6,10 +6,8 @@ void C_Engine::drawBrothers() {
         for (int i{(int)brothers.size() - 1}; i >= 0; i--)
             if (!brothers.at(i)->inParty)
                 drawBrother(brothers.at(i), i);
-    for (int i{(int)party.size() - 1}; i >= 0; i--) {
+    for (int i{(int)party.size() - 1}; i >= 0; i--)
         drawBrother(party.at(i), i);
-        drawBrotherHealthBar(party.at(i), i);
-    }
 };
 
 void C_Engine::drawBrother(Brother* _brother, const int& _index) {
