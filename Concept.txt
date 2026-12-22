@@ -228,7 +228,4 @@
 	Health bars should be rendered onto layer 2.
 	The gui should be rendered onto layer 3.
 	They should be stacked over each other in that order: 1 then 2 then 3 with 3 on top and 1 the lowest.
-
-	When the player changes a brothers party position to a position some other brother is already currently occupying,
-	that brother should not be removed from the party but swapped with the original brother.
 */
