@@ -149,6 +149,7 @@ void C_Engine::drawGoblins() {
 void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
     if (calculateDistance(_goblinMage->position, playerPosition) > renderDistanceBoundary)
         return;
+    drawMonsterHealthBar(_goblinMage);
     int xOffset{0};
     switch (_goblinMage->activeOrder) {
         case OrderType::Patrol:
@@ -189,6 +190,7 @@ void C_Engine::drawGoblinMage(GoblinMage* _goblinMage) {
 void C_Engine::drawGoblin(Goblin* _goblin) {
     if (calculateDistance(_goblin->position, playerPosition) > renderDistanceBoundary)
         return;
+    drawMonsterHealthBar(_goblin);
     int xOffset{0};
     switch (_goblin->activeOrder) {
         case OrderType::Patrol:
@@ -238,6 +240,7 @@ void C_Engine::drawSpiders() {
 void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
     if (calculateDistance(_cursingDevil->position, playerPosition) > renderDistanceBoundary)
         return;
+    drawMonsterHealthBar(_cursingDevil);
     int xOffset{0};
     float xCoordinateOffset{_cursingDevil->groupIndex * 4.0f};
     float yCoordinateOffset{_cursingDevil->groupIndex * 8.0f};
@@ -282,6 +285,7 @@ void C_Engine::drawCursingDevil(CursingDevil* _cursingDevil) {
 void C_Engine::drawWebbingDevil(WebbingDevil* _webbingDevil, const sf::Color& _color) {
     if (calculateDistance(_webbingDevil->position, playerPosition) > renderDistanceBoundary)
         return;
+    drawMonsterHealthBar(_webbingDevil);
     int xOffset{0};
     float xCoordinateOffset{_webbingDevil->groupIndex * 4.0f};
     float yCoordinateOffset{_webbingDevil->position.y + _webbingDevil->groupIndex * 8.0f};
@@ -347,6 +351,7 @@ void C_Engine::drawWebbings() {
 void C_Engine::drawWebbing(Webbing* _webbing) {
     if (calculateDistance(_webbing->position, playerPosition) > renderDistanceBoundary)
         return;
+    drawMonsterHealthBar(_webbing);
     webbingSprite->setPosition({(float)_webbing->position.x, 630.0f});
     if (_webbing->hp > 0)
         webbingSprite->setTextureRect(Atlas::renderPoseIntRects.at(SpriteName::Webbing).at(RenderPose::Idle));
@@ -473,4 +478,35 @@ void C_Engine::drawLevelForeground() {
 int C_Engine::calculateMissingHealthPercentile(const int& _hp, const int& _maxHp) {
     int missingHp{_maxHp - _hp};
     return (missingHp * 100) / _maxHp;
+};
+
+void C_Engine::drawHealthBar(const sf::Vector2f& _position, const int& _heightIndex, const int& _value, const int& _maxValue, const sf::Color& _color, const sf::Color& _backGroundColor) {
+    sf::RectangleShape healthBarRectangle;
+    healthBarRectangle.setSize({80.0f, 20.0f});
+    healthBarRectangle.setOrigin({40.0f, 10.0f});
+    healthBarRectangle.setPosition({_position.x, _position.y + 180.0f + 20.0f * _heightIndex});
+    healthBarRectangle.setFillColor(_backGroundColor);
+    healthBarRectangle.setOutlineThickness(4);
+    healthBarRectangle.setOutlineColor(sf::Color::Black);
+    window.draw(healthBarRectangle);
+    healthBarRectangle.setSize({80.0f * ((float)_value / (float)_maxValue), 20.0f});
+    healthBarRectangle.setPosition({_position.x, _position.y + 180.0f + 20.0f * _heightIndex});
+    healthBarRectangle.setFillColor(_color);
+    healthBarRectangle.setOutlineThickness(0);
+    window.draw(healthBarRectangle);
+};
+
+void C_Engine::drawMonsterHealthBar(I_Attackable* _monster) {
+    if (   _monster == NULL
+        || _monster->hp == 0)
+        return;
+    drawHealthBar(_monster->position, (int)_monster->groupIndex, _monster->hp, _monster->maxHp, Atlas::monsterHealthBarColor, Atlas::monsterHealthBarBackgroundColor);
+};
+
+void C_Engine::drawBrotherHealthBar(I_Attackable* _brother, const int& _index) {
+    if (   _brother == NULL
+        || _brother->hp == 0
+        || _brother->hp == _brother->maxHp)
+        return;
+    drawHealthBar(_brother->position, _index, _brother->hp, _brother->maxHp, Atlas::brotherHealthBarColor, Atlas::brotherHealthBarBackgroundColor);
 };
