@@ -197,7 +197,7 @@
     <ClCompile Include="Spear.cpp" />
     <ClCompile Include="SpellOrb.cpp" />
     <ClCompile Include="Sword.cpp" />
-    <ClCompile Include="update.cpp" />
+    <ClCompile Include="C_Engine - update.cpp" />
     <ClCompile Include="C_Engine - updatePausedGame.cpp" />
     <ClCompile Include="C_Engine - updateRunningGame.cpp" />
     <ClCompile Include="VectorMathUtility.cpp" />

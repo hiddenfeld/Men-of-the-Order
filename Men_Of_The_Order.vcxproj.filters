@@ -93,7 +93,7 @@
     <ClCompile Include="C_Engine - draw.cpp">
       <Filter>Source Files\C_Engine - Draw</Filter>
     </ClCompile>
-    <ClCompile Include="update.cpp">
+    <ClCompile Include="C_Engine - update.cpp">
       <Filter>Source Files\C_Engine - Update</Filter>
     </ClCompile>
     <ClCompile Include="C_Engine - input.cpp">

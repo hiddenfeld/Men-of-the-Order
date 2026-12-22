@@ -248,6 +248,8 @@ inline std::string convertOrderTypeToString(const OrderType& _ot) {
 			return "Swing weapon finish";
 		case OrderType::WaitForWeaponCooldownToWearOff:
 			return "Wait for weapon cooldown to wear off";
+		case OrderType::Swerve:
+			return "Swerve";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertOrderTypeToString on line #" << __LINE__ << ". Unknown OrderType." << std::endl;
 			break;
