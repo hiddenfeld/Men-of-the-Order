@@ -1,6 +1,9 @@
 #pragma once
 #include "Brother.hpp"
 
+const float Brother::antiAirbornArcherArrowOriginYOffset = -80.0f;
+const float Brother::antiGroundArcherArrowOriginYOffset = -20.0f;
+
 Brother::Brother(
 	I_Engine* _engine,
 	const std::string& _name,
@@ -384,11 +387,12 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 			&& mainHandWeaponOrTool != NULL
 			&& mainHandWeaponOrTool->type == EquipmentType::Bow)
 		{
+			float yOffset{attackTarget->position.y <= 200.0f ? antiAirbornArcherArrowOriginYOffset : antiGroundArcherArrowOriginYOffset};
 			engine->launchArrow(new Arrow(	this,
-											{position.x, position.y - 20.0f},
+											{position.x, position.y + yOffset},
 											lengthenVector(normalizeVector({attackTarget->position.x - position.x,
-													attackTarget->position.y - position.y - 20.0f - 90.0f + (45.0f * (float)randomIntFromZeroTo(12))}),
-												2250.0f),
+													attackTarget->position.y - position.y - yOffset - 90.0f + (45.0f * (float)randomIntFromZeroTo(12))}),
+												2000.0f),
 											0,
 											attackTarget,
 											false));
@@ -406,11 +410,12 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 					weaponSkillSuccess = true;
 				}
 				attemptToLearn(SkillName::Archer);
+				float yOffset{attackTarget->position.y <= 200.0f ? antiAirbornArcherArrowOriginYOffset : antiGroundArcherArrowOriginYOffset};
 				engine->launchArrow(new Arrow(	this,
-												{position.x, position.y - 20.0f},
+												{position.x, position.y + yOffset},
 												lengthenVector(normalizeVector({attackTarget->position.x - position.x,
-														attackTarget->position.y - position.y - 20.0f - 30.0f + (15.0f * (float)randomIntFromZeroTo(4))}),
-													3250.0f + static_cast<Bow*>(mainHandWeaponOrTool)->projectileSpeedExtra),
+														attackTarget->position.y - position.y - yOffset - 30.0f + (15.0f * (float)randomIntFromZeroTo(4))}),
+													3000.0f + static_cast<Bow*>(mainHandWeaponOrTool)->projectileSpeedExtra),
 												effectiveAttackDamage,
 												attackTarget,
 												false));
@@ -702,7 +707,8 @@ bool Brother::theOtherBrotherIsInLineOfFire(I_Attackable* _target, Brother* _bro
 		return false;
 	if (_brother->inParty != inParty)
 		return false;
-	Line lineOfFire{position.x, position.y - 20.0f, _target->position.x, _target->position.y};
+	float yOffset{_target->position.y <= 200.0f ? antiAirbornArcherArrowOriginYOffset : antiGroundArcherArrowOriginYOffset};
+	Line lineOfFire{position.x, position.y + yOffset, _target->position.x, _target->position.y};
 	return lineOfFire.distanceTo(_brother->position.x, _brother->position.y) < 130.0f;
 };
 

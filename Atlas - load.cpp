@@ -99,13 +99,13 @@ void Atlas::load() {
 	itemNameBlockAcceleration.insert({ItemName::WoodenTowerShield	, 0.5f});
 	itemNameSlowDown.insert({ItemName::WoodenBuckler	, 0.0f});
 	itemNameSlowDown.insert({ItemName::WoodenTowerShield, 0.2f});
-	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  750});
-	itemNameAttackRangeExtra.insert({ItemName::ShadewoodLongBow	, 1450});
+	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  650});
+	itemNameAttackRangeExtra.insert({ItemName::ShadewoodLongBow	, 1350});
 	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear		,  110});
-	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodShortBow, -0.20f});
-	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodLongBow ,  0.25f});
+	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodShortBow, -0.25f});
+	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodLongBow ,  0.33f});
 	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodShortBow, 0.0f});
-	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodLongBow , 1000.0f});
+	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodLongBow , 1250.0f});
 
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::NONE							}, {30, 145}});
 	mainHandAttachmentCoordinatesOLD.insert({{SpriteName::Harvester, OrderType::Rest							}, {30, 145}});

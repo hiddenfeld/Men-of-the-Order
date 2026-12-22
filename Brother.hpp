@@ -27,6 +27,9 @@
 struct Goblin;
 
 struct Brother : public I_Unit {
+	static const float antiAirbornArcherArrowOriginYOffset;
+	static const float antiGroundArcherArrowOriginYOffset;
+
 	bool inParty{true};
 	std::string name;
 	float blockCooldown;
