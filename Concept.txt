@@ -62,9 +62,6 @@
 	When recruits harvest resources, they fall on the ground nearby as chunks of resources
 	-> all recruits, the player and his pack mule can pick them up.
 	--> no matter who picks them up, the items always end up in the same inventory: The player's/ party's inventory in the bags of the pack mule
-	
-	Recruits need a tool for harvesting as they need weapons for fighting
-	-> Changing equipment during a mission should be restricted or come at a cost to make the player leave base with a designated fighter, healer, mage, witch, harvester for wood, harvester for herbs, harvester for ores etc.
 
 	There could be witches that fly in the air and attempt to block flying magic attacks
 	-> If they succeed the magic thing is blocked
@@ -73,40 +70,6 @@
 	There could be a fire mage that shoots homing fireballs in an arch over the protector's heads to hurt enemy rangers that backpaddle away from the protectors and kite them
 	-> protectors should not chase those enemies, since they can't reach them anyway, forcing the player to heal a lot
 	-> There could be fast ranger enemies and slow ranger enemies, after the fast ranger is introduced, the fire mage is introduced as a counter (rock, paper, sissors principle)
-
-	Recruits that fight in melee (protectors)
-	-> wear armor made from harvested wood and metal
-	-> drink potions, eat food and are healed by the player
-	-> fight enemies in melee combat
-	-> weild swords, clubs and shields made from wood and metals
-	-> a wooden buckler has a higher block cooldown and can only block some damage
-	-> a metal buckler has a smaller block cooldown and can block more damage
-	-> maybe there is a spear item, kinda turning the protector into a spartan hoplite, increasing his attack range
-
-	There should be a camp site / home base
-	-> that has workbenches
-	--> where the player can instruct recruits to
-	---> craft wooden equipment
-	---> smelt ores
-	---> craft metal equipment
-	---> brew potions
-	---> craft ammunition
-	---> craft magical supplies for witches, fire mages and the player
-
-	First zone: Forest
-	-> Enemies:
-	--> Goblins
-	-> Resources:
-	--> Herbs for healing food or potions for the party brothers
-	--> Logs which can be chopped to wood for simple buildings and equipment
-	---> wood crafting workbench
-	----> wooden buckler
-	-----> chance to reduce damage by 2
-	----> wooden club
-	-----> deals 1 damage
-	----> wooden armor
-	-----> reduce received damage by 1
-	---> wooden barricade
 
 	If a recruit get's killed during a mission, he can be teleported to a hospital tent at the camp site
 	-> this should cost something or come with a penalty like -50% to all skills for 10 minutes or something
@@ -221,11 +184,4 @@
 	What about a level where there are zones like an undead or zerg ground and the player has to use spells or crafted brought items to unlock area.
 
 	Harvesters should try to distance themselves from enemies and not insist on staying in melee combat.
-
-	Health bars are often hidden behind other things that get rendered after them.
-	Rendering should be devided into two layers.
-	Everything in the game until now should be rendered onto layer 1.
-	Health bars should be rendered onto layer 2.
-	The gui should be rendered onto layer 3.
-	They should be stacked over each other in that order: 1 then 2 then 3 with 3 on top and 1 the lowest.
 */
