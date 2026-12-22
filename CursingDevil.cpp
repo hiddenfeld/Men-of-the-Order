@@ -343,7 +343,7 @@ void CursingDevil::getHurt(const int& _amount, const sf::Vector2f& _attackerPosi
 			hp = 0;
 		if (hp == 0)
 			activeOrder = OrderType::NONE;
-		SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Hurt}, 0.0f);
+		SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Hurt}, engine->getVolume(position));
 	}
 };
 

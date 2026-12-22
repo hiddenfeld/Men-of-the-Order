@@ -155,8 +155,8 @@ void WebbingDevil::update(const float& _seconds, const float& _designatedPositio
 					{
 						webbingTarget->getWebbed();
 						engine->receiveNewWebbing(new Webbing(engine, webbingTarget, webbingTarget->position, 10));
-						SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Webbed}, 500.0f);
-						SoundManager::playSound({SoundOrigin::Brother, SoundReason::Webbed}, 500.0f);
+						SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Webbed}, engine->getVolume(position));
+						SoundManager::playSound({SoundOrigin::Brother, SoundReason::Webbed}, engine->getVolume(position));
 					}
 				}
 				break;
@@ -301,7 +301,7 @@ void WebbingDevil::getHurt(const int& _amount, const sf::Vector2f& _attackerPosi
 			hp = 0;
 		if (hp == 0)
 			activeOrder = OrderType::NONE;
-		SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Hurt}, 500.0f);
+		SoundManager::playSound({SoundOrigin::WebbingDevil, SoundReason::Hurt}, engine->getVolume(position));
 	}
 };
 

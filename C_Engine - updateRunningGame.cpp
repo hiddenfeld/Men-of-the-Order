@@ -123,12 +123,12 @@ void C_Engine::updateArrows(const float& _elapsedSeconds) {
 				attackableHitByArrow->getHurt(arrow->strength, arrow->position);
 				if (arrow->timeToLive > 0.03f)
 					arrow->timeToLive = 0.03f;
-				SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, 1000.0f);
+				SoundManager::playSound({SoundOrigin::Arrow, SoundReason::Hit}, getVolume(arrow->position) + 250.0f);
 				arrow->spent = true;
 			}
 		}
 		if (arrow->position.y > 600.0f) {
-			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
+			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, getVolume(arrow->position));
 			arrow->timeToLive = 0.0f;
 		}
 		if (arrow->timeToLive <= 0.0f) {
@@ -241,7 +241,7 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 					spellOrb->spent = true;
 				} else if (spellOrb->type == SpellOrbType::Fireball) {
 					executeExplosionAt(spellOrb->position, spellOrb->strength);
-					SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Explode}, calculateDistance(spellOrb->position, playerPosition));
+					SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Explode}, getVolume(spellOrb->position));
 					spellOrb->timeToLive = 0.0f;
 					spellOrb->spent = true;
 				}

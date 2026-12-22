@@ -444,4 +444,5 @@ public:
 	void refundArrowToStockpile();
     void marry(Brother*, I_Equipment*);
     void divorce(Brother*, I_Equipment*);
+    float getVolume(const sf::Vector2f&);
 };

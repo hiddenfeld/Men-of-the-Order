@@ -15,6 +15,7 @@ enum class SoundReason {
 	Grunt,
 	HarvestWood,
 	HarvestHerbs,
+	HarvestSpiderSilk,
 	Heal,
 	Hit,
 	Hurt,

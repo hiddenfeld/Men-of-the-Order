@@ -9,11 +9,13 @@ enum class SoundOrigin {
 	Fireball,
 	Goblin,
 	GoblinMage,
-	Squire,
-	SpellOrb,
-	WoodenShield,
-	MetalShield,
 	Gui,
+	MetalShield,
+	Spear,
+	SpellOrb,
+	Squire,
+	Sword,
 	Webbing,
-	WebbingDevil
+	WebbingDevil,
+	WoodenShield
 };
