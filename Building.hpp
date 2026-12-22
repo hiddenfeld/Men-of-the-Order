@@ -29,8 +29,8 @@ struct Building {
 
 	Building(I_Engine* _engine, const BuildingType&);
 
-	bool registerConstructionProgress(const int&);
-	bool registerCraftingProgress(const int&);
+	void registerConstructionProgress(const int&);
+	void registerCraftingProgress(const int&);
 	bool hasEnoughResourcesForCraftingDequeTopOrItsEmpty();
 	bool containsMouseAt(const sf::Vector2i&);
 };
