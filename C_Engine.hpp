@@ -33,6 +33,7 @@
 #include "EarieMagicPulse.hpp"
 #include "EnumsToStringUtility.cpp"
 #include "Explosion.hpp"
+#include "FireStaff.hpp"
 #include "Goblin.hpp"
 #include "GoblinMage.hpp"
 #include "Hammer.hpp"
@@ -77,6 +78,7 @@ class C_Engine : public I_Engine {
     Sprite* dirtRoadInTheWoodsSprite;
     Sprite* dirtRoadInTheDarkWoodsSprite;
     Sprite* equipmentSprite;
+    Sprite* fireStaffSprite;
     Sprite* goblinSprite;
     Sprite* goblinMageSprite;
     Sprite* healConfigOrbSprite;

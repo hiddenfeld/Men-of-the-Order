@@ -14,6 +14,7 @@ enum class SpriteName{
 	DeadTree,
 	DirtRoadInTheWoods,
 	DirtRoadInTheDarkWoods,
+	FireStaff,
 	Goblin,
 	GoblinMage,
 	Harvester,

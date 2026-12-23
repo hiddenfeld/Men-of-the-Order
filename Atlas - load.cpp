@@ -33,6 +33,7 @@ void Atlas::load() {
 	loadAnimatedSpritePoses();
 	loadRenderPoseIntRects();
 
+	itemDescriptions.insert({ItemName::FireStaff		, "Allows to throw fireballs at enemies from a distance"										});
 	itemDescriptions.insert({ItemName::ShadewoodShortBow, "Allows to shoot arrows at enemies from a moderate distance, if there is nothing in the way"	});
 	itemDescriptions.insert({ItemName::ShadewoodLongBow , "Allows to shoot arrows at enemies from a huge distance, if there is nothing in the way"		});
 	itemDescriptions.insert({ItemName::WoodenHammer		, "Enables efficient building & crafting"														});
@@ -47,6 +48,7 @@ void Atlas::load() {
 	buildingTypeSpriteNames.insert({BuildingType::Workshop		, SpriteName::Workshop		});
 
 	itemNameSpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows					});
+	itemNameSpriteNames.insert({ItemName::FireStaff			, SpriteName::FireStaff					});
 	itemNameSpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon		});
 	itemNameSpriteNames.insert({ItemName::ShadewoodShortBow	, SpriteName::ShadewoodShortBow			});
 	itemNameSpriteNames.insert({ItemName::ShadewoodLongBow	, SpriteName::ShadewoodLongBow			});
@@ -59,6 +61,7 @@ void Atlas::load() {
 	itemNameSpriteNames.insert({ItemName::WoodenTowerShield	, SpriteName::WoodenTowerShield			});
 
 	itemNameInventorySpriteNames.insert({ItemName::Arrows			, SpriteName::Arrows						});
+	itemNameInventorySpriteNames.insert({ItemName::FireStaff		, SpriteName::FireStaff						});
 	itemNameInventorySpriteNames.insert({ItemName::SpellBeads		, SpriteName::SpellBeadResourceIcon			});
 	itemNameInventorySpriteNames.insert({ItemName::ShadewoodShortBow, SpriteName::ShadewoodShortBowInventoryIcon});
 	itemNameInventorySpriteNames.insert({ItemName::ShadewoodLongBow	, SpriteName::ShadewoodLongBowInventoryIcon	});
@@ -71,6 +74,7 @@ void Atlas::load() {
 	itemNameInventorySpriteNames.insert({ItemName::WoodenTowerShield, SpriteName::WoodenTowerShield				});
 
 	itemNameEquipmentTypes.insert({ItemName::Arrows				, EquipmentType::NONE					});
+	itemNameEquipmentTypes.insert({ItemName::FireStaff			, EquipmentType::MagicStaff				});
 	itemNameEquipmentTypes.insert({ItemName::ShadewoodShortBow	, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::ShadewoodLongBow	, EquipmentType::Bow					});
 	itemNameEquipmentTypes.insert({ItemName::SpellBeads			, EquipmentType::NONE					});
@@ -89,6 +93,7 @@ void Atlas::load() {
 	itemNameToolTypes.insert({ItemName::WoodenHatchet	, ToolType::Hatchet});
 	itemNameToolTypes.insert({ItemName::WoodenSickle	, ToolType::Sickle});
 
+	itemNameStrength.insert({ItemName::FireStaff		, 3});
 	itemNameStrength.insert({ItemName::ShadewoodShortBow, 1});
 	itemNameStrength.insert({ItemName::ShadewoodLongBow , 2});
 	itemNameStrength.insert({ItemName::WoodenBuckler	, 1});
@@ -102,6 +107,7 @@ void Atlas::load() {
 	itemNameAttackRangeExtra.insert({ItemName::ShadewoodShortBow,  650});
 	itemNameAttackRangeExtra.insert({ItemName::ShadewoodLongBow	, 1350});
 	itemNameAttackRangeExtra.insert({ItemName::WoodenSpear		,  110});
+	itemNameAttackRangeExtra.insert({ItemName::FireStaff		, 1200});
 	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodShortBow, -0.25f});
 	itemNameSwingSpeedExtra.insert({ItemName::ShadewoodLongBow ,  0.33f});
 	itemNameProjectileSpeedExtra.insert({ItemName::ShadewoodShortBow, 0.0f});

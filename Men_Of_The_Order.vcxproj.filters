@@ -294,6 +294,18 @@
     <ClCompile Include="BrotherMenu.cpp">
       <Filter>Source Files\GuiElements</Filter>
     </ClCompile>
+    <ClCompile Include="C_Engine - drawGameWorldLayer3.cpp">
+      <Filter>Source Files\C_Engine - Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine - drawGameWorldLayer1.cpp">
+      <Filter>Source Files\C_Engine - Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Engine - drawGameWorldLayer2.cpp">
+      <Filter>Source Files\C_Engine - Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="FireStaff.cpp">
+      <Filter>Source Files\Units</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C_Engine.hpp">
@@ -500,9 +512,6 @@
     <ClInclude Include="WebbingDevil.hpp">
       <Filter>Header Files\Units</Filter>
     </ClInclude>
-    <ClInclude Include="BookOfTheFlame.hpp">
-      <Filter>Header Files\Items</Filter>
-    </ClInclude>
     <ClInclude Include="LearningSetting.hpp">
       <Filter>Header Files\Enums</Filter>
     </ClInclude>
@@ -529,6 +538,9 @@
     </ClInclude>
     <ClInclude Include="Difficulty.hpp">
       <Filter>Header Files\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="FireStaff.hpp">
+      <Filter>Header Files\Items</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

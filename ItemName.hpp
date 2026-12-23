@@ -3,6 +3,7 @@
 enum class ItemName {
 	NONE,
     Arrows,
+	FireStaff,
 	ShadewoodShortBow,
 	ShadewoodLongBow,
     SpellBeads,

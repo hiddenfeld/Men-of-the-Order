@@ -13,6 +13,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::DeadTree						, newTexture("spritesheets/dead tree.png"							)});
 	textures.insert({SpriteName::DirtRoadInTheWoods				, newTexture("spritesheets/dirt road in the woods.jpg"				)});
 	textures.insert({SpriteName::DirtRoadInTheDarkWoods			, newTexture("spritesheets/dirt road in the dark woods.jpg"			)});
+	textures.insert({SpriteName::FireStaff						, newTexture("spritesheets/fire staff.png"							)});
 	textures.insert({SpriteName::Goblin							, newTexture("spritesheets/goblin.png"								)});
 	textures.insert({SpriteName::GoblinMage						, newTexture("spritesheets/goblin mage.png"							)});
 	textures.insert({SpriteName::Harvester						, newTexture("spritesheets/harvester.png"							)});
