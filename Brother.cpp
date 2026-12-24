@@ -942,6 +942,10 @@ void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 		attackRangeExtra += bow->attackRangeExtra;
 		attackDamageExtra += bow->attackDamageExtra;
 		swingSpeedExtra += bow->swingSpeedExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+		FireStaff* fireStaff{static_cast<FireStaff*>(mainHandWeaponOrTool)};
+		attackRangeExtra += fireStaff->attackRangeExtra;
+		attackDamageExtra += fireStaff->attackDamageExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra += spear->attackRangeExtra;
@@ -961,6 +965,10 @@ void Brother::unequipMainHandWeaponOrTool() {
 		attackRangeExtra -= bow->attackRangeExtra;
 		attackDamageExtra -= bow->attackDamageExtra;
 		swingSpeedExtra -= bow->swingSpeedExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+		FireStaff* fireStaff{static_cast<FireStaff*>(mainHandWeaponOrTool)};
+		attackRangeExtra -= fireStaff->attackRangeExtra;
+		attackDamageExtra -= fireStaff->attackDamageExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra -= spear->attackRangeExtra;

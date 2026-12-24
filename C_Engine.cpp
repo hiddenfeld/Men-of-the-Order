@@ -305,8 +305,9 @@ void C_Engine::refundArrowToStockpile() {
 void C_Engine::marry(Brother* _brother, I_Equipment* _equipment) {
     switch (_equipment->type) {
         case EquipmentType::Bow:
-        case EquipmentType::ShortRangeMeleeWeapon:
+        case EquipmentType::MagicStaff:
         case EquipmentType::LongRangeMeleeWeapon:
+        case EquipmentType::ShortRangeMeleeWeapon:
         case EquipmentType::Tool: {
             if (_brother->mainHandWeaponOrTool != NULL)
                 divorce(_brother, _brother->mainHandWeaponOrTool);
@@ -407,6 +408,9 @@ I_Equipment* C_Engine::createItem(const ItemName& _itemName, const int& _durabil
         durability++;
 	I_Equipment* item{NULL};
 	switch (_itemName) {
+        case ItemName::FireStaff:
+            item = new FireStaff(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName));
+            break;
 		case ItemName::ShadewoodShortBow:
 		case ItemName::ShadewoodLongBow:
 			item = new Bow(_itemName, durability, Atlas::itemNameStrength.at(_itemName), Atlas::itemNameAttackRangeExtra.at(_itemName), Atlas::itemNameSwingSpeedExtra.at(_itemName), Atlas::itemNameProjectileSpeedExtra.at(_itemName));

@@ -149,11 +149,7 @@ void C_Engine::drawBrotherMainHandWeaponOrTool(Brother* _brother, const SpriteNa
 
 sf::Sprite* C_Engine::determineSpriteByEquipmentAndOrderType(I_Equipment* _equipment, const OrderType& _orderType) {
     sf::Sprite* selectedSprite{NULL};
-    if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon)
-        selectedSprite = woodenSwordSprite;
-    else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon)
-        selectedSprite = woodenSpearSprite;
-    else if (_equipment->type == EquipmentType::Bow) {
+    if (_equipment->type == EquipmentType::Bow) {
         if (_equipment->itemName == ItemName::ShadewoodShortBow)
             selectedSprite = shadewoodShortBowSprite;
         else
@@ -164,6 +160,12 @@ sf::Sprite* C_Engine::determineSpriteByEquipmentAndOrderType(I_Equipment* _equip
             selectedSprite->setTextureRect({{Atlas::spriteBounds.at(spriteName).size.x, 0}, Atlas::spriteBounds.at(spriteName).size});
         else
             selectedSprite->setTextureRect({{0, 0}, Atlas::spriteBounds.at(spriteName).size});
+    } else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon) {
+        selectedSprite = woodenSpearSprite;
+    } else if (_equipment->type == EquipmentType::MagicStaff) {
+        selectedSprite = fireStaffSprite;
+    } else if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon) {
+        selectedSprite = woodenSwordSprite;
     } else if (_equipment->type == EquipmentType::Tool) {
         I_Tool* tool{static_cast<I_Tool*>(_equipment)};
         if (tool->toolType == ToolType::Hammer)

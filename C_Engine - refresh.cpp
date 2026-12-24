@@ -192,14 +192,6 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
                 _card->lines.push_back("- Slow: " + std::to_string((int)(shield->slowDown * 100.0f)) + "%");
                 _card->lineColors.push_back(sf::Color::Yellow);
             }
-        } else if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon) {
-            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Sword*>(_equipment))->attackDamageExtra));
-            _card->lineColors.push_back(sf::Color::Yellow);
-        } else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon) {
-            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Spear*>(_equipment))->attackDamageExtra));
-            _card->lineColors.push_back(sf::Color::Yellow);
-            _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<Spear*>(_equipment))->attackRangeExtra));
-            _card->lineColors.push_back(sf::Color::Yellow);
         } else if (_equipment->type == EquipmentType::Bow) {
             _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Bow*>(_equipment))->attackDamageExtra));
             _card->lineColors.push_back(sf::Color::Yellow);
@@ -208,6 +200,19 @@ void C_Engine::refreshInventoryCardOntoInventorySlot(InventoryCard* _card, I_Equ
             _card->lines.push_back("- Swing speed extra: " + formForcedCropStr(static_cast<Bow*>(_equipment)->swingSpeedExtra) + "s");
             _card->lineColors.push_back(sf::Color::Yellow);
             _card->lines.push_back("- Projectile speed extra: " + formForcedCropStr(static_cast<Bow*>(_equipment)->projectileSpeedExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+        } else if (_equipment->type == EquipmentType::MagicStaff) {
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<FireStaff*>(_equipment))->attackDamageExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<FireStaff*>(_equipment))->attackRangeExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+        } else if (_equipment->type == EquipmentType::LongRangeMeleeWeapon) {
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Spear*>(_equipment))->attackDamageExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+            _card->lines.push_back("- Bonus range: " + std::to_string((static_cast<Spear*>(_equipment))->attackRangeExtra));
+            _card->lineColors.push_back(sf::Color::Yellow);
+        } else if (_equipment->type == EquipmentType::ShortRangeMeleeWeapon) {
+            _card->lines.push_back("- Bonus damage: " + std::to_string((static_cast<Sword*>(_equipment))->attackDamageExtra));
             _card->lineColors.push_back(sf::Color::Yellow);
         } else if (_equipment->type == EquipmentType::Tool) {
             I_Tool* tool{static_cast<I_Tool*>(_equipment)};
@@ -343,21 +348,17 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
             _card->lines.push_back("- Swing speed extra: " + formForcedCropStr(Atlas::itemNameSwingSpeedExtra.at(_recipe.first)) + "s");
             _card->lines.push_back("- Projectile speed extra: " + formForcedCropStr(Atlas::itemNameProjectileSpeedExtra.at(_recipe.first)));
             break;
-        case EquipmentType::Buckler:
-        case EquipmentType::TowerShield:
-            _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-            if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
-                _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
-            if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
-                _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
-            break;
-        case EquipmentType::ShortRangeMeleeWeapon:
-            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
-            break;
         case EquipmentType::LongRangeMeleeWeapon:
             _card->lines.push_back("- Two Hander");
             _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             _card->lines.push_back("- Bonus range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            break;
+        case EquipmentType::MagicStaff:
+            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            _card->lines.push_back("- Bonus range: " + std::to_string(Atlas::itemNameAttackRangeExtra.at(_recipe.first)));
+            break;
+        case EquipmentType::ShortRangeMeleeWeapon:
+            _card->lines.push_back("- Bonus damage: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
             break;
         case EquipmentType::Tool: {
             ToolType type{Atlas::itemNameToolTypes.at(_recipe.first)};
@@ -368,6 +369,14 @@ void C_Engine::refreshWorkshopCardOntoRecipe(InventoryCard* _card, const std::pa
             else if (type == ToolType::Sickle)
                 _card->lines.push_back("- Enables efficient herb harvest");
             break; }
+        case EquipmentType::Buckler:
+        case EquipmentType::TowerShield:
+            _card->lines.push_back("- Block value: " + std::to_string(Atlas::itemNameStrength.at(_recipe.first)));
+            if (Atlas::itemNameBlockAcceleration.at(_recipe.first) != 0.0f)
+                _card->lines.push_back("- Bock cooldown: " + std::to_string((int)(100.0f - Atlas::itemNameBlockAcceleration.at(_recipe.first) * 100.0f)) + "%");
+            if (Atlas::itemNameSlowDown.at(_recipe.first) != 0.0f)
+                _card->lines.push_back("- Slow: " + std::to_string((int)(Atlas::itemNameSlowDown.at(_recipe.first) * 100.0f)) + "%");
+            break;
         case EquipmentType::NONE: {
             ResourceType resourceType{Atlas::itemNameResourceTypes.at(_recipe.first)};
             if (resourceType == ResourceType::Arrows) {

@@ -168,7 +168,8 @@ void Atlas::load() {
 											 {ItemName::ShadewoodShortBow	, {{ResourceType::ShadeWood	,  250},
 																			   {ResourceType::SpiderSilk,  250}}},
 											 {ItemName::ShadewoodLongBow	, {{ResourceType::ShadeWood	,  2500},
-																			   {ResourceType::SpiderSilk, 2500}}}}});
+																			   {ResourceType::SpiderSilk, 2500}}},
+											 {ItemName::FireStaff			, {{ResourceType::Wood		,  100}}}}});
 	recipes.insert({BuildingType::SpellBeadOrb, {{ItemName::SpellBeads	, {{ResourceType::Herbs, 100}}}}});
 };
 
