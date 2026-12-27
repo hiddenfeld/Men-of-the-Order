@@ -14,5 +14,6 @@ enum class SkillName {
 	Toughness,
 	HarvestHerbs,
 	HarvestWood,
+	Wizard,
 	COUNT
 };

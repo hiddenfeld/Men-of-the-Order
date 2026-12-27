@@ -380,7 +380,9 @@ void C_Engine::drawSpellOrb(SpellOrb* _orb) {
     } else if (_orb->type == SpellOrbType::Damage) {
         circleShape.setFillColor(sf::Color::Cyan);
         circleShape.setRadius(20.0f);
-    } else if (_orb->type == SpellOrbType::Fireball) {
+    } else if (   _orb->type == SpellOrbType::Fireball
+               || _orb->type == SpellOrbType::GravityFireball)
+    {
         circleShape.setFillColor(sf::Color::Red);
         circleShape.setRadius(30.0f);
     }
@@ -391,7 +393,8 @@ void C_Engine::drawSpellOrb(SpellOrb* _orb) {
             circleShape.setOutlineColor(sf::Color::White);
         else if (_orb->type == SpellOrbType::Damage)
             circleShape.setOutlineColor(sf::Color::Blue);
-        else if (_orb->type == SpellOrbType::Fireball)
+        else if (   _orb->type == SpellOrbType::Fireball
+                 || _orb->type == SpellOrbType::GravityFireball)
             circleShape.setOutlineColor(sf::Color::Yellow);
         circleShape.setOutlineThickness(3);
     }

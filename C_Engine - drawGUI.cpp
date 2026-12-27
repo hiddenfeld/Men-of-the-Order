@@ -349,6 +349,11 @@ void C_Engine::drawBrotherInfoWindow(Brother* _brother) {
             lines.push_back("Spear:");
             lines.push_back("- Bonus damage: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
             lines.push_back("- Bonus range: " + std::to_string(static_cast<Spear*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
+        } else if (_brother->mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+            lines.push_back("- Wizardry: " + std::to_string(_brother->getSkillLevel(SkillName::Wizard)));
+            lines.push_back("Fire staff:");
+            lines.push_back("- Bonus damage: " + std::to_string(static_cast<FireStaff*>(_brother->mainHandWeaponOrTool)->attackDamageExtra));
+            lines.push_back("- Bonus range: " + std::to_string(static_cast<FireStaff*>(_brother->mainHandWeaponOrTool)->attackRangeExtra));
         } else
             lines.push_back(convertToolTypeToString(static_cast<I_Tool*>(_brother->mainHandWeaponOrTool)->toolType) + ":");
         lines.push_back("- Durability: " + std::to_string(_brother->mainHandWeaponOrTool->durability));

@@ -3,5 +3,6 @@
 enum class SpellOrbType {
 	Damage,
 	Fireball,
+	GravityFireball,
 	Heal
 };

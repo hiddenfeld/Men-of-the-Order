@@ -161,6 +161,8 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 			return "Spell bead crafting";
 		case SkillName::Swordsman:
 			return "Swordsman";
+		case SkillName::Wizard:
+			return "Wizard";
 		case SkillName::WoodCrafting:
 			return "Wood crafting";
 		default:
