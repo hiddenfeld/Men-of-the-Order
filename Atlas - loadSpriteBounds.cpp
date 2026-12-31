@@ -11,6 +11,7 @@ void Atlas::loadSpriteBounds() {
 	spriteBounds.insert({SpriteName::CursingDevil					, {{0, 0}, { 270,  294}}});
 	spriteBounds.insert({SpriteName::Cursor							, {{0, 0}, {  26,   26}}});
 	spriteBounds.insert({SpriteName::DeadTree						, {{0, 0}, { 641,  667}}});
+	spriteBounds.insert({SpriteName::DirtRoadInTheMountains			, {{0, 0}, {1175, 1689}}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheWoods				, {{0, 0}, {1175, 1689}}});
 	spriteBounds.insert({SpriteName::DirtRoadInTheDarkWoods			, {{0, 0}, {1175, 1689}}});
 	spriteBounds.insert({SpriteName::FireStaff						, {{0, 0}, {  18,  134}}});

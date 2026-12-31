@@ -299,14 +299,18 @@ inline std::string convertTravelLocationToString(const TravelLocation& _tl) {
 	switch (_tl) {
 		case TravelLocation::Campsite:
 			return "Campsite";
-		case TravelLocation::EasyWoods:
+		case TravelLocation::Woods:
 			return "Serene clearing";
-		case TravelLocation::HarderWoods:
+		case TravelLocation::HardWoods:
 			return "Duskwood";
 		case TravelLocation::WebbyWoods:
 			return "Wetlands";
-		case TravelLocation::HarderWebbyWoods:
+		case TravelLocation::HardWebbyWoods:
 			return "Haunted grove";
+		case TravelLocation::Mountains:
+			return "Barren hills";
+		case TravelLocation::HardMountains:
+			return "Red canyon";
 		default:
 			std::cout << "ERROR in EnumsToStringUtility.cpp::convertTravelLocationToString on line #" << __LINE__ << ". Unknown TravelLocation." << std::endl;
 			break;

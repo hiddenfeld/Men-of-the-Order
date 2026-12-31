@@ -18,16 +18,21 @@ void C_Engine::drawLevelBackground() {
     for (int i {(int)playerPosition.x / xBounds - 3}; i < (int)playerPosition.x / xBounds + 3; i++) {
         int x{i * xBounds};
         if (   currentLocation == TravelLocation::Campsite
-            || currentLocation == TravelLocation::EasyWoods
-            || currentLocation == TravelLocation::HarderWoods)
+            || currentLocation == TravelLocation::Woods
+            || currentLocation == TravelLocation::HardWoods)
         {
             dirtRoadInTheWoodsSprite->setPosition({(float)x, -310.0f});
             window.draw(*dirtRoadInTheWoodsSprite);
         } else if (   currentLocation == TravelLocation::WebbyWoods
-                   || currentLocation == TravelLocation::HarderWebbyWoods)
+                   || currentLocation == TravelLocation::HardWebbyWoods)
         {
             dirtRoadInTheDarkWoodsSprite->setPosition({(float)x, -310.0f});
             window.draw(*dirtRoadInTheDarkWoodsSprite);
+        } else if (   currentLocation == TravelLocation::Mountains
+                   || currentLocation == TravelLocation::HardMountains)
+        {
+            dirtRoadInTheMountainsSprite->setPosition({(float)x, -310.0f});
+            window.draw(*dirtRoadInTheMountainsSprite);
         }
     }
     if (currentLocation == TravelLocation::Campsite)

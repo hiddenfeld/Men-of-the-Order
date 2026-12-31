@@ -75,6 +75,7 @@ class C_Engine : public I_Engine {
     Sprite* cursingDevilSprite;
     Sprite* cursorSprite;
     Sprite* deadTreeSprite;
+    Sprite* dirtRoadInTheMountainsSprite;
     Sprite* dirtRoadInTheWoodsSprite;
     Sprite* dirtRoadInTheDarkWoodsSprite;
     Sprite* equipmentSprite;
@@ -272,6 +273,8 @@ class C_Engine : public I_Engine {
     void travelToHarderWoods();
     void travelToWebbyWoods();
     void travelToHardWebbyWoods();
+    void travelToMountains();
+    void travelToHardMountains();
     void stockpilePartyResourcesAndEquipment();
     void takeResourcesOntoAdventure();
     void removeIncapacitatedBrothersFromParty();
@@ -378,10 +381,12 @@ class C_Engine : public I_Engine {
     void drawPositionAndOrderBelow(I_Unit*);
 
     void clearLevel();
-    void generateEasyForestLevel();
-    void generateHarderForestLevel();
+    void generateForestLevel();
+    void generateHardForestLevel();
     void generateWebbyForestLevel();
     void generateHardWebbyForestLevel();
+    void generateMountainLevel();
+    void generateHardMountainLevel();
     void generateCampsiteLevel();
     void spawnNewPlayerRockBottomBlankSlate();
     void spawnPlayerIntoLevel();

@@ -22,6 +22,7 @@ void C_Engine::prepareSprites() {
     deadTreeSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DeadTree));
     deadTreeSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::DeadTree).size.x / 2.0f,
                                (float)Atlas::spriteBounds.at(SpriteName::DeadTree).size.y / 2.0f});
+    dirtRoadInTheMountainsSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DirtRoadInTheMountains));
     dirtRoadInTheWoodsSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
     dirtRoadInTheDarkWoodsSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DirtRoadInTheDarkWoods));
     fireStaffSprite = new sf::Sprite(Atlas::textures.at(SpriteName::FireStaff));
@@ -181,7 +182,7 @@ void C_Engine::prepareMainMenu() {
 
 void C_Engine::prepareTravelMenu() {
     travelMenu = new Menu(arialFont);
-    travelMenu->rectangle = sf::RectangleShape({400.0f, 750.0f});
+    travelMenu->rectangle = sf::RectangleShape({400.0f, 950.0f});
     travelMenu->rectangle.setPosition({guiView.getCenter().x - 200.0f, guiView.getCenter().y - 300.f});
     travelMenu->rectangle.setFillColor(sf::Color::Black);
     travelMenu->headline.setFillColor(sf::Color::Blue);
@@ -193,13 +194,13 @@ void C_Engine::prepareTravelMenu() {
                                             {0.0f, 0.0f},
                                             convertTravelLocationToString(TravelLocation::Campsite),
                                             arialFont));
-    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseEasyWoodsForTravel,
+    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            convertTravelLocationToString(TravelLocation::EasyWoods),
+                                            convertTravelLocationToString(TravelLocation::Woods),
                                             arialFont));
-    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseHarderWoodsForTravel,
+    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseHardWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            convertTravelLocationToString(TravelLocation::HarderWoods),
+                                            convertTravelLocationToString(TravelLocation::HardWoods),
                                             arialFont));
     travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseWebbyWoodsForTravel,
                                             {0.0f, 0.0f},
@@ -207,7 +208,15 @@ void C_Engine::prepareTravelMenu() {
                                             arialFont));
     travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseHardWebbyWoodsForTravel,
                                             {0.0f, 0.0f},
-                                            convertTravelLocationToString(TravelLocation::HarderWebbyWoods),
+                                            convertTravelLocationToString(TravelLocation::HardWebbyWoods),
+                                            arialFont));
+    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseMountainsForTravel,
+                                            {0.0f, 0.0f},
+                                            convertTravelLocationToString(TravelLocation::Mountains),
+                                            arialFont));
+    travelMenu->buttons.push_back(new Button(ButtonFunction::ChooseHardMountainsForTravel,
+                                            {0.0f, 0.0f},
+                                            convertTravelLocationToString(TravelLocation::HardMountains),
                                             arialFont));
     travelMenu->buttons.push_back(createNewCloseButton());
 };

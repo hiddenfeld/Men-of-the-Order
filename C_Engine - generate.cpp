@@ -43,7 +43,7 @@ void C_Engine::clearLevel() {
 	foregroundDeadTreePositions.clear();
 };
 
-void C_Engine::generateEasyForestLevel() {
+void C_Engine::generateForestLevel() {
 	leftEdgeOfTheMap  = -24000;
 	rightEdgeOfTheMap =  24000;
 	for (int i{0}; i <= 44; i++) {
@@ -86,7 +86,7 @@ void C_Engine::generateEasyForestLevel() {
     goblinMages.push_back(new GoblinMage(this, { 20250.0f, 470.0f}, 615, -1.0f));
 };
 
-void C_Engine::generateHarderForestLevel() {
+void C_Engine::generateHardForestLevel() {
 	leftEdgeOfTheMap  = -24000;
 	rightEdgeOfTheMap =  24000;
 	for (int i{0}; i <= 40; i++) {
@@ -263,6 +263,178 @@ void C_Engine::generateWebbyForestLevel() {
 };
 
 void C_Engine::generateHardWebbyForestLevel() {
+	leftEdgeOfTheMap  = -25000;
+	rightEdgeOfTheMap =  25000;
+	for (int i{0}; i <= 2; i++) {
+		backgroundTreePositions.push_back((i - 1) * 1100);
+	}
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 0)
+			backgroundDeadTreePositions.push_back(i * 1500);
+	}
+	int shadeLogs{0};
+	int webbedTrees{0};
+	const int totalNumber{20};
+	for (int i{-6}; i <= 6; i++) {
+		if (std::abs(i) > 0) {
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree};
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+				&& shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 500.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
+			number = randomIntFromZeroTo(1);
+			type = number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree;
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+					 && shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 500.0f}, type, std::abs(i) * 200 * (std::abs(i) == 6 ? 2 : 1)));
+		}
+	}
+	foregroundTreePositions.push_back(750);
+	foregroundTreePositions.push_back(-1250);
+	for (int i{-17}; i <= 17; i++) {
+		if (std::abs(i) > 0)
+			foregroundDeadTreePositions.push_back(i * 2550);
+	}
+
+	float randomDirection{-1.0f};
+	if (randomIntFromZeroTo(1) == 1)
+		randomDirection = 1.0f;
+	cursingDevils.push_back(new CursingDevil(this, {-21900.0f * randomDirection, -190.0f}, {-21900.0f, -190.0f}, {21900.0f, -190.0f}, 7, 2, 1.4f, 0.3f, RespawnMode::Group, -1.0f));
+	cursingDevils.push_back(new CursingDevil(this, {-21950.0f * randomDirection, -190.0f}, {-21950.0f, -190.0f}, {21950.0f, -190.0f}, 7, 2, 1.4f, 0.3f, RespawnMode::Group,  1.0f));
+	eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-21950.0f * randomDirection, 520.0f}, {-21950.0f, 520.0f}, {21950.0f, 520.0f}, RespawnMode::Group, -1.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22000.0f * randomDirection, 520.0f}, {-22000.0f, 520.0f}, {22000.0f, 520.0f}, RespawnMode::Group,  0.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22050.0f * randomDirection, 520.0f}, {-22050.0f, 520.0f}, {22050.0f, 520.0f}, RespawnMode::Group,  1.0f));
+
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 1) {
+			cursingDevils.push_back(new CursingDevil(this, {         (float)i * 1500.0f, -180.0f}, 310.0f, 0.3f,  0.0f));
+		}
+		if (std::abs(i) > 4) {
+			cursingDevils.push_back(new CursingDevil(this, { 30.0f + (float)i * 1500.0f, -190.0f}, 320.0f, 0.3f, -1.0f));
+		}
+		if (std::abs(i) > 7) {
+			cursingDevils.push_back(new CursingDevil(this, {-30.0f + (float)i * 1500.0f, -170.0f}, 330.0f, 0.3f,  1.0f));
+		}
+		if (std::abs(i) > 11) {
+			cursingDevils.push_back(new CursingDevil(this, {-45.0f + (float)i * 1500.0f, -175.0f}, 330.0f, 0.3f,  2.0f));
+		}
+	}
+	for (int i{-8}; i <= 8; i++) {
+		if (std::abs(i) > 1) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {         (float)i * 3000.0f, 520.0f}, 710,  0.0f));
+		}
+		if (std::abs(i) > 3) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, { 30.0f + (float)i * 3000.0f, 520.0f}, 720, -1.0f));
+		}
+		if (std::abs(i) > 5) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-30.0f + (float)i * 3000.0f, 520.0f}, 730, 1.0f));
+		}
+	}
+};
+
+void C_Engine::generateMountainLevel() {
+	leftEdgeOfTheMap  = -25000;
+	rightEdgeOfTheMap =  25000;
+	for (int i{0}; i <= 2; i++) {
+		backgroundTreePositions.push_back((i - 1) * 1100);
+	}
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 0)
+			backgroundDeadTreePositions.push_back(i * 1500);
+	}
+	int shadeLogs{0};
+	int webbedTrees{0};
+	const int totalNumber{20};
+	for (int i{-6}; i <= 6; i++) {
+		if (std::abs(i) > 0) {
+			int number{randomIntFromZeroTo(1)};
+			InteractibleDoodadType type{number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree};
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+				&& shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 + 300), 500.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
+			number = randomIntFromZeroTo(1);
+			type = number == 0 ? InteractibleDoodadType::ShadeLog : InteractibleDoodadType::WebbedTree;
+			if (   type == InteractibleDoodadType::WebbedTree
+				&& webbedTrees >= totalNumber / 2)
+				type = InteractibleDoodadType::ShadeLog;
+			else if (   type == InteractibleDoodadType::ShadeLog
+					 && shadeLogs >= totalNumber / 2)
+				type = InteractibleDoodadType::WebbedTree;
+			if (type == InteractibleDoodadType::WebbedTree)
+				webbedTrees++;
+			else if (type == InteractibleDoodadType::ShadeLog)
+				shadeLogs++;
+			interactibleDoodads.push_back(new InteractibleDoodad({(float)(i * 3620 - 300), 500.0f}, type, std::abs(i) * 100 * (std::abs(i) == 6 ? 2 : 1)));
+		}
+	}
+	foregroundTreePositions.push_back(750);
+	foregroundTreePositions.push_back(-1250);
+	for (int i{-17}; i <= 17; i++) {
+		if (std::abs(i) > 0)
+			foregroundDeadTreePositions.push_back(i * 2550);
+	}
+
+	float randomDirection{-1.0f};
+	if (randomIntFromZeroTo(1) == 1)
+		randomDirection = 1.0f;
+	cursingDevils.push_back(new CursingDevil(this, {-21900.0f * randomDirection, -190.0f}, {-21900.0f, -190.0f}, {21900.0f, -190.0f}, 4, 1, 1.4f, 0.2f, RespawnMode::Group, -2.0f));
+	eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-21950.0f * randomDirection, 520.0f}, {-21950.0f, 520.0f}, {21950.0f, 520.0f}, RespawnMode::Group, -1.0f));
+    eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-22000.0f * randomDirection, 520.0f}, {-22000.0f, 520.0f}, {22000.0f, 520.0f}, RespawnMode::Group,  0.0f));
+
+	for (int i{-20}; i <= 20; i++) {
+		if (std::abs(i) > 1) {
+			cursingDevils.push_back(new CursingDevil(this, {         (float)i * 1500.0f, -180.0f}, 310.0f, 4, 1, 1.6f, 0.2f,  0.0f));
+		}
+		if (std::abs(i) > 4) {
+			cursingDevils.push_back(new CursingDevil(this, { 30.0f + (float)i * 1500.0f, -190.0f}, 320.0f, 4, 1, 1.6f, 0.2f, -1.0f));
+		}
+		if (std::abs(i) > 7) {
+			cursingDevils.push_back(new CursingDevil(this, {-30.0f + (float)i * 1500.0f, -170.0f}, 330.0f, 4, 1, 1.6f, 0.2f,  1.0f));
+		}
+	}
+	for (int i{-8}; i <= 8; i++) {
+		if (std::abs(i) > 1) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {         (float)i * 3000.0f, 520.0f}, 710,  0.0f));
+		}
+		if (std::abs(i) > 3) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, { 30.0f + (float)i * 3000.0f, 520.0f}, 720, -1.0f));
+		}
+		if (std::abs(i) > 5) {
+			eightLeggedDevils.push_back(new WebbingDevil(this, NULL, {-30.0f + (float)i * 3000.0f, 520.0f}, 730,  1.0f));
+		}
+	}
+	for (unsigned int i{0}; i < eightLeggedDevils.size(); i++) {
+		eightLeggedDevils.at(i)->attackDamage = 3;
+		eightLeggedDevils.at(i)->hp = 8;
+		eightLeggedDevils.at(i)->maxHp = 8;
+	}
+};
+
+void C_Engine::generateHardMountainLevel() {
 	leftEdgeOfTheMap  = -25000;
 	rightEdgeOfTheMap =  25000;
 	for (int i{0}; i <= 2; i++) {

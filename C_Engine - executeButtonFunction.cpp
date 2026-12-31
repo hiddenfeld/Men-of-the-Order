@@ -20,10 +20,10 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
         case ButtonFunction::ChooseCampsiteForTravel:
             travelToCampsite();
             break;
-        case ButtonFunction::ChooseEasyWoodsForTravel:
+        case ButtonFunction::ChooseWoodsForTravel:
             travelToEasyWoods();
             break;
-        case ButtonFunction::ChooseHarderWoodsForTravel:
+        case ButtonFunction::ChooseHardWoodsForTravel:
             travelToHarderWoods();
             break;
         case ButtonFunction::ChooseWebbyWoodsForTravel:
@@ -31,6 +31,12 @@ void C_Engine::executeButtonFunction(const ButtonFunction& _function) {
             break;
         case ButtonFunction::ChooseHardWebbyWoodsForTravel:
             travelToHardWebbyWoods();
+            break;
+        case ButtonFunction::ChooseMountainsForTravel:
+            travelToMountains();
+            break;
+        case ButtonFunction::ChooseHardMountainsForTravel:
+            travelToHardMountains();
             break;
         case ButtonFunction::Escape:
             if (   (   brotherMenu->open
@@ -337,28 +343,22 @@ void C_Engine::travelToEasyWoods() {
     clearLevel();
     resetLevelCooldowns();
     killAndDisarmWebbedBrothers();
-    generateEasyForestLevel();
+    generateForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
     travelMenu->open = false;
-    currentLocation = TravelLocation::EasyWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
+    currentLocation = TravelLocation::Woods;
 };
 
 void C_Engine::travelToHarderWoods() {
     clearLevel();
     resetLevelCooldowns();
     killAndDisarmWebbedBrothers();
-    generateHarderForestLevel();
+    generateHardForestLevel();
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
     travelMenu->open = false;
-    currentLocation = TravelLocation::HarderWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
+    currentLocation = TravelLocation::HardWoods;
 };
 
 void C_Engine::travelToWebbyWoods() {
@@ -370,9 +370,6 @@ void C_Engine::travelToWebbyWoods() {
     spawnPlayerIntoLevel();
     travelMenu->open = false;
     currentLocation = TravelLocation::WebbyWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
 };
 
 void C_Engine::travelToHardWebbyWoods() {
@@ -383,10 +380,29 @@ void C_Engine::travelToHardWebbyWoods() {
     takeResourcesOntoAdventure();
     spawnPlayerIntoLevel();
     travelMenu->open = false;
-    currentLocation = TravelLocation::HarderWebbyWoods;
-    inMissionSecondsClock = 0.0f;
-    inMissionMinutesClock = 0;
-    respawnTriggeredAt = 0;
+    currentLocation = TravelLocation::HardWebbyWoods;
+};
+
+void C_Engine::travelToMountains() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateMountainLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu->open = false;
+    currentLocation = TravelLocation::Mountains;
+};
+
+void C_Engine::travelToHardMountains() {
+    clearLevel();
+    resetLevelCooldowns();
+    killAndDisarmWebbedBrothers();
+    generateHardMountainLevel();
+    takeResourcesOntoAdventure();
+    spawnPlayerIntoLevel();
+    travelMenu->open = false;
+    currentLocation = TravelLocation::HardMountains;
 };
 
 void C_Engine::choosePositionForBrotherInMenu(const int& _posNum) {

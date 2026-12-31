@@ -11,6 +11,7 @@ void Atlas::loadTexturesAndTheirOverlays() {
 	textures.insert({SpriteName::CursingDevil					, newTexture("spritesheets/cursing devil.png"						)});
 	textures.insert({SpriteName::Cursor							, newTexture("spritesheets/cursor.png"								)});
 	textures.insert({SpriteName::DeadTree						, newTexture("spritesheets/dead tree.png"							)});
+	textures.insert({SpriteName::DirtRoadInTheMountains			, newTexture("spritesheets/dirt road in the mountains.jpg"			)});
 	textures.insert({SpriteName::DirtRoadInTheWoods				, newTexture("spritesheets/dirt road in the woods.jpg"				)});
 	textures.insert({SpriteName::DirtRoadInTheDarkWoods			, newTexture("spritesheets/dirt road in the dark woods.jpg"			)});
 	textures.insert({SpriteName::FireStaff						, newTexture("spritesheets/fire staff.png"							)});

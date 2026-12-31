@@ -344,7 +344,7 @@ void C_Engine::divorce(Brother* _brother, I_Equipment* _equipment) {
 
 void C_Engine::alertWebbingDevil(Brother* _brother) {
     if (   currentLocation == TravelLocation::WebbyWoods
-        || currentLocation == TravelLocation::HarderWebbyWoods)
+        || currentLocation == TravelLocation::HardWebbyWoods)
     {   
         if (spawnWebbingDevilCooldown <= 0.0f) {
             spawnWebbingDevilCooldown += 300.0f;
@@ -386,6 +386,9 @@ void C_Engine::killAndDisarmWebbedBrothers() {
 
 void C_Engine::resetLevelCooldowns() {
     spawnWebbingDevilCooldown = 0.0f;
+    inMissionSecondsClock = 0.0f;
+    inMissionMinutesClock = 0;
+    respawnTriggeredAt = 0;
 };
 
 void C_Engine::notifyAboutBrokenEquipment(std::string* _name, I_Equipment* _eq) {

@@ -12,6 +12,7 @@ enum class SpriteName{
 	CursingDevil,
     Cursor,
 	DeadTree,
+	DirtRoadInTheMountains,
 	DirtRoadInTheWoods,
 	DirtRoadInTheDarkWoods,
 	FireStaff,
