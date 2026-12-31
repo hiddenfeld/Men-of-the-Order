@@ -28,5 +28,6 @@ struct SpellOrb {
 
 	void update(const float&);
 	void moveAlongMovementVector(const float&);
+	void accelerateTowardsGround(const float&);
 	void accelerateTowardsTarget(const float&);
 };

@@ -11,6 +11,7 @@
 #include "Building.hpp"
 #include "CollisionType.hpp"
 #include "CursingDevil.hpp"
+#include "FireStaff.hpp"
 #include "Goblin.hpp"
 #include "GoblinMage.hpp"
 #include "InteractibleDoodad.hpp"

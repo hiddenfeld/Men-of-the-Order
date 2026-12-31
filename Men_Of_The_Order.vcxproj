@@ -162,6 +162,7 @@
     <ClCompile Include="C_Engine - collision.cpp" />
     <ClCompile Include="EarieMagicPulse.cpp" />
     <ClCompile Include="Explosion.cpp" />
+    <ClCompile Include="FireStaff.cpp" />
     <ClCompile Include="GoblinMage.cpp" />
     <ClCompile Include="Graph.cpp" />
     <ClCompile Include="Hammer.cpp" />
@@ -216,7 +217,6 @@
     <ClInclude Include="Atlas.hpp" />
     <ClInclude Include="AttackableType.hpp" />
     <ClInclude Include="AttackTargetDeterminationMode.hpp" />
-    <ClInclude Include="BookOfTheFlame.hpp" />
     <ClInclude Include="Bow.hpp" />
     <ClInclude Include="BrotherMenu.hpp" />
     <ClInclude Include="BuffType.hpp" />
@@ -230,6 +230,7 @@
     <ClInclude Include="Difficulty.hpp" />
     <ClInclude Include="EarieMagicPulse.hpp" />
     <ClInclude Include="Explosion.hpp" />
+    <ClInclude Include="FireStaff.hpp" />
     <ClInclude Include="Force.hpp" />
     <ClInclude Include="FrameName.hpp" />
     <ClInclude Include="GoblinMage.hpp" />

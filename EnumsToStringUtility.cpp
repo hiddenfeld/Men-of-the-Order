@@ -82,6 +82,8 @@ inline std::string convertEquipmentTypeToString(const EquipmentType& _et) {
 			return "Bow";
 		case EquipmentType::Buckler:
 			return "Buckler";
+		case EquipmentType::MagicStaff:
+			return "Magic staff";
 		case EquipmentType::LongRangeMeleeWeapon:
 			return "Long range melee weapon";
 		case EquipmentType::ShortRangeMeleeWeapon:
@@ -105,6 +107,8 @@ inline std::string convertEquipmentTypeToShortString(const EquipmentType& _et) {
 			return "Bow";
 		case EquipmentType::Buckler:
 			return "Buckler";
+		case EquipmentType::MagicStaff:
+			return "Magic staff";
 		case EquipmentType::LongRangeMeleeWeapon:
 			return "Spear";
 		case EquipmentType::ShortRangeMeleeWeapon:
@@ -157,6 +161,8 @@ inline std::string convertSkillNameToString(const SkillName& _sn) {
 			return "Spell bead crafting";
 		case SkillName::Swordsman:
 			return "Swordsman";
+		case SkillName::Wizard:
+			return "Wizard";
 		case SkillName::WoodCrafting:
 			return "Wood crafting";
 		default:
@@ -172,12 +178,14 @@ inline std::string convertItemNameToString(const ItemName& _in) {
 			return "None";
 		case ItemName::Arrows:
 			return "Arrows";
-		case ItemName::SpellBeads:
-			return "Spell beads";
+		case ItemName::FireStaff:
+			return "Fire staff";
 		case ItemName::ShadewoodLongBow:
 			return "Shadewood long bow";
 		case ItemName::ShadewoodShortBow:
 			return "Shadewood short bow";
+		case ItemName::SpellBeads:
+			return "Spell beads";
 		case ItemName::WoodenHammer:
 			return "Wooden hammer";
 		case ItemName::WoodenHatchet:

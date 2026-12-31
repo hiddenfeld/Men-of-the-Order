@@ -52,6 +52,23 @@ void Atlas::loadAnimatedSpritePoses() {
 		{OrderType::SwingWeapon						, RenderPose::StrikeWithOneHander},
 		{OrderType::SwingWeaponFinish				, RenderPose::StrikeWithOneHanderFinish},
 		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::CarryingItem}};
+	animatedSpritePoses[SpriteName::Protector][EquipmentType::MagicStaff] = {
+		{OrderType::NONE							, RenderPose::CarryingItem},
+		{OrderType::Charge							, RenderPose::StrikeWithOneHander},
+		{OrderType::ConstructBuilding				, RenderPose::CarryingItem},
+		{OrderType::CraftItem						, RenderPose::CarryingItem},
+		{OrderType::CraftSpellBeads					, RenderPose::CarryingItem},
+		{OrderType::Follow							, RenderPose::CarryingItem},
+		{OrderType::Harvest							, RenderPose::StrikeWithOneHander},
+		{OrderType::Kite							, RenderPose::CarryingItem},
+		{OrderType::Patrol							, RenderPose::CarryingItem},
+		{OrderType::Rest							, RenderPose::CarryingItem},
+		{OrderType::SwingBuildingHammer				, RenderPose::StrikeWithOneHander},
+		{OrderType::SwingCraftingHammer				, RenderPose::StrikeWithOneHander},
+		{OrderType::SwingSpellBeadCrafter			, RenderPose::StrikeWithOneHander},
+		{OrderType::SwingWeapon						, RenderPose::StrikeWithOneHander},
+		{OrderType::SwingWeaponFinish				, RenderPose::StrikeWithOneHanderFinish},
+		{OrderType::WaitForWeaponCooldownToWearOff	, RenderPose::CarryingItem}};
 	animatedSpritePoses[SpriteName::Protector][EquipmentType::Tool] = {
 		{OrderType::NONE							, RenderPose::CarryingItem},
 		{OrderType::Charge							, RenderPose::StrikeWithOneHander},

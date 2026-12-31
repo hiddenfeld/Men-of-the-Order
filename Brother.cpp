@@ -240,7 +240,8 @@ void Brother::checkAggro(const float& _elapsedSeconds, const float& _designatedP
 			activeOrder = OrderType::WaitForWeaponCooldownToWearOff;
 			float distanceToTarget{calculateDistance(position, attackTargetWithinAttackRange->position)};
 			if (   mainHandWeaponOrTool == NULL
-				|| mainHandWeaponOrTool->type != EquipmentType::Bow)
+				|| (   mainHandWeaponOrTool->type != EquipmentType::Bow
+					&& mainHandWeaponOrTool->type != EquipmentType::MagicStaff))
 			{
 				float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
 				if (distanceToTarget < sufficientAttackRangeDistance) {
@@ -250,25 +251,30 @@ void Brother::checkAggro(const float& _elapsedSeconds, const float& _designatedP
 						move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), attackTargetWithinAttackRange);
 				}
 			} else {
-				if (attackTargetWithinAttackRange->attackableType != AttackableType::Webbing) {
-					I_Unit* unit{static_cast<I_Unit*>(attackTargetWithinAttackRange)};
-					bool couldPotentiallyKiteMyEnemy{   attackRange + attackRangeExtra > unit->attackRange + unit->attackRangeExtra
-													 && unit->position.y > 500.0f}; // Never kite airborn units
-					if (couldPotentiallyKiteMyEnemy) {
-						float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
-						if (distanceToTarget < sufficientAttackRangeDistance) {
-							if (position.x - attackTargetWithinAttackRange->position.x > 0.0f) {
-								if (!engine->collisionToTheRightDetected(position, Force::MenOfTheOrder))
-									move(_elapsedSeconds, (position.x + (sufficientAttackRangeDistance - distanceToTarget)), attackTargetWithinAttackRange);
-							} else {
-								if (!engine->collisionToTheLeftDetected(position, Force::MenOfTheOrder))
-									move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), attackTargetWithinAttackRange);
+				if (mainHandWeaponOrTool->type == EquipmentType::Bow) {
+					if (attackTargetWithinAttackRange->attackableType != AttackableType::Webbing) {
+						I_Unit* unit{static_cast<I_Unit*>(attackTargetWithinAttackRange)};
+						bool couldPotentiallyKiteMyEnemy{   attackRange + attackRangeExtra > unit->attackRange + unit->attackRangeExtra
+														 && unit->position.y > 500.0f}; // Never kite airborn units
+						if (couldPotentiallyKiteMyEnemy) {
+							float sufficientAttackRangeDistance{(float)(attackRange + attackRangeExtra + attackTargetWithinAttackRange->attackRange)};
+							if (distanceToTarget < sufficientAttackRangeDistance) {
+								if (position.x - attackTargetWithinAttackRange->position.x > 0.0f) {
+									if (!engine->collisionToTheRightDetected(position, Force::MenOfTheOrder))
+										move(_elapsedSeconds, (position.x + (sufficientAttackRangeDistance - distanceToTarget)), attackTargetWithinAttackRange);
+								} else {
+									if (!engine->collisionToTheLeftDetected(position, Force::MenOfTheOrder))
+										move(_elapsedSeconds, (position.x - (sufficientAttackRangeDistance - distanceToTarget)), attackTargetWithinAttackRange);
+								}
 							}
+						} else {
+							if (position.x != _designatedPosition)
+								move(_elapsedSeconds, _designatedPosition, attackTargetWithinAttackRange);
 						}
-					} else {
-						if (position.x != _designatedPosition)
-							move(_elapsedSeconds, _designatedPosition, attackTargetWithinAttackRange);
 					}
+				} else if (mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+					if (position.x != _designatedPosition)
+						move(_elapsedSeconds, _designatedPosition, attackTargetWithinAttackRange);
 				}
 			}
 		}
@@ -376,7 +382,11 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 	{
 		activeOrder = OrderType::Follow;
 		bool swingSuccess{false};
-		if (getSkillLevel(SkillName::Hitting) >= 100)
+		if (   mainHandWeaponOrTool != NULL
+			&& mainHandWeaponOrTool->type == EquipmentType::MagicStaff)
+		{
+			swingSuccess = true;
+		} else if (getSkillLevel(SkillName::Hitting) >= 100)
 			swingSuccess = true;
 		else {
 			if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Hitting)))
@@ -419,6 +429,18 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 												effectiveAttackDamage,
 												attackTarget,
 												false));
+			} else if (   mainHandWeaponOrTool != NULL
+					   && mainHandWeaponOrTool->type == EquipmentType::MagicStaff)
+			{
+				float distanceBetweenThisAndTarget{calculateDistance(sf::Vector2f{position.x, position.y + antiAirbornArcherArrowOriginYOffset}, sf::Vector2f{attackTarget->position.x, 575.0f})};
+				bool throwToTheRight{attackTarget->position.x > position.x ? true : false};
+				sf::Vector2f movement{(throwToTheRight ? 1.0f : -1.0f) * 650.0f * distanceBetweenThisAndTarget / 1250.0f, -1000.0f};
+				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Wizard))) {
+					effectiveAttackDamage += attackDamageExtra;
+					weaponSkillSuccess = true;
+				}
+				engine->launchSpellOrb(new SpellOrb(Force::MenOfTheOrder, SpellOrbType::GravityFireball, {position.x, position.y + antiAirbornArcherArrowOriginYOffset}, movement, 20.0f, effectiveAttackDamage, NULL, false));
+				attemptToLearn(SkillName::Wizard);
 			} else {
 				if (   mainHandWeaponOrTool != NULL
 					&& mainHandWeaponOrTool->type == EquipmentType::ShortRangeMeleeWeapon)
@@ -942,6 +964,10 @@ void Brother::equipMainHandWeaponOrTool(I_Equipment* _weaponOrTool) {
 		attackRangeExtra += bow->attackRangeExtra;
 		attackDamageExtra += bow->attackDamageExtra;
 		swingSpeedExtra += bow->swingSpeedExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+		FireStaff* fireStaff{static_cast<FireStaff*>(mainHandWeaponOrTool)};
+		attackRangeExtra += fireStaff->attackRangeExtra;
+		attackDamageExtra += fireStaff->attackDamageExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra += spear->attackRangeExtra;
@@ -961,6 +987,10 @@ void Brother::unequipMainHandWeaponOrTool() {
 		attackRangeExtra -= bow->attackRangeExtra;
 		attackDamageExtra -= bow->attackDamageExtra;
 		swingSpeedExtra -= bow->swingSpeedExtra;
+	} else if (mainHandWeaponOrTool->type == EquipmentType::MagicStaff) {
+		FireStaff* fireStaff{static_cast<FireStaff*>(mainHandWeaponOrTool)};
+		attackRangeExtra -= fireStaff->attackRangeExtra;
+		attackDamageExtra -= fireStaff->attackDamageExtra;
 	} else if (mainHandWeaponOrTool->type == EquipmentType::LongRangeMeleeWeapon) {
 		Spear* spear{static_cast<Spear*>(mainHandWeaponOrTool)};
 		attackRangeExtra -= spear->attackRangeExtra;

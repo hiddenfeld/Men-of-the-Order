@@ -234,7 +234,8 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 						spellOrb->timeToLive = 0.05f;
 					spellOrb->spent = true;
 				} else if (   spellOrb->type == SpellOrbType::Heal
-					&& party.at(i)->hp < party.at(i)->maxHp) {
+						   && party.at(i)->hp < party.at(i)->maxHp)
+				{
 					party.at(i)->getHealed(spellOrb->strength);
 					if (spellOrb->timeToLive > 0.15f)
 						spellOrb->timeToLive = 0.15f;
@@ -246,6 +247,13 @@ void C_Engine::updateSpellOrbs(const float& _elapsedSeconds) {
 					spellOrb->spent = true;
 				}
 			}
+		}
+		if (   spellOrb->type == SpellOrbType::GravityFireball
+			&& spellOrb->position.y > 575.0f)
+		{
+			executeExplosionAt(spellOrb->position, spellOrb->strength);
+			SoundManager::playSound({SoundOrigin::Fireball, SoundReason::Explode}, getVolume(spellOrb->position));
+			spellOrb->timeToLive = 0.0f;
 		}
 		if (spellOrb->position.y > 600.0f) {
 			SoundManager::playSound({SoundOrigin::SpellOrb, SoundReason::Hurt}, 5000.0f);
@@ -355,7 +363,7 @@ void C_Engine::executeExplosionAt(const sf::Vector2f& _position, const int& _str
 
 void C_Engine::hurtIfNearExplosion(const sf::Vector2f& _position, const int& _strength, I_Attackable* _attackable) {
 	if (   _attackable != NULL
-		&& calculateDistance(_position, _attackable->position) < 160.0f
+		&& calculateDistance(_position, _attackable->position) < 240.0f
 		&& _attackable->hp > 0)
 		_attackable->getHurt(_strength, _position);
 };

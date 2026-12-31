@@ -24,13 +24,15 @@ void C_Engine::prepareSprites() {
                                (float)Atlas::spriteBounds.at(SpriteName::DeadTree).size.y / 2.0f});
     dirtRoadInTheWoodsSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DirtRoadInTheWoods));
     dirtRoadInTheDarkWoodsSprite = new sf::Sprite(Atlas::textures.at(SpriteName::DirtRoadInTheDarkWoods));
-    herbResourceIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::HerbResourceIcon));
+    fireStaffSprite = new sf::Sprite(Atlas::textures.at(SpriteName::FireStaff));
+    fireStaffSprite->setOrigin({8.0f, 115.0f});
     goblinSprite = new sf::Sprite(Atlas::textures.at(SpriteName::Goblin));
     goblinSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::Goblin).size.x / 2.0f,
                              (float)Atlas::spriteBounds.at(SpriteName::Goblin).size.y / 2.0f});
     goblinMageSprite = new sf::Sprite(Atlas::textures.at(SpriteName::GoblinMage));
     goblinMageSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::GoblinMage).size.x / 2.0f,
                                  (float)Atlas::spriteBounds.at(SpriteName::GoblinMage).size.y / 2.0f});
+    herbResourceIconSprite = new sf::Sprite(Atlas::textures.at(SpriteName::HerbResourceIcon));
     logSprite = new sf::Sprite(Atlas::textures.at(SpriteName::Log));
     shadeLogSprite = new sf::Sprite(Atlas::textures.at(SpriteName::ShadeLog));
     shadeLogSprite->setOrigin({(float)Atlas::spriteBounds.at(SpriteName::ShadeLog).size.x / 2.0f,

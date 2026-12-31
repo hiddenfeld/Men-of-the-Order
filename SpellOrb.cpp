@@ -79,6 +79,8 @@ void SpellOrb::update(const float& _seconds) {
 	timeAlive  += _seconds;
 	timeToLive -= _seconds;
 	moveAlongMovementVector(_seconds);
+	if (type == SpellOrbType::GravityFireball)
+		accelerateTowardsGround(_seconds);
 	if (target != NULL)
 		accelerateTowardsTarget(_seconds);
 };
@@ -87,6 +89,10 @@ void SpellOrb::moveAlongMovementVector(const float& _seconds) {
 	// move along the movement vector
 	position.x += movement.x * _seconds;
 	position.y += movement.y * _seconds;
+};
+
+void SpellOrb::accelerateTowardsGround(const float& _seconds) {
+	movement.y += _seconds * 1100.0f;
 };
 
 void SpellOrb::accelerateTowardsTarget(const float& _seconds) {
