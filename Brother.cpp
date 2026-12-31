@@ -432,8 +432,9 @@ void Brother::checkWeaponSwingFinish(const float& _seconds) {
 			} else if (   mainHandWeaponOrTool != NULL
 					   && mainHandWeaponOrTool->type == EquipmentType::MagicStaff)
 			{
+				float distanceBetweenThisAndTarget{calculateDistance(sf::Vector2f{position.x, position.y + antiAirbornArcherArrowOriginYOffset}, sf::Vector2f{attackTarget->position.x, 575.0f})};
 				bool throwToTheRight{attackTarget->position.x > position.x ? true : false};
-				sf::Vector2f movement{(throwToTheRight ? 1.0f : -1.0f) * 500.0f, -500.0f};
+				sf::Vector2f movement{(throwToTheRight ? 1.0f : -1.0f) * 650.0f * distanceBetweenThisAndTarget / 1250.0f, -1000.0f};
 				if (Atlas::rollChanceToSucceed(getSkillLevel(SkillName::Wizard))) {
 					effectiveAttackDamage += attackDamageExtra;
 					weaponSkillSuccess = true;

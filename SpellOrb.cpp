@@ -92,7 +92,7 @@ void SpellOrb::moveAlongMovementVector(const float& _seconds) {
 };
 
 void SpellOrb::accelerateTowardsGround(const float& _seconds) {
-	movement.y += _seconds * 350.0f;
+	movement.y += _seconds * 1100.0f;
 };
 
 void SpellOrb::accelerateTowardsTarget(const float& _seconds) {

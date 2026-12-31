@@ -4,7 +4,7 @@ Explosion::Explosion(
 	const sf::Vector2f& _position)
 	:	position(_position),
 		expansionSpeed(4000.0f),
-		maxRadius(150.0f)
+		maxRadius(260.0f)
 {
 
 };

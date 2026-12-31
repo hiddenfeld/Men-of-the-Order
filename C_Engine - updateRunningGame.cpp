@@ -363,7 +363,7 @@ void C_Engine::executeExplosionAt(const sf::Vector2f& _position, const int& _str
 
 void C_Engine::hurtIfNearExplosion(const sf::Vector2f& _position, const int& _strength, I_Attackable* _attackable) {
 	if (   _attackable != NULL
-		&& calculateDistance(_position, _attackable->position) < 160.0f
+		&& calculateDistance(_position, _attackable->position) < 240.0f
 		&& _attackable->hp > 0)
 		_attackable->getHurt(_strength, _position);
 };
